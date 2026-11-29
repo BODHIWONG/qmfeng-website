@@ -10,44 +10,45 @@ function CaseStudiesContent() {
   const { t } = useLanguage();
 
   const studies = [
+    { category: "Commercial Space · Singapore", title: "Commercial Space & Business Environment", zhTitle: "新加坡中小企业商业空间规划", situation: t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance."), observation: t("从实际经营环境出发进行现场风水评估。","The advisory included an on-site Feng Shui assessment of the business environment."), adjustment: t("提供空间布局调整建议。","Spatial layout recommendations were provided."), result: t("客户反馈应收款项得到回收，经营活动有所改善。该反馈未经独立核实，不代表因果关系。","The client reported recovery of outstanding payments and improved business activity. These outcomes are not independently verified and do not establish causation.") },
     {
       category: "Timing Alignment",
       title: "When Expansion Created More Friction Than Growth",
       zhTitle: "当扩张带来的不是增长，而是摩擦",
       situation:
-        "A business owner was pushing expansion, but the internal operating structure was not yet stable. More effort created more pressure instead of momentum.",
+        t("企业主推进扩张，但内部经营结构尚未稳定，投入增加反而带来更多压力。","A business owner was pushing expansion, but the internal operating structure was not yet stable. More effort created more pressure instead of momentum."),
       observation:
-        "The challenge was not simply execution. The deeper issue was timing mismatch: the business needed consolidation before expansion.",
+        t("问题不仅在执行层面，也涉及行动时机：扩张前需要先巩固内部基础。","The challenge was not simply execution. The deeper issue was timing mismatch: the business needed consolidation before expansion."),
       adjustment:
-        "We shifted the strategic focus from aggressive growth to internal stabilisation, decision rhythm and environmental alignment.",
+        t("建议将重点从快速扩张转向内部稳定、决策节奏与环境协调。","We shifted the strategic focus from aggressive growth to internal stabilisation, decision rhythm and environmental alignment."),
       result:
-        "The client gained clearer priorities, reduced decision pressure and rebuilt momentum with a more realistic pace.",
+        t("案例叙述显示，客户明确了优先事项，减轻决策压力，并以更现实的节奏推进。","The client gained clearer priorities, reduced decision pressure and rebuilt momentum with a more realistic pace."),
     },
     {
       category: "Human Dynamics",
       title: "A Partnership That Looked Strong on Paper",
       zhTitle: "纸面上完美的合伙关系，为何开始内耗",
       situation:
-        "Two partners had complementary skills and a clear agreement, yet communication became increasingly heavy under pressure.",
+        t("两位合伙人能力互补、协议明确，但压力下沟通日益困难。","Two partners had complementary skills and a clear agreement, yet communication became increasingly heavy under pressure."),
       observation:
-        "The visible structure was correct, but the hidden decision styles and stress responses were misaligned.",
+        t("表面结构合理，但决策方式与压力应对存在差异。","The visible structure was correct, but the hidden decision styles and stress responses were misaligned."),
       adjustment:
-        "We mapped the human dynamics, clarified roles and advised a more cautious decision rhythm before deeper commitment.",
+        t("梳理人事关系、明确角色，并建议在进一步承诺前谨慎推进。","We mapped the human dynamics, clarified roles and advised a more cautious decision rhythm before deeper commitment."),
       result:
-        "The client avoided deeper conflict and approached the partnership with stronger boundaries and clearer expectations.",
+        t("案例叙述显示，客户避免了冲突进一步加深，并明确合作边界与预期。","The client avoided deeper conflict and approached the partnership with stronger boundaries and clearer expectations."),
     },
     {
       category: "Space Alignment",
       title: "Retail Space, Customer Flow and Environmental Friction",
       zhTitle: "零售空间、客户流动与环境摩擦",
       situation:
-        "A retail space had products and effort, but customer movement and conversion felt inconsistent.",
+        t("零售空间已有产品及经营投入，但客户动线和转化表现不稳定。","A retail space had products and effort, but customer movement and conversion felt inconsistent."),
       observation:
-        "The issue was environmental friction. The entrance, display rhythm and movement flow were not guiding attention clearly.",
+        t("入口、陈列节奏与动线未能清晰引导顾客注意力。","The issue was environmental friction. The entrance, display rhythm and movement flow were not guiding attention clearly."),
       adjustment:
-        "We refined the layout, repositioned key areas and aligned the space with clearer customer decision points.",
+        t("优化布局及重点区域位置，使空间与顾客决策节点更协调。","We refined the layout, repositioned key areas and aligned the space with clearer customer decision points."),
       result:
-        "The business reported more stable customer interaction and a stronger sense of flow within the shop.",
+        t("企业反馈顾客互动更稳定，店内动线感有所改善。","The business reported more stable customer interaction and a stronger sense of flow within the shop."),
     },
   ];
 
