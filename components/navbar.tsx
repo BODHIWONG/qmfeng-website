@@ -14,6 +14,7 @@ const LOCALIZED_PATHS = new Set([
   "/family-business-succession",
   "/chairman-founder-advisory",
   "/personal-advisory",
+  "/case-studies",
   "/insights",
   "/founder",
 ]);
@@ -78,7 +79,7 @@ export default function Navbar() {
           <BrandMark light={scrolled} />
           <div>
             <div className={`text-xs sm:text-sm font-semibold tracking-[0.08em] ${scrolled ? "text-white" : "text-[#202124]"}`}>启明遁甲 · QIMING DUNJIA</div>
-            <div className={`mt-1 text-[0.62rem] tracking-[0.1em] ${scrolled ? "text-[#C9B58D]" : "text-[#6B5A40]"}`}>{lang === "zh" ? "奇门决策 · 风水空间规划" : "DECISION ADVISORY · FENG SHUI PLANNING"}</div>
+            <div className={`mt-1 hidden text-[0.62rem] tracking-[0.1em] sm:block ${scrolled ? "text-[#C9B58D]" : "text-[#6B5A40]"}`}>{lang === "zh" ? "奇门决策 · 风水空间规划" : "DECISION ADVISORY · FENG SHUI PLANNING"}</div>
           </div>
         </Link>
 
@@ -90,7 +91,7 @@ export default function Navbar() {
             </Link>
           ))}
 
-          <button onClick={toggleLanguage} className={`border px-3 py-2 text-xs font-semibold tracking-[0.14em] ${scrolled ? "border-white/20 text-white/75" : "border-[#9B9180]/60 text-[#55534F]/70"}`}>{lang === "zh" ? "EN" : "中文"}</button>
+          <button onClick={toggleLanguage} className={`border px-3 py-2 text-xs font-semibold tracking-[0.14em] ${scrolled ? "border-white/20 text-white/75" : "border-[#9B9180]/60 text-[#55534F]"}`}>{lang === "zh" ? "EN" : "中文"}</button>
           <a href="https://wa.me/6589418791" target="_blank" rel="noopener noreferrer" className={`px-5 py-3 text-xs font-semibold tracking-[0.06em] transition-colors ${scrolled ? "bg-[#B9A37A] text-[#202124] hover:bg-[#DAD6CE]" : "bg-[#202124] text-[#F5F2EC] hover:bg-[#34483F]"}`}>
             {lang === "zh" ? "预约初步沟通" : "Arrange a Conversation"}
           </a>
@@ -109,7 +110,7 @@ export default function Navbar() {
               {lang === "zh" ? item.zh : item.en}
             </Link>
           ))}
-          <a href="https://wa.me/6589418791" target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} className="mt-5 block bg-[#B9A37A] px-5 py-4 text-center text-sm font-bold text-black">
+          <a href="https://wa.me/6589418791" target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} className="mt-5 block bg-[#B9A37A] px-5 py-4 text-center text-sm font-semibold text-[#202124]">
             {lang === "zh" ? "预约初步沟通" : "Arrange a Conversation"}
           </a>
         </div>
