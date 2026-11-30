@@ -83,14 +83,14 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
   const post = findPost(slug);
 
   if (!post) {
-    return { title: "Article Not Found | Qimen Strategy Singapore" };
+    return { title: "Article Not Found | Qiming Dunjia Singapore" };
   }
 
   const url = `https://www.qmfeng.com/insights/${post.slug}`;
   const metadataTitle =
     post.slug === businessCaseStudySlug
-      ? "Business Has Sales but No Profit? | Qimen Strategy Singapore"
-      : `${post.title} | Qimen Strategy Singapore`;
+      ? "Business Has Sales but No Profit? | Qiming Dunjia Singapore"
+      : `${post.title} | Qiming Dunjia Singapore`;
 
   return {
     title: metadataTitle,
@@ -102,7 +102,7 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
       description: post.excerpt,
       url,
       type: "article",
-      siteName: "Qimen Strategy Singapore",
+      siteName: "Qiming Dunjia Singapore",
       locale: "en_SG",
       publishedTime: post.date,
       tags: post.keywords,
@@ -169,10 +169,10 @@ function renderParagraph(content: string, index: number, category: string) {
     const isRelationshipPost = categoryName.includes("relationship");
     const isBusinessPost = categoryName.includes("business");
     const whatsappText = isRelationshipPost
-      ? "Hello Qimen Strategy, I would like to book a private relationship consultation."
+      ? "Hello Qiming Dunjia, I would like to book a private relationship consultation."
       : isBusinessPost
-        ? "Hello Qimen Strategy, I would like to enquire about a private Qi Men Dun Jia business decision consultation in Singapore."
-        : "Hello Qimen Strategy, I would like to book a confidential Qi Men Dun Jia Strategic Decision Advisory consultation.";
+        ? "Hello Qiming Dunjia, I would like to enquire about a private Qi Men Dun Jia business decision consultation in Singapore."
+        : "Hello Qiming Dunjia, I would like to book a confidential Qi Men Dun Jia Strategic Decision Advisory consultation.";
 
     return (
       <a
@@ -208,12 +208,12 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
       mainEntityOfPage: url,
       author: {
         "@type": "Organization",
-        name: "Qimen Strategy Singapore",
+        name: "Qiming Dunjia Singapore",
         url: "https://www.qmfeng.com",
       },
       publisher: {
         "@type": "Organization",
-        name: "Qimen Strategy Singapore",
+        name: "Qiming Dunjia Singapore",
         url: "https://www.qmfeng.com",
       },
       keywords: post.keywords.join(", "),

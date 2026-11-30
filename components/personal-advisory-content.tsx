@@ -13,7 +13,7 @@ const tiers = [
     bodyZh: "聚焦个人生活、关系与发展中的具体问题。", bodyEn: "Focused guidance for personal, relationship and development questions.",
     topicsZh: ["感情与关系", "工作与职业发展", "个人发展方向", "学业与人生选择"],
     topicsEn: ["Relationships", "Work & career development", "Personal direction", "Education & life choices"],
-    messageZh: "你好，启明遁甲，我想咨询个人专题问题。我的情况是：", messageEn: "Hello Qimen Strategy, I would like to enquire about a personal matter. My situation is:",
+    messageZh: "你好，启明遁甲，我想咨询个人专题问题。我的情况是：", messageEn: "Hello Qiming Dunjia, I would like to enquire about a personal matter. My situation is:",
   },
   {
     nameZh: "商业专题咨询", nameEn: "Business Consultation",
@@ -21,7 +21,7 @@ const tiers = [
     bodyZh: "聚焦经营决策与商业发展中的关键问题。", bodyEn: "Focused guidance for key business and commercial decisions.",
     topicsZh: ["生意经营方向", "合作伙伴评估", "项目选择与投资", "业务发展与推进"],
     topicsEn: ["Business direction", "Partner assessment", "Project selection & investment", "Business growth & execution"],
-    messageZh: "你好，启明遁甲，我想咨询商业专题问题。我的情况是：", messageEn: "Hello Qimen Strategy, I would like to enquire about a business matter. My situation is:",
+    messageZh: "你好，启明遁甲，我想咨询商业专题问题。我的情况是：", messageEn: "Hello Qiming Dunjia, I would like to enquire about a business matter. My situation is:",
     featured: true,
   },
   {
@@ -30,7 +30,7 @@ const tiers = [
     bodyZh: "适用于多个因素彼此影响、需要统筹分析的复杂决策。", bodyEn: "For complex decisions where multiple factors interact and require an integrated assessment.",
     topicsZh: ["多个方案的比较", "跨领域综合评估", "重大项目与人生转折", "关键选择与风险权衡"],
     topicsEn: ["Comparing multiple options", "Cross-domain assessment", "Major projects & life transitions", "Key choices & risk trade-offs"],
-    messageZh: "你好，启明遁甲，我想咨询复杂或综合决策问题。我的情况是：", messageEn: "Hello Qimen Strategy, I would like to enquire about a complex decision. My situation is:",
+    messageZh: "你好，启明遁甲，我想咨询复杂或综合决策问题。我的情况是：", messageEn: "Hello Qiming Dunjia, I would like to enquire about a complex decision. My situation is:",
   },
 ];
 

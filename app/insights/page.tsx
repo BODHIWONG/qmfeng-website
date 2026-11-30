@@ -69,7 +69,7 @@ function InsightsContent() {
       <Navbar />
       <main className="container pb-24 pt-32 md:pb-32 md:pt-40">
         <div className="mb-12 max-w-4xl">
-          <div className="mb-6 flex items-center gap-3"><div className="h-px w-8 bg-[#DAD6CE]" /><span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#6B5A40]">{t("启明遁甲案例与洞察", "Qimen Strategy Insights")}</span></div>
+          <div className="mb-6 flex items-center gap-3"><div className="h-px w-8 bg-[#DAD6CE]" /><span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#6B5A40]">{t("启明遁甲案例与洞察", "Qiming Dunjia Insights")}</span></div>
           <h1 className="mb-5 text-4xl font-bold leading-tight md:text-6xl">{t("真实案例、决策洞察与奇门实战观点", "Cases, Decision Insights and Practical Qi Men Perspectives")}</h1>
           <p className="text-base leading-relaxed text-[#55534F] md:text-lg">{t("先从五个核心主题进入，再阅读基于真实客户与商业场景整理的案例和观点。", "Start with one of the five core topics below, then explore selected articles and case reflections based on practical client and business situations.")}</p>
         </div>

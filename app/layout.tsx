@@ -50,11 +50,11 @@ const OG_IMAGE =
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.qmfeng.com"),
   title: {
-    default: "Qimen Strategy Singapore | Qimen Decisions, Feng Shui & Business Advisory",
+    default: "Qiming Dunjia Singapore | Qimen Decision Advisory & Feng Shui Planning",
     template: "%s",
   },
   description:
-    "Singapore-based Qimen Dunjia decision analysis for individuals and businesses, personal and commercial Feng Shui planning, and long-term business advisory for owners and leadership teams.",
+    "Singapore-based Qiming Dunjia offers Qimen Dunjia decision advisory for individuals and businesses, and residential and commercial Feng Shui planning.",
   keywords: [
     "Qimen Dunjia decision analysis Singapore",
     "Personal Feng Shui Singapore",
@@ -89,17 +89,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Qimen Strategy Singapore | Qimen Decisions, Feng Shui & Business Advisory",
+    title: "Qiming Dunjia Singapore | Qimen Decision Advisory & Feng Shui Planning",
     description:
-      "Qimen Dunjia decision analysis, personal and commercial Feng Shui planning, and long-term business advisory in Singapore.",
+      "Singapore-based Qiming Dunjia offers Qimen Dunjia decision advisory for individuals and businesses, and residential and commercial Feng Shui planning.",
     url: "https://www.qmfeng.com/en",
-    siteName: "Qimen Strategy｜启明遁甲",
+    siteName: "Qiming Dunjia｜启明遁甲",
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Qimen Strategy Singapore — Qimen Decisions, Feng Shui and Business Advisory",
+        alt: "Qiming Dunjia Singapore — Decision Advisory and Feng Shui Planning",
       },
     ],
     locale: "en_SG",
@@ -107,9 +107,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Qimen Strategy Singapore | Qimen Decisions, Feng Shui & Business Advisory",
+    title: "Qiming Dunjia Singapore | Qimen Decision Advisory & Feng Shui Planning",
     description:
-      "Qimen Dunjia decision analysis, personal and business Feng Shui, and long-term business advisory in Singapore and online.",
+      "Singapore-based Qiming Dunjia offers Qimen Dunjia decision advisory for individuals and businesses, and residential and commercial Feng Shui planning.",
     images: [OG_IMAGE],
   },
   robots: { index: true, follow: true },

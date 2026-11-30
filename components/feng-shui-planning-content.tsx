@@ -49,12 +49,12 @@ export default function FengShuiPlanningContent() {
         <section className="relative overflow-hidden border-b border-[#B9A37A]/20 px-4 pb-20 pt-36 md:pb-28 md:pt-44">
           <div className="pointer-events-none absolute right-0 top-20 h-80 w-80 rounded-full bg-[#B9A37A]/[0.06] blur-3xl" />
           <div className="container relative mx-auto max-w-6xl">
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#B9A37A]">{t("启明遁甲 · 核心业务", "QIMEN STRATEGY · CORE SERVICE")}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#B9A37A]">{t("启明遁甲 · 核心业务", "QIMING DUNJIA · CORE SERVICE")}</p>
             <h1 className="mt-6 max-w-5xl text-4xl font-semibold leading-tight text-[#F5F2EC] md:text-6xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
               {t("风水布局，不止看空间，更要理解人在其中如何生活与经营。", "Feng Shui Begins with Understanding How People Live and Work in a Space.")}
             </h1>
             <p className="mt-7 max-w-3xl text-base leading-8 text-[#DAD6CE] md:text-lg">
-              {t("风水布局是启明遁甲的核心服务。我们为住宅、店铺、办公室及企业经营空间提供专业评估与布局建议，结合空间格局、使用需求和现实条件，协助客户厘清优先事项与可执行的调整方向。", "Feng Shui planning is a core service of Qimen Strategy. We assess homes, retail units, offices and business premises, considering spatial layout, how the space is used and practical constraints to identify priorities and actionable adjustments.")}
+              {t("风水布局是启明遁甲的核心服务。我们为住宅、店铺、办公室及企业经营空间提供专业评估与布局建议，结合空间格局、使用需求和现实条件，协助客户厘清优先事项与可执行的调整方向。", "Feng Shui planning is a core service of Qiming Dunjia. We assess homes, retail units, offices and business premises, considering spatial layout, how the space is used and practical constraints to identify priorities and actionable adjustments.")}
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 bg-[#B9A37A] px-7 py-4 text-sm font-bold text-[#202124] hover:bg-[#DAD6CE]">
