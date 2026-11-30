@@ -43,51 +43,51 @@ export default function FengShuiPlanningContent() {
   const localizeHref = useLocalizedHref();
 
   return (
-    <div className="min-h-screen bg-[#0e0c0a] text-white">
+    <div className="min-h-screen bg-[#202124] text-[#F5F2EC]">
       <Navbar />
       <main>
-        <section className="relative overflow-hidden border-b border-[#d6ad63]/20 px-4 pb-20 pt-36 md:pb-28 md:pt-44">
-          <div className="pointer-events-none absolute right-0 top-20 h-80 w-80 rounded-full bg-[#d6ad63]/[0.06] blur-3xl" />
+        <section className="relative overflow-hidden border-b border-[#B9A37A]/20 px-4 pb-20 pt-36 md:pb-28 md:pt-44">
+          <div className="pointer-events-none absolute right-0 top-20 h-80 w-80 rounded-full bg-[#B9A37A]/[0.06] blur-3xl" />
           <div className="container relative mx-auto max-w-6xl">
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#d6ad63]">{t("启明遁甲 · 核心业务", "QIMEN STRATEGY · CORE SERVICE")}</p>
-            <h1 className="mt-6 max-w-5xl text-4xl font-semibold leading-tight text-[#f4dfb0] md:text-6xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#B9A37A]">{t("启明遁甲 · 核心业务", "QIMEN STRATEGY · CORE SERVICE")}</p>
+            <h1 className="mt-6 max-w-5xl text-4xl font-semibold leading-tight text-[#F5F2EC] md:text-6xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
               {t("风水布局，不止看空间，更要理解人在其中如何生活与经营。", "Feng Shui Begins with Understanding How People Live and Work in a Space.")}
             </h1>
-            <p className="mt-7 max-w-3xl text-base leading-8 text-white/68 md:text-lg">
+            <p className="mt-7 max-w-3xl text-base leading-8 text-[#DAD6CE] md:text-lg">
               {t("风水布局是启明遁甲的核心服务。我们为住宅、店铺、办公室及企业经营空间提供专业评估与布局建议，结合空间格局、使用需求和现实条件，协助客户厘清优先事项与可执行的调整方向。", "Feng Shui planning is a core service of Qimen Strategy. We assess homes, retail units, offices and business premises, considering spatial layout, how the space is used and practical constraints to identify priorities and actionable adjustments.")}
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 bg-[#d6ad63] px-7 py-4 text-sm font-bold text-black hover:bg-[#f4dfb0]">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 bg-[#B9A37A] px-7 py-4 text-sm font-bold text-[#202124] hover:bg-[#DAD6CE]">
                 {t("WhatsApp 咨询风水布局", "Enquire About Feng Shui")}<MessageCircle size={17} />
               </a>
-              <Link href={localizeHref("/commercial-feng-shui")} className="inline-flex items-center justify-center gap-2 border border-white/20 px-7 py-4 text-sm font-semibold text-white/82 hover:border-[#d6ad63]">
-                {t("查看企业商业风水详情", "Explore Commercial Feng Shui")}<ArrowRight size={16} />
+              <Link href={localizeHref("/case-studies#leoch")} className="inline-flex items-center justify-center gap-2 border border-white/20 px-7 py-4 text-sm font-semibold text-[#F5F2EC] hover:border-[#B9A37A]">
+                {t("查看企业风水案例", "Explore Corporate Feng Shui Projects")}<ArrowRight size={16} />
               </Link>
             </div>
-            <div className="mt-10 grid gap-px border border-[#d6ad63]/25 bg-[#d6ad63]/20 sm:grid-cols-3">
-              {[t("住宅与家庭空间", "Homes & Living Spaces"), t("办公室与店铺", "Offices & Retail"), t("企业经营场所", "Business Premises")].map((item) => <div key={item} className="bg-black/70 px-4 py-4 text-center text-xs font-bold tracking-[0.08em] text-[#e8cc91]">{item}</div>)}
+            <div className="mt-10 grid gap-px border border-[#B9A37A]/25 bg-[#B9A37A]/20 sm:grid-cols-3">
+              {[t("住宅与家庭空间", "Homes & Living Spaces"), t("办公室与店铺", "Offices & Retail"), t("企业经营场所", "Business Premises")].map((item) => <div key={item} className="bg-[#34483F] px-4 py-4 text-center text-xs font-bold tracking-[0.08em] text-[#DAD6CE]">{item}</div>)}
             </div>
           </div>
         </section>
 
-        <section className="bg-[#f6f0e7] px-4 py-20 text-[#241b14] md:py-28">
+        <section className="bg-[#F5F2EC] px-4 py-20 text-[#202124] md:py-28">
           <div className="container mx-auto max-w-6xl">
             <div className="mx-auto mb-12 max-w-4xl text-center">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#956b32]">{t("启明遁甲核心风水服务", "CORE FENG SHUI SERVICES")}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#6B5A40]">{t("启明遁甲核心风水服务", "CORE FENG SHUI SERVICES")}</p>
               <h2 className="mt-4 text-3xl font-bold leading-tight md:text-5xl">{t("从住宅到商业空间，提供有针对性的风水布局建议。", "Purposeful Feng Shui Guidance for Homes and Business Spaces.")}</h2>
             </div>
             <div className="grid items-stretch gap-6 lg:grid-cols-2">
               {serviceAreas.map((area) => {
                 const Icon = area.icon;
                 return (
-                  <article key={area.titleEn} className="group flex h-full flex-col border border-[#d8c6aa] bg-white p-7 transition-all duration-300 hover:border-[#b88943] hover:shadow-xl md:p-9">
-                    <div className="flex h-14 w-14 items-center justify-center border border-[#b88943]/45 bg-[#f6f0e7] text-[#956b32] transition-colors group-hover:bg-[#17130f] group-hover:text-[#d6ad63]"><Icon size={25} /></div>
+                  <article key={area.titleEn} className="group flex h-full flex-col border border-[#DAD6CE] bg-white p-7 transition-all duration-300 hover:border-[#6B5A40]  md:p-9">
+                    <div className="flex h-14 w-14 items-center justify-center border border-[#6B5A40]/45 bg-[#F5F2EC] text-[#6B5A40] transition-colors group-hover:bg-[#202124] group-hover:text-[#B9A37A]"><Icon size={25} /></div>
                     <h3 className="mt-6 text-2xl font-bold leading-tight md:text-3xl">{t(area.titleZh, area.titleEn)}</h3>
-                    <p className="mt-4 text-sm leading-7 text-[#665440]">{t(area.introZh, area.introEn)}</p>
+                    <p className="mt-4 text-sm leading-7 text-[#55534F]">{t(area.introZh, area.introEn)}</p>
                     <ul className="mt-6 space-y-3">
-                      {area.pointsZh.map((point, index) => <li key={point} className="flex items-start gap-3 text-sm leading-6 text-[#493a2a]"><ClipboardCheck size={17} className="mt-0.5 shrink-0 text-[#9b7136]" />{t(point, area.pointsEn[index])}</li>)}
+                      {area.pointsZh.map((point, index) => <li key={point} className="flex items-start gap-3 text-sm leading-6 text-[#202124]"><ClipboardCheck size={17} className="mt-0.5 shrink-0 text-[#6B5A40]" />{t(point, area.pointsEn[index])}</li>)}
                     </ul>
-                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-between border-t border-[#eadfce] pt-5 text-sm font-bold text-[#8c6127] transition-colors hover:text-[#241b14]">{t("咨询此类风水布局", "Enquire About This Feng Shui Service")}<ArrowRight size={17} /></a>
+                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-between border-t border-[#DAD6CE] pt-5 text-sm font-bold text-[#6B5A40] transition-colors hover:text-[#202124]">{t("咨询此类风水布局", "Enquire About This Feng Shui Service")}<ArrowRight size={17} /></a>
                   </article>
                 );
               })}
@@ -95,25 +95,25 @@ export default function FengShuiPlanningContent() {
           </div>
         </section>
 
-        <section className="px-4 py-20 md:py-28">
+        <section className="bg-[#34483F] px-4 py-20 md:py-28">
           <div className="container mx-auto max-w-6xl">
             <div className="max-w-4xl">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#d6ad63]">{t("服务流程", "Our Process")}</p>
-              <h2 className="mt-4 text-3xl font-semibold leading-tight text-[#f4dfb0] md:text-5xl">{t("清晰的步骤，让建议更容易落地。", "A Clear Process Makes Recommendations Easier to Apply.")}</h2>
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#B9A37A]">{t("服务流程", "Our Process")}</p>
+              <h2 className="mt-4 text-3xl font-semibold leading-tight text-[#F5F2EC] md:text-5xl">{t("清晰的步骤，让建议更容易落地。", "A Clear Process Makes Recommendations Easier to Apply.")}</h2>
             </div>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {process.map((step) => <article key={step.no} className="border border-white/10 bg-white/[0.035] p-6"><p className="text-sm font-bold text-[#d6ad63]">{step.no}</p><h3 className="mt-4 text-xl font-semibold text-[#f4dfb0]">{t(step.zh, step.en)}</h3><p className="mt-3 text-sm leading-7 text-white/62">{t(step.bodyZh, step.bodyEn)}</p></article>)}
+              {process.map((step) => <article key={step.no} className="border border-white/10 bg-white/[0.035] p-6"><p className="text-sm font-bold text-[#B9A37A]">{step.no}</p><h3 className="mt-4 text-xl font-semibold text-[#F5F2EC]">{t(step.zh, step.en)}</h3><p className="mt-3 text-sm leading-7 text-[#DAD6CE]">{t(step.bodyZh, step.bodyEn)}</p></article>)}
             </div>
           </div>
         </section>
 
-        <section className="bg-[#f6f0e7] px-4 py-20 text-[#241b14] md:py-24">
+        <section className="bg-[#DAD6CE] px-4 py-20 text-[#202124] md:py-24">
           <div className="container mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
             <div>
-              <Compass size={27} className="text-[#956b32]" />
+              <Compass size={27} className="text-[#6B5A40]" />
               <h2 className="mt-5 text-3xl font-bold leading-tight md:text-4xl">{t("风水布局的专业边界", "A Practical and Responsible Approach")}</h2>
             </div>
-            <div className="space-y-4 text-sm leading-7 text-[#665440]">
+            <div className="space-y-4 text-sm leading-7 text-[#55534F]">
               <p>{t("布局建议会结合空间条件与客户目标；实际可行性仍取决于物业结构、预算、法规及装修限制。", "Recommendations are considered alongside the property's conditions and client goals; feasibility still depends on structure, budget, regulations and renovation constraints.")}</p>
               <p>{t("风水服务不保证财富、健康、客户数量、营业额或其他特定结果，也不替代建筑、工程、消防、法律、医疗或其他受监管专业意见。", "Feng Shui services do not guarantee wealth, health, customer volume, revenue or other specific outcomes, and do not replace architectural, engineering, fire-safety, legal, medical or other regulated professional advice.")}</p>
               <p>{t("是否需要现场评估、具体交付内容与费用，会在了解物业资料及服务范围后确认。", "Whether an on-site assessment is needed, the deliverables and the fee will be confirmed after reviewing the property details and scope.")}</p>
@@ -123,10 +123,10 @@ export default function FengShuiPlanningContent() {
 
         <section className="px-4 py-20 text-center md:py-24">
           <div className="container mx-auto max-w-4xl">
-            <MessageCircle size={28} className="mx-auto text-[#d6ad63]" />
-            <h2 className="mt-6 text-3xl font-semibold leading-tight text-[#f4dfb0] md:text-5xl">{t("告诉我们你的空间与主要关注点。", "Tell Us About Your Space and Priorities.")}</h2>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-white/65">{t("初步沟通时可准备物业类型、地点、平面图（如有）、空间用途及希望解决的问题。我们会据此确认适合的评估方式与服务范围。", "For an initial conversation, prepare the property type, location, floor plan if available, how the space is used and your main concerns. We will then clarify the appropriate assessment approach and scope.")}</p>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-3 bg-[#d6ad63] px-8 py-4 text-sm font-bold text-black hover:bg-[#f4dfb0]">{t("WhatsApp 咨询风水布局", "Enquire About Feng Shui on WhatsApp")}<MessageCircle size={17} /></a>
+            <MessageCircle size={28} className="mx-auto text-[#B9A37A]" />
+            <h2 className="mt-6 text-3xl font-semibold leading-tight text-[#F5F2EC] md:text-5xl">{t("告诉我们你的空间与主要关注点。", "Tell Us About Your Space and Priorities.")}</h2>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#DAD6CE]">{t("初步沟通时可准备物业类型、地点、平面图（如有）、空间用途及希望解决的问题。我们会据此确认适合的评估方式与服务范围。", "For an initial conversation, prepare the property type, location, floor plan if available, how the space is used and your main concerns. We will then clarify the appropriate assessment approach and scope.")}</p>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-3 bg-[#B9A37A] px-8 py-4 text-sm font-bold text-[#202124] hover:bg-[#DAD6CE]">{t("WhatsApp 咨询风水布局", "Enquire About Feng Shui on WhatsApp")}<MessageCircle size={17} /></a>
           </div>
         </section>
       </main>
