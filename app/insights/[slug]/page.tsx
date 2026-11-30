@@ -120,7 +120,7 @@ function renderParagraph(content: string, index: number, category: string) {
     return (
       <h2
         key={index}
-        className="pt-7 text-2xl font-bold leading-tight text-[oklch(0.96_0.01_75)] md:text-3xl"
+        className="pt-7 text-2xl font-bold leading-tight text-[#202124] md:text-3xl"
       >
         {content.slice(3)}
       </h2>
@@ -131,7 +131,7 @@ function renderParagraph(content: string, index: number, category: string) {
     return (
       <blockquote
         key={index}
-        className="my-7 border-l-2 border-[oklch(0.60_0.08_65)] bg-[oklch(0.11_0.02_60)] px-5 py-4 text-lg font-semibold leading-relaxed text-[oklch(0.90_0.03_75)]"
+        className="my-7 border-l-2 border-[#6B5A40] bg-[#E9E5DD] px-5 py-4 text-lg font-semibold leading-relaxed text-[#202124]"
       >
         {content.slice(2)}
       </blockquote>
@@ -141,7 +141,7 @@ function renderParagraph(content: string, index: number, category: string) {
   if (content.startsWith("- ")) {
     return (
       <div key={index} className="flex items-start gap-3 pl-1">
-        <span className="mt-1 font-bold text-[oklch(0.60_0.08_65)]">•</span>
+        <span className="mt-1 font-bold text-[#6B5A40]">•</span>
         <p>{content.slice(2)}</p>
       </div>
     );
@@ -156,7 +156,7 @@ function renderParagraph(content: string, index: number, category: string) {
       <Link
         key={index}
         href={href}
-        className="flex items-center justify-between gap-4 border border-[oklch(0.28_0.03_65)] bg-[oklch(0.11_0.02_60)] px-5 py-4 font-semibold text-[oklch(0.82_0.08_72)] transition-colors hover:border-[oklch(0.60_0.08_65)] hover:text-[oklch(0.96_0.01_75)]"
+        className="flex items-center justify-between gap-4 border border-[#DAD6CE] bg-[#E9E5DD] px-5 py-4 font-semibold text-[#6B5A40] transition-colors hover:border-[#6B5A40] hover:text-[#202124]"
       >
         <span>{label}</span>
         <span aria-hidden="true">→</span>
@@ -180,7 +180,7 @@ function renderParagraph(content: string, index: number, category: string) {
         href={`https://wa.me/6589418791?text=${encodeURIComponent(whatsappText)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-8 inline-flex items-center justify-center border border-[oklch(0.60_0.08_65)] bg-[oklch(0.60_0.08_65)] px-6 py-3 text-sm font-bold uppercase tracking-[0.1em] text-[oklch(0.08_0.02_60)] transition-colors hover:bg-transparent hover:text-[oklch(0.72_0.12_70)]"
+        className="mt-8 inline-flex items-center justify-center border border-[#6B5A40] bg-[#DAD6CE] px-6 py-3 text-sm font-bold uppercase tracking-[0.1em] text-[#202124] transition-colors hover:bg-transparent hover:text-[#6B5A40]"
       >
         {content}
       </a>
@@ -247,7 +247,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-[oklch(0.08_0.02_60)] text-white">
+    <div className="min-h-screen bg-[#F5F2EC] text-[#202124]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -255,20 +255,20 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
         }}
       />
       <Navbar />
-      <div className="mx-auto max-w-3xl px-6 pb-20 pt-32">
-        <div className="mb-4 inline-block bg-[oklch(0.60_0.08_65)] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[oklch(0.08_0.02_60)]">
+      <div className="mx-auto max-w-3xl px-6 pb-20 pt-32 md:pt-40">
+        <div className="mb-4 inline-block bg-[#DAD6CE] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#202124]">
           {post.category}
         </div>
         <h1 className="mb-4 text-3xl font-bold leading-tight md:text-4xl">{post.title}</h1>
-        <div className="mb-8 text-sm text-gray-400">{post.date} · {post.readTime}</div>
+        <div className="mb-8 text-sm text-[#55534F]">{post.date} · {post.readTime}</div>
         <div className="mb-10 flex flex-wrap gap-2">
           {post.keywords.map((keyword) => (
-            <span key={keyword} className="border border-[oklch(0.25_0.02_60)] px-2 py-1 text-[0.58rem] uppercase tracking-[0.08em] text-[oklch(0.55_0.02_70)]">
+            <span key={keyword} className="border border-[#DAD6CE] px-2 py-1 text-xs uppercase tracking-[0.08em] text-[#55534F]">
               {keyword}
             </span>
           ))}
         </div>
-        <div className="space-y-5 text-[15px] leading-relaxed text-gray-300 md:text-base">
+        <div className="space-y-6 text-base leading-8 text-[#202124] md:text-lg">
           {post.paragraphs.map((paragraph, index) => renderParagraph(paragraph, index, post.category))}
         </div>
       </div>
