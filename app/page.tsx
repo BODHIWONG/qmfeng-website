@@ -14,8 +14,9 @@ import Footer from "@/components/footer";
 export default function Home() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-[oklch(0.97_0.012_75)]">
+      <div className="min-h-screen bg-[#F5F2EC]">
         <Navbar />
+        <main id="main-content">
         <HeroSimple />
         <ServiceCards />
         <RealityQimenSection />
@@ -23,6 +24,7 @@ export default function Home() {
         <CasesSection />
         <LeadCaptureForm />
         <FinalCTA />
+        </main>
         <Footer />
       </div>
     </LanguageProvider>
