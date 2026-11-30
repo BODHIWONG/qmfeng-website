@@ -6,9 +6,11 @@ import Footer from "@/components/footer";
 import FloatingActions from "@/components/floating-actions";
 import Link from "next/link";
 import Image from "next/image";
+import { useLocalizedHref } from "@/hooks/use-localized-href";
 
 function CaseStudiesContent() {
   const { t } = useLanguage();
+  const localizeHref = useLocalizedHref();
 
   const studies = [
     { category: "Commercial Space · Singapore", title: "Commercial Space & Business Environment", zhTitle: "新加坡中小企业商业空间规划", situation: t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance."), observation: t("从实际经营环境出发进行现场风水评估。","The advisory included an on-site Feng Shui assessment of the business environment."), adjustment: t("提供空间布局调整建议。","Spatial layout recommendations were provided."), result: t("客户反馈应收款项得到回收，经营活动有所改善。该反馈未经独立核实，不代表因果关系。","The client reported recovery of outstanding payments and improved business activity. These outcomes are not independently verified and do not establish causation.") },
@@ -55,11 +57,11 @@ function CaseStudiesContent() {
 
   return (
     <main className="bg-[#F5F2EC] text-[#202124]">
-      <section className="bg-[#202124] text-[#F5F2EC] px-6 py-24 md:py-36">
+      <section className="bg-[#202124] text-[#F5F2EC] px-6 pb-24 pt-32 md:pb-36 md:pt-44">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs tracking-[0.28em] text-[#C9B58D]">QIMING DUNJIA / SELECTED CASES</p>
-          <h1 className="mt-8 max-w-4xl text-5xl leading-tight md:text-7xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>The Strategic Archive</h1>
-          <h2 className="mt-5 text-xl md:text-3xl">{t("战略实践档案","Perspectives on complex decisions")}</h2>
+          <h1 className="mt-8 max-w-4xl text-5xl leading-tight md:text-7xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("战略实践档案","The Strategic Archive")}</h1>
+          <h2 className="mt-5 text-xl md:text-3xl">{t("真实项目与决策洞察","Perspectives on complex decisions")}</h2>
           <p className="mt-8 max-w-2xl text-base leading-8 text-[#DAD6CE]">{t("从时机、人事关系到商业空间，以东方战略智慧审视现实情境。","Exploring timing, human dynamics and business environments through Eastern strategic wisdom and real-world perspectives.")}</p>
         </div>
       </section>
@@ -67,29 +69,29 @@ function CaseStudiesContent() {
         <p className="mb-10 max-w-3xl text-sm leading-7 text-[#55534F]">{t("以下为项目现场记录及案例叙述，部分客户名称匿名处理。相关结果不构成未来表现的保证。","Project photography and case narratives, with selected client identities anonymised. Outcomes do not guarantee future performance.")}</p>
         <article id="leoch" className="scroll-mt-28 border-t border-[#B9A37A] pb-16 pt-12 md:pt-16">
           <header className="mb-8 grid gap-6 md:grid-cols-2 md:items-end">
-            <div><p className="text-xs tracking-[0.22em] text-[#756344]">01 / LEOCH · CORPORATE SPACE</p><h3 className="mt-5 text-4xl leading-tight md:text-5xl">{t("理士电池 · 企业风水与空间规划","Leoch · Corporate Feng Shui & Spatial Planning")}</h3></div>
+            <div><p className="text-xs tracking-[0.22em] text-[#6B5A40]">01 / LEOCH · CORPORATE SPACE</p><h3 className="mt-5 text-4xl leading-tight md:text-5xl">{t("理士电池 · 企业风水与空间规划","Leoch · Corporate Feng Shui & Spatial Planning")}</h3></div>
             <p className="leading-7 text-[#454440]">{t("以实际现场为基础，从周边建筑环境到内部办公空间，提供企业风水评估与空间规划建议。","An on-site corporate Feng Shui engagement, considering the surrounding built environment and interior workplace layout.")}</p>
           </header>
           <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
-            <figure><div className="relative aspect-[4/3] overflow-hidden bg-[#DAD6CE]"><Image src="/enterprise-4616.webp" alt={t("理士电池项目外部环境","Leoch project exterior environment")} fill sizes="(max-width: 767px) 100vw, 55vw" className="object-cover" /></div><figcaption className="mt-3 text-xs tracking-wide text-[#756344]">{t("01 · 建筑及周边环境","01 · Built environment")}</figcaption></figure>
-            <figure><div className="relative aspect-[4/3] overflow-hidden bg-[#DAD6CE]"><Image src="/enterprise-4619.webp" alt={t("理士电池项目内部空间","Leoch project interior space")} fill sizes="(max-width: 767px) 100vw, 40vw" className="object-cover" /></div><figcaption className="mt-3 text-xs tracking-wide text-[#756344]">{t("02 · 内部办公空间","02 · Workplace interior")}</figcaption></figure>
+            <figure><div className="relative aspect-[4/3] overflow-hidden bg-[#DAD6CE]"><Image src="/enterprise-4616.webp" alt={t("理士电池项目外部环境","Leoch project exterior environment")} fill sizes="(max-width: 767px) 100vw, 55vw" className="object-cover" /></div><figcaption className="mt-3 text-xs tracking-wide text-[#6B5A40]">{t("01 · 建筑及周边环境","01 · Built environment")}</figcaption></figure>
+            <figure><div className="relative aspect-[4/3] overflow-hidden bg-[#DAD6CE]"><Image src="/enterprise-4619.webp" alt={t("理士电池项目内部空间","Leoch project interior space")} fill sizes="(max-width: 767px) 100vw, 40vw" className="object-cover" /></div><figcaption className="mt-3 text-xs tracking-wide text-[#6B5A40]">{t("02 · 内部办公空间","02 · Workplace interior")}</figcaption></figure>
           </div>
           <div className="mt-9 grid gap-8 border-t border-[#DAD6CE] pt-8 sm:grid-cols-3">
-            <div><h4 className="text-xs font-semibold tracking-widest text-[#756344]">{t("外部环境","EXTERNAL ENVIRONMENT")}</h4><p className="mt-3 leading-7">{t("观察建筑形态与周边空间关系。","Consider the building form and its surrounding spatial relationships.")}</p></div>
-            <div><h4 className="text-xs font-semibold tracking-widest text-[#756344]">{t("内部空间","INTERIOR SPACE")}</h4><p className="mt-3 leading-7">{t("审视办公环境及内部空间格局。","Review workplace conditions and interior spatial configuration.")}</p></div>
-            <div><h4 className="text-xs font-semibold tracking-widest text-[#756344]">{t("专业服务","ADVISORY")}</h4><p className="mt-3 leading-7">{t("结合现场观察提出风水与布局建议。","Provide Feng Shui and spatial recommendations informed by site observations.")}</p></div>
+            <div><h4 className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("外部环境","EXTERNAL ENVIRONMENT")}</h4><p className="mt-3 leading-7">{t("观察建筑形态与周边空间关系。","Consider the building form and its surrounding spatial relationships.")}</p></div>
+            <div><h4 className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("内部空间","INTERIOR SPACE")}</h4><p className="mt-3 leading-7">{t("审视办公环境及内部空间格局。","Review workplace conditions and interior spatial configuration.")}</p></div>
+            <div><h4 className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("专业服务","ADVISORY")}</h4><p className="mt-3 leading-7">{t("结合现场观察提出风水与布局建议。","Provide Feng Shui and spatial recommendations informed by site observations.")}</p></div>
           </div>
         </article>
         {studies.map((study,index)=>(
           <article id={index===0?"singapore-sme":undefined} key={study.title} className="scroll-mt-28 grid gap-8 border-t border-[#B9A37A] py-12 md:grid-cols-[1fr_1.5fr] md:gap-16 md:py-20">
             <header>
-              <p className="text-xs tracking-[0.22em] text-[#756344]">{String(index+2).padStart(2,"0")} / {study.category}</p>
+              <p className="text-xs tracking-[0.22em] text-[#6B5A40]">{String(index+2).padStart(2,"0")} / {study.category}</p>
               <h3 className="mt-6 text-3xl leading-tight md:text-4xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t(study.zhTitle,study.title)}</h3>
-              {index===0 && <figure className="mt-6"><div className="relative aspect-video overflow-hidden bg-[#DAD6CE]"><Image src="/sme-layout-plants.webp" alt={t("新加坡中小企业植物风水布局","Plant arrangement at a Singapore SME Feng Shui project")} fill sizes="(max-width: 767px) 100vw, 40vw" className="object-cover" /></div><figcaption className="mt-3 text-xs text-[#756344]">{t("真实项目现场 · 植物布局","Project photography · Plant arrangement")}</figcaption></figure>}
+              {index===0 && <figure className="mt-6"><div className="relative aspect-video overflow-hidden bg-[#DAD6CE]"><Image src="/sme-layout-plants.webp" alt={t("新加坡中小企业植物风水布局","Plant arrangement at a Singapore SME Feng Shui project")} fill sizes="(max-width: 767px) 100vw, 40vw" className="object-cover" /></div><figcaption className="mt-3 text-xs text-[#6B5A40]">{t("真实项目现场 · 植物布局","Project photography · Plant arrangement")}</figcaption></figure>}
             </header>
             <div className="grid gap-8 sm:grid-cols-2">
               {[[t("情境","Situation"),study.situation],[t("战略观察","Strategic observation"),study.observation],[t("调整方向","Adjustment"),study.adjustment],[t("案例叙述中的结果","Reported outcome"),study.result]].map(([label,value])=>(
-                <div key={label}><h4 className="text-xs font-semibold uppercase tracking-wider text-[#756344]">{label}</h4><p className="mt-3 text-base leading-7 text-[#454440]">{value}</p></div>
+                <div key={label}><h4 className="text-xs font-semibold uppercase tracking-wider text-[#6B5A40]">{label}</h4><p className="mt-3 text-base leading-7 text-[#454440]">{value}</p></div>
               ))}
             </div>
           </article>
@@ -99,7 +101,7 @@ function CaseStudiesContent() {
         <div className="mx-auto max-w-6xl">
           <p className="text-xs tracking-[0.24em] text-[#C9B58D]">REALITY × QIMEN</p>
           <h2 className="mt-5 max-w-3xl text-3xl leading-tight md:text-5xl">{t("从另一个角度审视重要决策。","Consider important decisions from another perspective.")}</h2>
-          <Link href="/contact" className="mt-8 inline-flex border border-[#B9A37A] px-6 py-4 text-sm transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2">{t("预约私人咨询","Private consultation")}</Link>
+          <Link href={localizeHref("/contact")} className="mt-8 inline-flex border border-[#B9A37A] px-6 py-4 text-sm transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2">{t("预约私人咨询","Private consultation")}</Link>
         </div>
       </section>
     </main>
