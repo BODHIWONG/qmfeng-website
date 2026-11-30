@@ -3,7 +3,7 @@ export default function SiteStructuredData() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": "https://www.qmfeng.com/#organization",
-    name: "Qimen Strategy｜启明遁甲",
+    name: "Qiming Dunjia｜启明遁甲",
     alternateName: [
       "启明遁甲",
       "Qimen Strategy Singapore",
@@ -25,11 +25,11 @@ export default function SiteStructuredData() {
       "@type": "Person",
       name: "Huang Qiming",
       alternateName: ["黄启明", "Qiming Huang"],
-      jobTitle: "Founder, Qimen Strategy · Strategic Decision Advisor",
+      jobTitle: "Founder, Qiming Dunjia · Strategic Decision Advisor",
       url: "https://www.qmfeng.com/founder",
     },
     description:
-      "Qimen Strategy is a Singapore-based strategic decision advisory practice for business owners, leaders and family enterprises. It combines practical business experience with Qimen-based decision analysis to support strategy, people, timing, succession and high-stakes decisions.",
+      "Singapore-based Qiming Dunjia offers Qimen Dunjia decision advisory for individuals and businesses, and residential and commercial Feng Shui planning.",
     knowsAbout: [
       "Strategic Decision Advisory",
       "Enterprise Strategic Advisory",
@@ -47,6 +47,9 @@ export default function SiteStructuredData() {
       "Strategic Environment",
     ],
     serviceType: [
+      "Qimen Dunjia Decision Advisory",
+      "Residential Feng Shui Planning",
+      "Commercial Feng Shui Planning",
       "Enterprise Strategic Advisory",
       "Chairman and Founder Advisory",
       "Family Business and Succession Advisory",
@@ -66,8 +69,8 @@ export default function SiteStructuredData() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": "https://www.qmfeng.com/#website",
-    name: "Qimen Strategy Singapore｜启明遁甲",
-    alternateName: ["启明遁甲", "Qimen Strategy"],
+    name: "Qiming Dunjia Singapore｜启明遁甲",
+    alternateName: ["启明遁甲", "Qimen Strategy", "Qimen Strategy Singapore"],
     url: "https://www.qmfeng.com",
     publisher: { "@id": "https://www.qmfeng.com/#organization" },
     inLanguage: ["en-SG", "zh-SG"],

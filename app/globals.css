@@ -1,14 +1,4 @@
-/* 
-  奇明風水 | QiMing Feng Shui
-  Design System: Premium Advisory Firm × Wabi-Sabi Warmth
-  
-  Color Philosophy:
-  - Ivory White (#F8F4EE) — primary background, like warm tea room walls
-  - Deep Brown-Black (#1C1810) — primary text, authoritative and grounded
-  - Matte Gold (#A8843A) — brand accent, like aged brass compass
-  - Sand (#EDE8DF) — card backgrounds, secondary surfaces
-  - Warm Cream (#F2EDE4) — section alternates
-*/
+/* QIMING DUNJIA — Eastern Editorial Luxury. Semantic tokens, not decorative colour variants. */
 
 @import 'tailwindcss';
 @import 'tw-animate-css';
@@ -17,43 +7,51 @@
 
 :root {
   --radius: 0.25rem;
+  --brand-ink: #202124;
+  --brand-paper: #F5F2EC;
+  --brand-stone: #DAD6CE;
+  --brand-champagne: #B9A37A;
+  --brand-bronze: #6B5A40;
+  --brand-jade: #34483F;
+  --brand-body: #55534F;
+  --brand-night: #191A1C;
   
   /* Brand Colors */
-  --gold: oklch(0.60 0.08 65);
-  --gold-light: oklch(0.75 0.06 65);
-  --sand: oklch(0.93 0.015 75);
-  --ivory: oklch(0.97 0.012 75);
+  --gold: #6B5A40;
+  --gold-light: #B9A37A;
+  --sand: #DAD6CE;
+  --ivory: #F5F2EC;
   
   /* Semantic Colors */
-  --background: oklch(0.97 0.012 75);
-  --foreground: oklch(0.15 0.02 60);
-  --card: oklch(0.94 0.014 75);
-  --card-foreground: oklch(0.15 0.02 60);
-  --popover: oklch(0.97 0.012 75);
-  --popover-foreground: oklch(0.15 0.02 60);
-  --primary: oklch(0.60 0.08 65);
-  --primary-foreground: oklch(0.98 0.005 75);
-  --secondary: oklch(0.93 0.015 75);
-  --secondary-foreground: oklch(0.25 0.02 60);
-  --muted: oklch(0.93 0.015 75);
-  --muted-foreground: oklch(0.50 0.02 65);
-  --accent: oklch(0.93 0.015 75);
-  --accent-foreground: oklch(0.15 0.02 60);
+  --background: #F5F2EC;
+  --foreground: #202124;
+  --card: #FDFBF7;
+  --card-foreground: #202124;
+  --popover: #FDFBF7;
+  --popover-foreground: #202124;
+  --primary: #202124;
+  --primary-foreground: #F5F2EC;
+  --secondary: #E9E5DD;
+  --secondary-foreground: #202124;
+  --muted: #E9E5DD;
+  --muted-foreground: #55534F;
+  --accent: #DAD6CE;
+  --accent-foreground: #202124;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.88 0.018 70);
-  --input: oklch(0.88 0.018 70);
-  --ring: oklch(0.60 0.08 65);
+  --border: #C9C3B8;
+  --input: #8D8578;
+  --ring: #6B5A40;
   
   /* Sidebar */
-  --sidebar: oklch(0.94 0.014 75);
-  --sidebar-foreground: oklch(0.15 0.02 60);
-  --sidebar-primary: oklch(0.60 0.08 65);
-  --sidebar-primary-foreground: oklch(0.98 0.005 75);
-  --sidebar-accent: oklch(0.93 0.015 75);
-  --sidebar-accent-foreground: oklch(0.15 0.02 60);
-  --sidebar-border: oklch(0.88 0.018 70);
-  --sidebar-ring: oklch(0.60 0.08 65);
+  --sidebar: #F5F2EC;
+  --sidebar-foreground: #202124;
+  --sidebar-primary: #202124;
+  --sidebar-primary-foreground: #F5F2EC;
+  --sidebar-accent: #DAD6CE;
+  --sidebar-accent-foreground: #202124;
+  --sidebar-border: #C9C3B8;
+  --sidebar-ring: #6B5A40;
   
   /* Charts */
   --chart-1: oklch(0.60 0.08 65);
@@ -94,8 +92,8 @@
 }
 
 @theme inline {
-  --font-sans: 'Noto Sans SC', 'Lato', sans-serif;
-  --font-serif: 'Noto Serif SC', 'Cormorant Garamond', serif;
+  --font-sans: var(--font-lato), var(--font-noto-sans), sans-serif;
+  --font-serif: var(--font-cormorant), var(--font-noto-serif), serif;
   --font-mono: 'Geist Mono', monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -187,18 +185,25 @@ html {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: oklch(0.97 0.012 75);
+  background: var(--brand-paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.75 0.06 65);
+  background: var(--brand-champagne);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.60 0.08 65);
+  background: var(--brand-bronze);
 }
 
 /* Selection color */
 ::selection {
-  background: oklch(0.60 0.08 65 / 0.2);
-  color: oklch(0.15 0.02 60);
+  background: #B9A37A55;
+  color: var(--brand-ink);
+}
+
+/* Shared navigation clearance, visible keyboard focus and motion preference. */
+:where(section[id],article[id]) { scroll-margin-top: 6rem; }
+:where(a,button,input,textarea,select):focus-visible { outline: 2px solid #6B5A40; outline-offset: 3px; box-shadow: 0 0 0 2px #F5F2EC; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

@@ -24,11 +24,11 @@ type FormState = {
 type Props = { defaultConsultationType?: ConsultationType; className?: string };
 
 const DISPLAY_TYPES: ConsultationType[] = [
+  "Personal Decision",
+  "Feng Shui",
   "Business Advisory",
   "Chairman & Founder Advisory",
   "Family Business & Succession",
-  "Personal Decision",
-  "Feng Shui",
   "Other",
 ];
 
@@ -36,7 +36,7 @@ const TYPE_LABELS: Partial<Record<ConsultationType, { zh: string; en: string }>>
   "Business Advisory": { zh: "企业长期陪跑", en: "Long-term Business Advisory" },
   "Chairman & Founder Advisory": { zh: "董事长与创始人顾问", en: "Chairman & Founder Advisory" },
   "Family Business & Succession": { zh: "家族企业与传承", en: "Family Business & Succession" },
-  "Personal Decision": { zh: "决策咨询", en: "Decision Consultation" },
+  "Personal Decision": { zh: "个人与商业决策咨询", en: "Personal & Business Decision Advisory" },
   "Feng Shui": { zh: "个人与企业风水布局", en: "Personal & Business Feng Shui Planning" },
   Other: { zh: "其他", en: "Other" },
 };
@@ -50,6 +50,8 @@ const QUERY_TYPE_MAP: Record<string, ConsultationType> = {
   family: "Family Business & Succession",
   personal: "Personal Decision",
   decision: "Personal Decision",
+  fengshui: "Feng Shui",
+  "feng-shui": "Feng Shui",
   other: "Other",
 };
 
@@ -63,6 +65,7 @@ export default function ConsultationForm({ defaultConsultationType, className = 
   const pathname = usePathname();
   const router = useRouter();
   const idempotencyKey = useRef("");
+  const formRef = useRef<HTMLFormElement>(null);
   const [form, setForm] = useState<FormState>({
     name: "",
     phone: "",
@@ -103,6 +106,7 @@ export default function ConsultationForm({ defaultConsultationType, className = 
     if (!validation.success) {
       setFieldErrors(validation.fieldErrors);
       setFormError(t("请检查标示的项目。", "Please check the highlighted fields."));
+      requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
 
@@ -125,49 +129,58 @@ export default function ConsultationForm({ defaultConsultationType, className = 
     }
   }
 
-  const inputClass = "w-full border border-white/15 bg-white/8 px-4 py-3.5 text-white outline-none placeholder:text-white/30 focus:border-[#d6ad63]";
+  const inputClass = "w-full border border-[#8D8578] bg-[#FDFBF7] px-4 py-3.5 text-[#202124] placeholder:text-[#66625C] focus:border-[#6B5A40]";
 
+  const localizedErrors: Partial<Record<FieldName,string>> = {
+    phone:t("请输入有效电话号码，建议包含国家区号。","Enter a valid telephone number, preferably with country code."),
+    email:t("请输入有效的电子邮件地址。","Enter a valid email address."),
+    consultationType:t("请选择咨询方向。","Choose an advisory area."),
+    consent:t("请确认资料使用同意。","Confirm your consent to the use of the information.")
+  };
+  const fieldProps=(name:FieldName)=>({name,"aria-invalid":!!fieldErrors[name],"aria-describedby":fieldErrors[name]?"error-"+name:undefined});
+  const error=(name:FieldName)=>fieldErrors[name]?<span id={"error-"+name} className="mt-2 block text-xs font-medium text-[#9D2727]">{localizedErrors[name]||fieldErrors[name]}</span>:null;
+  const fieldClass=(name:FieldName)=>fieldErrors[name]?inputClass.replace("border-[#8D8578]","border-[#9D2727]").replace("bg-[#FDFBF7]","bg-[#FDF4F2]"):inputClass;
   return (
-    <form onSubmit={submit} noValidate className={`border border-[#d6ad63]/35 bg-[#0d0b09] p-6 shadow-2xl md:p-8 ${className}`}>
+    <form ref={formRef} onSubmit={submit} noValidate className={`border border-[#B8B0A3] bg-[#F5F2EC] p-6 text-[#202124] md:p-8 ${className}`}>
       <input name="website" value={form.website} onChange={(e) => update("website", e.target.value)} tabIndex={-1} autoComplete="off" className="hidden" />
 
       <div className="mb-7">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d6ad63]">{t("私密咨询申请", "Private Consultation Request")}</p>
-        <h2 className="mt-3 text-2xl font-semibold text-[#f4dfb0]">{t("请简要说明您正在面对的决定或情况。", "Tell us briefly about the decision or situation you are facing.")}</h2>
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#6B5A40]">{t("私密咨询申请", "Private Consultation Request")}</p>
+        <h2 className="mt-3 text-2xl font-semibold text-[#202124]">{t("请简要说明您正在面对的决定或情况。", "Tell us briefly about the decision or situation you are facing.")}</h2>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <label><span className="mb-2 block text-sm font-semibold text-white/82">{t("姓名", "Name")}</span><input className={inputClass} value={form.name} onChange={(e) => update("name", e.target.value)} autoComplete="name" /></label>
-        <label><span className="mb-2 block text-sm font-semibold text-white/82">{t("电话 / WhatsApp *", "Phone / WhatsApp *")}</span><input className={inputClass} value={form.phone} onChange={(e) => update("phone", e.target.value)} autoComplete="tel" /></label>
+        <label><span className="mb-2 block text-sm font-semibold text-[#202124]">{t("姓名（选填）", "Name (optional)")}</span><input {...fieldProps("name")} className={fieldClass("name")} value={form.name} onChange={(e) => update("name", e.target.value)} autoComplete="name" /></label>
+        <label><span className="mb-2 block text-sm font-semibold text-[#202124]">{t("电话 / WhatsApp *", "Phone / WhatsApp *")}</span><input {...fieldProps("phone")} required placeholder="+65" className={fieldClass("phone")} value={form.phone} onChange={(e) => update("phone", e.target.value)} autoComplete="tel" type="tel" />{error("phone")}</label>
       </div>
 
-      <label className="mt-5 block"><span className="mb-2 block text-sm font-semibold text-white/82">{t("电子邮件（选填）", "Email (optional)")}</span><input className={inputClass} type="email" value={form.email} onChange={(e) => update("email", e.target.value)} autoComplete="email" /></label>
+      <label className="mt-5 block"><span className="mb-2 block text-sm font-semibold text-[#202124]">{t("电子邮件（选填）", "Email (optional)")}</span><input {...fieldProps("email")} className={fieldClass("email")} type="email" value={form.email} onChange={(e) => update("email", e.target.value)} autoComplete="email" />{error("email")}</label>
 
       <label className="mt-5 block">
-        <span className="mb-2 block text-sm font-semibold text-white/82">{t("咨询方向 *", "Advisory Area *")}</span>
-        <select className={`${inputClass} bg-[#11100e]`} value={form.consultationType} onChange={(e) => update("consultationType", e.target.value as ConsultationType | "")}>
+        <span className="mb-2 block text-sm font-semibold text-[#202124]">{t("咨询方向 *", "Advisory Area *")}</span>
+        <select {...fieldProps("consultationType")} required className={fieldClass("consultationType")} value={form.consultationType} onChange={(e) => update("consultationType", e.target.value as ConsultationType | "")}>
           <option value="">{t("请选择", "Select")}</option>
           {DISPLAY_TYPES.map((type) => <option key={type} value={type}>{t(TYPE_LABELS[type]?.zh || type, TYPE_LABELS[type]?.en || type)}</option>)}
-        </select>
+        </select>{error("consultationType")}
       </label>
 
       <label className="mt-5 block">
-        <span className="mb-2 block text-sm font-semibold text-white/82">{t("您希望讨论的决定或情况（选填）", "Decision or Situation (optional)") }</span>
+        <span className="mb-2 block text-sm font-semibold text-[#202124]">{t("您希望讨论的决定或情况（选填）", "Decision or Situation (optional)") }</span>
         <textarea className={`${inputClass} min-h-36 resize-y`} value={form.message} onChange={(e) => update("message", e.target.value)} placeholder={t("例如：正在考虑新市场、合伙、关键人事、接班安排，或个人重大选择。", "For example: a new market, partnership, key hire, succession issue or major personal decision.")} />
       </label>
 
-      <label className="mt-5 flex items-start gap-3 text-xs leading-6 text-white/55">
-        <input type="checkbox" checked={form.consent} onChange={(e) => update("consent", e.target.checked)} className="mt-1" />
-        <span>{t("我同意启明遁甲为处理本次咨询而使用我提交的资料。", "I consent to Qimen Strategy using the information submitted to respond to this enquiry.")}</span>
+      <label className="mt-5 flex items-start gap-3 text-xs leading-6 text-[#55534F]">
+        <input {...fieldProps("consent")} required type="checkbox" checked={form.consent} onChange={(e) => update("consent", e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#6B5A40]" />
+        <span>{t("我同意启明遁甲为处理本次咨询而使用我提交的资料。", "I consent to Qiming Dunjia using the information submitted to respond to this enquiry.")}</span>
       </label>
 
-      {Object.keys(fieldErrors).length > 0 && <p className="mt-4 text-xs text-red-200">{t("请完整填写必填项目。", "Please complete the required fields.")}</p>}
-      {formError && <div className="mt-4 flex gap-2 border border-red-400/30 bg-red-500/10 p-3 text-sm text-red-100"><AlertCircle size={17} className="shrink-0" />{formError}</div>}
+      {error("consent")}
+      {formError && <div role="alert" className="mt-4 flex gap-2 border border-[#B76A65] bg-[#F7E5E2] p-3 text-sm text-[#842323]"><AlertCircle size={17} className="shrink-0" />{formError}</div>}
 
-      <button disabled={submitting} className="mt-7 inline-flex w-full items-center justify-center gap-3 bg-[#d6ad63] px-6 py-4 text-sm font-bold uppercase tracking-[0.1em] text-black disabled:opacity-60">
+      <button disabled={submitting} className="mt-7 inline-flex w-full items-center justify-center gap-3 bg-[#202124] px-6 py-4 text-sm font-semibold tracking-[0.06em] text-[#F5F2EC] hover:bg-[#34483F] disabled:opacity-60">
         {submitting ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}{t("提交私密咨询", "Submit Private Consultation")}
       </button>
-      <p className="mt-4 text-center text-xs text-white/38">{t("所有企业、董事长及家族企业咨询均按实际范围私密评估。", "Enterprise, Chairman and Family Business engagements are scoped privately.")}</p>
+      <p className="mt-4 text-center text-xs text-[#55534F]">{t("先沟通需求，再确认服务范围及费用。", "We clarify your needs before agreeing scope and fees.")}</p>
     </form>
   );
 }

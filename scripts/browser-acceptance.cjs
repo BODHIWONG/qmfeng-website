@@ -1,0 +1,128 @@
+const { chromium } = require(process.env.QIMING_PLAYWRIGHT_PATH || "playwright");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const base = "http://127.0.0.1:3000";
+const out = "qa-evidence";
+fs.mkdirSync(out, {recursive:true});
+const results=[];
+async function check(name,fn){
+  try{await fn();results.push({name,pass:true});console.log("PASS",name);}
+  catch(e){results.push({name,pass:false,error:String(e)});console.error("FAIL",name,String(e));}
+}
+(async()=>{
+  const browser=await chromium.launch({headless:true});
+  try{
+    for(const lang of ["zh","en"]){
+      for(const width of [320,390,768,1024,1280,1440]){
+        const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+        page.setDefaultTimeout(12000);
+        await check(lang+" homepage "+width+"px",async()=>{
+          const response=await page.goto(base+"/"+lang,{waitUntil:"domcontentloaded"});
+          assert.equal(response.status(),200);
+          await page.locator("main h1").waitFor();
+          await page.waitForFunction(l=>document.documentElement.lang===l+"-SG",lang);
+          await page.evaluate(()=>document.fonts.ready);
+          const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+          assert.ok(dimensions.scroll<=dimensions.viewport+2,JSON.stringify(dimensions));
+          const header=page.locator("header").first();
+          const headerSize=await header.evaluate(el=>({scroll:el.scrollWidth,width:el.clientWidth}));
+          assert.ok(headerSize.scroll<=headerSize.width+2,JSON.stringify(headerSize));
+          const hero=page.locator('img[alt*="Huang Qiming"],img[alt*="黄启明"]').first();
+          await hero.waitFor({state:"visible"});
+          await hero.evaluate(el=>el.decode());
+          assert.ok(await hero.evaluate(el=>el.naturalWidth>0));
+          const services=page.locator("#services");
+          assert.equal(await services.locator("article").count(),2);
+          assert.equal(await services.locator('img[src*="Strategic.png"],img[src*="Space.png"]').count(),0);
+          const servicePhoto=services.locator("img").first();
+          await servicePhoto.scrollIntoViewIfNeeded();
+          await servicePhoto.evaluate(el=>el.decode());
+          assert.ok(await servicePhoto.evaluate(el=>el.naturalWidth>0));
+          await page.evaluate(()=>window.scrollTo(0,0));
+          if(width===390){const photoTop=await hero.evaluate(el=>el.getBoundingClientRect().top+window.scrollY); assert.ok(photoTop<=680,"Mobile portrait begins too late: "+photoTop);console.log("METRIC",lang,"390 portrait top",Math.round(photoTop));}
+          if([390,1440].includes(width)){
+            await page.screenshot({path:out+"/"+lang+"-"+width+"-hero.png",animations:"disabled"});
+            await page.locator("#decision-models").scrollIntoViewIfNeeded();
+            await page.screenshot({path:out+"/"+lang+"-"+width+"-models.png",animations:"disabled"});
+            await page.locator("#decision-models").getByRole("button",{name:lang==="zh"?/命中/:/Precision/}).click();
+            await page.locator("#decision-models").getByRole("button",{name:lang==="zh"?/命中/:/Precision/}).getAttribute("aria-pressed").then(v=>assert.equal(v,"true"));
+            await page.screenshot({path:out+"/"+lang+"-"+width+"-target-final.png",animations:"disabled"});
+            if(width===390){await services.screenshot({path:out+"/"+lang+"-390-services.png",animations:"disabled"});}
+            if(width===1440){for(const id of ["services","approach","cases","founder","enquiry"]){await page.locator("#"+id).scrollIntoViewIfNeeded();await page.locator("#"+id).screenshot({path:out+"/"+lang+"-"+id+".png",animations:"disabled"});}}
+          }
+        });
+        if(lang==="zh"&&width===390){
+          await check("mobile menu opens and closes via Escape",async()=>{
+            await page.evaluate(()=>window.scrollTo(0,0));
+            const menu=page.getByRole("button",{name:"打开菜单"});
+            await menu.click();
+            await page.locator("#mobile-navigation").waitFor({state:"visible"});
+            assert.equal(await page.locator("#mobile-navigation").getByRole("link",{name:/企业案例/}).count(),1);
+            await page.screenshot({path:out+"/zh-mobile-menu.png",animations:"disabled"});
+            await page.keyboard.press("Escape");
+            await page.locator("#mobile-navigation").waitFor({state:"hidden"});
+          });
+          await check("invalid consultation submission stays local",async()=>{
+            let posted=false;
+            await page.route("**/api/contact",r=>{posted=true;return r.abort()});
+            await page.getByRole("button",{name:"提交私密咨询"}).click();
+            await page.locator('input[name="phone"][aria-invalid="true"]').waitFor();
+            assert.ok(await page.locator("#error-phone").isVisible());
+            assert.ok(await page.locator("#error-consultationType").isVisible());
+            assert.ok(await page.locator("#error-consent").isVisible());
+            assert.equal(posted,false);
+          });
+          await check("language switch preserves home route",async()=>{
+            await page.getByRole("button",{name:"Switch to English"}).click();
+            await page.waitForURL("**/en");
+            await page.waitForFunction(()=>document.documentElement.lang==="en-SG");
+          });
+        }
+        await page.close();
+      }
+    }
+    const animationPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
+    animationPage.setDefaultTimeout(20000);
+    await check("animated target auto-advances and stops at precision",async()=>{
+      await animationPage.goto(base+"/en",{waitUntil:"domcontentloaded"});
+      const target=animationPage.locator("#decision-models article").first();
+      await target.scrollIntoViewIfNeeded();
+      const precision=target.getByRole("button",{name:/Precision/});
+      await animationPage.waitForFunction(()=>Array.from(document.querySelectorAll("#decision-models article:first-child button")).some(b=>b.textContent.includes("Precision")&&b.getAttribute("aria-pressed")==="true"),null,{timeout:25000});
+      assert.equal(await precision.getAttribute("aria-pressed"),"true");
+      await target.getByRole("button",{name:"Replay"}).waitFor();
+    });
+    await check("gyroscope runs and returns to stable axis",async()=>{
+      const gyro=animationPage.locator("#decision-models article").nth(1);
+      const button=gyro.getByRole("button",{name:"Simulate change"});
+      await button.click();
+      await gyro.getByText("CALIBRATING",{exact:true}).waitFor();
+      await gyro.getByText("AXIS ALIGNED",{exact:true}).waitFor({timeout:12000});
+      assert.equal(await button.isEnabled(),true);
+    });
+    await animationPage.close();
+    const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});
+    for(const lang of ["zh","en"])for(const route of ["personal-advisory","feng-shui-planning","case-studies","founder","insights","contact"]){
+      await check(lang+"/"+route+" route",async()=>{
+        if(route==="contact"){
+          const response=await page.request.get(base+"/"+lang+"/"+route,{maxRedirects:0});
+          assert.ok([301,302,303,307,308].includes(response.status()),"Expected WhatsApp redirect: "+response.status());
+          assert.equal(response.headers().location,"https://wa.me/6589418791");
+          return;
+        }
+        const response=await page.goto(base+"/"+lang+"/"+route,{waitUntil:"domcontentloaded"});
+        assert.equal(response.status(),200);
+        await page.locator("h1").first().waitFor();
+        const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+        assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
+        if(route==="case-studies"){
+          assert.equal(await page.locator("#leoch").count(),1);
+          assert.equal(await page.locator("#singapore-sme").count(),1);
+        }
+      });
+    }
+    await page.close();
+  } finally {await browser.close();fs.writeFileSync(out+"/results.json",JSON.stringify(results,null,2));}
+  const failed=results.filter(x=>!x.pass);console.log("RESULT",results.length-failed.length+"/"+results.length);
+  if(failed.length)process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=1});

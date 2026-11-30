@@ -20,6 +20,7 @@ import { qimenStrategyPositioningPosts, getQimenStrategyPositioningPost } from "
 import { qimenWuweiStrategyPosts, getQimenWuweiStrategyPost } from "@/lib/qimen-wuwei-strategy-post";
 import { qimenLifeCrossroadsDecisionAdvisoryPosts, getQimenLifeCrossroadsDecisionAdvisoryPost } from "@/lib/qimen-life-crossroads-decision-advisory-post";
 import { applyInsightPostOverrides } from "@/lib/insights-overrides";
+import { FixedLanguageProvider } from "@/contexts/language-context";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 
@@ -83,14 +84,15 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
   const post = findPost(slug);
 
   if (!post) {
-    return { title: "Article Not Found | Qimen Strategy Singapore" };
+    return { title: "Article Not Found | Qiming Dunjia Singapore" };
   }
 
   const url = `https://www.qmfeng.com/insights/${post.slug}`;
+  const isChinese = /[\u3400-\u9fff]/.test(post.title);
   const metadataTitle =
     post.slug === businessCaseStudySlug
-      ? "Business Has Sales but No Profit? | Qimen Strategy Singapore"
-      : `${post.title} | Qimen Strategy Singapore`;
+      ? "Business Has Sales but No Profit? | Qiming Dunjia Singapore"
+      : `${post.title} | Qiming Dunjia Singapore`;
 
   return {
     title: metadataTitle,
@@ -102,8 +104,8 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
       description: post.excerpt,
       url,
       type: "article",
-      siteName: "Qimen Strategy Singapore",
-      locale: "en_SG",
+      siteName: "Qiming Dunjia Singapore",
+      locale: isChinese ? "zh_SG" : "en_SG",
       publishedTime: post.date,
       tags: post.keywords,
     },
@@ -120,7 +122,7 @@ function renderParagraph(content: string, index: number, category: string) {
     return (
       <h2
         key={index}
-        className="pt-7 text-2xl font-bold leading-tight text-[oklch(0.96_0.01_75)] md:text-3xl"
+        className="pt-7 text-2xl font-bold leading-tight text-[#202124] md:text-3xl"
       >
         {content.slice(3)}
       </h2>
@@ -131,7 +133,7 @@ function renderParagraph(content: string, index: number, category: string) {
     return (
       <blockquote
         key={index}
-        className="my-7 border-l-2 border-[oklch(0.60_0.08_65)] bg-[oklch(0.11_0.02_60)] px-5 py-4 text-lg font-semibold leading-relaxed text-[oklch(0.90_0.03_75)]"
+        className="my-7 border-l-2 border-[#6B5A40] bg-[#E9E5DD] px-5 py-4 text-lg font-semibold leading-relaxed text-[#202124]"
       >
         {content.slice(2)}
       </blockquote>
@@ -141,7 +143,7 @@ function renderParagraph(content: string, index: number, category: string) {
   if (content.startsWith("- ")) {
     return (
       <div key={index} className="flex items-start gap-3 pl-1">
-        <span className="mt-1 font-bold text-[oklch(0.60_0.08_65)]">•</span>
+        <span className="mt-1 font-bold text-[#6B5A40]">•</span>
         <p>{content.slice(2)}</p>
       </div>
     );
@@ -156,7 +158,7 @@ function renderParagraph(content: string, index: number, category: string) {
       <Link
         key={index}
         href={href}
-        className="flex items-center justify-between gap-4 border border-[oklch(0.28_0.03_65)] bg-[oklch(0.11_0.02_60)] px-5 py-4 font-semibold text-[oklch(0.82_0.08_72)] transition-colors hover:border-[oklch(0.60_0.08_65)] hover:text-[oklch(0.96_0.01_75)]"
+        className="flex items-center justify-between gap-4 border border-[#DAD6CE] bg-[#E9E5DD] px-5 py-4 font-semibold text-[#6B5A40] transition-colors hover:border-[#6B5A40] hover:text-[#202124]"
       >
         <span>{label}</span>
         <span aria-hidden="true">→</span>
@@ -169,10 +171,10 @@ function renderParagraph(content: string, index: number, category: string) {
     const isRelationshipPost = categoryName.includes("relationship");
     const isBusinessPost = categoryName.includes("business");
     const whatsappText = isRelationshipPost
-      ? "Hello Qimen Strategy, I would like to book a private relationship consultation."
+      ? "Hello Qiming Dunjia, I would like to book a private relationship consultation."
       : isBusinessPost
-        ? "Hello Qimen Strategy, I would like to enquire about a private Qi Men Dun Jia business decision consultation in Singapore."
-        : "Hello Qimen Strategy, I would like to book a confidential Qi Men Dun Jia Strategic Decision Advisory consultation.";
+        ? "Hello Qiming Dunjia, I would like to enquire about a private Qi Men Dun Jia business decision consultation in Singapore."
+        : "Hello Qiming Dunjia, I would like to book a confidential Qi Men Dun Jia Strategic Decision Advisory consultation.";
 
     return (
       <a
@@ -180,7 +182,7 @@ function renderParagraph(content: string, index: number, category: string) {
         href={`https://wa.me/6589418791?text=${encodeURIComponent(whatsappText)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-8 inline-flex items-center justify-center border border-[oklch(0.60_0.08_65)] bg-[oklch(0.60_0.08_65)] px-6 py-3 text-sm font-bold uppercase tracking-[0.1em] text-[oklch(0.08_0.02_60)] transition-colors hover:bg-transparent hover:text-[oklch(0.72_0.12_70)]"
+        className="mt-8 inline-flex items-center justify-center border border-[#6B5A40] bg-[#DAD6CE] px-6 py-3 text-sm font-bold uppercase tracking-[0.1em] text-[#202124] transition-colors hover:bg-transparent hover:text-[#6B5A40]"
       >
         {content}
       </a>
@@ -197,6 +199,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
   if (!post) return notFound();
 
   const url = `https://www.qmfeng.com/insights/${post.slug}`;
+  const isChinese = /[\u3400-\u9fff]/.test(post.title);
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -208,17 +211,17 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
       mainEntityOfPage: url,
       author: {
         "@type": "Organization",
-        name: "Qimen Strategy Singapore",
+        name: "Qiming Dunjia Singapore",
         url: "https://www.qmfeng.com",
       },
       publisher: {
         "@type": "Organization",
-        name: "Qimen Strategy Singapore",
+        name: "Qiming Dunjia Singapore",
         url: "https://www.qmfeng.com",
       },
       keywords: post.keywords.join(", "),
       articleSection: post.category,
-      inLanguage: "en-SG",
+      inLanguage: isChinese ? "zh-SG" : "en-SG",
     },
     {
       "@context": "https://schema.org",
@@ -247,7 +250,8 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-[oklch(0.08_0.02_60)] text-white">
+    <FixedLanguageProvider lang={isChinese ? "zh" : "en"}>
+    <div className="min-h-screen bg-[#F5F2EC] text-[#202124]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -255,24 +259,25 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
         }}
       />
       <Navbar />
-      <div className="mx-auto max-w-3xl px-6 pb-20 pt-32">
-        <div className="mb-4 inline-block bg-[oklch(0.60_0.08_65)] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[oklch(0.08_0.02_60)]">
+      <div className="mx-auto max-w-3xl px-6 pb-20 pt-32 md:pt-40">
+        <div className="mb-4 inline-block bg-[#DAD6CE] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#202124]">
           {post.category}
         </div>
         <h1 className="mb-4 text-3xl font-bold leading-tight md:text-4xl">{post.title}</h1>
-        <div className="mb-8 text-sm text-gray-400">{post.date} · {post.readTime}</div>
+        <div className="mb-8 text-sm text-[#55534F]">{post.date} · {post.readTime}</div>
         <div className="mb-10 flex flex-wrap gap-2">
           {post.keywords.map((keyword) => (
-            <span key={keyword} className="border border-[oklch(0.25_0.02_60)] px-2 py-1 text-[0.58rem] uppercase tracking-[0.08em] text-[oklch(0.55_0.02_70)]">
+            <span key={keyword} className="border border-[#DAD6CE] px-2 py-1 text-xs uppercase tracking-[0.08em] text-[#55534F]">
               {keyword}
             </span>
           ))}
         </div>
-        <div className="space-y-5 text-[15px] leading-relaxed text-gray-300 md:text-base">
+        <div className="space-y-6 text-base leading-8 text-[#202124] md:text-lg">
           {post.paragraphs.map((paragraph, index) => renderParagraph(paragraph, index, post.category))}
         </div>
       </div>
       <Footer />
     </div>
+    </FixedLanguageProvider>
   );
 }

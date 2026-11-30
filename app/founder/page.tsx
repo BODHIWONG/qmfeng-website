@@ -47,7 +47,7 @@ export default function FounderPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }}
       />
       <LanguageProvider>
-        <div className="min-h-screen bg-[#050403]">
+        <div className="min-h-screen bg-[#202124]">
           <Navbar />
           <FounderProfileContent />
           <Footer />

@@ -3,9 +3,9 @@ import HomePage from "@/app/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "启明遁甲｜新加坡奇门决策、个人与企业风水布局、企业长期陪跑",
+  title: "启明遁甲｜新加坡奇门决策咨询与风水空间规划",
   description:
-    "启明遁甲立足新加坡，提供奇门遁甲个人与企业决策分析、住宅及商业空间风水布局，以及面向企业主的长期经营顾问陪跑服务。",
+    "启明遁甲立足新加坡，提供个人与商业奇门遁甲决策咨询、住宅与企业风水空间规划。",
   alternates: {
     canonical: "https://www.qmfeng.com/zh",
     languages: {
@@ -15,17 +15,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "启明遁甲｜新加坡奇门决策、风水布局与企业长期陪跑",
-    description: "启明遁甲立足新加坡，提供奇门遁甲个人与企业决策分析、住宅及商业空间风水布局，以及面向企业主的长期经营顾问陪跑服务。",
+    title: "启明遁甲｜新加坡奇门决策咨询与风水空间规划",
+    description: "启明遁甲立足新加坡，提供个人与商业奇门遁甲决策咨询、住宅与企业风水空间规划。",
     url: "https://www.qmfeng.com/zh",
-    siteName: "启明遁甲 Qimen Strategy",
+    siteName: "启明遁甲 Qiming Dunjia",
     locale: "zh_SG",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "启明遁甲｜新加坡奇门决策、风水布局与企业长期陪跑",
-    description: "奇门遁甲决策分析、个人与企业风水布局、企业长期陪跑。",
+    title: "启明遁甲｜新加坡奇门决策咨询与风水空间规划",
+    description: "奇门遁甲决策咨询、住宅与企业风水空间规划。",
   },
 };
 

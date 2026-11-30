@@ -7,6 +7,7 @@ import ServiceCards from "@/components/service-cards";
 import RealityQimenSection from "@/components/reality-qimen-section";
 import DecisionModelsSection from "@/components/decision-models-section";
 import CasesSection from "@/components/cases-section";
+import FounderIntro from "@/components/founder-intro";
 import LeadCaptureForm from "@/components/lead-capture-form";
 import FinalCTA from "@/components/final-cta";
 import Footer from "@/components/footer";
@@ -14,15 +15,18 @@ import Footer from "@/components/footer";
 export default function Home() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-[oklch(0.97_0.012_75)]">
+      <div className="min-h-screen bg-[#F5F2EC]">
         <Navbar />
+        <main id="main-content">
         <HeroSimple />
         <ServiceCards />
         <RealityQimenSection />
         <DecisionModelsSection />
         <CasesSection />
+        <FounderIntro />
         <LeadCaptureForm />
         <FinalCTA />
+        </main>
         <Footer />
       </div>
     </LanguageProvider>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 export type Language = "zh" | "en";
 
@@ -22,6 +22,7 @@ const LanguageContext = createContext<LanguageContextType>(defaultContext);
 
 function StatefulLanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Language>("zh");
+  useEffect(() => { document.documentElement.lang = lang === "zh" ? "zh-SG" : "en-SG"; }, [lang]);
 
   const t = useCallback(
     (zh: string, en: string) => (lang === "zh" ? zh : en),
@@ -52,6 +53,7 @@ export function FixedLanguageProvider({
   children: React.ReactNode;
   lang: Language;
 }) {
+  useEffect(() => { document.documentElement.lang = lang === "zh" ? "zh-SG" : "en-SG"; }, [lang]);
   const t = useCallback(
     (zh: string, en: string) => (lang === "zh" ? zh : en),
     [lang]
