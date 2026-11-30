@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Home, Building2, ClipboardCheck, Compass, MessageCircle, BriefcaseBusiness, CheckCircle2 } from "lucide-react";
+import SpatialExplorer from "@/components/spatial-explorer";
+import { ArrowRight, Compass, MessageCircle } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import FloatingActions from "@/components/floating-actions";
@@ -9,27 +10,6 @@ import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
 
 const WHATSAPP_URL = "https://wa.me/6589418791";
-
-const serviceAreas = [
-  {
-    icon: Home,
-    titleZh: "个人住宅风水布局",
-    titleEn: "Residential Feng Shui Planning",
-    introZh: "为公寓、HDB住宅、私人住宅及搬迁中的家庭提供空间评估与布局建议。",
-    introEn: "Space assessment and layout guidance for HDB flats, apartments, private homes and households preparing to move.",
-    pointsZh: ["住宅整体格局与主要出入口", "卧室、书房及日常活动空间", "家具布置、动线与空间使用需求", "入住、搬迁或装修前的布局考虑"],
-    pointsEn: ["Overall layout and main entrances", "Bedrooms, study areas and everyday living spaces", "Furniture placement, circulation and practical use", "Planning considerations before moving, renovating or occupying a home"],
-  },
-  {
-    icon: Building2,
-    titleZh: "企业与商业空间风水布局",
-    titleEn: "Business & Commercial Feng Shui",
-    introZh: "为办公室、店铺、诊所、工作室及企业经营场所提供与实际运营相结合的空间评估。",
-    introEn: "Space assessment for offices, retail units, clinics, studios and business premises, considered alongside how the business operates.",
-    pointsZh: ["入口、接待区与客户动线", "管理者位置、团队工位与会议空间", "店铺展示、服务流程与空间效率", "搬迁、扩张或重新规划空间时的重点"],
-    pointsEn: ["Entrances, reception and client circulation", "Leadership positions, team workstations and meeting areas", "Retail display, service flow and spatial efficiency", "Key considerations when relocating, expanding or reconfiguring a space"],
-  },
-];
 
 const process = [
   { no: "01", zh: "了解空间与目标", en: "Understand the Space", bodyZh: "确认物业类型、平面图、使用者、日常用途及最希望改善的问题。", bodyEn: "Confirm the property type, floor plan, occupants, daily use and the priorities to address." },
@@ -57,8 +37,8 @@ export default function FengShuiPlanningContent() {
               {t("风水布局是启明遁甲的核心服务。我们为住宅、店铺、办公室及企业经营空间提供专业评估与布局建议，结合空间格局、使用需求和现实条件，协助客户厘清优先事项与可执行的调整方向。", "Feng Shui planning is a core service of Qiming Dunjia. We assess homes, retail units, offices and business premises, considering spatial layout, how the space is used and practical constraints to identify priorities and actionable adjustments.")}
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 bg-[#B9A37A] px-7 py-4 text-sm font-bold text-[#202124] hover:bg-[#DAD6CE]">
-                {t("WhatsApp 咨询风水布局", "Enquire About Feng Shui")}<MessageCircle size={17} />
+              <a href="#space-explorer" className="inline-flex items-center justify-center gap-3 bg-[#B9A37A] px-7 py-4 text-sm font-bold text-[#202124] hover:bg-[#DAD6CE]">
+                {t("探索我的空间","Explore my space")}<MessageCircle size={17} />
               </a>
               <Link href={localizeHref("/case-studies#leoch")} className="inline-flex items-center justify-center gap-2 border border-white/20 px-7 py-4 text-sm font-semibold text-[#F5F2EC] hover:border-[#B9A37A]">
                 {t("查看企业风水案例", "Explore Corporate Feng Shui Projects")}<ArrowRight size={16} />
@@ -70,30 +50,7 @@ export default function FengShuiPlanningContent() {
           </div>
         </section>
 
-        <section className="bg-[#F5F2EC] px-4 py-20 text-[#202124] md:py-28">
-          <div className="container mx-auto max-w-6xl">
-            <div className="mx-auto mb-12 max-w-4xl text-center">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#6B5A40]">{t("启明遁甲核心风水服务", "CORE FENG SHUI SERVICES")}</p>
-              <h2 className="mt-4 text-3xl font-bold leading-tight md:text-5xl">{t("从住宅到商业空间，提供有针对性的风水布局建议。", "Purposeful Feng Shui Guidance for Homes and Business Spaces.")}</h2>
-            </div>
-            <div className="grid items-stretch gap-6 lg:grid-cols-2">
-              {serviceAreas.map((area) => {
-                const Icon = area.icon;
-                return (
-                  <article key={area.titleEn} className="group flex h-full flex-col border border-[#DAD6CE] bg-white p-7 transition-all duration-300 hover:border-[#6B5A40]  md:p-9">
-                    <div className="flex h-14 w-14 items-center justify-center border border-[#6B5A40]/45 bg-[#F5F2EC] text-[#6B5A40] transition-colors group-hover:bg-[#202124] group-hover:text-[#B9A37A]"><Icon size={25} /></div>
-                    <h3 className="mt-6 text-2xl font-bold leading-tight md:text-3xl">{t(area.titleZh, area.titleEn)}</h3>
-                    <p className="mt-4 text-sm leading-7 text-[#55534F]">{t(area.introZh, area.introEn)}</p>
-                    <ul className="mt-6 space-y-3">
-                      {area.pointsZh.map((point, index) => <li key={point} className="flex items-start gap-3 text-sm leading-6 text-[#202124]"><ClipboardCheck size={17} className="mt-0.5 shrink-0 text-[#6B5A40]" />{t(point, area.pointsEn[index])}</li>)}
-                    </ul>
-                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center justify-between border-t border-[#DAD6CE] pt-5 text-sm font-bold text-[#6B5A40] transition-colors hover:text-[#202124]">{t("咨询此类风水布局", "Enquire About This Feng Shui Service")}<ArrowRight size={17} /></a>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        <SpatialExplorer />
 
         <section className="bg-[#34483F] px-4 py-20 md:py-28">
           <div className="container mx-auto max-w-6xl">

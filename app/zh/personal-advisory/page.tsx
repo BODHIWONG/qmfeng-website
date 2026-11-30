@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "新加坡奇门遁甲决策分析｜个人与企业重大选择",
     description: "启明遁甲结合奇门遁甲与现实条件，为个人及企业提供事业方向、合作、人事、投资项目与重大选择的决策分析；具体服务范围与费用在初步沟通后确认。",
     url: "https://www.qmfeng.com/zh/personal-advisory",
-    siteName: "启明遁甲 Qimen Strategy",
+    siteName: "启明遁甲 Qiming Dunjia",
     locale: "zh_SG",
     type: "website",
   },
