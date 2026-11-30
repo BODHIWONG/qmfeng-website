@@ -1,33 +1,36 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
+import BrandSignature from "@/components/brand-signature";
 import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
 
-export default function HeroSimple() {
-  const { t } = useLanguage();
-  const localizeHref = useLocalizedHref();
-  return (
-    <section className="bg-[#202124] text-[#F5F2EC]">
-      <div className="mx-auto grid max-w-[1600px] lg:min-h-[min(780px,100svh)] lg:grid-cols-[1fr_0.9fr]">
-        <div className="flex flex-col justify-center px-6 pb-14 pt-28 sm:px-12 lg:px-20 lg:py-28">
-          <p className="text-xs tracking-[0.24em] text-[#C9B58D]">QIMING DUNJIA · SINGAPORE</p>
-          <h1 className="mt-8 text-4xl font-medium leading-[1.15] sm:text-5xl xl:text-7xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>
-            <span className="block">{t("观势明局，","Strategic decisions.")}</span>
-            <span className="mt-2 block">{t("谋定而行。","Thoughtful spatial planning.")}</span>
-          </h1>
-          <p className="mt-7 max-w-lg text-lg leading-relaxed text-[#DAD6CE]">{t("奇门遁甲决策咨询与风水空间规划","Qimen Dunjia Decision Advisory & Feng Shui Planning")}</p>
-          <p className="mt-4 max-w-lg text-sm leading-7 text-[#DAD6CE]">{t("以东方传统智慧结合现实情境，为个人与企业的重要选择提供新的观察视角。","Eastern wisdom and real-world perspectives for important personal and business decisions.")}</p>
-          <div className="mt-10 flex flex-wrap items-center gap-6">
-            <Link href={localizeHref("/contact")} className="inline-flex items-center gap-4 bg-[#B9A37A] px-6 py-4 text-sm font-semibold text-[#202124] hover:bg-[#DAD6CE] focus-visible:outline focus-visible:outline-2">{t("预约私人咨询","Private consultation")}<ArrowRight size={16}/></Link>
-            <a href="#services" className="border-b border-[#B9A37A] py-2 text-sm hover:text-[#C9B58D]">{t("探索专业服务","Explore our services")}</a>
-          </div>
+export default function HeroSimple(){
+  const {t}=useLanguage();const localizeHref=useLocalizedHref();
+  const whatsapp="https://wa.me/6589418791?text="+encodeURIComponent(t("您好，启明遁甲。我希望就以下情况预约咨询：","Hello Qiming Dunjia, I would like to enquire about a consultation regarding:"));
+  return <section aria-labelledby="hero-heading" className="bg-[#202124] pt-[72px] text-[#F5F2EC] sm:pt-20">
+    <div className="mx-auto grid max-w-[1600px] lg:min-h-[min(760px,calc(100svh-80px))] lg:grid-cols-[1.05fr_1fr]">
+      <div className="relative isolate flex flex-col justify-center overflow-hidden px-6 py-14 sm:px-12 sm:py-20 lg:px-16 xl:px-20">
+        <BrandSignature className="pointer-events-none absolute -right-16 -top-16 -z-10 h-[340px] w-[340px] text-[#B9A37A]/[.065]"/>
+        <div className="flex items-center gap-3 text-xs font-semibold tracking-[.18em] text-[#C9B58D]"><span className="h-px w-9 bg-[#B9A37A]"/>QIMING DUNJIA · SINGAPORE</div>
+        <h1 id="hero-heading" className="mt-7 max-w-3xl font-serif text-[clamp(2.5rem,5vw,5rem)] font-medium leading-[1.12] tracking-[-.025em]">
+          <span className="block">{t("观势明局，","Clarity in uncertainty.")}</span>
+          <span className="mt-2 block text-[#E0C89C]">{t("谋定而行。","Wisdom in every decision.")}</span>
+        </h1>
+        <p className="mt-6 max-w-lg text-base font-semibold leading-7 text-[#F5F2EC] sm:text-lg">{t("奇门遁甲决策咨询 · 风水空间规划","Qimen Dunjia Decision Advisory · Feng Shui Planning")}</p>
+        <p className="mt-3 max-w-lg text-sm leading-7 text-[#DAD6CE] sm:text-base">{t("面对事业转折、商业选择或空间规划，以现实条件为基础，引入东方智慧的另一重观察视角。","For important personal choices, business decisions and spatial planning, consider practical realities alongside the perspective of Eastern wisdom.")}</p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-conversion="hero_consultation" className="inline-flex min-h-12 items-center gap-3 bg-[#B9A37A] px-5 py-3 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#DAD6CE]"><MessageCircle size={18}/>{t("预约私人咨询","Book a consultation")}<ArrowUpRight size={16}/></a>
+          <a href="#services" className="inline-flex min-h-12 items-center gap-2 border-b border-[#B9A37A] text-sm hover:text-[#E0C89C]">{t("探索专业服务","Explore our services")}<ArrowDown size={15}/></a>
         </div>
-        <div className="relative min-h-[340px] overflow-hidden sm:min-h-[460px] lg:min-h-full">
-          <img src="/master-home-hero.png" alt={t("启明遁甲创始人","Founder of Qiming Dunjia")} className="absolute inset-0 h-full w-full object-cover object-[30%_center]" loading="eager" fetchPriority="high"/>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 to-transparent"/>
-        </div>
+        <p className="mt-8 border-t border-[#B9A37A]/25 pt-5 text-xs leading-6 text-[#DAD6CE]">{t("个人与企业｜新加坡面谈及线上咨询｜服务范围先沟通确认","Individuals & businesses · Singapore and online · Scope agreed before engagement")}</p>
       </div>
-    </section>
-  );
+      <figure className="relative min-h-[350px] overflow-hidden bg-[#191A1C] sm:min-h-[480px] lg:min-h-full">
+        <Image src="/master-home-hero.png" alt={t("启明遁甲创始人黄启明","Huang Qiming, founder of Qiming Dunjia")} fill priority sizes="(max-width: 1023px) 100vw, 49vw" className="object-cover object-[30%_center]"/>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"/>
+        <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8"><div><p className="text-xs tracking-[.16em] text-[#E0C89C]">FOUNDER / STRATEGIC ADVISOR</p><p className="mt-2 font-serif text-2xl">{t("黄启明","Huang Qiming")}</p></div><Link href={localizeHref("/founder")} aria-label={t("了解创始人","Meet the founder")} className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#E0C89C] bg-black/35 text-[#F5F2EC] hover:bg-[#202124]"><ArrowUpRight size={20}/></Link></figcaption>
+      </figure>
+    </div>
+  </section>;
 }

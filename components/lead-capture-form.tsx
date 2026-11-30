@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { MessageCircle } from "lucide-react";
 import ConsultationForm from "@/components/consultation-form";
 import { useLanguage } from "@/contexts/language-context";
 
@@ -25,14 +26,14 @@ export default function LeadCaptureForm() {
               style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}
             >
               {t(
-                "先说明你正在面对的决定，再判断最适合的顾问方式。",
-                "Start with the decision. Then determine the right advisory pathway."
+                "从你的情况开始。",
+                "Start with your situation."
               )}
             </h2>
             <p className="max-w-xl text-base leading-8 text-[var(--brand-body)] md:text-lg">
               {t(
-                "首次沟通只需要姓名、联系方式、咨询方向和简要情况。我们会先了解决策背景、涉及人员与时间节点，再判断适合单次决策咨询、企业专项顾问，或长期顾问关系。",
-                "The first conversation only requires your contact details and a brief description of the situation. We first understand the decision context, people involved and timing, then determine whether a focused decision consultation, enterprise engagement or ongoing advisory relationship is appropriate."
+                "选择决策咨询或风水布局，留下联系方式即可。我们会先了解你的情况，再确认合适的服务范围、方式与费用。",
+                "Choose decision advisory or Feng Shui planning and leave your contact details. We will clarify your situation before agreeing the appropriate service, scope and fee."
               )}
             </p>
             <div className="mt-7 space-y-3 border-l-2 border-[var(--brand-bronze)] pl-5 text-sm leading-7 text-[var(--brand-body)]">
@@ -40,6 +41,7 @@ export default function LeadCaptureForm() {
               <p>{t("咨询范围与费用将在了解具体需求后确认。", "Scope and fees are confirmed after an initial enquiry.")}</p>
               <p>{t("如事项紧急，可直接通过 WhatsApp 联系。", "For urgent matters, you may contact us directly on WhatsApp.")}</p>
             </div>
+            <a href="https://wa.me/6589418791" target="_blank" rel="noopener noreferrer" data-conversion="enquiry_whatsapp" className="mt-7 inline-flex min-h-12 items-center gap-3 border border-[#6B5A40] px-5 py-3 text-sm font-semibold text-[#202124] hover:bg-[#F5F2EC]"><MessageCircle size={18}/>{t("直接 WhatsApp 沟通","Prefer WhatsApp? Start a chat")}</a>
           </motion.div>
 
           <motion.div

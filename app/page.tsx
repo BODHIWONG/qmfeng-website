@@ -7,6 +7,7 @@ import ServiceCards from "@/components/service-cards";
 import RealityQimenSection from "@/components/reality-qimen-section";
 import DecisionModelsSection from "@/components/decision-models-section";
 import CasesSection from "@/components/cases-section";
+import FounderIntro from "@/components/founder-intro";
 import LeadCaptureForm from "@/components/lead-capture-form";
 import FinalCTA from "@/components/final-cta";
 import Footer from "@/components/footer";
@@ -22,6 +23,7 @@ export default function Home() {
         <RealityQimenSection />
         <DecisionModelsSection />
         <CasesSection />
+        <FounderIntro />
         <LeadCaptureForm />
         <FinalCTA />
         </main>

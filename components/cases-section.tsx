@@ -13,8 +13,8 @@ export default function CasesSection(){
       <div className="mx-auto max-w-6xl px-6">
         <header className="mb-12 border-b border-[#B9A37A] pb-8">
           <p className="text-xs tracking-[0.24em] text-[#6B5A40]">SELECTED CASES / SINGAPORE</p>
-          <h2 className="mt-5 text-4xl leading-tight md:text-6xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("战略实践档案","The Strategic Archive")}</h2>
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#55534F]">{t("从实际经营情境出发，记录专业服务过程与客户反馈。","Real business contexts, advisory practice and client-reported outcomes.")}</p>
+          <h2 className="mt-5 text-4xl leading-tight md:text-6xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("真实项目，真实情境。","Real projects. Real decisions.")}</h2>
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#55534F]">{t("从企业实际需求出发，呈现现场评估、空间规划与客户反馈；每个项目都有不同的现实条件。","Explore actual business needs, on-site assessments, spatial recommendations and client-reported outcomes. Every project has its own context.")}</p>
         </header>
         <article className="mb-16 border-b border-[#B9A37A] pb-12">
           <div className="grid gap-2 md:grid-cols-[1.4fr_1fr]">
@@ -23,7 +23,7 @@ export default function CasesSection(){
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <div><p className="text-xs tracking-[0.22em] text-[#6B5A40]">01 / FEATURED PROJECT / LEOCH</p><h3 className="mt-4 text-3xl md:text-5xl">{t("理士电池 · 企业空间规划","Leoch · Corporate Spatial Planning")}</h3></div>
-            <div><p className="leading-7 text-[#55534F]">{t("从建筑外部环境到内部办公空间，以现场观察为基础，审视企业空间格局与风水布局。","An on-site Feng Shui perspective on the corporate environment, from the surrounding built environment to interior workplace layout.")}</p><Link href={localizeHref("/case-studies#leoch")} className="mt-5 inline-flex items-center gap-3 border-b border-[#B9A37A] pb-2 text-sm font-semibold">{t("查看项目","View project")}<ArrowRight size={16}/></Link></div>
+            <div><p className="leading-7 text-[#55534F]">{t("项目重点：从建筑周边环境到内部办公空间，结合现场观察审视空间格局，并提出风水与布局建议。","Project focus: an on-site assessment of the surrounding built environment and workplace layout, informing Feng Shui and spatial recommendations.")}</p><Link href={localizeHref("/case-studies#leoch")} className="mt-5 inline-flex items-center gap-3 border-b border-[#B9A37A] pb-2 text-sm font-semibold">{t("阅读项目详情","Read the project")}<ArrowRight size={16}/></Link></div>
           </div>
         </article>
         <article className="grid gap-8 border-b border-[#DAD6CE] pb-12 md:grid-cols-[0.85fr_1.15fr]">
