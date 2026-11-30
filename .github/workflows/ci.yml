@@ -37,3 +37,29 @@ jobs:
 
       - name: Build Next.js application
         run: pnpm build
+
+      - name: Install browser test runtime
+        if: github.event_name == 'pull_request'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qiming-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/qiming-browser/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Browser acceptance checks
+        if: github.event_name == 'pull_request'
+        run: |
+          pnpm exec next start -H 127.0.0.1 -p 3000 > /tmp/qiming-next.log 2>&1 &
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:3000/zh >/dev/null; then break; fi
+            sleep 2
+          done
+          QIMING_PLAYWRIGHT_PATH="$RUNNER_TEMP/qiming-browser/node_modules/playwright" node scripts/browser-acceptance.cjs
+
+      - name: Upload browser acceptance evidence
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: qiming-browser-acceptance
+          path: |
+            qa-evidence/
+            /tmp/qiming-next.log
+          if-no-files-found: ignore
