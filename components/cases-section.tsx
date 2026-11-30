@@ -15,6 +15,16 @@ export default function CasesSection(){
           <h2 className="mt-5 text-4xl md:text-6xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("战略实践档案","The Strategic Archive")}</h2>
           <p className="mt-5 max-w-2xl text-sm leading-7 text-[#55534F]">{t("从实际经营情境出发，记录专业服务过程与客户反馈。","Real business contexts, advisory practice and client-reported outcomes.")}</p>
         </header>
+        <article className="mb-16 border-b border-[#B9A37A] pb-12">
+          <div className="grid gap-2 md:grid-cols-[1.4fr_1fr]">
+            <img src="/enterprise-4616.webp" alt={t("理士电池项目外部环境","Leoch project exterior environment")} className="h-[320px] w-full object-cover md:h-[480px]" loading="lazy" />
+            <img src="/enterprise-4619.webp" alt={t("理士电池项目内部空间","Leoch project interior space")} className="h-[280px] w-full object-cover md:h-[480px]" loading="lazy" />
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div><p className="text-xs tracking-[0.22em] text-[#756344]">FEATURED PROJECT / LEOCH</p><h3 className="mt-4 text-3xl md:text-5xl">{t("理士电池 · 企业空间规划","Leoch · Corporate Spatial Planning")}</h3></div>
+            <p className="leading-7 text-[#55534F]">{t("从建筑外部环境到内部办公空间，以现场观察为基础，审视企业空间格局与风水布局。","An on-site Feng Shui perspective on the corporate environment, from the surrounding built environment to interior workplace layout.")}</p>
+          </div>
+        </article>
         <article className="grid gap-8 border-b border-[#DAD6CE] pb-12 md:grid-cols-[0.85fr_1.15fr]">
           <div className="flex min-h-[260px] flex-col justify-between bg-[#202124] p-8 text-[#F5F2EC] md:p-12">
             <p className="text-xs tracking-[0.2em] text-[#C9B58D]">01 / COMMERCIAL SPACE</p>
