@@ -9,8 +9,8 @@ export default function HeroSimple() {
   const localizeHref = useLocalizedHref();
   return (
     <section className="bg-[#202124] text-[#F5F2EC]">
-      <div className="mx-auto grid max-w-[1600px] lg:min-h-[720px] lg:grid-cols-[1fr_0.9fr]">
-        <div className="flex flex-col justify-center px-6 py-20 sm:px-12 lg:px-20 lg:py-28">
+      <div className="mx-auto grid max-w-[1600px] lg:min-h-[min(780px,100svh)] lg:grid-cols-[1fr_0.9fr]">
+        <div className="flex flex-col justify-center px-6 pb-14 pt-28 sm:px-12 lg:px-20 lg:py-28">
           <p className="text-xs tracking-[0.24em] text-[#C9B58D]">QIMING DUNJIA · SINGAPORE</p>
           <h1 className="mt-8 text-4xl font-medium leading-[1.15] sm:text-5xl xl:text-7xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>
             <span className="block">{t("观势明局，","Strategic decisions.")}</span>
@@ -25,7 +25,7 @@ export default function HeroSimple() {
         </div>
         <div className="relative min-h-[340px] overflow-hidden sm:min-h-[460px] lg:min-h-full">
           <img src="/master-home-hero.png" alt={t("启明遁甲创始人","Founder of Qiming Dunjia")} className="absolute inset-0 h-full w-full object-cover object-[30%_center]" loading="eager" fetchPriority="high"/>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 to-transparent"/>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 to-transparent"/>
         </div>
       </div>
     </section>
