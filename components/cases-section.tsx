@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
@@ -17,18 +18,20 @@ export default function CasesSection(){
         </header>
         <article className="mb-16 border-b border-[#B9A37A] pb-12">
           <div className="grid gap-2 md:grid-cols-[1.4fr_1fr]">
-            <img src="/enterprise-4616.webp" alt={t("理士电池项目外部环境","Leoch project exterior environment")} className="h-[320px] w-full object-cover md:h-[480px]" loading="lazy" />
-            <img src="/enterprise-4619.webp" alt={t("理士电池项目内部空间","Leoch project interior space")} className="h-[280px] w-full object-cover md:h-[480px]" loading="lazy" />
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#DAD6CE] md:aspect-auto md:h-[450px]"><Image src="/enterprise-4616.webp" alt={t("理士电池项目外部环境","Leoch project exterior environment")} fill sizes="(max-width: 767px) 100vw, 55vw" className="object-cover" /></div>
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#DAD6CE] md:aspect-auto md:h-[450px]"><Image src="/enterprise-4619.webp" alt={t("理士电池项目内部空间","Leoch project interior space")} fill sizes="(max-width: 767px) 100vw, 40vw" className="object-cover" /></div>
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div><p className="text-xs tracking-[0.22em] text-[#756344]">FEATURED PROJECT / LEOCH</p><h3 className="mt-4 text-3xl md:text-5xl">{t("理士电池 · 企业空间规划","Leoch · Corporate Spatial Planning")}</h3></div>
-            <p className="leading-7 text-[#55534F]">{t("从建筑外部环境到内部办公空间，以现场观察为基础，审视企业空间格局与风水布局。","An on-site Feng Shui perspective on the corporate environment, from the surrounding built environment to interior workplace layout.")}</p>
+            <div><p className="text-xs tracking-[0.22em] text-[#756344]">01 / FEATURED PROJECT / LEOCH</p><h3 className="mt-4 text-3xl md:text-5xl">{t("理士电池 · 企业空间规划","Leoch · Corporate Spatial Planning")}</h3></div>
+            <div><p className="leading-7 text-[#55534F]">{t("从建筑外部环境到内部办公空间，以现场观察为基础，审视企业空间格局与风水布局。","An on-site Feng Shui perspective on the corporate environment, from the surrounding built environment to interior workplace layout.")}</p><Link href="/case-studies#leoch" className="mt-5 inline-flex items-center gap-3 border-b border-[#B9A37A] pb-2 text-sm font-semibold">{t("查看项目","View project")}<ArrowRight size={16}/></Link></div>
           </div>
         </article>
         <article className="grid gap-8 border-b border-[#DAD6CE] pb-12 md:grid-cols-[0.85fr_1.15fr]">
-          <div className="flex min-h-[260px] flex-col justify-between bg-[#202124] p-8 text-[#F5F2EC] md:p-12">
-            <p className="text-xs tracking-[0.2em] text-[#C9B58D]">01 / COMMERCIAL SPACE</p>
-            <div><p className="text-xs tracking-widest text-[#C9B58D]">SINGAPORE · SME</p><h3 className="mt-4 text-3xl leading-tight md:text-4xl">{t("商业空间与经营环境","Commercial space & business environment")}</h3></div>
+          <div>
+            <figure className="relative aspect-video overflow-hidden bg-[#DAD6CE]"><Image src="/sme-layout-plants.webp" alt={t("新加坡中小企业现场植物风水布局","Plant arrangement at a Singapore SME Feng Shui project")} fill sizes="(max-width: 767px) 100vw, 45vw" className="object-cover" /></figure>
+            <p className="mt-6 text-xs tracking-[0.2em] text-[#756344]">02 / COMMERCIAL SPACE · SINGAPORE SME</p>
+            <h3 className="mt-4 text-3xl leading-tight md:text-4xl">{t("商业空间与经营环境","Commercial space & business environment")}</h3>
+            <Link href="/case-studies#singapore-sme" className="mt-5 inline-flex items-center gap-3 border-b border-[#B9A37A] pb-2 text-sm font-semibold">{t("查看项目","View project")}<ArrowRight size={16}/></Link>
           </div>
           <div className="grid content-center gap-6">
             <div><h4 className="text-xs tracking-widest text-[#756344]">{t("项目背景","CONTEXT")}</h4><p className="mt-2 leading-7">{t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance.")}</p></div>
