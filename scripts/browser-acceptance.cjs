@@ -31,10 +31,15 @@ async function check(name,fn){
           await hero.waitFor({state:"visible"});
           await hero.evaluate(el=>el.decode());
           assert.ok(await hero.evaluate(el=>el.naturalWidth>0));
+          if(width===390){const photoTop=await hero.evaluate(el=>el.getBoundingClientRect().top+window.scrollY); assert.ok(photoTop<=680,"Mobile portrait begins too late: "+photoTop);console.log("METRIC",lang,"390 portrait top",Math.round(photoTop));}
           if([390,1440].includes(width)){
             await page.screenshot({path:out+"/"+lang+"-"+width+"-hero.png",animations:"disabled"});
             await page.locator("#decision-models").scrollIntoViewIfNeeded();
             await page.screenshot({path:out+"/"+lang+"-"+width+"-models.png",animations:"disabled"});
+            await page.locator("#decision-models").getByRole("button",{name:lang==="zh"?/命中/:/Precision/}).click();
+            await page.locator("#decision-models").getByRole("button",{name:lang==="zh"?/命中/:/Precision/}).getAttribute("aria-pressed").then(v=>assert.equal(v,"true"));
+            await page.screenshot({path:out+"/"+lang+"-"+width+"-target-final.png",animations:"disabled"});
+            if(width===1440){for(const id of ["services","approach","cases","founder","enquiry"]){await page.locator("#"+id).scrollIntoViewIfNeeded();await page.locator("#"+id).screenshot({path:out+"/"+lang+"-"+id+".png",animations:"disabled"});}}
           }
         });
         if(lang==="zh"&&width===390){
@@ -67,9 +72,35 @@ async function check(name,fn){
         await page.close();
       }
     }
+    const animationPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
+    animationPage.setDefaultTimeout(20000);
+    await check("animated target auto-advances and stops at precision",async()=>{
+      await animationPage.goto(base+"/en",{waitUntil:"domcontentloaded"});
+      const target=animationPage.locator("#decision-models article").first();
+      await target.scrollIntoViewIfNeeded();
+      const precision=target.getByRole("button",{name:/Precision/});
+      await animationPage.waitForFunction(()=>Array.from(document.querySelectorAll("#decision-models article:first-child button")).some(b=>b.textContent.includes("Precision")&&b.getAttribute("aria-pressed")==="true"),null,{timeout:25000});
+      assert.equal(await precision.getAttribute("aria-pressed"),"true");
+      await target.getByRole("button",{name:"Replay"}).waitFor();
+    });
+    await check("gyroscope runs and returns to stable axis",async()=>{
+      const gyro=animationPage.locator("#decision-models article").nth(1);
+      const button=gyro.getByRole("button",{name:"Simulate change"});
+      await button.click();
+      await gyro.getByText("CALIBRATING",{exact:true}).waitFor();
+      await gyro.getByText("AXIS ALIGNED",{exact:true}).waitFor({timeout:12000});
+      assert.equal(await button.isEnabled(),true);
+    });
+    await animationPage.close();
     const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});
     for(const lang of ["zh","en"])for(const route of ["personal-advisory","feng-shui-planning","case-studies","founder","insights","contact"]){
       await check(lang+"/"+route+" route",async()=>{
+        if(route==="contact"){
+          const response=await page.request.get(base+"/"+lang+"/"+route,{maxRedirects:0});
+          assert.ok([301,302,303,307,308].includes(response.status()),"Expected WhatsApp redirect: "+response.status());
+          assert.equal(response.headers().location,"https://wa.me/6589418791");
+          return;
+        }
         const response=await page.goto(base+"/"+lang+"/"+route,{waitUntil:"domcontentloaded"});
         assert.equal(response.status(),200);
         await page.locator("h1").first().waitFor();
