@@ -5,49 +5,51 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import FloatingActions from "@/components/floating-actions";
 import Link from "next/link";
+import Image from "next/image";
 
 function CaseStudiesContent() {
   const { t } = useLanguage();
 
   const studies = [
+    { category: "Commercial Space · Singapore", title: "Commercial Space & Business Environment", zhTitle: "新加坡中小企业商业空间规划", situation: t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance."), observation: t("从实际经营环境出发进行现场风水评估。","The advisory included an on-site Feng Shui assessment of the business environment."), adjustment: t("提供空间布局调整建议。","Spatial layout recommendations were provided."), result: t("客户反馈应收款项得到回收，经营活动有所改善。该反馈未经独立核实，不代表因果关系。","The client reported recovery of outstanding payments and improved business activity. These outcomes are not independently verified and do not establish causation.") },
     {
       category: "Timing Alignment",
       title: "When Expansion Created More Friction Than Growth",
       zhTitle: "当扩张带来的不是增长，而是摩擦",
       situation:
-        "A business owner was pushing expansion, but the internal operating structure was not yet stable. More effort created more pressure instead of momentum.",
+        t("企业主推进扩张，但内部经营结构尚未稳定，投入增加反而带来更多压力。","A business owner was pushing expansion, but the internal operating structure was not yet stable. More effort created more pressure instead of momentum."),
       observation:
-        "The challenge was not simply execution. The deeper issue was timing mismatch: the business needed consolidation before expansion.",
+        t("问题不仅在执行层面，也涉及行动时机：扩张前需要先巩固内部基础。","The challenge was not simply execution. The deeper issue was timing mismatch: the business needed consolidation before expansion."),
       adjustment:
-        "We shifted the strategic focus from aggressive growth to internal stabilisation, decision rhythm and environmental alignment.",
+        t("建议将重点从快速扩张转向内部稳定、决策节奏与环境协调。","We shifted the strategic focus from aggressive growth to internal stabilisation, decision rhythm and environmental alignment."),
       result:
-        "The client gained clearer priorities, reduced decision pressure and rebuilt momentum with a more realistic pace.",
+        t("案例叙述显示，客户明确了优先事项，减轻决策压力，并以更现实的节奏推进。","The client gained clearer priorities, reduced decision pressure and rebuilt momentum with a more realistic pace."),
     },
     {
       category: "Human Dynamics",
       title: "A Partnership That Looked Strong on Paper",
       zhTitle: "纸面上完美的合伙关系，为何开始内耗",
       situation:
-        "Two partners had complementary skills and a clear agreement, yet communication became increasingly heavy under pressure.",
+        t("两位合伙人能力互补、协议明确，但压力下沟通日益困难。","Two partners had complementary skills and a clear agreement, yet communication became increasingly heavy under pressure."),
       observation:
-        "The visible structure was correct, but the hidden decision styles and stress responses were misaligned.",
+        t("表面结构合理，但决策方式与压力应对存在差异。","The visible structure was correct, but the hidden decision styles and stress responses were misaligned."),
       adjustment:
-        "We mapped the human dynamics, clarified roles and advised a more cautious decision rhythm before deeper commitment.",
+        t("梳理人事关系、明确角色，并建议在进一步承诺前谨慎推进。","We mapped the human dynamics, clarified roles and advised a more cautious decision rhythm before deeper commitment."),
       result:
-        "The client avoided deeper conflict and approached the partnership with stronger boundaries and clearer expectations.",
+        t("案例叙述显示，客户避免了冲突进一步加深，并明确合作边界与预期。","The client avoided deeper conflict and approached the partnership with stronger boundaries and clearer expectations."),
     },
     {
       category: "Space Alignment",
       title: "Retail Space, Customer Flow and Environmental Friction",
       zhTitle: "零售空间、客户流动与环境摩擦",
       situation:
-        "A retail space had products and effort, but customer movement and conversion felt inconsistent.",
+        t("零售空间已有产品及经营投入，但客户动线和转化表现不稳定。","A retail space had products and effort, but customer movement and conversion felt inconsistent."),
       observation:
-        "The issue was environmental friction. The entrance, display rhythm and movement flow were not guiding attention clearly.",
+        t("入口、陈列节奏与动线未能清晰引导顾客注意力。","The issue was environmental friction. The entrance, display rhythm and movement flow were not guiding attention clearly."),
       adjustment:
-        "We refined the layout, repositioned key areas and aligned the space with clearer customer decision points.",
+        t("优化布局及重点区域位置，使空间与顾客决策节点更协调。","We refined the layout, repositioned key areas and aligned the space with clearer customer decision points."),
       result:
-        "The business reported more stable customer interaction and a stronger sense of flow within the shop.",
+        t("企业反馈顾客互动更稳定，店内动线感有所改善。","The business reported more stable customer interaction and a stronger sense of flow within the shop."),
     },
   ];
 
@@ -62,12 +64,28 @@ function CaseStudiesContent() {
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-28">
-        <p className="mb-10 max-w-3xl text-sm leading-7 text-[#55534F]">{t("以下为既有案例叙述，采用隐私保护方式呈现。相关结果不构成未来表现的保证。","The following existing case narratives are presented with privacy protection. Outcomes do not guarantee future performance.")}</p>
+        <p className="mb-10 max-w-3xl text-sm leading-7 text-[#55534F]">{t("以下为项目现场记录及案例叙述，部分客户名称匿名处理。相关结果不构成未来表现的保证。","Project photography and case narratives, with selected client identities anonymised. Outcomes do not guarantee future performance.")}</p>
+        <article id="leoch" className="scroll-mt-28 border-t border-[#B9A37A] pb-16 pt-12 md:pt-16">
+          <header className="mb-8 grid gap-6 md:grid-cols-2 md:items-end">
+            <div><p className="text-xs tracking-[0.22em] text-[#756344]">01 / LEOCH · CORPORATE SPACE</p><h3 className="mt-5 text-4xl leading-tight md:text-5xl">{t("理士电池 · 企业风水与空间规划","Leoch · Corporate Feng Shui & Spatial Planning")}</h3></div>
+            <p className="leading-7 text-[#454440]">{t("以实际现场为基础，从周边建筑环境到内部办公空间，提供企业风水评估与空间规划建议。","An on-site corporate Feng Shui engagement, considering the surrounding built environment and interior workplace layout.")}</p>
+          </header>
+          <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
+            <figure><div className="relative aspect-[4/3] overflow-hidden bg-[#DAD6CE]"><Image src="/enterprise-4616.webp" alt={t("理士电池项目外部环境","Leoch project exterior environment")} fill sizes="(max-width: 767px) 100vw, 55vw" className="object-cover" /></div><figcaption className="mt-3 text-xs tracking-wide text-[#756344]">{t("01 · 建筑及周边环境","01 · Built environment")}</figcaption></figure>
+            <figure><div className="relative aspect-[4/3] overflow-hidden bg-[#DAD6CE]"><Image src="/enterprise-4619.webp" alt={t("理士电池项目内部空间","Leoch project interior space")} fill sizes="(max-width: 767px) 100vw, 40vw" className="object-cover" /></div><figcaption className="mt-3 text-xs tracking-wide text-[#756344]">{t("02 · 内部办公空间","02 · Workplace interior")}</figcaption></figure>
+          </div>
+          <div className="mt-9 grid gap-8 border-t border-[#DAD6CE] pt-8 sm:grid-cols-3">
+            <div><h4 className="text-xs font-semibold tracking-widest text-[#756344]">{t("外部环境","EXTERNAL ENVIRONMENT")}</h4><p className="mt-3 leading-7">{t("观察建筑形态与周边空间关系。","Consider the building form and its surrounding spatial relationships.")}</p></div>
+            <div><h4 className="text-xs font-semibold tracking-widest text-[#756344]">{t("内部空间","INTERIOR SPACE")}</h4><p className="mt-3 leading-7">{t("审视办公环境及内部空间格局。","Review workplace conditions and interior spatial configuration.")}</p></div>
+            <div><h4 className="text-xs font-semibold tracking-widest text-[#756344]">{t("专业服务","ADVISORY")}</h4><p className="mt-3 leading-7">{t("结合现场观察提出风水与布局建议。","Provide Feng Shui and spatial recommendations informed by site observations.")}</p></div>
+          </div>
+        </article>
         {studies.map((study,index)=>(
-          <article key={study.title} className="grid gap-8 border-t border-[#B9A37A] py-12 md:grid-cols-[1fr_1.5fr] md:gap-16 md:py-20">
+          <article id={index===0?"singapore-sme":undefined} key={study.title} className="scroll-mt-28 grid gap-8 border-t border-[#B9A37A] py-12 md:grid-cols-[1fr_1.5fr] md:gap-16 md:py-20">
             <header>
-              <p className="text-xs tracking-[0.22em] text-[#756344]">{String(index+1).padStart(2,"0")} / {study.category}</p>
+              <p className="text-xs tracking-[0.22em] text-[#756344]">{String(index+2).padStart(2,"0")} / {study.category}</p>
               <h3 className="mt-6 text-3xl leading-tight md:text-4xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t(study.zhTitle,study.title)}</h3>
+              {index===0 && <figure className="mt-6"><div className="relative aspect-video overflow-hidden bg-[#DAD6CE]"><Image src="/sme-layout-plants.webp" alt={t("新加坡中小企业植物风水布局","Plant arrangement at a Singapore SME Feng Shui project")} fill sizes="(max-width: 767px) 100vw, 40vw" className="object-cover" /></div><figcaption className="mt-3 text-xs text-[#756344]">{t("真实项目现场 · 植物布局","Project photography · Plant arrangement")}</figcaption></figure>}
             </header>
             <div className="grid gap-8 sm:grid-cols-2">
               {[[t("情境","Situation"),study.situation],[t("战略观察","Strategic observation"),study.observation],[t("调整方向","Adjustment"),study.adjustment],[t("案例叙述中的结果","Reported outcome"),study.result]].map(([label,value])=>(
