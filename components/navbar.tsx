@@ -1,120 +1,100 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/contexts/language-context";
 
-const LOCALIZED_PATHS = new Set([
-  "/",
-  "/enterprise-strategic-advisory",
-  "/commercial-feng-shui",
-  "/feng-shui-planning",
-  "/family-business-succession",
-  "/chairman-founder-advisory",
-  "/personal-advisory",
-  "/case-studies",
-  "/insights",
-  "/founder",
-]);
-
+const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/insights","/founder","/courses","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
 const links = [
-  { href: "/personal-advisory", zh: "奇门决策", en: "Qimen Decisions" },
-  { href: "/feng-shui-planning", zh: "风水布局", en: "Feng Shui Planning" },
-  { href: "/case-studies", zh: "企业案例", en: "Case Studies" },
-  { href: "/insights", zh: "洞察", en: "Insights" },
-  { href: "/founder", zh: "关于启明", en: "About" },
+  { href:"/personal-advisory", zh:"奇门决策", en:"Decisions" },
+  { href:"/feng-shui-planning", zh:"风水布局", en:"Feng Shui" },
+  { href:"/#approach", zh:"方法论", en:"Approach" },
+  { href:"/case-studies", zh:"企业案例", en:"Case Studies" },
+  { href:"/insights", zh:"洞察", en:"Insights" },
+  { href:"/founder", zh:"关于启明", en:"About" },
 ];
-
-function stripLocale(pathname: string) {
-  const stripped = pathname.replace(/^\/(en|zh)(?=\/|$)/, "");
-  return stripped || "/";
+const contact="https://wa.me/6589418791";
+function basePath(path:string){return path.replace(/^\/(en|zh)(?=\/|$)/,"")||"/";}
+function localizedPath(path:string,locale:string){
+  const [base,hash]=path.split("#");
+  const next=localized.has(base)?(base==="/"?"/"+locale:"/"+locale+base):base;
+  return hash?next+"#"+hash:next;
 }
-
-function BrandMark({ light }: { light: boolean }) {
-  return (
-    <div className={`grid h-9 w-9 shrink-0 sm:h-10 sm:w-10 grid-cols-3 gap-[2px] border p-[5px] ${light ? "border-[#B9A37A]/55" : "border-[#6B5A40]/55"}`} aria-hidden="true">
-      {Array.from({ length: 9 }).map((_, index) => (
-        <span key={index} className={index === 4 ? "bg-[#B9A37A]" : light ? "bg-white/18" : "bg-[#202124]/16"} />
-      ))}
-    </div>
-  );
+function BrandMark(){
+  return <span aria-hidden="true" className="grid h-9 w-9 shrink-0 grid-cols-3 gap-[2px] border border-[#6B5A40] p-[5px] sm:h-10 sm:w-10">
+    {Array.from({length:9},(_,i)=><span key={i} className={i===4?"bg-[#6B5A40]":"border border-[#B9A37A]"}/>)}
+  </span>;
 }
-
-export default function Navbar() {
-  const { lang, setLang } = useLanguage();
-  const pathname = usePathname();
-  const router = useRouter();
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const routeLocale = pathname.startsWith("/zh") ? "zh" : pathname.startsWith("/en") ? "en" : null;
-  const currentBasePath = stripLocale(pathname);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const localizeHref = (href: string) => {
-    if (!routeLocale || !LOCALIZED_PATHS.has(href)) return href;
-    return href === "/" ? `/${routeLocale}` : `/${routeLocale}${href}`;
+export default function Navbar(){
+  const {lang,setLang,t}=useLanguage();
+  const pathname=usePathname();
+  const router=useRouter();
+  const current=basePath(pathname);
+  const locale=/^\/en(?:\/|$)/.test(pathname)?"en":/^\/zh(?:\/|$)/.test(pathname)?"zh":lang;
+  const [open,setOpen]=useState(false);
+  const [scrolled,setScrolled]=useState(false);
+  const [hash,setHash]=useState("");
+  const header=useRef<HTMLElement>(null);
+  const menuButton=useRef<HTMLButtonElement>(null);
+  const href=(path:string)=>localizedPath(path,locale);
+  const isCurrent=(path:string)=>path.includes("#")?current==="/"&&hash==="#approach":current===path;
+  useEffect(()=>{
+    const scroll=()=>setScrolled(window.scrollY>12);
+    const readHash=()=>setHash(window.location.hash);
+    scroll();readHash();
+    window.addEventListener("scroll",scroll,{passive:true});
+    window.addEventListener("hashchange",readHash);
+    return ()=>{window.removeEventListener("scroll",scroll);window.removeEventListener("hashchange",readHash)};
+  },[]);
+  useEffect(()=>{setOpen(false);setHash(window.location.hash)},[pathname]);
+  useEffect(()=>{
+    if(!open)return;
+    const key=(e:KeyboardEvent)=>{if(e.key==="Escape"){setOpen(false);menuButton.current?.focus()}};
+    const outside=(e:PointerEvent)=>{if(!header.current?.contains(e.target as Node))setOpen(false)};
+    const resize=()=>{if(window.matchMedia("(min-width:1280px)").matches)setOpen(false)};
+    window.addEventListener("keydown",key);window.addEventListener("pointerdown",outside);window.addEventListener("resize",resize);
+    return ()=>{window.removeEventListener("keydown",key);window.removeEventListener("pointerdown",outside);window.removeEventListener("resize",resize)};
+  },[open]);
+  const switchLanguage=()=>{
+    const next=locale==="zh"?"en":"zh";
+    setOpen(false);
+    if(localized.has(current)){router.push(localizedPath(current+window.location.hash,next));return;}
+    if(current.startsWith("/insights/")){router.push("/"+next+"/insights");return;}
+    setLang(next);
   };
-
-  const toggleLanguage = () => {
-    const next = lang === "zh" ? "en" : "zh";
-    if (LOCALIZED_PATHS.has(currentBasePath)) {
-      router.push(currentBasePath === "/" ? `/${next}` : `/${next}${currentBasePath}`);
-    } else {
-      setLang(next);
-    }
-  };
-
-  return (
-    <nav className={`fixed top-0 z-50 w-full border-b transition-all ${scrolled ? "border-[#B9A37A]/25 bg-[#202124]/95 backdrop-blur-md" : "border-[#DAD6CE] bg-[#F5F2EC]/95 backdrop-blur-md"}`}>
-      <div className="container flex items-center justify-between py-3 md:py-4">
-        <Link href={localizeHref("/")} className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label="Qimen Strategy home">
-          <BrandMark light={scrolled} />
-          <div>
-            <div className={`text-xs sm:text-sm font-semibold tracking-[0.08em] ${scrolled ? "text-white" : "text-[#202124]"}`}>启明遁甲 · QIMING DUNJIA</div>
-            <div className={`mt-1 hidden text-[0.62rem] tracking-[0.1em] sm:block ${scrolled ? "text-[#C9B58D]" : "text-[#6B5A40]"}`}>{lang === "zh" ? "奇门决策 · 风水空间规划" : "DECISION ADVISORY · FENG SHUI PLANNING"}</div>
-          </div>
-        </Link>
-
-        <div className="hidden items-center gap-5 xl:flex">
-          <Link href={localizeHref("/")} className={`text-sm ${scrolled ? "text-[#F5F2EC] hover:text-[#C9B58D]" : "text-[#202124] hover:text-[#6B5A40]"}`}>{lang === "zh" ? "首页" : "Home"}</Link>
-          {links.map((item) => (
-            <Link key={item.href} href={localizeHref(item.href)} className={`text-sm ${scrolled ? "text-white/78 hover:text-[#DAD6CE]" : "text-[#202124]/75 hover:text-[#6B5A40]"}`}>
-              {lang === "zh" ? item.zh : item.en}
-            </Link>
-          ))}
-
-          <button onClick={toggleLanguage} className={`border px-3 py-2 text-xs font-semibold tracking-[0.14em] ${scrolled ? "border-white/20 text-white/75" : "border-[#9B9180]/60 text-[#55534F]"}`}>{lang === "zh" ? "EN" : "中文"}</button>
-          <a href="https://wa.me/6589418791" target="_blank" rel="noopener noreferrer" className={`px-5 py-3 text-xs font-semibold tracking-[0.06em] transition-colors ${scrolled ? "bg-[#B9A37A] text-[#202124] hover:bg-[#DAD6CE]" : "bg-[#202124] text-[#F5F2EC] hover:bg-[#34483F]"}`}>
-            {lang === "zh" ? "预约初步沟通" : "Arrange a Conversation"}
-          </a>
-        </div>
-
-        <div className="flex items-center gap-3 xl:hidden">
-          <button onClick={toggleLanguage} className={`border px-2.5 py-1.5 text-xs ${scrolled ? "border-white/20 text-white" : "border-[#9B9180]/60 text-[#55534F]"}`}>{lang === "zh" ? "EN" : "中"}</button>
-          <button onClick={() => setIsOpen(!isOpen)} className={scrolled ? "text-white" : "text-[#202124]"} aria-expanded={isOpen} aria-label={isOpen ? "Close menu" : "Open menu"}>{isOpen ? <X size={24} /> : <Menu size={24} />}</button>
-        </div>
+  const cta=t("预约咨询","Consultation");
+  return <header ref={header} className={`fixed inset-x-0 top-0 z-50 border-b bg-[#F5F2EC]/[.98] text-[#202124] backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${scrolled?"border-[#C9C3B8] shadow-[0_4px_20px_rgba(32,33,36,0.06)]":"border-[#DAD6CE]"}`}>
+    <nav aria-label={t("主导航","Main navigation")} className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 xl:gap-6 xl:px-10">
+      <Link href={href("/")} onClick={()=>setOpen(false)} aria-label={t("启明遁甲首页","Qiming Dunjia home")} className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
+        <BrandMark/>
+        <span className="min-w-0">
+          <span className="block whitespace-nowrap font-serif text-lg font-semibold leading-tight tracking-[.08em] sm:text-xl">启明遁甲</span>
+          <span className="mt-1 block whitespace-nowrap text-[9px] font-semibold leading-none tracking-[.13em] text-[#6B5A40] sm:text-[10px] sm:tracking-[.18em]">QIMING DUNJIA</span>
+        </span>
+      </Link>
+      <div className="hidden min-w-0 flex-1 items-center justify-center gap-5 xl:flex 2xl:gap-8">
+        {links.map(item=><Link key={item.href} href={href(item.href)} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} onClick={()=>{if(item.href.includes("#"))setHash("#approach");else setHash("")}} className={`group relative whitespace-nowrap py-5 text-[13px] font-medium transition-colors hover:text-[#6B5A40] ${isCurrent(item.href)?"text-[#6B5A40]":"text-[#202124]"}`}>
+          {t(item.zh,item.en)}
+          <span aria-hidden="true" className={`absolute inset-x-0 bottom-3 h-px origin-left bg-[#6B5A40] transition-transform duration-300 motion-reduce:transition-none ${isCurrent(item.href)?"scale-x-100":"scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"}`}/>
+        </Link>)}
       </div>
-
-      {isOpen && (
-        <div className="max-h-[75vh] overflow-y-auto border-t border-[#B9A37A]/25 bg-[#202124] px-6 pb-6 xl:hidden">
-          {[{ href: "/", zh: "首页", en: "Home" }, ...links].map((item) => (
-            <Link key={item.href} href={localizeHref(item.href)} onClick={() => setIsOpen(false)} className="block border-b border-white/10 py-4 text-sm text-white/85">
-              {lang === "zh" ? item.zh : item.en}
-            </Link>
-          ))}
-          <a href="https://wa.me/6589418791" target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} className="mt-5 block bg-[#B9A37A] px-5 py-4 text-center text-sm font-semibold text-[#202124]">
-            {lang === "zh" ? "预约初步沟通" : "Arrange a Conversation"}
-          </a>
-        </div>
-      )}
+      <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+        <button type="button" onClick={switchLanguage} aria-label={locale==="zh"?"Switch to English":"切换至中文"} className="flex min-h-11 items-center justify-center px-2 text-xs font-semibold tracking-wide text-[#6B5A40] hover:text-[#202124] sm:px-3">
+          {locale==="zh"?"EN":"中文"}
+        </button>
+        <span className="hidden h-6 w-px bg-[#C9C3B8] xl:block" aria-hidden="true"/>
+        <a href={contact} target="_blank" rel="noopener noreferrer" aria-label={t("通过 WhatsApp 预约咨询","Book a consultation on WhatsApp")} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 bg-[#202124] px-3 text-xs font-semibold text-[#F5F2EC] transition-colors hover:bg-[#34483F] sm:px-5">
+          <MessageCircle size={17} className="sm:hidden"/><span className="hidden whitespace-nowrap sm:inline">{cta}</span><ArrowUpRight size={14} className="hidden sm:block"/>
+        </a>
+        <button ref={menuButton} type="button" onClick={()=>setOpen(v=>!v)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open?t("关闭菜单","Close menu"):t("打开菜单","Open menu")} className="flex min-h-11 min-w-11 items-center justify-center text-[#202124] xl:hidden">{open?<X size={24}/>:<Menu size={24}/>}</button>
+      </div>
     </nav>
-  );
+    {open&&<div id="mobile-navigation" className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-[#DAD6CE] bg-[#F5F2EC] px-6 pb-7 pt-4 sm:max-h-[calc(100dvh-80px)] xl:hidden">
+      <p className="mb-3 text-xs font-semibold tracking-[.2em] text-[#6B5A40]">{t("探索启明遁甲","EXPLORE QIMING DUNJIA")}</p>
+      {[{href:"/",zh:"首页",en:"Home"},...links].map((item,i)=><Link key={item.href} href={href(item.href)} onClick={()=>{setOpen(false);setHash(item.href.includes("#")?"#approach":"")}} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} className={`flex min-h-14 items-center justify-between gap-4 border-b border-[#DAD6CE] py-3 ${isCurrent(item.href)?"font-semibold text-[#6B5A40]":"text-[#202124]"}`}><span className="flex items-center gap-4"><span className="text-xs tabular-nums text-[#6B5A40]">0{i+1}</span><span className="text-base">{t(item.zh,item.en)}</span></span><ArrowUpRight size={16}/></Link>)}
+      <a href={contact} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)} className="mt-6 flex min-h-12 items-center justify-center gap-3 bg-[#202124] px-5 py-3 text-sm font-semibold text-[#F5F2EC] hover:bg-[#34483F]"><MessageCircle size={18}/>{t("WhatsApp 预约私人咨询","Private consultation on WhatsApp")}</a>
+    </div>}
+  </header>;
 }
