@@ -31,6 +31,14 @@ async function check(name,fn){
           await hero.waitFor({state:"visible"});
           await hero.evaluate(el=>el.decode());
           assert.ok(await hero.evaluate(el=>el.naturalWidth>0));
+          const services=page.locator("#services");
+          assert.equal(await services.locator("article").count(),2);
+          assert.equal(await services.locator('img[src*="Strategic.png"],img[src*="Space.png"]').count(),0);
+          const servicePhoto=services.locator("img").first();
+          await servicePhoto.scrollIntoViewIfNeeded();
+          await servicePhoto.evaluate(el=>el.decode());
+          assert.ok(await servicePhoto.evaluate(el=>el.naturalWidth>0));
+          await page.evaluate(()=>window.scrollTo(0,0));
           if(width===390){const photoTop=await hero.evaluate(el=>el.getBoundingClientRect().top+window.scrollY); assert.ok(photoTop<=680,"Mobile portrait begins too late: "+photoTop);console.log("METRIC",lang,"390 portrait top",Math.round(photoTop));}
           if([390,1440].includes(width)){
             await page.screenshot({path:out+"/"+lang+"-"+width+"-hero.png",animations:"disabled"});
@@ -39,6 +47,7 @@ async function check(name,fn){
             await page.locator("#decision-models").getByRole("button",{name:lang==="zh"?/命中/:/Precision/}).click();
             await page.locator("#decision-models").getByRole("button",{name:lang==="zh"?/命中/:/Precision/}).getAttribute("aria-pressed").then(v=>assert.equal(v,"true"));
             await page.screenshot({path:out+"/"+lang+"-"+width+"-target-final.png",animations:"disabled"});
+            if(width===390){await services.screenshot({path:out+"/"+lang+"-390-services.png",animations:"disabled"});}
             if(width===1440){for(const id of ["services","approach","cases","founder","enquiry"]){await page.locator("#"+id).scrollIntoViewIfNeeded();await page.locator("#"+id).screenshot({path:out+"/"+lang+"-"+id+".png",animations:"disabled"});}}
           }
         });
