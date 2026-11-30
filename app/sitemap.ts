@@ -27,6 +27,7 @@ const localizedRoutes = [
   "/family-business-succession",
   "/personal-advisory",
   "/feng-shui-planning",
+  "/case-studies",
   "/insights",
   "/founder",
   "/contact",
@@ -41,6 +42,7 @@ const supportingPages = [
   "/family-business-succession",
   "/personal-advisory",
   "/feng-shui-planning",
+  "/case-studies",
   "/commercial-feng-shui",
   "/courses",
   "/qi-men-dun-jia-course-singapore",
@@ -84,6 +86,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/family-business-succession",
     "/personal-advisory",
     "/feng-shui-planning",
+  "/case-studies",
     "/contact",
   ];
 
