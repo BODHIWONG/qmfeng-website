@@ -34,6 +34,7 @@ const contentHubs = [
 ];
 
 const allPosts = [
+  ...qimenBusinessCaseStudyPosts.filter(post => post.slug.startsWith('billion-dollar-acquisition-')),
   ...qimenLifeCrossroadsDecisionAdvisoryPosts,
   ...zouShimingBusinessDecisionPosts,
   ...qimenBusinessCaseStudyPosts,

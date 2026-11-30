@@ -20,6 +20,7 @@ import { qimenStrategyPositioningPosts, getQimenStrategyPositioningPost } from "
 import { qimenWuweiStrategyPosts, getQimenWuweiStrategyPost } from "@/lib/qimen-wuwei-strategy-post";
 import { qimenLifeCrossroadsDecisionAdvisoryPosts, getQimenLifeCrossroadsDecisionAdvisoryPost } from "@/lib/qimen-life-crossroads-decision-advisory-post";
 import { applyInsightPostOverrides } from "@/lib/insights-overrides";
+import { FixedLanguageProvider } from "@/contexts/language-context";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 
@@ -87,6 +88,7 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
   }
 
   const url = `https://www.qmfeng.com/insights/${post.slug}`;
+  const isChinese = /[\u3400-\u9fff]/.test(post.title);
   const metadataTitle =
     post.slug === businessCaseStudySlug
       ? "Business Has Sales but No Profit? | Qiming Dunjia Singapore"
@@ -103,7 +105,7 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
       url,
       type: "article",
       siteName: "Qiming Dunjia Singapore",
-      locale: "en_SG",
+      locale: isChinese ? "zh_SG" : "en_SG",
       publishedTime: post.date,
       tags: post.keywords,
     },
@@ -197,6 +199,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
   if (!post) return notFound();
 
   const url = `https://www.qmfeng.com/insights/${post.slug}`;
+  const isChinese = /[\u3400-\u9fff]/.test(post.title);
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -218,7 +221,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
       },
       keywords: post.keywords.join(", "),
       articleSection: post.category,
-      inLanguage: "en-SG",
+      inLanguage: isChinese ? "zh-SG" : "en-SG",
     },
     {
       "@context": "https://schema.org",
@@ -247,6 +250,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
   ];
 
   return (
+    <FixedLanguageProvider lang={isChinese ? "zh" : "en"}>
     <div className="min-h-screen bg-[#F5F2EC] text-[#202124]">
       <script
         type="application/ld+json"
@@ -274,5 +278,6 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
       </div>
       <Footer />
     </div>
+    </FixedLanguageProvider>
   );
 }

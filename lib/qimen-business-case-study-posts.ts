@@ -1,6 +1,75 @@
 import type { InsightPost } from "@/lib/insights-data";
 
 export const qimenBusinessCaseStudyPosts: InsightPost[] = [
+{
+  "slug": "billion-dollar-acquisition-when-to-walk-away-zh",
+  "title": "一笔超过10亿新币的德国企业并购：为什么我建议放弃？",
+  "excerpt": "一次真实的匿名商业决策案例：面对超过10亿新币的潜在并购，如何从奇门遁甲的补充视角审视风险，以及为何放弃交易也可能是一种有价值的决策。",
+  "date": "2026-11-30",
+  "readTime": "4 min",
+  "category": "商业决策案例",
+  "keywords": [
+    "奇门遁甲决策咨询",
+    "企业并购决策",
+    "商业风险识别",
+    "新加坡战略顾问",
+    "启明遁甲"
+  ],
+  "paragraphs": [
+    "一位企业负责人曾就一项德国企业并购计划向我咨询。拟议交易金额超过10亿新币。他希望借助奇门遁甲，从另一重视角审视交易能否顺利推进，以及未来的盈利前景。",
+    "经过奇门起局分析，我给出的建议是：放弃这次并购。",
+    "## 01｜机会背后，更需要看清风险",
+    "从当时的奇门分析视角，我认为这个局所呈现的风险高于机会。我的关注点集中在预期利润能否兑现、资金安排是否落实、合同推进可能遇到的阻力，以及并购后的执行与整合压力。",
+    "这些是传统奇门框架下的风险提示，而不是对目标企业财务状况、资金真实性或合同事实的独立核查结论。",
+    "## 02｜真正的决策，不只是寻找成功的可能",
+    "面对重大投资，企业往往会关注战略协同、市场机会及增长潜力。然而，同样重要的是判断这些机会是否建立在可靠的现实条件之上，以及企业是否具备承担不利结果的能力。",
+    "我建议以实际财务记录、资金证明、法律及商业尽职调查来验证关键假设。奇门视角不能代替这些专业工作。",
+    "## 03｜最终选择：不推进这笔交易",
+    "我将分析判断与建议告知客户。根据本人对该次咨询的记录，客户最终选择放弃此次并购。客户的最终决定由其自行作出；未发生的交易结果无法验证，也不能据此计算所谓避免的损失。",
+    "> 真正有价值的决策，不一定是促成一笔交易。有时，更重要的是知道什么时候不应该行动。",
+    "## 04｜启明遁甲的决策理念",
+    "Reality × Qimen：以现实条件为基础，结合东方传统智慧提供补充观察视角。靶心理论强调识别决定全局的关键问题；陀螺仪理论强调围绕战略方向持续校准。",
+    "对于重大投资、企业并购、商业合作及战略转型，清晰识别风险与保留选择权，与发现机会同样重要。",
+    "本文为保护客户隐私而匿名整理，金额与交易背景来自顾问本人叙述，未经独立核实。奇门遁甲属于传统文化决策视角，不替代法律、财务、投资或并购专业意见。",
+    "LINK:了解奇门遁甲决策咨询|/zh/personal-advisory",
+    "📩 通过 WhatsApp 预约商业决策咨询"
+  ]
+},
+{
+  "slug": "billion-dollar-acquisition-when-to-walk-away",
+  "title": "A Proposed S$1 Billion-Plus Acquisition: Why I Recommended Walking Away",
+  "excerpt": "An anonymised account of a proposed German acquisition exceeding S$1 billion, exploring Qimen Dunjia as a supplementary perspective and the value of knowing when not to proceed.",
+  "date": "2026-11-30",
+  "readTime": "4 min",
+  "category": "Business Case Study",
+  "keywords": [
+    "Qimen Dunjia decision advisory Singapore",
+    "M&A decision-making",
+    "business risk assessment",
+    "strategic advisory Singapore",
+    "Qiming Dunjia"
+  ],
+  "paragraphs": [
+    "A business leader approached me regarding a proposed acquisition of a German company, with a contemplated transaction value exceeding S$1 billion. The client wanted an additional Qimen Dunjia perspective on the prospects of completing the transaction and its potential future profitability.",
+    "After interpreting the Qimen chart, I recommended walking away from the proposed acquisition.",
+    "## 01 | Look beyond the opportunity",
+    "From the traditional Qimen perspective, I interpreted the situation as presenting significant risk. My concerns centred on whether anticipated profits could materialise, whether funding arrangements would be secured, potential contractual obstacles, and execution and integration pressures.",
+    "These were interpretive risk signals within a traditional framework, not independently established findings about the target company's finances, funding or contracts.",
+    "## 02 | A decision is more than a search for upside",
+    "Major acquisitions often invite attention to strategic synergies, market access and growth potential. Equally important is whether those opportunities rest on reliable assumptions and whether the acquirer can withstand adverse outcomes.",
+    "Financial records, evidence of funding, legal review and commercial due diligence remain essential for testing those assumptions. Qimen Dunjia cannot replace these professional processes.",
+    "## 03 | The decision not to proceed",
+    "I communicated my interpretation and recommendation to the client. According to my account of the consultation, the client ultimately chose not to pursue the acquisition. The decision remained the client's own. The outcome of an uncompleted transaction cannot be verified, nor can any avoided financial loss be quantified.",
+    "> The value of a decision is not always measured by the transaction it completes. Sometimes it lies in knowing when not to act.",
+    "## 04 | The Qiming Dunjia approach",
+    "Reality × Qimen begins with practical conditions and introduces Eastern wisdom as an additional perspective. Target Theory focuses on identifying the critical question; Gyroscope Theory focuses on continually aligning action with a clear strategic direction.",
+    "For major investments, acquisitions, partnerships and strategic transitions, recognising risk and preserving options can be as important as identifying opportunity.",
+    "This anonymised case is based on the adviser's own account. The transaction value and background have not been independently verified. Qimen Dunjia is a traditional cultural perspective, not a substitute for legal, financial, investment or M&A advice.",
+    "LINK:Explore Qimen Dunjia decision advisory|/en/personal-advisory",
+    "📩 Discuss a private business decision on WhatsApp"
+  ]
+},
+
   {
     slug: "business-sales-no-profit-qimen-strategy-singapore",
     title: "Business Has Sales but No Profit? A Qi Men Strategy Case Study in Singapore",
