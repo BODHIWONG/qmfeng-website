@@ -122,6 +122,30 @@ async function check(name,fn){
       });
     }
     await page.close();
+    for(const lang of ["zh","en"])for(const width of [390,1440]){
+      const interactive=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+      await check(lang+" interactive advisory "+width+"px",async()=>{
+        await interactive.goto(base+"/"+lang+"/personal-advisory",{waitUntil:"domcontentloaded"});
+        await interactive.locator("[data-tier='1']").click();
+        assert.equal(await interactive.locator("[data-tier='1']").getAttribute("aria-pressed"),"true");
+        await interactive.locator("[data-card-topic='1-1']").click();
+        assert.equal(await interactive.locator("[data-builder-topic='1']").getAttribute("aria-pressed"),"true");
+        await interactive.locator("[data-goal='2']").click();
+        await interactive.locator("[data-context]").fill("QA sample");
+        const url=new URL(await interactive.locator("[data-enquiry-link]").getAttribute("href"));
+        assert.equal(url.hostname,"wa.me");assert.equal(url.pathname,"/6589418791");
+        assert.ok(url.searchParams.get("text").includes(lang==="zh"?"合作伙伴评估":"Partner assessment"));
+        assert.ok(url.searchParams.get("text").includes("QA sample"));
+        await interactive.locator("#consultation-builder").screenshot({path:out+"/"+lang+"-"+width+"-interactive-advisory.png",animations:"disabled"});
+        await interactive.locator("[data-builder-tier='2']").click();
+        assert.equal(await interactive.locator("[data-enquiry-disabled]").isDisabled(),true);
+        await interactive.getByRole("button",{name:lang==="zh"?"重新选择":"Reset",exact:true}).click();
+        assert.equal(await interactive.locator("[data-context]").inputValue(),"");
+        const size=await interactive.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+        assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
+      });
+      await interactive.close();
+    }
   } finally {await browser.close();fs.writeFileSync(out+"/results.json",JSON.stringify(results,null,2));}
   const failed=results.filter(x=>!x.pass);console.log("RESULT",results.length-failed.length+"/"+results.length);
   if(failed.length)process.exitCode=1;

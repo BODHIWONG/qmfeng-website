@@ -3,7 +3,7 @@ import PersonalAdvisoryPage from "@/app/personal-advisory/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "Qimen Dunjia Decision Analysis Singapore | Qimen Strategy",
+  title: "Qimen Dunjia Decision Analysis Singapore | Qiming Dunjia",
   description: "Qimen Dunjia decision analysis for personal matters, business decisions and complex choices in Singapore. Enquire via WhatsApp to discuss the question and relevant context.",
   alternates: {
     canonical: "https://www.qmfeng.com/en/personal-advisory",
@@ -13,16 +13,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Qimen Dunjia Decision Analysis Singapore | Qimen Strategy",
+    title: "Qimen Dunjia Decision Analysis Singapore | Qiming Dunjia",
     description: "Qimen Dunjia decision analysis for personal matters, business decisions and complex choices in Singapore. Enquire via WhatsApp to discuss the question and relevant context.",
     url: "https://www.qmfeng.com/en/personal-advisory",
-    siteName: "Qimen Strategy | 启明遁甲",
+    siteName: "Qiming Dunjia | 启明遁甲",
     locale: "en_SG",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Qimen Dunjia Decision Analysis Singapore | Qimen Strategy",
+    title: "Qimen Dunjia Decision Analysis Singapore | Qiming Dunjia",
     description: "Qimen Dunjia decision analysis for personal matters, business decisions and complex choices in Singapore. Enquire via WhatsApp to discuss the question and relevant context.",
   },
 };
