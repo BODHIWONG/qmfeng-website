@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import BrandSignature from "@/components/brand-signature";
 import { useLanguage } from "@/contexts/language-context";
 
 const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/insights","/founder","/courses","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
@@ -64,7 +63,7 @@ export default function Navbar(){
   return <header ref={header} className={`fixed inset-x-0 top-0 z-50 border-b bg-[#F5F2EC]/[.98] text-[#202124] backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${scrolled?"border-[#C9C3B8] shadow-[0_4px_20px_rgba(32,33,36,0.06)]":"border-[#DAD6CE]"}`}>
     <nav aria-label={t("主导航","Main navigation")} className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 xl:gap-6 xl:px-10">
       <Link href={href("/")} onClick={()=>setOpen(false)} aria-label={t("启明遁甲首页","Qiming Dunjia home")} className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
-        <BrandSignature className="h-10 w-10 shrink-0 text-[#6B5A40] sm:h-11 sm:w-11"/>
+        <img src="/qiming-four-blessings-nav.svg" alt="" width={48} height={48} data-nav-seal className="h-10 w-10 shrink-0 sm:h-12 sm:w-12" />
         <span className="min-w-0">
           <span className="block whitespace-nowrap font-serif text-lg font-semibold leading-tight tracking-[.08em] sm:text-xl">启明遁甲</span>
           <span className="mt-1 block whitespace-nowrap text-[9px] font-semibold leading-none tracking-[.13em] text-[#6B5A40] sm:text-[10px] sm:tracking-[.18em]">QIMING DUNJIA</span>
