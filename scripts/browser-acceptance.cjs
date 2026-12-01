@@ -29,7 +29,7 @@ async function check(name,fn){
           await seal.waitFor({state:"visible"});
           await seal.evaluate(el=>el.decode());
           assert.ok(await seal.evaluate(el=>el.naturalWidth>0));
-          assert.equal(await seal.getAttribute("src"),"/qiming-four-blessings-nav.svg");
+          assert.equal(await seal.getAttribute("src"),"/qiming-nav-round-wood-fire.webp");
           const headerSize=await header.evaluate(el=>({scroll:el.scrollWidth,width:el.clientWidth}));
           assert.ok(headerSize.scroll<=headerSize.width+2,JSON.stringify(headerSize));
           const hero=page.locator('img[alt*="Huang Qiming"],img[alt*="黄启明"]').first();
