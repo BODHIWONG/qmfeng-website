@@ -190,7 +190,9 @@ async function check(name,fn){
       await check(lang+" course pathway "+width+"px",async()=>{
         const response=await p.goto(base+"/"+lang+"/courses",{waitUntil:"domcontentloaded"});
         assert.equal(response.status(),200);
-        assert.ok(!/(?:S\$|SGD)\s*\d/i.test(await p.locator("main").innerText()),"Public course fee displayed");
+        assert.ok((await p.locator("[data-foundation-fee]").innerText()).includes("S$1,988"));
+        assert.ok((await p.locator("[data-foundation-brief-fee]").innerText()).includes("S$1,988"));
+        assert.ok(!/S\$\s*990\b/.test(await p.locator("main").innerText()));
         await p.locator("[data-palace='9']").click();
         assert.equal(await p.locator("[data-palace='9']").getAttribute("aria-pressed"),"true");
         assert.ok((await p.locator("[data-palace-title]").innerText()).includes(lang==="zh"?"离":"Li"));
@@ -207,6 +209,8 @@ async function check(name,fn){
         assert.equal(await p.locator("[data-enquiry-level='0']").getAttribute("aria-pressed"),"true");
         await p.locator("[data-course-reset]").click();
         await p.locator("[data-course-level='3']").click();
+        assert.equal(await p.locator("[data-foundation-fee]").count(),0);
+        assert.equal(await p.locator("[data-foundation-brief-fee]").count(),0);
         assert.equal(await p.locator("[data-enquiry-level='3']").getAttribute("aria-pressed"),"true");
         await p.locator("[data-course-experience='2']").click();
         await p.locator("[data-course-goal='3']").click();
@@ -253,9 +257,9 @@ async function check(name,fn){
         if([390,1440].includes(width)){await p.locator("#course-studio").screenshot({path:out+"/"+lang+"-"+width+"-course-studio.png",animations:"disabled"});await p.locator("#course-mentor").screenshot({path:out+"/"+lang+"-"+width+"-course-mentor.png",animations:"disabled"});}
       });await p.close();
     }
-    await check("legacy registration redirects without public price or PayNow",async()=>{
+    await check("legacy registration redirects with updated foundation fee and no PayNow",async()=>{
       const p=await browser.newPage();
-      try{await p.goto(base+"/course-registration?course=qimen-foundation",{waitUntil:"domcontentloaded"});assert.ok(new URL(p.url()).pathname.endsWith("/courses"));await p.locator("[data-course-whatsapp]").waitFor();assert.equal(await p.locator("main img[alt*=PayNow]").count(),0);assert.ok(!/(?:S\$|SGD)\s*\d/i.test(await p.locator("main").innerText()));}finally{await p.close();}
+      try{await p.goto(base+"/course-registration?course=qimen-foundation",{waitUntil:"domcontentloaded"});assert.ok(new URL(p.url()).pathname.endsWith("/courses"));await p.locator("[data-course-whatsapp]").waitFor();assert.equal(await p.locator("main img[alt*=PayNow]").count(),0);assert.ok((await p.locator("[data-foundation-fee]").innerText()).includes("S$1,988"));assert.ok(!/S\$\s*990\b/.test(await p.locator("main").innerText()));}finally{await p.close();}
     });
   } finally {await browser.close();fs.writeFileSync(out+"/results.json",JSON.stringify(results,null,2));}
   const failed=results.filter(x=>!x.pass);console.log("RESULT",results.length-failed.length+"/"+results.length);
