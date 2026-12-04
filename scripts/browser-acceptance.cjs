@@ -191,6 +191,21 @@ async function check(name,fn){
         const response=await p.goto(base+"/"+lang+"/courses",{waitUntil:"domcontentloaded"});
         assert.equal(response.status(),200);
         assert.ok(!/(?:S\$|SGD)\s*\d/i.test(await p.locator("main").innerText()),"Public course fee displayed");
+        await p.locator("[data-palace='9']").click();
+        assert.equal(await p.locator("[data-palace='9']").getAttribute("aria-pressed"),"true");
+        assert.ok((await p.locator("[data-palace-title]").innerText()).includes(lang==="zh"?"离":"Li"));
+        await p.locator("[data-course-case-option='1']").click();
+        await p.locator("[data-course-case-feedback]").waitFor({state:"visible"});
+        const portrait=p.locator("#course-mentor img");
+        await portrait.scrollIntoViewIfNeeded();
+        await portrait.evaluate(el=>el.decode());
+        assert.ok(await portrait.evaluate(el=>el.naturalWidth>0));
+        await p.locator("[data-course-experience='0']").click();
+        await p.locator("[data-course-goal='3']").click();
+        assert.equal(await p.locator("[data-recommended-level]").getAttribute("data-recommended-level"),"0");
+        await p.locator("[data-apply-recommendation]").click();
+        assert.equal(await p.locator("[data-enquiry-level='0']").getAttribute("aria-pressed"),"true");
+        await p.locator("[data-course-reset]").click();
         await p.locator("[data-course-level='3']").click();
         assert.equal(await p.locator("[data-enquiry-level='3']").getAttribute("aria-pressed"),"true");
         await p.locator("[data-course-experience='2']").click();
@@ -235,6 +250,7 @@ async function check(name,fn){
         await p.evaluate(()=>window.scrollTo(0,0));
         await p.screenshot({path:out+"/"+lang+"-"+width+"-courses.png",animations:"disabled"});
         await p.locator("#course-pathway").screenshot({path:out+"/"+lang+"-"+width+"-course-pathway.png",animations:"disabled"});
+        if([390,1440].includes(width)){await p.locator("#course-studio").screenshot({path:out+"/"+lang+"-"+width+"-course-studio.png",animations:"disabled"});await p.locator("#course-mentor").screenshot({path:out+"/"+lang+"-"+width+"-course-mentor.png",animations:"disabled"});}
       });await p.close();
     }
     await check("legacy registration redirects without public price or PayNow",async()=>{
