@@ -25,6 +25,11 @@ async function check(name,fn){
           const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
           assert.ok(dimensions.scroll<=dimensions.viewport+2,JSON.stringify(dimensions));
           const header=page.locator("header").first();
+          const seal=header.locator("[data-nav-seal]");
+          await seal.waitFor({state:"visible"});
+          await seal.evaluate(el=>el.decode());
+          assert.ok(await seal.evaluate(el=>el.naturalWidth>0));
+          assert.equal(await seal.getAttribute("src"),"/qiming-nav-round-wood-fire.webp");
           const headerSize=await header.evaluate(el=>({scroll:el.scrollWidth,width:el.clientWidth}));
           assert.ok(headerSize.scroll<=headerSize.width+2,JSON.stringify(headerSize));
           const hero=page.locator('img[alt*="Huang Qiming"],img[alt*="黄启明"]').first();
