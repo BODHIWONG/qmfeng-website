@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Practical Qi Men Dun Jia courses in Singapore with a four-level pathway from Foundation to Intermediate, Advanced and the application-based Disciple Programme.",
   alternates: { canonical: "https://www.qmfeng.com/courses" },
   openGraph: {
-    title: "Qi Men Dun Jia Courses Singapore | Qimen Strategy",
+    title: "Qi Men Dun Jia Courses Singapore | Qiming Dunjia",
     description:
       "A structured practical learning pathway from foundation to advanced Qi Men Dun Jia study in Singapore.",
     url: "https://www.qmfeng.com/courses",
