@@ -47,8 +47,8 @@ const CATALOG = {
   "qimen-foundation": {
     name: "Qi Men Dun Jia Foundation Course",
     zh: "奇门遁甲基础课程",
-    fee: 990,
-    mode: "weekly" as CourseMode,
+    fee: null as number | null,
+    mode: "interest" as CourseMode,
   },
   "qimen-intermediate": {
     name: "Qi Men Dun Jia Intermediate Course",
@@ -364,6 +364,9 @@ export async function POST(request: NextRequest) {
     const courseId = clean(body.courseId, 100) as keyof typeof CATALOG;
     const course = CATALOG[courseId];
     if (!course) return NextResponse.json({ ok: false, error: "Please select a valid course." }, { status: 400 });
+    if (courseId === "qimen-foundation" && (clean(body.courseBatchStatus, 50) === "available" || clean(body.amountPaid, 100) || clean(body.paymentReference, 200))) {
+      return NextResponse.json({ ok: false, error: "Online payment is no longer available. Please contact us on WhatsApp for current course arrangements." }, { status: 409 });
+    }
     if (body.acceptedPolicy !== true) {
       return NextResponse.json({ ok: false, error: "Please accept the course policy and privacy terms." }, { status: 400 });
     }

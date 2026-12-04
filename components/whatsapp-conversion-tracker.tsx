@@ -16,7 +16,8 @@ function inferServiceType(link: HTMLAnchorElement) {
   if (link.dataset.conversion) return link.dataset.conversion;
 
   const path = window.location.pathname;
-  const href = decodeURIComponent(link.href).toLowerCase();
+  let href = link.href.toLowerCase();
+  try { href = decodeURIComponent(href); } catch { /* Keep the encoded form for malformed URLs. */ }
 
   if (path.includes("enterprise-strategic-advisory") || href.includes("founder business advisory")) {
     return "founder_business_advisory";
@@ -58,6 +59,14 @@ export default function WhatsAppConversionTracker() {
       if (!link || !isWhatsAppLink(link.href)) return;
 
       const serviceType = inferServiceType(link);
+      // Only approved, non-personal course dimensions may enter analytics.
+      const level = link.dataset.courseLevelId;
+      const placement = link.dataset.coursePlacement;
+      const courseDimensions = serviceType === "course_enquiry" ? {
+        ...(level && ["foundation", "intermediate", "advanced", "disciple"].includes(level) ? { course_level: level } : {}),
+        ...(placement && ["hero", "learning_brief"].includes(placement) ? { course_placement: placement } : {}),
+        page_language: window.location.pathname.startsWith("/zh/") ? "zh" : "en",
+      } : {};
 
       // Record a WhatsApp contact-intent conversion in OpenAI Ads.
       if (typeof window.oaiq === "function") {
@@ -70,7 +79,7 @@ export default function WhatsAppConversionTracker() {
         window.gtag("event", "whatsapp_click", {
           service_type: serviceType,
           page_path: window.location.pathname,
-          link_url: link.href,
+          ...courseDimensions,
         });
       }
 

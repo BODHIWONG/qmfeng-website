@@ -30,6 +30,7 @@ const localizedRoutes = [
   "/case-studies",
   "/insights",
   "/founder",
+  "/courses",
   "/contact",
 ];
 
@@ -45,7 +46,6 @@ const supportingPages = [
   "/case-studies",
   "/commercial-feng-shui",
   "/courses",
-  "/qi-men-dun-jia-course-singapore",
   "/founder",
   "/insights",
   "/contact",
@@ -95,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const isHomepage = path === "/en" || path === "/zh";
     const isPriorityAdvisory = priorityAdvisory.some((route) => path.endsWith(route));
     const isPolicy = ["/privacy", "/terms", "/course-policy"].includes(path);
-    const isEducation = ["/courses", "/qi-men-dun-jia-course-singapore"].includes(path);
+    const isEducation = path.endsWith("/courses");
     const isFrequentlyUpdated = isHomepage || path.endsWith("/insights");
 
     const entry: MetadataRoute.Sitemap[number] = {

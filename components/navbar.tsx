@@ -12,6 +12,7 @@ const links = [
   { href:"/feng-shui-planning", zh:"风水布局", en:"Feng Shui" },
   { href:"/#approach", zh:"方法论", en:"Approach" },
   { href:"/case-studies", zh:"企业案例", en:"Case Studies" },
+  { href:"/courses", zh:"奇门课程", en:"Courses" },
   { href:"/insights", zh:"洞察", en:"Insights" },
   { href:"/founder", zh:"关于启明", en:"About" },
 ];
@@ -61,7 +62,7 @@ export default function Navbar(){
   };
   const cta=t("预约咨询","Consultation");
   return <header ref={header} className={`fixed inset-x-0 top-0 z-50 border-b bg-[#F5F2EC]/[.98] text-[#202124] backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${scrolled?"border-[#C9C3B8] shadow-[0_4px_20px_rgba(32,33,36,0.06)]":"border-[#DAD6CE]"}`}>
-    <nav aria-label={t("主导航","Main navigation")} className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 xl:gap-6 xl:px-10">
+    <nav aria-label={t("主导航","Main navigation")} className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 xl:gap-4 xl:px-8">
       <Link href={href("/")} onClick={()=>setOpen(false)} aria-label={t("启明遁甲首页","Qiming Dunjia home")} className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
         <img src="/qiming-nav-round-wood-fire.webp" alt="" width={56} height={56} data-nav-seal className="h-10 w-10 shrink-0 sm:h-14 sm:w-14 object-contain" />
         <span className="min-w-0">
@@ -69,8 +70,8 @@ export default function Navbar(){
           <span className="mt-1 block whitespace-nowrap text-[9px] font-semibold leading-none tracking-[.13em] text-[#6B5A40] sm:text-[10px] sm:tracking-[.18em]">QIMING DUNJIA</span>
         </span>
       </Link>
-      <div className="hidden min-w-0 flex-1 items-center justify-center gap-4 xl:flex 2xl:gap-7">
-        {links.map(item=><Link key={item.href} href={href(item.href)} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} onClick={()=>{if(item.href.includes("#"))setHash("#approach");else setHash("")}} className={`group relative whitespace-nowrap py-5 text-sm font-medium transition-colors hover:text-[#6B5A40] ${isCurrent(item.href)?"text-[#6B5A40]":"text-[#202124]"}`}>
+      <div className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-5">
+        {links.map(item=><Link key={item.href} href={href(item.href)} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} onClick={()=>{if(item.href.includes("#"))setHash("#approach");else setHash("")}} className={`group relative whitespace-nowrap py-5 text-[13px] 2xl:text-sm font-medium transition-colors hover:text-[#6B5A40] ${isCurrent(item.href)?"text-[#6B5A40]":"text-[#202124]"}`}>
           {t(item.zh,item.en)}
           <span aria-hidden="true" className={`absolute inset-x-0 bottom-3 h-px origin-left bg-[#6B5A40] transition-transform duration-300 motion-reduce:transition-none ${isCurrent(item.href)?"scale-x-100":"scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"}`}/>
         </Link>)}

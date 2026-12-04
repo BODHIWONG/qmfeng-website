@@ -1,240 +1,45 @@
 "use client";
-
-import { ArrowRight, BookOpen, CalendarDays, Check, MapPin, MessageCircle, Users } from "lucide-react";
-import Link from "next/link";
+import { useState } from "react";
+import CourseLearningStudio from "@/components/course-learning-studio";
+import { ArrowUpRight, ArrowRight, Check, MessageCircle, BookOpen, Compass, Layers, GraduationCap } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
-import FloatingActions from "@/components/floating-actions";
 import { useLanguage } from "@/contexts/language-context";
 
-const WA_LINK =
-  "https://wa.me/6589418791?text=Hello%20Qimen%20Strategy%2C%20I%20would%20like%20to%20enquire%20about%20the%20Qi%20Men%20Dun%20Jia%20course%20pathway%20in%20Singapore.";
-const FOUNDATION_REGISTER_LINK = "/course-registration?course=qimen-foundation&batch=2026-09-19";
-
 const levels = [
-  {
-    level: "01",
-    titleZh: "奇门遁甲基础课程",
-    titleEn: "Qi Men Dun Jia Foundation Course",
-    statusZh: "正在招生｜S$990",
-    statusEn: "Now Enrolling · S$990",
-    audienceZh: "零基础学员",
-    audienceEn: "Complete beginners",
-    focusZh: "建立九宫、八门、九星、八神、用神选择、宫位关系与稳定读局顺序。",
-    focusEn: "Build the core framework: Nine Palaces, Eight Doors, Nine Stars, Eight Deities, useful-god selection, palace relationships and a repeatable reading sequence.",
-    requirementZh: "无需奇门遁甲基础。",
-    requirementEn: "No prior Qi Men knowledge required.",
-    href: FOUNDATION_REGISTER_LINK,
-    ctaZh: "选择班次并报名",
-    ctaEn: "Select Batch & Register",
-    featured: true,
-  },
-  {
-    level: "02",
-    titleZh: "奇门遁甲中级课程",
-    titleEn: "Qi Men Dun Jia Intermediate Course",
-    statusZh: "意向登记",
-    statusEn: "Interest Registration",
-    audienceZh: "完成基础课程或具备同等基础的学员",
-    audienceEn: "Foundation graduates or equivalent",
-    focusZh: "强化用神选择、多宫分析、时机判断、符号互动与实际案例解读。",
-    focusEn: "Deepen useful-god selection, multi-palace analysis, timing, symbol interaction and structured interpretation through practical cases.",
-    requirementZh: "完成基础课程，或经评估具备同等基础。",
-    requirementEn: "Foundation completion or equivalent knowledge, subject to review.",
-    href: "/course-registration?course=qimen-intermediate",
-    ctaZh: "登记学习意向",
-    ctaEn: "Register Interest",
-  },
-  {
-    level: "03",
-    titleZh: "奇门遁甲高级课程",
-    titleEn: "Qi Men Dun Jia Advanced Course",
-    statusZh: "意向登记",
-    statusEn: "Interest Registration",
-    audienceZh: "具备中级分析能力的学员",
-    audienceEn: "Intermediate-level learners",
-    focusZh: "训练复杂盘面综合、商业与重大决策案例、矛盾信息比较及监督式实战分析。",
-    focusEn: "Train complex chart synthesis, business and major-decision cases, competing indicators and supervised analytical practice.",
-    requirementZh: "完成中级课程，或经评估具备同等能力。",
-    requirementEn: "Intermediate completion or equivalent capability, subject to review.",
-    href: "/course-registration?course=qimen-advanced",
-    ctaZh: "登记学习意向",
-    ctaEn: "Register Interest",
-  },
-  {
-    level: "04",
-    titleZh: "奇门遁甲弟子班",
-    titleEn: "Qi Men Dun Jia Disciple Programme",
-    statusZh: "申请制",
-    statusEn: "Application-Based",
-    audienceZh: "经过筛选的高阶学员",
-    audienceEn: "Selected advanced learners",
-    focusZh: "长期指导、案例复盘、专业伦理、应用实践与启明遁甲方法的深入研修。",
-    focusEn: "Long-term mentorship, case review, professional ethics, applied practice and deeper study within the Qimen Strategy method.",
-    requirementZh: "仅限申请与评估，不能自动入读。",
-    requirementEn: "By application and assessment only. Admission is not automatic.",
-    href: "/course-registration?course=qimen-disciple",
-    ctaZh: "提交学习申请",
-    ctaEn: "Submit Interest Application",
-  },
+ {id:"foundation",n:"01",zh:"基础班",en:"Foundation",themeZh:"入门 · 建立体系",themeEn:"Build your foundation",audZh:"零基础或希望系统梳理基础的学员",audEn:"Beginners and learners seeking a structured foundation",descZh:"从奇门遁甲的源流、发展与基本概念开始，认识盘面结构，逐步建立读局思维。",descEn:"Begin with the origins, development and basic concepts of Qimen Dunjia, then learn to navigate a chart and build a reading framework.",topics:[["奇门遁甲的源流与现代应用","Origins, development and contemporary applications"],["阴阳五行、天干地支与九宫","Yin and Yang, Five Elements, stems, branches and Nine Palaces"],["八门、九星、八神与盘面结构","Eight Doors, Nine Stars, Eight Deities and chart structure"],["用神入门、基础读局与案例练习","Introduction to reference symbols, basic chart reading and case practice"]],outZh:"建立基础术语和读局顺序，能在指导下理解基础案例。",outEn:"Develop core vocabulary and a reading sequence for guided introductory cases.",reqZh:"无需奇门基础",reqEn:"No prior knowledge required",icon:BookOpen},
+ {id:"intermediate",n:"02",zh:"中级班",en:"Intermediate",themeZh:"进阶 · 分析与应用",themeEn:"Develop analytical practice",audZh:"完成基础班或具备同等基础的学员",audEn:"Foundation learners or those with equivalent knowledge",descZh:"从认识符号走向综合判断，通过多宫分析及案例训练建立更有条理的分析方法。",descEn:"Move from recognising symbols to structured interpretation through multi-palace analysis and guided cases.",topics:[["用神选择与宫位关系","Reference-symbol selection and palace relationships"],["格局与符号组合分析","Chart configurations and symbol combinations"],["时机、趋势与条件比较","Timing, tendencies and comparison of conditions"],["个人、事业及合作案例训练","Personal, career and partnership case practice"]],outZh:"练习独立梳理问题、识别关键关系并解释判断依据。",outEn:"Practise organising questions, identifying key relationships and explaining the basis of interpretations.",reqZh:"基础班结业或同等基础评估",reqEn:"Foundation completion or equivalent assessment",icon:Compass},
+ {id:"advanced",n:"03",zh:"高级班",en:"Advanced",themeZh:"深化 · 复杂决策",themeEn:"Explore complex decisions",audZh:"具备中级读局及案例分析基础的学员",audEn:"Learners with intermediate chart and case-analysis skills",descZh:"聚焦复杂局势中的多因素综合与决策分析，结合现实资料理解传统方法的应用边界。",descEn:"Explore complex, multi-factor decision cases alongside real-world information and the limits of traditional methods.",topics:[["复杂盘面与多因素综合","Complex charts and multi-factor synthesis"],["商业、合作及重大决策案例","Business, partnership and major-decision cases"],["矛盾信息、风险与多方案比较","Competing indicators, risks and option comparison"],["案例推演、复盘及表达训练","Case interpretation, review and communication practice"]],outZh:"提升复杂案例的结构化分析与复盘能力。",outEn:"Develop structured analysis and reflective practice for complex cases.",reqZh:"中级班结业或同等能力评估",reqEn:"Intermediate completion or equivalent assessment",icon:Layers},
+ {id:"disciple",n:"04",zh:"弟子班",en:"Disciple Programme",themeZh:"传承 · 长期研修",themeEn:"Mentorship and deeper study",audZh:"具备高阶基础、愿意长期研修的学员",audEn:"Advanced learners seeking sustained study",descZh:"以长期指导、案例复盘、内在修养与专业伦理为核心，深入学习启明遁甲的应用理念。",descEn:"Explore Qiming Dunjia through longer-term mentorship, case review, personal cultivation and professional ethics.",topics:[["启明遁甲方法体系深入研修","Deeper study of the Qiming Dunjia approach"],["长期案例训练与复盘","Long-term case practice and review"],["内在修养与东方智慧","Personal cultivation and Eastern wisdom"],["应用伦理与责任边界","Ethics and responsible application"]],outZh:"以持续学习与实践深化理解，不以结业自动授予教学或执业资格。",outEn:"Deepen understanding through continued practice; participation does not confer teaching or professional credentials.",reqZh:"申请与评估制",reqEn:"Application and assessment only",icon:GraduationCap}
 ];
-
-const foundationFacts = [
-  {
-    icon: CalendarDays,
-    labelZh: "下一期",
-    labelEn: "Next Intake",
-    valueZh: "2026年9月19–20日",
-    valueEn: "19–20 September 2026",
-  },
-  {
-    icon: BookOpen,
-    labelZh: "课程费用",
-    labelEn: "Course Fee",
-    valueZh: "S$990／人",
-    valueEn: "S$990 per participant",
-  },
-  {
-    icon: Users,
-    labelZh: "教学形式",
-    labelEn: "Format",
-    valueZh: "两天小班实战教学",
-    valueEn: "Two-day small-group practical course",
-  },
-  {
-    icon: MapPin,
-    labelZh: "地点",
-    labelEn: "Location",
-    valueZh: "新加坡Bedok",
-    valueEn: "Bedok, Singapore",
-  },
-];
-
-export default function CoursesContent() {
-  const { t } = useLanguage();
-
-  return (
-    <div className="min-h-screen bg-black text-white">
-      <Navbar />
-      <main>
-        <section className="relative overflow-hidden px-4 pb-20 pt-36 md:pb-28 md:pt-44">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_16%,rgba(214,173,99,0.25),transparent_34%),linear-gradient(135deg,rgba(244,223,176,0.08),transparent_42%)]" />
-          <div className="container relative mx-auto max-w-6xl">
-            <p className="text-xs font-bold uppercase tracking-[0.30em] text-[#d6ad63]">Qimen Strategy Academy · Singapore</p>
-            <h1 className="mt-5 max-w-5xl text-4xl font-semibold leading-[0.98] text-[#f4dfb0] md:text-7xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
-              {t("完整的奇门遁甲实战学习路径", "A Complete Practical Qi Men Dun Jia Learning Pathway")}
-            </h1>
-            <p className="mt-7 max-w-4xl text-lg leading-8 text-white/72">
-              {t(
-                "从基础框架、稳定读局顺序，到多宫分析、复杂案例与长期应用训练。每一级课程服务不同学习阶段，不以跳级替代扎实基础。",
-                "Progress from a clear foundation and repeatable chart-reading sequence to multi-palace analysis, complex cases and long-term applied practice. Each level serves a different stage of learning; later levels do not replace a solid foundation."
-              )}
-            </p>
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <Link href={FOUNDATION_REGISTER_LINK} className="inline-flex items-center justify-center gap-3 bg-[#d6ad63] px-7 py-4 text-sm font-bold uppercase tracking-[0.13em] text-black hover:bg-[#f4dfb0]">
-                {t("基础班报名", "Foundation Course Registration")}<ArrowRight size={17} />
-              </Link>
-              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 border border-[#d6ad63]/70 px-7 py-4 text-sm font-bold uppercase tracking-[0.13em] text-[#f4dfb0] hover:bg-[#d6ad63]/10">
-                <MessageCircle size={18} />{t("WhatsApp课程咨询", "WhatsApp Course Enquiry")}
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-y border-[#d6ad63]/20 bg-[#070707] px-4 py-20 md:py-28">
-          <div className="container mx-auto max-w-6xl">
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#d6ad63]">{t("四级课程体系", "Four-Level Progression")}</p>
-            <h2 className="mt-4 max-w-4xl text-3xl font-semibold text-[#f4dfb0] md:text-5xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
-              {t("选择与你当前基础匹配的学习阶段", "Choose the Level That Matches Your Current Foundation")}
-            </h2>
-            <div className="mt-12 grid gap-6 lg:grid-cols-2">
-              {levels.map((course) => (
-                <article key={course.level} className={`flex h-full flex-col border p-7 md:p-9 ${course.featured ? "border-[#d6ad63] bg-[#d6ad63]/10" : "border-[#d6ad63]/25 bg-white/[0.035]"}`}>
-                  <div className="flex items-start justify-between gap-5">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#d6ad63]">Level {course.level} · {t(course.statusZh, course.statusEn)}</p>
-                      <h3 className="mt-4 text-3xl font-semibold leading-tight text-[#f4dfb0]">{t(course.titleZh, course.titleEn)}</h3>
-                    </div>
-                    <span className="border border-[#d6ad63]/45 px-3 py-2 text-sm font-bold text-[#d6ad63]">{course.level}</span>
-                  </div>
-                  <div className="mt-7 space-y-4 text-sm leading-7 text-white/66">
-                    <p><strong className="text-[#f4dfb0]">{t("适合对象：", "Suitable for: ")}</strong>{t(course.audienceZh, course.audienceEn)}</p>
-                    <p><strong className="text-[#f4dfb0]">{t("学习重点：", "Learning focus: ")}</strong>{t(course.focusZh, course.focusEn)}</p>
-                    <p><strong className="text-[#f4dfb0]">{t("入学要求：", "Entry requirement: ")}</strong>{t(course.requirementZh, course.requirementEn)}</p>
-                  </div>
-                  <Link href={course.href} className="mt-8 inline-flex w-full items-center justify-center border border-[#d6ad63]/70 px-6 py-4 text-sm font-bold uppercase tracking-[0.13em] text-[#f4dfb0] transition hover:bg-[#d6ad63] hover:text-black">
-                    {t(course.ctaZh, course.ctaEn)}
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="px-4 py-20 md:py-28">
-          <div className="container mx-auto max-w-6xl">
-            <div className="max-w-4xl">
-              <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#d6ad63]">{t("当前招生课程", "Current Enrolment")}</p>
-              <h2 className="mt-4 text-3xl font-semibold leading-tight text-[#f4dfb0] md:text-5xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
-                {t("奇门遁甲基础课程", "Qi Men Dun Jia Foundation Course")}
-              </h2>
-              <p className="mt-5 text-base leading-8 text-white/65">
-                {t("基础课程目前开放正式报名与PayNow付款。中级、高级和弟子班现阶段只接受意向登记，具体日期、费用与入学要求确认后再通知。", "The Foundation Course is currently open for confirmed registration and PayNow payment. Intermediate, Advanced and Disciple pathways currently accept interest registration only; dates, fees and entry requirements will be communicated after confirmation.")}
-              </p>
-            </div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {foundationFacts.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div key={item.labelEn} className="border border-[#d6ad63]/20 bg-white/[0.035] p-6">
-                    <Icon className="text-[#d6ad63]" size={23} />
-                    <p className="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-[#d6ad63]">{t(item.labelZh, item.labelEn)}</p>
-                    <p className="mt-3 text-base font-semibold leading-6 text-[#f4dfb0]">{t(item.valueZh, item.valueEn)}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-y border-[#d6ad63]/20 bg-[#070707] px-4 py-20 md:py-24">
-          <div className="container mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#d6ad63]">{t("报名与学习边界", "Registration & Learning Boundaries")}</p>
-              <h2 className="mt-4 text-3xl font-semibold leading-tight text-[#f4dfb0] md:text-5xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
-                {t("基础班开放报名，后续级别需要相应准备", "Foundation Is Open Enrolment; Later Levels Require Appropriate Preparation")}
-              </h2>
-            </div>
-            <div className="space-y-4">
-              {[
-                t("意向登记不代表已录取、已确定日期或已确认费用。", "Interest registration does not guarantee admission, a date or a confirmed fee."),
-                t("弟子班为申请制，不能自动入读。", "The Disciple Programme is application-based and admission is not automatic."),
-                t("课程学习不自动授予教学权、认证或复制课程资料的权利。", "Course participation does not automatically grant teaching rights, certification or permission to reproduce course materials."),
-                t("报名与付款以课程报名页面及课程政策为准。", "Registration and payment are governed by the course registration page and course policy."),
-              ].map((item) => (
-                <p key={item} className="flex items-start gap-3 border-b border-white/10 pb-4 text-sm leading-7 text-white/65"><Check className="mt-1 shrink-0 text-[#d6ad63]" size={17} />{item}</p>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="px-4 py-24">
-          <div className="container mx-auto max-w-5xl border border-[#d6ad63]/40 bg-[#d6ad63]/10 p-8 text-center md:p-12">
-            <h2 className="text-3xl font-semibold text-[#f4dfb0] md:text-5xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
-              {t("从扎实基础开始学习奇门遁甲", "Start Qi Men Dun Jia With a Solid Foundation")}
-            </h2>
-            <p className="mx-auto mt-5 max-w-3xl leading-8 text-white/68">
-              {t("选择2026年9月19–20日基础班，或通过WhatsApp咨询后续课程。", "Select the 19–20 September 2026 Foundation intake or contact us on WhatsApp about later levels.")}
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-              <Link href={FOUNDATION_REGISTER_LINK} className="inline-flex items-center justify-center bg-[#d6ad63] px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-black hover:bg-[#f4dfb0]">{t("选择基础班并报名", "Select Foundation Batch")}</Link>
-              <Link href="/course-policy" className="inline-flex items-center justify-center border border-[#d6ad63]/70 px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-[#f4dfb0] hover:bg-[#d6ad63]/10">{t("查看课程政策", "Read Course Policy")}</Link>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-      <FloatingActions />
-    </div>
-  );
+const experiences=[["零基础","New to Qimen"],["学过基础","Some foundation"],["有读局经验","Chart-reading experience"],["具备高阶基础","Advanced knowledge"]];
+const goals=[["系统学习传统文化","Study traditional culture"],["掌握读局方法","Learn chart interpretation"],["学习商业与生活应用","Explore business and life applications"],["长期研修与提升","Pursue deeper study"]];
+const WA="https://wa.me/6589418791?text=";
+export default function CoursesContent(){
+ const {t}=useLanguage();
+ const [selected,setSelected]=useState(0);
+ const [experience,setExperience]=useState<number|null>(null);
+ const [goal,setGoal]=useState<number|null>(null);
+ const [notes,setNotes]=useState("");
+ const course=levels[selected];
+ const recommended=experience===null?null:experience===0?0:experience===1?1:experience===2?2:goal===3?3:2;
+ const msg=[t("你好，启明遁甲，我希望咨询奇门遁甲课程。","Hello Qiming Dunjia, I would like to enquire about Qimen Dunjia courses."),t("意向课程：","Course: ")+t(course.zh,course.en),experience!==null?t("学习基础：","Experience: ")+t(experiences[experience][0],experiences[experience][1]):"",goal!==null?t("学习目标：","Goal: ")+t(goals[goal][0],goals[goal][1]):"",notes.trim()?t("补充说明：","Notes: ")+notes.trim():"",t("请告知课程安排及报名方式，谢谢。","Please share the course arrangements and enrolment process. Thank you.")].filter(Boolean).join("\n");
+ const choice=(on:boolean)=>`min-h-11 border px-3 py-2 text-left text-sm leading-6 transition-colors ${on?"border-[#34483F] bg-[#34483F] text-[#F5F2EC]":"border-[#C9C3B8] bg-[#FDFBF7] hover:border-[#6B5A40]"}`;
+ return <div className="min-h-screen bg-[#F5F2EC] text-[#202124]"><Navbar/><main>
+ <section className="bg-[#202124] px-5 pb-14 pt-32 text-[#F5F2EC] sm:px-8 md:pb-24 md:pt-40"><div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.25fr_.75fr] lg:items-center">
+ <div><p className="text-xs font-semibold tracking-[.2em] text-[#B9A37A]">QIMING DUNJIA / ACADEMY · SINGAPORE</p><h1 className="mt-5 font-serif text-4xl leading-[1.15] md:text-6xl">{t("新加坡奇门遁甲课程","Qimen Dunjia Courses in Singapore")}</h1><p className="mt-5 max-w-2xl text-base leading-8 text-[#DAD6CE]">{t("黄启明老师亲授，从零基础认识奇门，到案例分析与长期研修。四级进阶体系，循序渐进学习东方传统智慧。","Study with Master Qiming, from beginner-friendly foundations to case analysis and deeper mentorship. Explore Eastern traditional wisdom through four progressive levels.")}</p><div className="mt-7 flex flex-wrap gap-3"><a data-course-hero-whatsapp data-conversion="course_enquiry" data-course-level-id={course.id} data-course-placement="hero" href={WA+encodeURIComponent(msg)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-3 bg-[#B9A37A] px-5 py-3 text-sm font-semibold text-[#202124] hover:bg-[#DAD6CE]"><MessageCircle size={18}/>{t("咨询下一期课程","Enquire about the next intake")}<ArrowUpRight size={16}/></a><a href="#course-pathway" className="inline-flex min-h-12 items-center gap-3 border border-[#B9A37A] px-5 py-3 text-sm font-semibold text-[#D8C399] hover:bg-[#B9A37A]/10">{t("探索四级课程","Explore the four levels")}<ArrowRight size={18}/></a></div></div>
+ <div className="border border-[#B9A37A]/35 p-5 sm:p-8"><svg viewBox="0 0 280 280" className="mx-auto w-full max-w-[250px]" fill="none" aria-hidden="true"><g stroke="#B9A37A">{[22,70,118].map((r,i)=><rect key={i} x={140-r} y={140-r} width={r*2} height={r*2} strokeOpacity={i===2?.65:.4}/>)}<path d="M22 100H258M22 180H258M100 22V258M180 22V258" strokeOpacity=".5"/><path d="M140 22V258M22 140H258" strokeOpacity=".4"/><circle cx="140" cy="140" r="33"/><circle cx="140" cy="140" r="8" fill="#B9A37A"/></g><g fill="#D8C399" fontSize="12" textAnchor="middle" letterSpacing="2"><text x="61" y="65">01</text><text x="219" y="65">02</text><text x="61" y="225">03</text><text x="219" y="225">04</text></g></svg><div className="mt-4 flex justify-between gap-2 border-t border-[#B9A37A]/30 pt-4 text-xs tracking-wider text-[#D8C399]"><span>{t("识局","Learn")}</span><span>{t("明势","Analyse")}</span><span>{t("致用","Apply")}</span><span>{t("研修","Deepen")}</span></div></div>
+ </div></section>
+ <CourseLearningStudio/>
+ <section id="course-pathway" className="scroll-mt-24 px-5 py-14 sm:px-8 md:py-24"><div className="mx-auto max-w-6xl">
+ <header className="mb-8 border-b border-[#C9C3B8] pb-6"><p className="text-xs font-semibold tracking-[.2em] text-[#6B5A40]">01 / LEARNING PATHWAY</p><h2 className="mt-4 font-serif text-3xl md:text-5xl">{t("四个阶段，一条清晰的学习路径。","Four stages. One clear learning pathway.")}</h2><p className="mt-4 text-sm leading-7 text-[#55534F]">{t("点击任意级别，查看学习重点、适合人群与进阶要求。","Select a level to explore its focus, audience and entry requirements.")}</p></header>
+ <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{levels.map((c,i)=>{const Icon=c.icon;return <button type="button" key={c.id} data-course-level={i} aria-pressed={selected===i} onClick={()=>setSelected(i)} className={`flex min-h-36 min-w-0 flex-col items-start justify-between gap-3 border p-4 text-left sm:p-5 ${selected===i?"border-[#34483F] bg-[#34483F] text-[#F5F2EC]":"border-[#C9C3B8] bg-[#FDFBF7] hover:border-[#6B5A40]"}`}><span className="flex w-full items-center justify-between gap-2"><Icon size={23}/><span className={selected===i?"text-[#D8C399]":"text-[#6B5A40]"}>{c.n}</span></span><span className="w-full break-words font-serif text-lg font-semibold leading-tight sm:text-2xl">{t(c.zh,c.en)}</span><span className={`text-xs leading-5 ${selected===i?"text-[#D8C399]":"text-[#6B5A40]"}`}>{t(c.themeZh,c.themeEn)}</span></button>})}</div>
+ <div id="course-detail" className="mt-6 grid gap-8 border border-[#C9C3B8] bg-[#FDFBF7] p-5 sm:p-8 lg:grid-cols-[.85fr_1.15fr]" aria-live="polite"><div><p className="text-xs font-semibold tracking-widest text-[#6B5A40]">LEVEL {course.n}</p><h3 className="mt-4 font-serif text-3xl md:text-4xl">{t("奇门遁甲"+course.zh,course.en+" · Qimen Dunjia")}</h3><p className="mt-4 text-sm leading-7 text-[#55534F]">{t(course.descZh,course.descEn)}</p><div className="mt-6 space-y-4 border-t border-[#DAD6CE] pt-5 text-sm leading-7"><p><strong>{t("适合人群：","For: ")}</strong>{t(course.audZh,course.audEn)}</p><p><strong>{t("入学要求：","Entry: ")}</strong>{t(course.reqZh,course.reqEn)}</p></div><a href="#course-enquiry" className="mt-6 inline-flex min-h-12 items-center gap-2 border-b border-[#6B5A40] text-sm font-semibold text-[#6B5A40]">{t("咨询此级别","Enquire about this level")}<ArrowUpRight size={17}/></a></div><div className="min-w-0"><p className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("学习重点","LEARNING FOCUS")}</p>{course.topics.map((topic,i)=><div key={i} className="flex items-start gap-4 border-b border-[#DAD6CE] py-4 text-sm leading-7"><span className="text-xs tabular-nums text-[#6B5A40]">0{i+1}</span>{t(topic[0],topic[1])}</div>)}<div className="mt-5 border-l-2 border-[#B9A37A] bg-[#E9E5DD] p-4 text-sm leading-7"><strong>{t("学习目标","Learning objective")}</strong><p>{t(course.outZh,course.outEn)}</p></div></div></div>
+ </div></section>
+ <section className="bg-[#E9E5DD] px-5 py-14 sm:px-8 md:py-20"><div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[.85fr_1.15fr]"><div><p className="text-xs font-semibold tracking-widest text-[#6B5A40]">02 / LEARNING APPROACH</p><h2 className="mt-4 font-serif text-3xl md:text-4xl">{t("先理解，再应用。","Understand before applying.")}</h2><p className="mt-4 text-sm leading-7 text-[#55534F]">{t("以传统文化学习为基础，结合现实情境与案例讨论，培养有条理的思考方法。","Grounded in traditional culture, with real-world contexts and case discussion to develop structured thinking.")}</p></div><div className="space-y-4">{[["循序渐进","Structured progression","基础概念、盘面认识、案例练习，逐步深化。","Build from concepts and chart structure to case practice."],["小班交流","Small-group learning","基础班拟采用小班教学，具体人数及安排以确认信息为准。","Foundation study is planned for small groups; details are subject to confirmation."],["负责任的实践","Responsible practice","奇门遁甲是传统文化学习框架，不替代专业意见，不保证预测结果。","Qimen is a traditional learning framework, not a substitute for professional advice or a guarantee of outcomes."]].map((a,i)=><div key={i} className="flex gap-4 border-b border-[#C9C3B8] pb-4"><Check className="mt-1 shrink-0 text-[#6B5A40]" size={18}/><div><p className="font-semibold">{t(a[0],a[1])}</p><p className="mt-2 text-sm leading-7 text-[#55534F]">{t(a[2],a[3])}</p></div></div>)}</div></div></section>
+ <section id="course-enquiry" className="scroll-mt-24 px-5 py-14 sm:px-8 md:py-24"><div className="mx-auto max-w-6xl"><p className="text-xs font-semibold tracking-widest text-[#6B5A40]">03 / START YOUR JOURNEY</p><h2 className="mt-4 font-serif text-3xl md:text-5xl">{t("找到适合你的学习起点。","Find your starting point.")}</h2><p className="mt-4 text-sm leading-7 text-[#55534F]">{t("告诉我们你目前的基础和学习目标，我们将进一步与你确认合适的级别及开课安排。","Share your background and goals so we can discuss the appropriate level and schedule.")}</p>
+ <div className="mt-7 grid gap-5 lg:grid-cols-[1.1fr_.9fr]"><div className="space-y-6 border border-[#C9C3B8] bg-[#FDFBF7] p-5 sm:p-7"><fieldset><legend className="mb-3 text-sm font-semibold">{t("意向课程","Course of interest")}</legend><div className="grid grid-cols-2 gap-2">{levels.map((c,i)=><button type="button" key={c.id} data-enquiry-level={i} aria-pressed={selected===i} className={choice(selected===i)} onClick={()=>setSelected(i)}>{t(c.zh,c.en)}</button>)}</div></fieldset><fieldset><legend className="mb-3 text-sm font-semibold">{t("目前基础（选填）","Experience (optional)")}</legend><div className="grid grid-cols-2 gap-2">{experiences.map((v,i)=><button type="button" data-course-experience={i} key={i} aria-pressed={experience===i} className={choice(experience===i)} onClick={()=>setExperience(experience===i?null:i)}>{t(v[0],v[1])}</button>)}</div></fieldset><fieldset><legend className="mb-3 text-sm font-semibold">{t("学习目标（选填）","Goal (optional)")}</legend><div className="grid grid-cols-2 gap-2">{goals.map((v,i)=><button type="button" key={i} data-course-goal={i} aria-pressed={goal===i} className={choice(goal===i)} onClick={()=>setGoal(goal===i?null:i)}>{t(v[0],v[1])}</button>)}</div></fieldset>{recommended!==null&&<div data-course-recommendation className="border-l-2 border-[#B9A37A] bg-[#E9E5DD] p-4 text-sm leading-7" aria-live="polite"><p className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("初步学习建议","SUGGESTED STARTING POINT")}</p><p data-recommended-level={recommended} className="mt-2 font-serif text-xl">{t(levels[recommended].zh,levels[recommended].en)}</p><p className="mt-2">{t("根据自述学习基础与目标提供建议，实际入学级别以沟通评估为准。","Based on your stated experience and goals; the final level is subject to discussion and assessment.")}</p><button type="button" data-apply-recommendation onClick={()=>setSelected(recommended)} className="mt-3 min-h-11 border border-[#6B5A40] px-4 font-semibold text-[#6B5A40]">{t("选择建议课程","Select suggested level")}</button></div>}<label className="block text-sm font-semibold">{t("补充说明（选填）","Additional notes (optional)") }<textarea data-course-notes value={notes} onChange={e=>setNotes(e.target.value)} maxLength={300} rows={3} className="mt-3 w-full border border-[#C9C3B8] bg-[#F5F2EC] p-3 text-base font-normal" placeholder={t("例如：希望了解下一期基础班。","For example: I would like to know about the next Foundation intake.")}/></label></div>
+ <aside className="self-start bg-[#202124] p-6 text-[#F5F2EC] sm:p-8"><p className="text-xs tracking-widest text-[#B9A37A]">YOUR LEARNING BRIEF</p><h3 className="mt-4 font-serif text-3xl">{t(course.zh,course.en)}</h3><div aria-live="polite" className="mt-5 space-y-3 border-y border-[#B9A37A]/30 py-5 text-sm leading-7"><p><span className="text-[#D8C399]">{t("基础：","Experience: ")}</span>{experience===null?t("待沟通","To be discussed"):t(experiences[experience][0],experiences[experience][1])}</p><p><span className="text-[#D8C399]">{t("目标：","Goal: ")}</span>{goal===null?t("待沟通","To be discussed"):t(goals[goal][0],goals[goal][1])}</p></div><a data-course-whatsapp data-conversion="course_enquiry" data-course-level-id={course.id} data-course-placement="learning_brief" href={WA+encodeURIComponent(msg)} target="_blank" rel="noopener noreferrer" className="mt-6 flex min-h-12 items-center justify-between gap-2 bg-[#B9A37A] px-4 py-3 text-sm font-semibold text-[#202124] hover:bg-[#DAD6CE]"><MessageCircle size={19}/>{t("通过 WhatsApp 咨询课程","Enquire via WhatsApp")}<ArrowUpRight size={16}/></a><p className="mt-4 text-xs leading-6 text-[#DAD6CE]">{t("课程日期、地点及名额以正式沟通为准。弟子班须申请及评估。此处不收款，不自动确认录取。信息仅用于生成 WhatsApp 草稿。","Dates, venue and places are subject to confirmation. The Disciple Programme requires assessment. No payment or admission is confirmed here. Choices only prepare a WhatsApp draft.")}</p><button type="button" data-course-reset onClick={()=>{setSelected(0);setExperience(null);setGoal(null);setNotes("")}} className="mt-3 min-h-11 text-sm text-[#D8C399] underline underline-offset-4">{t("重新选择","Reset selections")}</button></aside></div></div></section>
+ <section className="border-t border-[#C9C3B8] px-5 py-12 sm:px-8"><div className="mx-auto max-w-6xl"><h2 className="font-serif text-2xl">{t("常见问题","Frequently asked questions")}</h2>{[["零基础可以学习吗？","Can beginners join?","可以，基础班面向零基础学员。","Yes. Foundation is designed for beginners."],["可以直接进入高级班吗？","Can I enter an advanced level directly?","需要具备相应基础，并经沟通评估。","Equivalent knowledge and an assessment may be required."],["如何了解最新课程安排？","How can I find out about upcoming classes?","请通过 WhatsApp 咨询最新安排及报名方式。","Please contact us on WhatsApp for confirmed arrangements and enrolment details."],["弟子班是否直接开放报名？","Can I enrol directly in the Disciple Programme?","弟子班为申请与评估制，不自动录取。","Admission is by application and assessment, not automatic."]].map((a,i)=><details key={i} className="border-b border-[#C9C3B8] py-4"><summary className="cursor-pointer font-medium">{t(a[0],a[1])}</summary><p className="mt-3 text-sm leading-7 text-[#55534F]">{t(a[2],a[3])}</p></details>)}</div></section>
+ </main><Footer/></div>
 }

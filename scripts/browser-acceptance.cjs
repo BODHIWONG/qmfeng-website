@@ -184,6 +184,79 @@ async function check(name,fn){
       });
       await p.close();
     }
+    for(const lang of ["zh","en"])for(const width of [320,390,1280,1440]){
+      const p=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+      await p.context().route(/googletagmanager\.com|googleadservices\.com|doubleclick\.net|bzrcdn\.openai\.com|wa\.me/,route=>route.abort());
+      await check(lang+" course pathway "+width+"px",async()=>{
+        const response=await p.goto(base+"/"+lang+"/courses",{waitUntil:"domcontentloaded"});
+        assert.equal(response.status(),200);
+        assert.ok(!/(?:S\$|SGD)\s*\d/i.test(await p.locator("main").innerText()),"Public course fee displayed");
+        await p.locator("[data-palace='9']").click();
+        assert.equal(await p.locator("[data-palace='9']").getAttribute("aria-pressed"),"true");
+        assert.ok((await p.locator("[data-palace-title]").innerText()).includes(lang==="zh"?"离":"Li"));
+        await p.locator("[data-course-case-option='1']").click();
+        await p.locator("[data-course-case-feedback]").waitFor({state:"visible"});
+        const portrait=p.locator("#course-mentor img");
+        await portrait.scrollIntoViewIfNeeded();
+        await portrait.evaluate(el=>el.decode());
+        assert.ok(await portrait.evaluate(el=>el.naturalWidth>0));
+        await p.locator("[data-course-experience='0']").click();
+        await p.locator("[data-course-goal='3']").click();
+        assert.equal(await p.locator("[data-recommended-level]").getAttribute("data-recommended-level"),"0");
+        await p.locator("[data-apply-recommendation]").click();
+        assert.equal(await p.locator("[data-enquiry-level='0']").getAttribute("aria-pressed"),"true");
+        await p.locator("[data-course-reset]").click();
+        await p.locator("[data-course-level='3']").click();
+        assert.equal(await p.locator("[data-enquiry-level='3']").getAttribute("aria-pressed"),"true");
+        await p.locator("[data-course-experience='2']").click();
+        await p.locator("[data-course-goal='3']").click();
+        await p.locator("[data-course-notes]").fill("QA course enquiry");
+        const u=new URL(await p.locator("[data-course-whatsapp]").getAttribute("href"));
+        assert.equal(u.hostname,"wa.me");assert.equal(u.pathname,"/6589418791");
+        assert.ok(u.searchParams.get("text").includes(lang==="zh"?"弟子班":"Disciple Programme"));
+        assert.ok(u.searchParams.get("text").includes("QA course enquiry"));
+        // Capture analytics locally; block outbound navigation without sending live conversions.
+        await p.evaluate(()=>{
+          window.__courseQaEvents=[];
+          window.gtag=(...args)=>window.__courseQaEvents.push(args);
+          window.oaiq=()=>{};
+          document.addEventListener("click",e=>{if(e.target.closest?.("[data-course-whatsapp],[data-course-hero-whatsapp]"))e.preventDefault();},true);
+        });
+        await p.locator("[data-course-whatsapp]").click();
+        const events=await p.evaluate(()=>window.__courseQaEvents);
+        const clicks=events.filter(e=>e[0]==="event"&&e[1]==="whatsapp_click");
+        const conversions=events.filter(e=>e[0]==="event"&&e[1]==="conversion");
+        assert.equal(clicks.length,1);assert.equal(conversions.length,1);
+        assert.equal(clicks[0][2].service_type,"course_enquiry");
+        assert.equal(clicks[0][2].course_level,"disciple");
+        assert.equal(clicks[0][2].course_placement,"learning_brief");
+        assert.equal(clicks[0][2].page_language,lang);
+        assert.equal(conversions[0][2].event_label,"course_enquiry");
+        assert.ok(conversions[0][2].send_to.startsWith("AW-"));
+        assert.ok(!JSON.stringify(events).includes("QA course enquiry"));
+        assert.ok(!Object.hasOwn(clicks[0][2],"link_url"));
+        await p.locator("[data-course-hero-whatsapp]").click();
+        const heroEvents=await p.evaluate(()=>window.__courseQaEvents);
+        assert.equal(heroEvents.filter(e=>e[1]==="conversion").length,2);
+        assert.equal(heroEvents.filter(e=>e[1]==="whatsapp_click")[1][2].course_placement,"hero");
+        await p.locator("[data-course-reset]").click();
+        assert.equal(await p.locator("[data-course-level='0']").getAttribute("aria-pressed"),"true");
+        assert.equal(await p.locator("[data-course-notes]").inputValue(),"");
+        const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+        assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
+        if(width<1280){await p.locator('button[aria-controls="mobile-navigation"]').click();await p.locator('#mobile-navigation a[href="/'+lang+'/courses"]').waitFor({state:"visible"});}
+        else{await p.locator('header a[href="/'+lang+'/courses"]').waitFor({state:"visible"});}
+        if(width<1280)await p.keyboard.press("Escape");
+        await p.evaluate(()=>window.scrollTo(0,0));
+        await p.screenshot({path:out+"/"+lang+"-"+width+"-courses.png",animations:"disabled"});
+        await p.locator("#course-pathway").screenshot({path:out+"/"+lang+"-"+width+"-course-pathway.png",animations:"disabled"});
+        if([390,1440].includes(width)){await p.locator("#course-studio").screenshot({path:out+"/"+lang+"-"+width+"-course-studio.png",animations:"disabled"});await p.locator("#course-mentor").screenshot({path:out+"/"+lang+"-"+width+"-course-mentor.png",animations:"disabled"});}
+      });await p.close();
+    }
+    await check("legacy registration redirects without public price or PayNow",async()=>{
+      const p=await browser.newPage();
+      try{await p.goto(base+"/course-registration?course=qimen-foundation",{waitUntil:"domcontentloaded"});assert.ok(new URL(p.url()).pathname.endsWith("/courses"));await p.locator("[data-course-whatsapp]").waitFor();assert.equal(await p.locator("main img[alt*=PayNow]").count(),0);assert.ok(!/(?:S\$|SGD)\s*\d/i.test(await p.locator("main").innerText()));}finally{await p.close();}
+    });
   } finally {await browser.close();fs.writeFileSync(out+"/results.json",JSON.stringify(results,null,2));}
   const failed=results.filter(x=>!x.pass);console.log("RESULT",results.length-failed.length+"/"+results.length);
   if(failed.length)process.exitCode=1;
