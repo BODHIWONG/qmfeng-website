@@ -49,7 +49,7 @@ export default function Navbar(){
     if(!open)return;
     const key=(e:KeyboardEvent)=>{if(e.key==="Escape"){setOpen(false);menuButton.current?.focus()}};
     const outside=(e:PointerEvent)=>{if(!header.current?.contains(e.target as Node))setOpen(false)};
-    const resize=()=>{if(window.matchMedia("(min-width:1536px)").matches)setOpen(false)};
+    const resize=()=>{if(window.matchMedia("(min-width:1280px)").matches)setOpen(false)};
     window.addEventListener("keydown",key);window.addEventListener("pointerdown",outside);window.addEventListener("resize",resize);
     return ()=>{window.removeEventListener("keydown",key);window.removeEventListener("pointerdown",outside);window.removeEventListener("resize",resize)};
   },[open]);
@@ -62,7 +62,7 @@ export default function Navbar(){
   };
   const cta=t("预约咨询","Consultation");
   return <header ref={header} className={`fixed inset-x-0 top-0 z-50 border-b bg-[#F5F2EC]/[.98] text-[#202124] backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${scrolled?"border-[#C9C3B8] shadow-[0_4px_20px_rgba(32,33,36,0.06)]":"border-[#DAD6CE]"}`}>
-    <nav aria-label={t("主导航","Main navigation")} className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 xl:gap-6 xl:px-10">
+    <nav aria-label={t("主导航","Main navigation")} className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 xl:gap-4 xl:px-8">
       <Link href={href("/")} onClick={()=>setOpen(false)} aria-label={t("启明遁甲首页","Qiming Dunjia home")} className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
         <img src="/qiming-nav-round-wood-fire.webp" alt="" width={56} height={56} data-nav-seal className="h-10 w-10 shrink-0 sm:h-14 sm:w-14 object-contain" />
         <span className="min-w-0">
@@ -70,8 +70,8 @@ export default function Navbar(){
           <span className="mt-1 block whitespace-nowrap text-[9px] font-semibold leading-none tracking-[.13em] text-[#6B5A40] sm:text-[10px] sm:tracking-[.18em]">QIMING DUNJIA</span>
         </span>
       </Link>
-      <div className="hidden min-w-0 flex-1 items-center justify-center gap-4 2xl:flex 2xl:gap-4">
-        {links.map(item=><Link key={item.href} href={href(item.href)} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} onClick={()=>{if(item.href.includes("#"))setHash("#approach");else setHash("")}} className={`group relative whitespace-nowrap py-5 text-sm font-medium transition-colors hover:text-[#6B5A40] ${isCurrent(item.href)?"text-[#6B5A40]":"text-[#202124]"}`}>
+      <div className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-5">
+        {links.map(item=><Link key={item.href} href={href(item.href)} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} onClick={()=>{if(item.href.includes("#"))setHash("#approach");else setHash("")}} className={`group relative whitespace-nowrap py-5 text-[13px] 2xl:text-sm font-medium transition-colors hover:text-[#6B5A40] ${isCurrent(item.href)?"text-[#6B5A40]":"text-[#202124]"}`}>
           {t(item.zh,item.en)}
           <span aria-hidden="true" className={`absolute inset-x-0 bottom-3 h-px origin-left bg-[#6B5A40] transition-transform duration-300 motion-reduce:transition-none ${isCurrent(item.href)?"scale-x-100":"scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"}`}/>
         </Link>)}
@@ -80,14 +80,14 @@ export default function Navbar(){
         <button type="button" onClick={switchLanguage} aria-label={locale==="zh"?"Switch to English":"切换至中文"} className="flex min-h-11 items-center justify-center px-2 text-xs font-semibold tracking-wide text-[#6B5A40] hover:text-[#202124] sm:px-3">
           {locale==="zh"?"EN":"中文"}
         </button>
-        <span className="hidden h-6 w-px bg-[#C9C3B8] 2xl:block" aria-hidden="true"/>
+        <span className="hidden h-6 w-px bg-[#C9C3B8] xl:block" aria-hidden="true"/>
         <a href={contact} data-conversion="navigation_consultation" target="_blank" rel="noopener noreferrer" aria-label={t("通过 WhatsApp 预约咨询","Book a consultation on WhatsApp")} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 bg-[#202124] px-3 text-xs font-semibold text-[#F5F2EC] transition-colors hover:bg-[#34483F] sm:px-5">
           <MessageCircle size={17} className="sm:hidden"/><span className="hidden whitespace-nowrap sm:inline">{cta}</span><ArrowUpRight size={14} className="hidden sm:block"/>
         </a>
-        <button ref={menuButton} type="button" onClick={()=>setOpen(v=>!v)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open?t("关闭菜单","Close menu"):t("打开菜单","Open menu")} className="flex min-h-11 min-w-11 items-center justify-center text-[#202124] 2xl:hidden">{open?<X size={24}/>:<Menu size={24}/>}</button>
+        <button ref={menuButton} type="button" onClick={()=>setOpen(v=>!v)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open?t("关闭菜单","Close menu"):t("打开菜单","Open menu")} className="flex min-h-11 min-w-11 items-center justify-center text-[#202124] xl:hidden">{open?<X size={24}/>:<Menu size={24}/>}</button>
       </div>
     </nav>
-    {open&&<div id="mobile-navigation" className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-[#DAD6CE] bg-[#F5F2EC] px-6 pb-7 pt-4 sm:max-h-[calc(100dvh-80px)] 2xl:hidden">
+    {open&&<div id="mobile-navigation" className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-[#DAD6CE] bg-[#F5F2EC] px-6 pb-7 pt-4 sm:max-h-[calc(100dvh-80px)] xl:hidden">
       <p className="mb-3 text-xs font-semibold tracking-[.2em] text-[#6B5A40]">{t("探索启明遁甲","EXPLORE QIMING DUNJIA")}</p>
       {[{href:"/",zh:"首页",en:"Home"},...links].map((item,i)=><Link key={item.href} href={href(item.href)} onClick={()=>{setOpen(false);setHash(item.href.includes("#")?"#approach":"")}} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} className={`flex min-h-14 items-center justify-between gap-4 border-b border-[#DAD6CE] py-3 ${isCurrent(item.href)?"font-semibold text-[#6B5A40]":"text-[#202124]"}`}><span className="flex items-center gap-4"><span className="text-xs tabular-nums text-[#6B5A40]">0{i+1}</span><span className="text-base">{t(item.zh,item.en)}</span></span><ArrowUpRight size={16}/></Link>)}
       <a href={contact} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)} className="mt-6 flex min-h-12 items-center justify-center gap-3 bg-[#202124] px-5 py-3 text-sm font-semibold text-[#F5F2EC] hover:bg-[#34483F]"><MessageCircle size={18}/>{t("WhatsApp 预约私人咨询","Private consultation on WhatsApp")}</a>

@@ -184,7 +184,7 @@ async function check(name,fn){
       });
       await p.close();
     }
-    for(const lang of ["zh","en"])for(const width of [320,390,1440,1536]){
+    for(const lang of ["zh","en"])for(const width of [320,390,1280,1440]){
       const p=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
       await check(lang+" course pathway "+width+"px",async()=>{
         const response=await p.goto(base+"/"+lang+"/courses",{waitUntil:"domcontentloaded"});
@@ -203,9 +203,12 @@ async function check(name,fn){
         assert.equal(await p.locator("[data-course-notes]").inputValue(),"");
         const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
         assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
-        if(width<1536){await p.locator('button[aria-controls="mobile-navigation"]').click();await p.locator('#mobile-navigation a[href="/'+lang+'/courses"]').waitFor({state:"visible"});}
+        if(width<1280){await p.locator('button[aria-controls="mobile-navigation"]').click();await p.locator('#mobile-navigation a[href="/'+lang+'/courses"]').waitFor({state:"visible"});}
         else{await p.locator('header a[href="/'+lang+'/courses"]').waitFor({state:"visible"});}
+        await p.evaluate(()=>window.scrollTo(0,0));
         await p.screenshot({path:out+"/"+lang+"-"+width+"-courses.png",animations:"disabled"});
+        if(width<1280)await p.keyboard.press("Escape");
+        await p.locator("#course-pathway").screenshot({path:out+"/"+lang+"-"+width+"-course-pathway.png",animations:"disabled"});
       });await p.close();
     }
   } finally {await browser.close();fs.writeFileSync(out+"/results.json",JSON.stringify(results,null,2));}
