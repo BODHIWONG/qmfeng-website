@@ -6,6 +6,11 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* Stable system fallbacks: no network request during next build. */
+  --font-lato: Lato, Arial;
+  --font-noto-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-cormorant: "Cormorant Garamond", Georgia;
+  --font-noto-serif: "Noto Serif SC", "Songti SC", SimSun, serif;
   --radius: 0.25rem;
   --brand-ink: #202124;
   --brand-paper: #F5F2EC;
