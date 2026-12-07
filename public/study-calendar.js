@@ -9,11 +9,9 @@ const today = singaporeNow.slice(0,10);
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && value >= "1900-01-01" && value <= "2100-12-31" && new Date(value+"T12:00Z").toJSON()?.startsWith(value);
 let selected = validDate(params.get("date")) ? params.get("date") : today;
 let engine;
-const lunar = new Intl.DateTimeFormat(locale+"-u-ca-chinese",{year:"numeric",month:"long",day:"numeric",timeZone:"Asia/Singapore"});
 const full = new Intl.DateTimeFormat(locale,{dateStyle:"full",timeZone:"Asia/Singapore"});
 const monthName = new Intl.DateTimeFormat(locale,{month:"short",timeZone:"UTC"});
 const weekday = new Intl.DateTimeFormat(locale,{weekday:"short",timeZone:"UTC"});
-const dayNames = ["初一","初二","初三","初四","初五","初六","初七","初八","初九","初十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"];
 const termNames = "小寒:Minor Cold|大寒:Major Cold|立春:Start of Spring|雨水:Rain Water|惊蛰:Awakening of Insects|春分:Spring Equinox|清明:Clear and Bright|谷雨:Grain Rain|立夏:Start of Summer|小满:Grain Buds|芒种:Grain in Ear|夏至:Summer Solstice|小暑:Minor Heat|大暑:Major Heat|立秋:Start of Autumn|处暑:End of Heat|白露:White Dew|秋分:Autumn Equinox|寒露:Cold Dew|霜降:Frost’s Descent|立冬:Start of Winter|小雪:Minor Snow|大雪:Major Snow|冬至:Winter Solstice";
 const terms = Object.fromEntries(termNames.split("|").map(item=>item.split(":")));
 document.documentElement.lang=t("zh-Hans","en");document.title=t("万年历 · 启明遁甲","Chinese Calendar · Qiming Dunjia");
@@ -25,6 +23,24 @@ for(const [id,label] of [["prev",t("上个月","Previous month")],["next",t("下
 for(let y=1900;y<=2100;y++)get("year").add(new Option(String(y),String(y)));
 for(let m=1;m<=12;m++)get("month").add(new Option(monthName.format(Date.UTC(2026,m-1,1)),String(m)));
 get("time").value=/^([01]\d|2[0-3]):[0-5]\d$/.test(params.get("time"))?params.get("time"):singaporeNow.slice(11,16);
+window.I18n.setLanguage(english?"en":"chs");
+get("yi-label").textContent=t("宜","Favourable");
+get("ji-label").textContent=t("忌","Avoid");
+function monthLabel(l){
+  return english?(l.getMonth()<0?"Leap month ":"Month ")+Math.abs(l.getMonth()):l.getMonthInChinese()+"月";
+}
+function showAlmanac(year,month,day,time){
+  const [hour,minute]=(time||"12:00").split(":").map(Number);
+  const l=window.Solar.fromYmdHms(year,month,day,hour,minute,0).getLunar();
+  get("lunar").textContent=t("农历 · ","Lunar date · ")+monthLabel(l)+(english?" · Day "+l.getDay():l.getDayInChinese());
+  const pillars=[[t("年柱","Year"),l.getYearInGanZhiExact()],[t("月柱","Month"),l.getMonthInGanZhiExact()],[t("日柱","Day"),l.getDayInGanZhiExact()],[t("时柱","Hour"),time?l.getTimeInGanZhi():"—"]];
+  get("pillars").replaceChildren(...pillars.map(([label,value])=>{
+    const box=document.createElement("div"),caption=document.createElement("small"),mark=document.createElement("strong");
+    box.className="pillar";caption.textContent=label;mark.textContent=value;box.append(caption,mark);return box;
+  }));
+  get("yi").textContent=l.getDayYi().join(t("、",", "));
+  get("ji").textContent=l.getDayJi().join(t("、",", "));
+}
 function updateDetail(){
   const time=get("time").value;
   const query=new URLSearchParams({date:selected,time,lang:english?"en":"zh"});
@@ -33,6 +49,7 @@ function updateDetail(){
   if(time)get("chart").href="/study-auto.html?"+query;
   else get("chart").removeAttribute("href");
   get("term").textContent="";
+  showAlmanac(...selected.split("-").map(Number),time);
   if(!engine||!time)return;
   const [year,month,day]=selected.split("-").map(Number),[hour,minute]=time.split(":").map(Number);
   try{
@@ -51,18 +68,17 @@ function render(){
   for(let i=0;i<(start.getUTCDay()+6)%7;i++)grid.append(document.createElement("i"));
   for(let d=1;d<=new Date(Date.UTC(y,m,0)).getUTCDate();d++){
     const date=new Date(Date.UTC(y,m-1,d,4)),iso=date.toISOString().slice(0,10);
-    const parts=Object.fromEntries(lunar.formatToParts(date).map(part=>[part.type,part.value]));
+    const l=window.Solar.fromYmd(y,m,d).getLunar();
     const button=document.createElement("button"),small=document.createElement("small");
-    small.textContent=english?("L"+parts.day):(+parts.day===1?parts.month:dayNames[+parts.day-1]);
-    button.className="day";button.dataset.date=iso;button.textContent=d;button.append(small);
-    button.setAttribute("aria-label",full.format(date)+" · "+lunar.format(date));
+    small.textContent=english?"L"+l.getDay():(l.getDay()===1?monthLabel(l):l.getDayInChinese());
+    const stemDay=document.createElement("small");stemDay.textContent=l.getDayInGanZhi();
+    button.className="day";button.dataset.date=iso;button.textContent=d;button.append(small,stemDay);
+    button.setAttribute("aria-label",full.format(date)+" · "+small.textContent+" · "+stemDay.textContent);
     button.setAttribute("aria-pressed",String(iso===selected));if(iso===today)button.setAttribute("aria-current","date");
     grid.append(button);
   }
   const date=new Date(selected+"T04:00Z");
   get("date").textContent=full.format(date);
-  const lunarLabel=lunar.formatToParts(date).map(part=>!english&&part.type==="day"?dayNames[Number(part.value)-1]:part.value).join("");
-  get("lunar").textContent=t("农历 · ","Lunar date · ")+lunarLabel;
   updateDetail();
 }
 function changeMonth(y,m){
