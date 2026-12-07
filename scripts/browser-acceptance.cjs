@@ -284,6 +284,7 @@ async function check(name,fn){
         if(width<1280)await p.locator('button[aria-controls="mobile-navigation"]').click();
         const scope=width<1280?p.locator("#mobile-navigation"):p.locator("header").first();
         const a=scope.locator('a[href="/study.html"]');
+        await scope.locator("summary:visible").click();
         await a.waitFor({state:"visible"});
         assert.ok((await a.innerText()).includes(lang==="zh"?"奇门学堂":"Academy"));
         const bounds=await a.boundingBox(),header=await p.locator("header").first().boundingBox();

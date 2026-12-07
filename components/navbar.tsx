@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/contexts/language-context";
@@ -13,7 +13,6 @@ const links = [
   { href:"/#approach", zh:"方法论", en:"Approach" },
   { href:"/case-studies", zh:"企业案例", en:"Case Studies" },
   { href:"/courses", zh:"奇门课程", en:"Courses" },
-  { href:"/study.html", zh:"奇门学堂", en:"Academy" },
   { href:"/insights", zh:"洞察", en:"Insights" },
   { href:"/founder", zh:"关于启明", en:"About" },
 ];
@@ -61,6 +60,29 @@ export default function Navbar(){
     if(current.startsWith("/insights/")){router.push("/"+next+"/insights");return;}
     setLang(next);
   };
+  function courseMenu(mobile:boolean){
+    return <details key={pathname+"-courses"} className={mobile?"border-b border-[#DAD6CE]":"relative"} onBlur={e=>{
+      if(!e.currentTarget.contains(e.relatedTarget))e.currentTarget.open=false;
+    }} onKeyDown={e=>{
+      if(e.key==="Escape" && e.currentTarget.open){
+        e.stopPropagation();
+        e.currentTarget.open=false;
+        e.currentTarget.querySelector("summary")?.focus();
+      }
+    }}>
+      <summary className={`flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden ${mobile?"min-h-14 justify-between":"min-h-11 whitespace-nowrap text-xs font-medium 2xl:text-sm"}`}>
+        {mobile&&<span aria-hidden="true" className="mr-3 text-xs text-[#6B5A40]">06</span>}
+        <span className="flex-1">{t("奇门课程","Courses")}</span><ChevronDown size={15}/>
+      </summary>
+      <div className={mobile?"mb-2 ml-7 border-l border-[#C9C3B8]":"absolute left-0 top-full w-48 border border-[#DAD6CE] bg-[#FDFBF7] p-1 shadow-md"}>
+        {[[href("/courses"),t("课程介绍","Course overview")],["/study.html",t("奇门学堂","Academy")]].map(([url,label])=>
+          <Link key={url} href={url} aria-current={pathname===url?"page":undefined} className="flex min-h-11 items-center px-4 text-sm hover:bg-[#E9E5DD]" onClick={e=>{
+            e.currentTarget.closest("details")?.removeAttribute("open");
+            setOpen(false);
+          }}>{label}</Link>)}
+      </div>
+    </details>;
+  }
   const cta=t("预约咨询","Consultation");
   return <header ref={header} className={`fixed inset-x-0 top-0 z-50 border-b bg-[#F5F2EC]/[.98] text-[#202124] backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${scrolled?"border-[#C9C3B8] shadow-[0_4px_20px_rgba(32,33,36,0.06)]":"border-[#DAD6CE]"}`}>
     <nav aria-label={t("主导航","Main navigation")} className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 xl:gap-4 xl:px-8">
@@ -72,7 +94,7 @@ export default function Navbar(){
         </span>
       </Link>
       <div className="hidden min-w-0 flex-1 items-center justify-center gap-2 xl:flex 2xl:gap-4">
-        {links.map(item=><Link key={item.href} href={href(item.href)} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} onClick={()=>{if(item.href.includes("#"))setHash("#approach");else setHash("")}} className={`group relative whitespace-nowrap py-5 text-[12px] 2xl:text-sm font-medium transition-colors hover:text-[#6B5A40] ${isCurrent(item.href)?"text-[#6B5A40]":"text-[#202124]"}`}>
+        {links.map(item=>item.href==="/courses"?courseMenu(false):<Link key={item.href} href={href(item.href)} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} onClick={()=>{if(item.href.includes("#"))setHash("#approach");else setHash("")}} className={`group relative whitespace-nowrap py-5 text-[12px] 2xl:text-sm font-medium transition-colors hover:text-[#6B5A40] ${isCurrent(item.href)?"text-[#6B5A40]":"text-[#202124]"}`}>
           {t(item.zh,item.en)}
           <span aria-hidden="true" className={`absolute inset-x-0 bottom-3 h-px origin-left bg-[#6B5A40] transition-transform duration-300 motion-reduce:transition-none ${isCurrent(item.href)?"scale-x-100":"scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"}`}/>
         </Link>)}
@@ -90,7 +112,7 @@ export default function Navbar(){
     </nav>
     {open&&<div id="mobile-navigation" className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-[#DAD6CE] bg-[#F5F2EC] px-6 pb-7 pt-4 sm:max-h-[calc(100dvh-80px)] xl:hidden">
       <p className="mb-3 text-xs font-semibold tracking-[.2em] text-[#6B5A40]">{t("探索启明遁甲","EXPLORE QIMING DUNJIA")}</p>
-      {[{href:"/",zh:"首页",en:"Home"},...links].map((item,i)=><Link key={item.href} href={href(item.href)} onClick={()=>{setOpen(false);setHash(item.href.includes("#")?"#approach":"")}} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} className={`flex min-h-14 items-center justify-between gap-4 border-b border-[#DAD6CE] py-3 ${isCurrent(item.href)?"font-semibold text-[#6B5A40]":"text-[#202124]"}`}><span className="flex items-center gap-4"><span className="text-xs tabular-nums text-[#6B5A40]">0{i+1}</span><span className="text-base">{t(item.zh,item.en)}</span></span><ArrowUpRight size={16}/></Link>)}
+      {[{href:"/",zh:"首页",en:"Home"},...links].map((item,i)=>item.href==="/courses"?courseMenu(true):<Link key={item.href} href={href(item.href)} onClick={()=>{setOpen(false);setHash(item.href.includes("#")?"#approach":"")}} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} className={`flex min-h-14 items-center justify-between gap-4 border-b border-[#DAD6CE] py-3 ${isCurrent(item.href)?"font-semibold text-[#6B5A40]":"text-[#202124]"}`}><span className="flex items-center gap-4"><span className="text-xs tabular-nums text-[#6B5A40]">0{i+1}</span><span className="text-base">{t(item.zh,item.en)}</span></span><ArrowUpRight size={16}/></Link>)}
       <a href={contact} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)} className="mt-6 flex min-h-12 items-center justify-center gap-3 bg-[#202124] px-5 py-3 text-sm font-semibold text-[#F5F2EC] hover:bg-[#34483F]"><MessageCircle size={18}/>{t("WhatsApp 预约私人咨询","Private consultation on WhatsApp")}</a>
     </div>}
   </header>;
