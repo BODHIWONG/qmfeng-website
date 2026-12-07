@@ -7,6 +7,9 @@ const nextConfig = {
     unoptimized: false,
     formats: ["image/webp"],
   },
+  async headers() {
+    return [{ source: '/study.html', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Referrer-Policy', value: 'no-referrer' }] }];
+  },
   async redirects() {
     const legacyRouteRedirects = [
       ["/decision", "/personal-advisory"],
@@ -46,6 +49,7 @@ const nextConfig = {
     ];
 
     return [
+      { source: '/study', destination: '/study.html', permanent: false },
       ...legacyRouteRedirects.map(([source, destination]) => ({ source, destination, permanent: true })),
       ...insightRedirects.map(([slug, destination]) => ({
         source: `/insights/${slug}`,
