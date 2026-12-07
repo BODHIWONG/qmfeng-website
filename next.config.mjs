@@ -8,7 +8,7 @@ const nextConfig = {
     formats: ["image/webp"],
   },
   async headers() {
-    return [{ source: '/study.html', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Referrer-Policy', value: 'no-referrer' }] }];
+    return [{ source: '/study-auto.html', headers: [{ key: 'Cache-Control', value: 'no-cache, must-revalidate' }, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }, { source: '/study-auto.js', headers: [{ key: 'Cache-Control', value: 'no-cache, must-revalidate' }] }, { source: '/study.html', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Referrer-Policy', value: 'no-referrer' }] }];
   },
   async redirects() {
     const legacyRouteRedirects = [
