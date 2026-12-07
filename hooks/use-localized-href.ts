@@ -23,6 +23,7 @@ export function useLocalizedHref() {
   const locale = pathname.startsWith("/zh") ? "zh" : pathname.startsWith("/en") ? "en" : null;
 
   return (href: string) => {
+    if (locale === "en" && href === "/study.html") return "/study.html?lang=en";
     if (!locale || !href.startsWith("/") || href.startsWith("/course-registration")) return href;
 
     const [pathPart, hashPart] = href.split("#");

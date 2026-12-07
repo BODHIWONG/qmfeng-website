@@ -75,7 +75,7 @@ export default function Navbar(){
         <span className="flex-1">{t("奇门课程","Courses")}</span><ChevronDown size={15}/>
       </summary>
       <div className={mobile?"mb-2 ml-7 border-l border-[#C9C3B8]":"absolute left-0 top-full w-48 border border-[#DAD6CE] bg-[#FDFBF7] p-1 shadow-md"}>
-        {[[href("/courses"),t("课程介绍","Course overview")],["/study.html",t("奇门学堂","Academy")]].map(([url,label])=>
+        {[[href("/courses"),t("课程介绍","Course overview")],[locale==="en"?"/study.html?lang=en":"/study.html",t("奇门学堂","Academy")]].map(([url,label])=>
           <Link key={url} href={url} aria-current={pathname===url?"page":undefined} className="flex min-h-11 items-center px-4 text-sm hover:bg-[#E9E5DD]" onClick={e=>{
             e.currentTarget.closest("details")?.removeAttribute("open");
             setOpen(false);

@@ -285,15 +285,16 @@ async function check(name,fn){
         const response=await p.goto(base+"/"+lang,{waitUntil:"domcontentloaded"});assert.equal(response.status(),200);
         if(width<1280)await p.locator('button[aria-controls="mobile-navigation"]').click();
         const scope=width<1280?p.locator("#mobile-navigation"):p.locator("header").first();
-        const a=scope.locator('a[href="/study.html"]');
+        const academyPath=lang==="en"?"/study.html?lang=en":"/study.html";
+        const a=scope.locator('a[href="'+academyPath+'"]');
         await scope.locator("summary:visible").click();
         await a.waitFor({state:"visible"});
         assert.ok((await a.innerText()).includes(lang==="zh"?"奇门学堂":"Academy"));
         const bounds=await a.boundingBox(),header=await p.locator("header").first().boundingBox();
         assert.ok(bounds&&header&&bounds.x>=0&&bounds.x+bounds.width<=width+1,"academy nav clipped");
-        await a.click();await p.waitForURL("**/study.html");await p.locator("nav [data-go=chart]").waitFor({state:"visible"});
+        await a.click();await p.waitForURL(url=>url.pathname==="/study.html" && (url.searchParams.get("lang")||"zh")===lang);await p.locator("nav [data-go=chart]").waitFor({state:"visible"});
         await p.locator('nav [data-go="chart"]').click();await p.locator("#teach-demo").click();await p.locator('[data-teach-step="9"]').first().click();
-        assert.ok((await p.locator("#teach-output").innerText()).includes("时马亥"));
+        assert.ok((await p.locator("#teach-output").innerText()).includes(lang==="zh"?"时马亥":"Hour horse"));
       }finally{await p.close()}
     });
     await check("interactive reference chart puzzle",async()=>{
