@@ -52,8 +52,6 @@ function showAlmanac(year,month,day,time){
     }
     return box;
   }));
-  get("rollover").hidden=hour!==23;
-  get("rollover").textContent=t("月历与宜忌按所选公历日显示；四柱按子初换日，日柱已进入次日。","The calendar and daily activities follow the selected civil date. From 23:00, the Four Pillars use the next day’s pillar.");
   if(english)window.I18n.setLanguage("en");
   try{
     get("yi").textContent=l.getDayYi().map(activityLabel).join(t("、",", "));
