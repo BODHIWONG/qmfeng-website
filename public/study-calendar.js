@@ -1,3 +1,4 @@
+import {solarControls} from "./study-solar-time.js";
 import {pillarReading} from "./study-pillars.js";
 const params = new URLSearchParams(location.search);
 const english = params.get("lang") === "en";
@@ -39,15 +40,18 @@ const activityLabels = {
   "Beam construction":"Making roof beams","Lumbering":"Felling trees"
 };
 function activityLabel(value){return english?(activityLabels[value]||value):value;}
-function showAlmanac(year,month,day,time){
+const solar=solarControls(params,english,updateDetail);
+function showAlmanac(year,month,day,time,clock){
   const [hour,minute]=(time||"12:00").split(":").map(Number);
   const l=window.Solar.fromYmdHms(year,month,day,hour,minute,0).getLunar();
   get("lunar").textContent=t("农历 · ","Lunar date · ")+monthLabel(l)+(english?" · Day "+l.getDay():l.getDayInChinese());
-  const pillars=[[t("年柱","Year"),l.getYearInGanZhiExact()],[t("月柱","Month"),l.getMonthInGanZhiExact()],[t("日柱","Day"),l.getDayInGanZhiExact()],[t("时柱","Hour"),time?l.getTimeInGanZhi():"—"]];
+  const e=clock?.effective;
+  const local=e?window.Solar.fromYmdHms(Number(e.slice(0,4)),Number(e.slice(5,7)),Number(e.slice(8,10)),Number(e.slice(11,13)),Number(e.slice(14,16)),0).getLunar():l;
+  const pillars=[[t("年柱","Year"),l.getYearInGanZhiExact()],[t("月柱","Month"),l.getMonthInGanZhiExact()],[t("日柱","Day"),local.getDayInGanZhiExact()],[t("时柱","Hour"),time?local.getTimeInGanZhi():"—"]];
   get("pillars").replaceChildren(...pillars.map(([label,value])=>{
     const box=document.createElement("div"),caption=document.createElement("small"),mark=document.createElement("strong");
-    box.className="pillar";caption.textContent=label;mark.textContent=value;box.append(caption,mark);
-    if(english&&value!=="—"){
+    box.className="pillar";caption.textContent=label;mark.textContent=solar.active&&!clock?"—":value;box.append(caption,mark);
+    if(english&&mark.textContent!=="—"){
       const reading=document.createElement("small");reading.textContent=pillarReading(value);box.append(reading);
     }
     return box;
@@ -61,12 +65,14 @@ function showAlmanac(year,month,day,time){
 function updateDetail(){
   const time=get("time").value;
   const query=new URLSearchParams({date:selected,time,lang:english?"en":"zh"});
+  solar.query(query);
+  const clock=solar.resolve(selected+"T"+time,480);
   history.replaceState(null,"","?"+query);
   get("language").href="?"+new URLSearchParams({...Object.fromEntries(query),lang:english?"zh":"en"});
-  if(time)get("chart").href="/study-auto.html?"+query;
+  if(clock)get("chart").href="/study-auto.html?"+query;
   else get("chart").removeAttribute("href");
   get("term").textContent="";
-  showAlmanac(...selected.split("-").map(Number),time);
+  showAlmanac(...selected.split("-").map(Number),time,clock);
   if(!engine||!time)return;
   const [year,month,day]=selected.split("-").map(Number),[hour,minute]=time.split(":").map(Number);
   try{
