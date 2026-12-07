@@ -35,6 +35,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Verify Qiming chart teaching engine
+        run: node scripts/study-engine-test.cjs
+
       - name: Build Next.js application
         run: pnpm build
 
