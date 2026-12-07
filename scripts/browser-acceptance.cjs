@@ -277,6 +277,33 @@ async function check(name,fn){
         assert.equal(new URL(p.url()).pathname,"/study.html");
       }finally{await p.close()}
     });
+    for(const lang of ["zh","en"])for(const width of [390,1280,1440])await check(lang+" academy main navigation "+width+"px",async()=>{
+      const p=await browser.newPage({viewport:{width,height:900}});
+      try{
+        const response=await p.goto(base+"/"+lang,{waitUntil:"domcontentloaded"});assert.equal(response.status(),200);
+        if(width<1280)await p.locator('button[aria-controls="mobile-navigation"]').click();
+        const scope=width<1280?p.locator("#mobile-navigation"):p.locator("header").first();
+        const a=scope.locator('a[href="/study.html"]');
+        await a.waitFor({state:"visible"});
+        assert.ok((await a.innerText()).includes(lang==="zh"?"奇门学堂":"Academy"));
+        const bounds=await a.boundingBox(),header=await p.locator("header").first().boundingBox();
+        assert.ok(bounds&&header&&bounds.x>=0&&bounds.x+bounds.width<=width+1,"academy nav clipped");
+        await a.click();await p.waitForURL("**/study.html");await p.locator("nav [data-go=chart]").waitFor({state:"visible"});
+        await p.locator('nav [data-go="chart"]').click();await p.locator("#teach-demo").click();await p.locator('[data-teach-step="9"]').first().click();
+        assert.ok((await p.locator("#teach-output").innerText()).includes("时马亥"));
+      }finally{await p.close()}
+    });
+    await check("interactive reference chart puzzle",async()=>{
+      const p=await browser.newPage({viewport:{width:390,height:900}});const errors=[];p.on("pageerror",e=>errors.push(e.message));
+      try{await p.goto(base+"/study.html");await p.locator('nav [data-go="chart"]').click();await p.locator("#interactive-workshop").waitFor();
+      await p.locator('[data-game-token="戊"]').click();await p.locator('[data-game-cell="1"]').click();assert.ok((await p.locator("#interactive-workshop [role=status]").innerText()).includes("不正确"));
+      for(const [n,v] of [[7,"戊"],[6,"己"],[5,"庚"],[4,"辛"],[3,"壬"],[2,"癸"],[1,"丁"],[9,"丙"],[8,"乙"]]){if(await p.locator('[data-game-token="'+v+'"]').getAttribute("aria-pressed")!=="true")await p.locator('[data-game-token="'+v+'"]').click();await p.locator('[data-game-cell="'+n+'"]').click()}
+      await p.locator("[data-game-check]").click();assert.ok((await p.locator("#interactive-workshop [role=status]").innerText()).includes("全部正确"));await p.locator("[data-game-next]").click();assert.ok((await p.locator("#interactive-workshop").innerText()).includes("第 2 / 6"));
+      await p.locator('[data-game-mode="exam"]').click();await p.locator('[data-game-token="戊"]').click();await p.locator('[data-game-cell="1"]').click();assert.equal(await p.locator('[data-game-cell="1"]').innerText().then(s=>s.includes("戊")),true);
+      assert.ok(await p.locator("[data-game-hint]").isDisabled());await p.locator("[data-game-check]").click();assert.ok((await p.locator("#interactive-workshop [role=status]").innerText()).includes("尚未完成"));assert.equal(errors.length,0,errors.join("\n"));
+      await p.locator("#interactive-workshop").screenshot({path:out+"/interactive-puzzle.png"});
+      }finally{await p.close()}
+    });
   } finally {await browser.close();fs.writeFileSync(out+"/results.json",JSON.stringify(results,null,2));}
   const failed=results.filter(x=>!x.pass);console.log("RESULT",results.length-failed.length+"/"+results.length);
   if(failed.length)process.exitCode=1;

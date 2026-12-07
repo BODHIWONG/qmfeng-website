@@ -13,6 +13,7 @@ const links = [
   { href:"/#approach", zh:"方法论", en:"Approach" },
   { href:"/case-studies", zh:"企业案例", en:"Case Studies" },
   { href:"/courses", zh:"奇门课程", en:"Courses" },
+  { href:"/study.html", zh:"奇门学堂", en:"Academy" },
   { href:"/insights", zh:"洞察", en:"Insights" },
   { href:"/founder", zh:"关于启明", en:"About" },
 ];
@@ -70,8 +71,8 @@ export default function Navbar(){
           <span className="mt-1 block whitespace-nowrap text-[9px] font-semibold leading-none tracking-[.13em] text-[#6B5A40] sm:text-[10px] sm:tracking-[.18em]">QIMING DUNJIA</span>
         </span>
       </Link>
-      <div className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-5">
-        {links.map(item=><Link key={item.href} href={href(item.href)} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} onClick={()=>{if(item.href.includes("#"))setHash("#approach");else setHash("")}} className={`group relative whitespace-nowrap py-5 text-[13px] 2xl:text-sm font-medium transition-colors hover:text-[#6B5A40] ${isCurrent(item.href)?"text-[#6B5A40]":"text-[#202124]"}`}>
+      <div className="hidden min-w-0 flex-1 items-center justify-center gap-2 xl:flex 2xl:gap-4">
+        {links.map(item=><Link key={item.href} href={href(item.href)} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} onClick={()=>{if(item.href.includes("#"))setHash("#approach");else setHash("")}} className={`group relative whitespace-nowrap py-5 text-[12px] 2xl:text-sm font-medium transition-colors hover:text-[#6B5A40] ${isCurrent(item.href)?"text-[#6B5A40]":"text-[#202124]"}`}>
           {t(item.zh,item.en)}
           <span aria-hidden="true" className={`absolute inset-x-0 bottom-3 h-px origin-left bg-[#6B5A40] transition-transform duration-300 motion-reduce:transition-none ${isCurrent(item.href)?"scale-x-100":"scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"}`}/>
         </Link>)}
