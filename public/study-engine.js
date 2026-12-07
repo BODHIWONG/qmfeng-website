@@ -15,8 +15,8 @@ const find=s=>cells.find(c=>c.ground===s).n,host=n=>n===5?2:n,hr=xun(input.hour)
 for(let i=0;i<8;i++){const from=ring[i],to=ring[mod(i-srcIndex+dstIndex,8)];cells[to].stars.push(stars[i]);cells[to].heaven.push(cells[from].ground);if(from===2){cells[to].stars.push("天禽");cells[to].heaven.push(cells[5].ground)}}
 for(let i=0;i<8;i++)cells[ring[mod(dstIndex+sign*i,8)]].god=gods[i];
 const doorRaw=p9(source+sign*hr.step),doorTarget=host(doorRaw),doorIndex=ring.indexOf(doorTarget);for(let i=0;i<8;i++)cells[ring[mod(doorIndex+i-srcIndex,8)]].door=doors[i];
-for(const b of dr.void)cells[branchPalace[B.indexOf(b)]].marks.push("日空"+b);for(const b of hr.void)cells[branchPalace[B.indexOf(b)]].marks.push("时空"+b);const horse=["寅","亥","申","巳"][hourBranch%4]; // 子辰申 -> 寅; 丑巳酉 -> 亥; 寅午戌 -> 申; 卯未亥 -> 巳
+for(const b of dr.void)cells[branchPalace[B.indexOf(b)]].marks.push("日空"+b);for(const b of hr.void)cells[branchPalace[B.indexOf(b)]].marks.push("时空"+b);const horse=["寅","亥","申","巳"][hourBranch%4],dayHorse=["寅","亥","申","巳"][B.indexOf(input.day[1])%4]; // 子辰申 -> 寅; 丑巳酉 -> 亥; 寅午戌 -> 申; 卯未亥 -> 巳
 cells[branchPalace[B.indexOf(horse)]].marks.push("时马"+horse);
-return {input,fu,back,yuan,yuanName:["上元","中元","下元"][yuan],yang,ju,hr,dr,source,target,doorRaw,doorTarget,chiefStar:source===5?"天禽":stars[srcIndex],chiefDoor:doors[srcIndex],horse,cells:cells.slice(1)}}
+return {input,fu,back,yuan,yuanName:["上元","中元","下元"][yuan],yang,ju,hr,dr,source,target,doorRaw,doorTarget,chiefStar:source===5?"天禽":stars[srcIndex],chiefDoor:doors[srcIndex],horse,dayHorse,dayHorsePalace:branchPalace[B.indexOf(dayHorse)],cells:cells.slice(1)}}
 root.QimingChart={calculate,hourPillar,cycle,terms,termNames};if(typeof module!=="undefined")module.exports=root.QimingChart;
 })(typeof globalThis!=="undefined"?globalThis:this);
