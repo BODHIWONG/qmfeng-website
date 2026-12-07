@@ -245,9 +245,9 @@ async function check(name,fn){
         const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
         assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
         if(width<1280)await p.locator('button[aria-controls="mobile-navigation"]').click();
-        await p.locator('header summary:visible').click();
+        if(width>=1280)await p.locator('header summary:visible').click();
         await p.locator('header a[href="/'+lang+'/courses"]:visible').waitFor();
-        await p.locator('header summary:visible').click();
+        if(width>=1280)await p.locator('header summary:visible').click();
         if(width<1280)await p.keyboard.press("Escape");
         await p.evaluate(()=>window.scrollTo(0,0));
         await p.screenshot({path:out+"/"+lang+"-"+width+"-courses.png",animations:"disabled"});
@@ -287,7 +287,7 @@ async function check(name,fn){
         const scope=width<1280?p.locator("#mobile-navigation"):p.locator("header").first();
         const academyPath=lang==="en"?"/study.html?lang=en":"/study.html";
         const a=scope.locator('a[href="'+academyPath+'"]');
-        await scope.locator("summary:visible").click();
+        if(width>=1280)await scope.locator("summary:visible").click();
         await a.waitFor({state:"visible"});
         assert.ok((await a.innerText()).includes(lang==="zh"?"奇门学堂":"Academy"));
         const bounds=await a.boundingBox(),header=await p.locator("header").first().boundingBox();

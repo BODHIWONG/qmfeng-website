@@ -60,8 +60,18 @@ export default function Navbar(){
     if(current.startsWith("/insights/")){router.push("/"+next+"/insights");return;}
     setLang(next);
   };
+  const academyHref=locale==="en"?"/study.html?lang=en":"/study.html";
   function courseMenu(mobile:boolean){
-    return <details key={pathname+"-courses"} className={mobile?"border-b border-[#DAD6CE]":"relative"} onBlur={e=>{
+    if(mobile)return <div key="courses" className="border-b border-[#DAD6CE]">
+      <a href={href("/courses")} aria-current={current==="/courses"?"page":undefined} className="flex min-h-14 items-center gap-4 py-3">
+        <span aria-hidden="true" className="text-xs tabular-nums text-[#6B5A40]">06</span>
+        <span className="flex-1">{t("奇门课程","Courses")}</span><ArrowUpRight size={16}/>
+      </a>
+      <a href={academyHref} className="mb-2 ml-7 flex min-h-12 items-center justify-between border-l border-[#C9C3B8] pl-4 text-sm">
+        {t("奇门学堂","Academy")}<ArrowUpRight size={16}/>
+      </a>
+    </div>;
+    return <details key={pathname+"-courses"} className={"relative"} onBlur={e=>{
       if(!e.currentTarget.contains(e.relatedTarget))e.currentTarget.open=false;
     }} onKeyDown={e=>{
       if(e.key==="Escape" && e.currentTarget.open){
@@ -70,12 +80,11 @@ export default function Navbar(){
         e.currentTarget.querySelector("summary")?.focus();
       }
     }}>
-      <summary className={`flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden ${mobile?"min-h-14 justify-between":"min-h-11 whitespace-nowrap text-xs font-medium 2xl:text-sm"}`}>
-        {mobile&&<span aria-hidden="true" className="mr-3 text-xs text-[#6B5A40]">06</span>}
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap text-xs font-medium 2xl:text-sm [&::-webkit-details-marker]:hidden">
         <span className="flex-1">{t("奇门课程","Courses")}</span><ChevronDown size={15}/>
       </summary>
-      <div className={mobile?"mb-2 ml-7 border-l border-[#C9C3B8]":"absolute left-0 top-full w-48 border border-[#DAD6CE] bg-[#FDFBF7] p-1 shadow-md"}>
-        {[[href("/courses"),t("课程介绍","Course overview")],[locale==="en"?"/study.html?lang=en":"/study.html",t("奇门学堂","Academy")]].map(([url,label])=>
+      <div className={"absolute left-0 top-full w-48 border border-[#DAD6CE] bg-[#FDFBF7] p-1 shadow-md"}>
+        {[[href("/courses"),t("课程介绍","Course overview")],[academyHref,t("奇门学堂","Academy")]].map(([url,label])=>
           <Link key={url} href={url} aria-current={pathname===url?"page":undefined} className="flex min-h-11 items-center px-4 text-sm hover:bg-[#E9E5DD]" onClick={e=>{
             e.currentTarget.closest("details")?.removeAttribute("open");
             setOpen(false);
