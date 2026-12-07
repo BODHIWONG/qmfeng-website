@@ -244,8 +244,10 @@ async function check(name,fn){
         assert.equal(await p.locator("[data-course-notes]").inputValue(),"");
         const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
         assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
-        if(width<1280){await p.locator('button[aria-controls="mobile-navigation"]').click();await p.locator('#mobile-navigation a[href="/'+lang+'/courses"]').waitFor({state:"visible"});}
-        else{await p.locator('header a[href="/'+lang+'/courses"]').waitFor({state:"visible"});}
+        if(width<1280)await p.locator('button[aria-controls="mobile-navigation"]').click();
+        await p.locator('header summary:visible').click();
+        await p.locator('header a[href="/'+lang+'/courses"]:visible').waitFor();
+        await p.locator('header summary:visible').click();
         if(width<1280)await p.keyboard.press("Escape");
         await p.evaluate(()=>window.scrollTo(0,0));
         await p.screenshot({path:out+"/"+lang+"-"+width+"-courses.png",animations:"disabled"});
