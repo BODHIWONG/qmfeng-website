@@ -19,3 +19,8 @@ const screenshot={4:["螣蛇","惊门","天英","丙","辛"],9:["值符","开门
 for(const c of ref.cells)assert.deepEqual([c.god,c.door,c.stars.join("、"),c.heaven.join("、"),c.ground],screenshot[c.n],"从真奇门宫"+c.n);
 assert.ok(ref.cells[8].marks.includes("时空午"));assert.ok(ref.cells[1].marks.includes("时空未"));assert.ok(ref.cells[1].marks.includes("时马申"));
 console.log("PASS Congzhen reference chart: nine palaces, central chief Tianqin, day/time void and horse");
+
+const expectedHidden={1:"戊",2:"乙",3:"丙",4:"丁",5:"癸",6:"壬",7:"辛",8:"庚",9:"己"};
+for(const c of ref.cells)assert.equal(c.hidden,expectedHidden[c.n],"从真奇门暗干宫"+c.n);
+assert.equal(ref.hiddenStart,3);assert.equal(ref.hiddenProvisional,false);
+console.log("PASS Congzhen nine hidden stems");
