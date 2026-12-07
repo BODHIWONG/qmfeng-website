@@ -257,6 +257,26 @@ async function check(name,fn){
       const p=await browser.newPage();
       try{await p.goto(base+"/course-registration?course=qimen-foundation",{waitUntil:"domcontentloaded"});assert.ok(new URL(p.url()).pathname.endsWith("/courses"));await p.locator("[data-course-whatsapp]").waitFor();assert.equal(await p.locator("main img[alt*=PayNow]").count(),0);assert.ok(!/(?:S\$|SGD)\s*\d/i.test(await p.locator("main").innerText()));}finally{await p.close();}
     });
+    for(const width of [320,390,1440]) await check("public study workshop "+width+"px",async()=>{
+      const p=await browser.newPage({viewport:{width,height:900}});
+      const errors=[];p.on("pageerror",e=>errors.push(e.message));
+      try{
+        const response=await p.goto(base+"/study",{waitUntil:"load"});assert.equal(response.status(),200);
+        assert.ok(new URL(p.url()).pathname==="/study.html");
+        await p.locator('nav [data-go="chart"]').click();
+        await p.locator("#teach-demo").click();
+        await p.locator('[data-teach-step="9"]').first().click();
+        const result=await p.locator("#teach-output").innerText();
+        assert.ok(result.includes("阴遁")||result.includes("日空子丑"));
+        assert.ok(result.includes("天芮、天禽"));assert.ok(result.includes("时马亥"));
+        assert.equal(await p.locator("#teach-output .board .cell").count(),9);
+        assert.equal(errors.length,0,errors.join("\n"));
+        const sizes=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth}));assert.ok(sizes.scroll<=sizes.width+2,JSON.stringify(sizes));
+        await p.locator("#nine-step").screenshot({path:out+"/study-"+width+".png",animations:"disabled"});
+        await p.goto(base+"/zh/courses");await p.locator("[data-study-entry]").click();await p.locator("nav [data-go=chart]").waitFor();
+        assert.equal(new URL(p.url()).pathname,"/study.html");
+      }finally{await p.close()}
+    });
   } finally {await browser.close();fs.writeFileSync(out+"/results.json",JSON.stringify(results,null,2));}
   const failed=results.filter(x=>!x.pass);console.log("RESULT",results.length-failed.length+"/"+results.length);
   if(failed.length)process.exitCode=1;
