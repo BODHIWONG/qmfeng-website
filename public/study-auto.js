@@ -8,6 +8,9 @@ const layout=[[4,"巽四","东南","木"],[9,"离九","南","火"],[2,"坤二","
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pillar=p=>S[p.stem]+B[p.branch],pad=n=>String(n).padStart(2,"0"),dateString=d=>[d.getUTCFullYear(),pad(d.getUTCMonth()+1),pad(d.getUTCDate())].join("-")+"T"+pad(d.getUTCHours())+":"+pad(d.getUTCMinutes());
 let input=dateString(new Date(Date.now()+480*60000)),boundary="zi_start",offset=480,raw=null,selected=null,ready=false,error="",masked=false,lastCalculated="";
+const calendarParams=new URLSearchParams(location.search);
+const calendarDate=calendarParams.get("date"),calendarTime=calendarParams.get("time");
+if(/^\d{4}-\d{2}-\d{2}$/.test(calendarDate)&&calendarDate>="1900-01-01"&&calendarDate<="2100-12-31"&&new Date(calendarDate+"T12:00Z").toJSON()?.startsWith(calendarDate)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(calendarTime))input=calendarDate+"T"+calendarTime;
 const root=document.getElementById("qiming-auto");
 function formatTerm(t){const a=t.start;return t.name+" "+a.year+"-"+pad(a.month)+"-"+pad(a.day)+" "+pad(a.hour)+":"+pad(a.minute)+":"+pad(a.second)}
 function normalize(p){return {earth:S[p.earth_stem],host:S[p.hosted_earth_stem]||"",heaven:p.heaven_stems.map(x=>S[x.stem]).join("、"),stars:p.stars.map(x=>ST[x]).join("、"),door:D[p.door]||"",god:G[p.deity]||"",hidden:S[raw.extensions.hidden_stems.palaces.find(x=>x.palace===p.number).stem],void:p.void_branches.map(x=>B[x]).join(""),horse:p.is_horse};}

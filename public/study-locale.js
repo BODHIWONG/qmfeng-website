@@ -1,5 +1,6 @@
 /* Academy display vocabulary. Chart identifiers and stored answers stay in Chinese. */
 const academyEnglish = {
+  "万年历": "Chinese Calendar",
   "启明遁甲": "Qiming Dunjia",
   "学员研修": "Student Academy",
   "公开测试版": "Public beta",
@@ -682,7 +683,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     for(const attr of ["aria-label","placeholder"]){
       if(node.hasAttribute(attr))node.setAttribute(attr,academyText(node.getAttribute(attr)));
     }
-    if(node.matches('a[href="/study.html"],a[href="/study-auto.html"]'))node.search="?lang=en";
+    if(node.matches('a[href="/study.html"],a[href="/study-auto.html"],a[href="/study-calendar.html"]'))node.search="?lang=en";
     if(node.matches('a[href="/zh"],a[href="/zh/courses"]'))node.pathname=node.pathname.replace("/zh","/en");
     node.childNodes.forEach(translate);
   }
