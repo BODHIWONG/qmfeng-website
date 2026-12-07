@@ -293,6 +293,17 @@ async function check(name,fn){
         assert.ok((await p.locator("#teach-output").innerText()).includes("时马亥"));
       }finally{await p.close()}
     });
+    await check("interactive reference chart puzzle",async()=>{
+      const p=await browser.newPage({viewport:{width:390,height:900}});const errors=[];p.on("pageerror",e=>errors.push(e.message));
+      try{await p.goto(base+"/study.html");await p.locator('nav [data-go="chart"]').click();await p.locator("#interactive-workshop").waitFor();
+      await p.locator('[data-game-token="戊"]').click();await p.locator('[data-game-cell="1"]').click();assert.ok((await p.locator("#interactive-workshop [role=status]").innerText()).includes("不正确"));
+      for(const [n,v] of [[7,"戊"],[6,"己"],[5,"庚"],[4,"辛"],[3,"壬"],[2,"癸"],[1,"丁"],[9,"丙"],[8,"乙"]]){if(await p.locator('[data-game-token="'+v+'"]').getAttribute("aria-pressed")!=="true")await p.locator('[data-game-token="'+v+'"]').click();await p.locator('[data-game-cell="'+n+'"]').click()}
+      await p.locator("[data-game-check]").click();assert.ok((await p.locator("#interactive-workshop [role=status]").innerText()).includes("全部正确"));await p.locator("[data-game-next]").click();assert.ok((await p.locator("#interactive-workshop").innerText()).includes("第 2 / 6"));
+      await p.locator('[data-game-mode="exam"]').click();await p.locator('[data-game-token="戊"]').click();await p.locator('[data-game-cell="1"]').click();assert.equal(await p.locator('[data-game-cell="1"]').innerText().then(s=>s.includes("戊")),true);
+      assert.ok(await p.locator("[data-game-hint]").isDisabled());await p.locator("[data-game-check]").click();assert.ok((await p.locator("#interactive-workshop [role=status]").innerText()).includes("尚未完成"));assert.equal(errors.length,0,errors.join("\n"));
+      await p.locator("#interactive-workshop").screenshot({path:out+"/interactive-puzzle.png"});
+      }finally{await p.close()}
+    });
   } finally {await browser.close();fs.writeFileSync(out+"/results.json",JSON.stringify(results,null,2));}
   const failed=results.filter(x=>!x.pass);console.log("RESULT",results.length-failed.length+"/"+results.length);
   if(failed.length)process.exitCode=1;
