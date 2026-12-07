@@ -277,6 +277,22 @@ async function check(name,fn){
         assert.equal(new URL(p.url()).pathname,"/study.html");
       }finally{await p.close()}
     });
+    for(const lang of ["zh","en"])for(const width of [390,1280,1440])await check(lang+" academy main navigation "+width+"px",async()=>{
+      const p=await browser.newPage({viewport:{width,height:900}});
+      try{
+        const response=await p.goto(base+"/"+lang,{waitUntil:"domcontentloaded"});assert.equal(response.status(),200);
+        if(width<1280)await p.locator('button[aria-controls="mobile-navigation"]').click();
+        const scope=width<1280?p.locator("#mobile-navigation"):p.locator("header").first();
+        const a=scope.locator('a[href="/study.html"]');
+        await a.waitFor({state:"visible"});
+        assert.ok((await a.innerText()).includes(lang==="zh"?"奇门学堂":"Academy"));
+        const bounds=await a.boundingBox(),header=await p.locator("header").first().boundingBox();
+        assert.ok(bounds&&header&&bounds.x>=0&&bounds.x+bounds.width<=width+1,"academy nav clipped");
+        await a.click();await p.waitForURL("**/study.html");await p.locator("nav [data-go=chart]").waitFor({state:"visible"});
+        await p.locator('nav [data-go="chart"]').click();await p.locator("#teach-demo").click();await p.locator('[data-teach-step="9"]').first().click();
+        assert.ok((await p.locator("#teach-output").innerText()).includes("时马亥"));
+      }finally{await p.close()}
+    });
   } finally {await browser.close();fs.writeFileSync(out+"/results.json",JSON.stringify(results,null,2));}
   const failed=results.filter(x=>!x.pass);console.log("RESULT",results.length-failed.length+"/"+results.length);
   if(failed.length)process.exitCode=1;
