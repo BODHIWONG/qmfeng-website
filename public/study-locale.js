@@ -96,8 +96,6 @@ const academyEnglish = {
   "五行属": "Element",
   "本宫九星": "Home star",
   "本宫八门": "Home gate",
-  "此为静态本宫": "These are home positions",
-  "不代表实际转盘落位": "actual chart positions may differ",
   "八门": "Eight Gates",
   "坎一宫": "Kan 1",
   "属水": "Water",
