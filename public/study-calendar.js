@@ -1,3 +1,4 @@
+import {pillarReading} from "./study-pillars.js";
 const params = new URLSearchParams(location.search);
 const english = params.get("lang") === "en";
 const t = (zh, en) => english ? en : zh;
@@ -23,12 +24,21 @@ for(const [id,label] of [["prev",t("上个月","Previous month")],["next",t("下
 for(let y=1900;y<=2100;y++)get("year").add(new Option(String(y),String(y)));
 for(let m=1;m<=12;m++)get("month").add(new Option(monthName.format(Date.UTC(2026,m-1,1)),String(m)));
 get("time").value=/^([01]\d|2[0-3]):[0-5]\d$/.test(params.get("time"))?params.get("time"):singaporeNow.slice(11,16);
-window.I18n.setLanguage(english?"en":"chs");
+window.I18n.setLanguage("chs");
 get("yi-label").textContent=t("宜","Favourable");
 get("ji-label").textContent=t("忌","Avoid");
 function monthLabel(l){
   return english?(l.getMonth()<0?"Leap month ":"Month ")+Math.abs(l.getMonth()):l.getMonthInChinese()+"月";
 }
+const activityLabels = {
+  "Consecretion":"Consecration","Smash house":"Dismantling","Enter house":"Moving into a new home",
+  "Bed placing":"Setting up a bed","Sacrifice":"Making ritual offerings","Expel the flame":"Moving the ceremonial flame",
+  "Break ground":"Breaking ground for construction","Hang plaque":"Hanging a signboard","Body placing":"Placing the deceased in a coffin",
+  "Break earth":"Breaking ground for burial","Feed livestock":"Acquiring livestock","Marriage":"Holding a wedding",
+  "Opening":"Opening a business","Make stove":"Installing a stove","Buy property":"Buying property",
+  "Beam construction":"Making roof beams","Lumbering":"Felling trees"
+};
+function activityLabel(value){return english?(activityLabels[value]||value):value;}
 function showAlmanac(year,month,day,time){
   const [hour,minute]=(time||"12:00").split(":").map(Number);
   const l=window.Solar.fromYmdHms(year,month,day,hour,minute,0).getLunar();
@@ -36,10 +46,19 @@ function showAlmanac(year,month,day,time){
   const pillars=[[t("年柱","Year"),l.getYearInGanZhiExact()],[t("月柱","Month"),l.getMonthInGanZhiExact()],[t("日柱","Day"),l.getDayInGanZhiExact()],[t("时柱","Hour"),time?l.getTimeInGanZhi():"—"]];
   get("pillars").replaceChildren(...pillars.map(([label,value])=>{
     const box=document.createElement("div"),caption=document.createElement("small"),mark=document.createElement("strong");
-    box.className="pillar";caption.textContent=label;mark.textContent=value;box.append(caption,mark);return box;
+    box.className="pillar";caption.textContent=label;mark.textContent=value;box.append(caption,mark);
+    if(english&&value!=="—"){
+      const reading=document.createElement("small");reading.textContent=pillarReading(value);box.append(reading);
+    }
+    return box;
   }));
-  get("yi").textContent=l.getDayYi().join(t("、",", "));
-  get("ji").textContent=l.getDayJi().join(t("、",", "));
+  get("rollover").hidden=hour!==23;
+  get("rollover").textContent=t("月历与宜忌按所选公历日显示；四柱按子初换日，日柱已进入次日。","The calendar and daily activities follow the selected civil date. From 23:00, the Four Pillars use the next day’s pillar.");
+  if(english)window.I18n.setLanguage("en");
+  try{
+    get("yi").textContent=l.getDayYi().map(activityLabel).join(t("、",", "));
+  get("ji").textContent=l.getDayJi().map(activityLabel).join(t("、",", "));
+  }finally{if(english)window.I18n.setLanguage("chs");}
 }
 function updateDetail(){
   const time=get("time").value;

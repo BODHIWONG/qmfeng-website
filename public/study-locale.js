@@ -1,5 +1,8 @@
 /* Academy display vocabulary. Chart identifiers and stored answers stay in Chinese. */
 const academyEnglish = {
+  "查万年历": "Open calendar",
+  "手工练盘": "Practise by hand",
+  "自动核盘": "Check your chart",
   "万年历": "Chinese Calendar",
   "启明遁甲": "Qiming Dunjia",
   "学员研修": "Student Academy",
