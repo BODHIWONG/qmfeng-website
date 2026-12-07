@@ -23,6 +23,7 @@ const insightLinks = [
 
 const companyLinks = [
   { href: "/courses", zh: "奇门遁甲课程", en: "Qimen Dunjia Courses" },
+  { href: "/study.html", zh: "免费奇门学堂（测试版）", en: "Free Qimen Study (Beta)" },
   { href: "/founder", zh: "关于黄启明", en: "About Huang Qiming" },
   { href: "/#decision-models", zh: "我们的方法", en: "Our Approach" },
   { href: "/case-studies", zh: "案例研究", en: "Case Studies" },
