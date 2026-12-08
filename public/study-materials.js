@@ -113,8 +113,7 @@ function stemReference(query, copy, table, empty) {
   <p>${copy("再记一对动态相反的画面：乙加辛，青龙逃走；辛加乙，白虎猖狂。一退一进，次序就有了画面。", "Yi over Xin: a green dragon flees. Xin over Yi: a white tiger charges. Retreat and advance give the two orders distinct images.")}</p>
   <p class="small">${copy("查格可输入「戊加丙」「戊+丙」或「青龙」。格名是读盘线索，实际还须看门、星、落宫。例如戊加丙遇迫、墓、刑，原有吉意可变。", "Search by Chinese pair or name, such as 戊+丙 or 青龙. Check gates, stars and palace conditions before interpreting a name. Pressure, tomb or punishment can modify 戊加丙.")}</p>
   ${groups || empty}
-  <p class="small">${copy("据《奇门遁甲秘笈大全·十干克应诀》，参校《奇门遁甲入门基础》卷下。不同本子有异名，如乙加己又作「日奇入墓」。丁加乙条题「人遁」，完整遁格须另核成格条件。旧格名供识读，不据此指认现实人物行为。", "Names follow the sources below. Editions differ, for example 日奇入墓 for 乙加己. A full Ren Dun formation requires additional conditions. Historical labels alone do not establish anyone’s conduct.")}</p>
-  <a href="https://www.shidianguji.com/book/SDZJ0630/chapter/1lx9g1urkiyp2">《十干克应诀》</a> · <a href="https://yimatrix.com/hans/academy/books/55/chapter/10750">《奇门遁甲入门基础》</a>`;
+  <p class="small">${copy("据《奇门遁甲秘笈大全·十干克应诀》，参校《奇门遁甲入门基础》卷下。不同本子有异名，如乙加己又作「日奇入墓」。丁加乙条题「人遁」，完整遁格须另核成格条件。旧格名供识读，不据此指认现实人物行为。", "Names follow the cited editions. Editions differ, for example 日奇入墓 for 乙加己. A full Ren Dun formation requires additional conditions. Historical labels alone do not establish anyone’s conduct.")}</p>`;
 }
 
 function renderStudyReference(topicLabel, query) {
