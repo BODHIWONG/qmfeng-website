@@ -259,23 +259,20 @@ async function check(name,fn){
       const p=await browser.newPage();
       try{await p.goto(base+"/course-registration?course=qimen-foundation",{waitUntil:"domcontentloaded"});assert.ok(new URL(p.url()).pathname.endsWith("/courses"));await p.locator("[data-course-whatsapp]").waitFor();assert.equal(await p.locator("main img[alt*=PayNow]").count(),0);assert.ok(!/(?:S\$|SGD)\s*\d/i.test(await p.locator("main").innerText()));}finally{await p.close();}
     });
-    for(const width of [320,390,1440]) await check("public study workshop "+width+"px",async()=>{
+    for(const width of [320,390,1440]) await check("public study navigation "+width+"px",async()=>{
       const p=await browser.newPage({viewport:{width,height:900}});
       const errors=[];p.on("pageerror",e=>errors.push(e.message));
       try{
         const response=await p.goto(base+"/study",{waitUntil:"load"});assert.equal(response.status(),200);
         assert.ok(new URL(p.url()).pathname==="/study.html");
-        await p.locator('nav [data-go="chart"]').click();
-        await p.locator("#teach-demo").click();
-        await p.locator('[data-teach-step="9"]').first().click();
-        const result=await p.locator("#teach-output").innerText();
-        assert.ok(result.includes("阴遁")||result.includes("日空子丑"));
-        assert.ok(result.includes("天芮、天禽"));assert.ok(result.includes("时马亥"));
-        assert.equal(await p.locator("#teach-output .board .cell").count(),9);
+        assert.equal(await p.locator('nav [data-go="chart"], [data-manual-chart], #nine-step').count(),0);
+        await p.locator("[data-auto-entry]").waitFor();
+        await p.locator('nav [data-go="library"]').click();
+        await p.locator("#search").waitFor();
         assert.equal(errors.length,0,errors.join("\n"));
         const sizes=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth}));assert.ok(sizes.scroll<=sizes.width+2,JSON.stringify(sizes));
-        await p.locator("#nine-step").screenshot({path:out+"/study-"+width+".png",animations:"disabled"});
-        await p.goto(base+"/zh/courses");await p.locator("[data-study-entry]").click();await p.locator("nav [data-go=chart]").waitFor();
+        await p.locator("#app").screenshot({path:out+"/study-"+width+".png",animations:"disabled"});
+        await p.goto(base+"/zh/courses");await p.locator("[data-study-entry]").click();await p.locator("nav [data-go=library]").waitFor();
         assert.equal(new URL(p.url()).pathname,"/study.html");
       }finally{await p.close()}
     });
@@ -292,24 +289,13 @@ async function check(name,fn){
         assert.ok((await a.innerText()).includes(lang==="zh"?"奇门学堂":"Academy"));
         const bounds=await a.boundingBox(),header=await p.locator("header").first().boundingBox();
         assert.ok(bounds&&header&&bounds.x>=0&&bounds.x+bounds.width<=width+1,"academy nav clipped");
-        await a.click();await p.waitForURL(url=>url.pathname==="/study.html" && (url.searchParams.get("lang")||"zh")===lang);await p.locator("nav [data-go=chart]").waitFor({state:"visible"});
-        await p.locator('nav [data-go="chart"]').click();await p.locator("#teach-demo").click();await p.locator('[data-teach-step="9"]').first().click();
-        assert.ok((await p.locator("#teach-output").innerText()).includes(lang==="zh"?"时马亥":"Hour horse"));
+        await a.click();await p.waitForURL(url=>url.pathname==="/study.html" && (url.searchParams.get("lang")||"zh")===lang);await p.locator("nav [data-go=library]").waitFor({state:"visible"});
+        assert.equal(await p.locator('nav [data-go="chart"]').count(),0);
+        const autoLink=await p.locator("[data-auto-entry]").getAttribute("href");
+        assert.equal(autoLink,lang==="en"?"/study-auto.html?lang=en":"/study-auto.html");
       }finally{await p.close()}
     });
-    await check("Academy removes the fixed chart and keeps manual practice",async()=>{
-      const p=await browser.newPage({viewport:{width:390,height:900}});
-      try{
-        await p.goto(base+"/study.html");
-        await p.locator("[data-manual-chart]").click();
-        await p.locator("#nine-step").waitFor();
-        assert.equal(await p.locator("#interactive-workshop, #teach-reference").count(),0);
-        await p.locator("#teach-demo").click();
-        await p.locator('[data-teach-step="9"]').first().click();
-        assert.ok((await p.locator("#teach-output").innerText()).includes("时马"));
-      }finally{await p.close()}
-    });
-    await check("WASM automatic chart actual browser 390px",async()=>{const p=await browser.newPage({viewport:{width:390,height:900}});try{await p.goto(base+"/study.html");await p.locator('nav [data-go="chart"]').click();await p.locator("[data-chart-auto-entry]").click();await p.waitForURL("**/study-auto.html");await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("#auto-ref").count(),0);await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok((await p.locator("#qiming-auto").innerText()).includes("阴遁7局"));assert.ok((await p.locator('[data-auto-palace="9"]').innerText()).includes("禽芮"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();assert.ok((await p.locator("#qiming-auto [role=status]").innerText()).includes("排盘成功"));await p.locator("#auto-date").fill("2026-12-07T21:40");await p.locator("#auto-calc").click();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok(!(await p.locator("body").innerText()).includes("排盘引擎：qimen-rs"));assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-next").click();assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="5"]').getAttribute("aria-pressed"),"false");assert.ok((await p.locator('[data-auto-palace="9"] .chart-marks').innerText()).includes("○"));assert.ok((await p.locator('[data-auto-palace="4"] .chart-marks').innerText()).includes("马"));await p.locator("#auto-mask").click();assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="earth"]').innerText(),"丁");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="5"] [data-plate="heaven"]').innerText(),"");await p.locator('[data-auto-palace="1"]').click();assert.ok((await p.locator("#auto-detail").innerText()).includes("坎一"));}finally{await p.close()}});
+    await check("WASM automatic chart actual browser 390px",async()=>{const p=await browser.newPage({viewport:{width:390,height:900}});try{await p.goto(base+"/study.html");await p.locator("[data-auto-entry]").click();await p.waitForURL("**/study-auto.html");await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("#auto-ref").count(),0);await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok((await p.locator("#qiming-auto").innerText()).includes("阴遁7局"));assert.ok((await p.locator('[data-auto-palace="9"]').innerText()).includes("禽芮"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();assert.ok((await p.locator("#qiming-auto [role=status]").innerText()).includes("排盘成功"));await p.locator("#auto-date").fill("2026-12-07T21:40");await p.locator("#auto-calc").click();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok(!(await p.locator("body").innerText()).includes("排盘引擎：qimen-rs"));assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-next").click();assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="5"]').getAttribute("aria-pressed"),"false");assert.ok((await p.locator('[data-auto-palace="9"] .chart-marks').innerText()).includes("○"));assert.ok((await p.locator('[data-auto-palace="4"] .chart-marks').innerText()).includes("马"));await p.locator("#auto-mask").click();assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="earth"]').innerText(),"丁");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="5"] [data-plate="heaven"]').innerText(),"");await p.locator('[data-auto-palace="1"]').click();assert.ok((await p.locator("#auto-detail").innerText()).includes("坎一"));}finally{await p.close()}});
   } finally {await browser.close();fs.writeFileSync(out+"/results.json",JSON.stringify(results,null,2));}
   const failed=results.filter(x=>!x.pass);console.log("RESULT",results.length-failed.length+"/"+results.length);
   if(failed.length)process.exitCode=1;
