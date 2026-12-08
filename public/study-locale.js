@@ -1,5 +1,8 @@
 /* Academy display vocabulary. Chart identifiers and stored answers stay in Chinese. */
 const academyEnglish = {
+  "学习资料": "Study Materials",
+  "六十甲子旬首": "Six Cycle Heads",
+  "节气定局": "Solar Terms & Formation",
   "查万年历": "Open calendar",
   "手工练盘": "Practise by hand",
   "自动核盘": "Check your chart",
