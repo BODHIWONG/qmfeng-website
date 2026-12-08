@@ -297,13 +297,24 @@ async function check(name,fn){
         assert.ok((await p.locator("#teach-output").innerText()).includes(lang==="zh"?"时马亥":"Hour horse"));
       }finally{await p.close()}
     });
-    await check("Academy removes the fixed chart and keeps manual practice",async()=>{
+    await check("Academy keeps the teaching demo and interactive palace placement",async()=>{
       const p=await browser.newPage({viewport:{width:390,height:900}});
       try{
         await p.goto(base+"/study.html");
         await p.locator("[data-manual-chart]").click();
         await p.locator("#nine-step").waitFor();
-        assert.equal(await p.locator("#interactive-workshop, #teach-reference").count(),0);
+        assert.equal(await p.locator("#teach-reference").count(),0);
+        assert.equal(await p.locator("#interactive-workshop").isVisible(),false);
+        await p.locator("[data-open-workshop]").click();
+        assert.ok((await p.locator("#interactive-workshop").innerText()).includes("2026年12月12日"));
+        for(const [palace,stem] of [[1,"戊"],[9,"己"],[8,"庚"],[7,"辛"],[6,"壬"],[5,"癸"],[4,"丁"],[3,"丙"],[2,"乙"]]){
+          await p.locator('[data-game-token="'+stem+'"]').click();
+          await p.locator('[data-game-cell="'+palace+'"]').click();
+        }
+        await p.locator("[data-game-next]").click();
+        assert.ok((await p.locator('[data-game-cell="1"] .workshop-layer').innerText()).includes("戊"));
+        assert.ok((await p.locator('[data-game-cell="5"] .workshop-layer').innerText()).includes("癸"));
+        assert.ok((await p.locator('[data-game-cell="1"] .workshop-current').innerText()).includes("天盘"));
         await p.locator("#teach-demo").click();
         await p.locator('[data-teach-step="9"]').first().click();
         assert.ok((await p.locator("#teach-output").innerText()).includes("时马"));
