@@ -255,6 +255,8 @@ const academyEnglish = {
   "请选择": "Select",
   "核对九宫": "Check all nine palaces",
   "重练": "Reset",
+  "点击可移除本关已填符号。": "Select a filled palace to remove the current layer’s symbol.",
+  "前面已通关的内容保留在同一九宫。": "Completed layers stay visible on the same board.",
   "答对": "Correct answers",
   "本宫正确": "Correct palace placement",
   "本宫正确答案": "Answer for this palace",
