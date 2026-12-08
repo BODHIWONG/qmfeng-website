@@ -58,6 +58,7 @@ const studyReferenceTables = {
 
 const studyReferenceTopics = [
   ["六十甲子旬首", "Six Cycle Heads", "六十甲子"],
+  ["时支查驿马", "Travel Horse by Hour Branch", "时支查驿马"],
   ["八神", "Eight Deities", "八神"],
   ["九星", "Nine Stars", "九星"],
   ["八门", "Eight Gates", "八门"],
@@ -140,6 +141,18 @@ function renderStudyReference(topicLabel, query) {
   let contents;
   if(key==="十干克应"){
     contents=stemReference(query, copy, table, empty);
+  }else if(key==="时支查驿马"){
+    const horseGroups=[
+      ["寅、午、戌","申","Yin, Wu, Xu","Shen"],
+      ["巳、酉、丑","亥","Si, You, Chou","Hai"],
+      ["亥、卯、未","巳","Hai, Mao, Wei","Si"],
+      ["申、子、辰","寅","Shen, Zi, Chen","Yin"],
+    ];
+    const rows=horseGroups.filter(group=>matches(group,[])).map(([hours,horse,romanHours,romanHorse])=>
+      english?[`${hours} (${romanHours})`,`${horse} (${romanHorse})`]:[hours,horse]);
+    contents=`<p>${copy("取时柱的地支，在左栏找到该时支，右栏即为驿马（马星）。","Find the branch of the hour pillar in the left column, then read its Travel Horse branch on the right.")}</p>`
+      +table(copy(["时支","驿马（马星）"],["Hour branch","Travel Horse"]),rows)
+      +`<p class="small material-note">${copy("例：丙午时，时支为午。午在「寅、午、戌」一组，马星为申。","Example: In a Bing-Wu hour, Wu belongs to the Yin–Wu–Xu group, so the Travel Horse is Shen.")}</p>`;
   }else if(key==="六十甲子"){
     const rows=sourceRows.filter(row=>matches(row,row)).map(([head,hidden,voids,...pairs])=>[head,hidden,voids,pairs]);
     contents=table(copy(["旬首","遁仪","旬空","旬内十组干支"],["Cycle head","Hidden stem","Void branches","Ten stem–branch pairs"]),rows);
