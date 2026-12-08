@@ -61,6 +61,7 @@ const studyReferenceTopics = [
   ["八神", "Eight Deities", "八神"],
   ["九星", "Nine Stars", "九星"],
   ["八门", "Eight Gates", "八门"],
+  ["十干克应", "Stem Combinations", "十干克应"],
   ["节气定局", "Solar Terms & Formation", "节气定局"],
 ];
 
@@ -85,13 +86,44 @@ const studyMeaningEnglish = {
   ],
 };
 
+// Heaven stems run down the rows, Earth stems across the columns.
+const stemPatternRows = [
+  "日奇伏吟 奇仪顺遂 奇仪相佐 利阴害阳 日奇入雾 日奇被刑 青龙逃走 日奇入地 奇逢罗网",
+  "日月并行 月奇悖师 星奇朱雀 飞鸟跌穴 火孛入刑 荧入太白 月奇遇合 火入天罗 华盖孛师",
+  "人遁 星随月转 奇入太阴 青龙转光 火入勾陈 年月日时格 朱雀入狱 五神互合 朱雀投江",
+  "青龙合灵 青龙返首 青龙耀明 伏吟 贵人入狱 值符飞宫 青龙折足 龙入天牢 青龙华盖",
+  "墓神不明 火孛地户 朱雀入墓 犬遇青龙 地户逢鬼 刑格 游魂入墓 地网高张 地刑玄武",
+  "太白逢星 太白入荧 亭亭之格 天乙伏宫 官符刑格 战格 白虎干格 上格 大格",
+  "白虎猖狂 干合悖师 狱神得奇 困龙被伤 入狱自刑 白虎出力 伏吟天庭 凶蛇入狱 天牢盖",
+  "小蛇 水蛇入火 干合蛇刑 蛇化龙 凶蛇入狱 太白擒蛇 螣蛇相缠 蛇入地罗 幼女奸淫（古称）",
+  "华盖蓬星 华盖孛师 螣蛇天矫 天乙会合 华盖地户 太白入网 网盖天牢 复见螣蛇 天网四张",
+];
+function stemReference(query, copy, table, empty) {
+  const stems = Array.from("乙丙丁戊己庚辛壬癸");
+  const term = query.trim().replace(/\s/g, "").replace(/[＋+]/g, "加");
+  const groups = stemPatternRows.map((line, i) => {
+    const rows = line.split(" ").map((name, j) => [stems[i] + "加" + stems[j], name])
+      .filter(([pair, name]) => pair.includes(term) || name.includes(term));
+    if (!rows.length) return "";
+    return `<details ${term || i === 0 ? "open" : ""}><summary style="cursor:pointer;padding:.7em 0"><b>${copy("天盘", "Heaven stem ")}${stems[i]}</b></summary>${table(copy(["天地盘组合","传统格名"],["Heaven + Earth","Traditional Chinese name"]),rows)}</details>`;
+  }).join("");
+  return `<p>${copy("同宫先读天盘，再读地盘。甲藏六仪，盘上九干相配，共八十一组。", "Read the Heaven stem first and the Earth stem second in the same palace. Jia is hidden, leaving nine visible stems and 81 ordered pairs.")}</p>
+  <h3>${copy("看图像，记顺序","Picture the order")}</h3>
+  <p>${copy("戊加丙，龙回头；丙加戊，鸟归巢。先想一条龙回头望，再想一只鸟落回窝。回头记「青龙返首」，归巢记「飞鸟跌穴」。", "Wu over Bing: picture a dragon looking back (青龙返首). Reverse the stems: a bird drops into its nest (飞鸟跌穴).")}</p>
+  <p>${copy("再记一对动态相反的画面：乙加辛，青龙逃走；辛加乙，白虎猖狂。一退一进，次序就有了画面。", "Yi over Xin: a green dragon flees. Xin over Yi: a white tiger charges. Retreat and advance give the two orders distinct images.")}</p>
+  <p class="small">${copy("查格可输入「戊加丙」「戊+丙」或「青龙」。格名是读盘线索，实际还须看门、星、落宫。例如戊加丙遇迫、墓、刑，原有吉意可变。", "Search by Chinese pair or name, such as 戊+丙 or 青龙. Check gates, stars and palace conditions before interpreting a name. Pressure, tomb or punishment can modify 戊加丙.")}</p>
+  ${groups || empty}
+  <p class="small">${copy("据《奇门遁甲秘笈大全·十干克应诀》，参校《奇门遁甲入门基础》卷下。不同本子有异名，如乙加己又作「日奇入墓」。丁加乙条题「人遁」，完整遁格须另核成格条件。旧格名供识读，不据此指认现实人物行为。", "Names follow the sources below. Editions differ, for example 日奇入墓 for 乙加己. A full Ren Dun formation requires additional conditions. Historical labels alone do not establish anyone’s conduct.")}</p>
+  <a href="https://www.shidianguji.com/book/SDZJ0630/chapter/1lx9g1urkiyp2">《十干克应诀》</a> · <a href="https://yimatrix.com/hans/academy/books/55/chapter/10750">《奇门遁甲入门基础》</a>`;
+}
+
 function renderStudyReference(topicLabel, query) {
   const topic=studyReferenceTopics.find(([label])=>label===topicLabel);
   if(!topic)return "";
   const [zhTitle,enTitle,key]=topic;
   const english=academyLocale==="en";
   const copy=(zh,en)=>english?en:zh;
-  const [sourceHeaders,...sourceRows]=studyReferenceTables[key];
+  const [sourceHeaders,...sourceRows]=studyReferenceTables[key] || [];
   const elementEnglish={木:"Wood",火:"Fire",土:"Earth",金:"Metal",水:"Water"};
   const toNumber={一:"1",二:"2",三:"3",四:"4",五:"5",六:"6",七:"7",八:"8",九:"9"};
   const normalize=value=>value.trim().toLowerCase();
@@ -107,7 +139,9 @@ function renderStudyReference(topicLabel, query) {
     return `<table class="material-table"><thead><tr>${thead}</tr></thead><tbody>${body}</tbody></table>`;
   }
   let contents;
-  if(key==="六十甲子"){
+  if(key==="十干克应"){
+    contents=stemReference(query, copy, table, empty);
+  }else if(key==="六十甲子"){
     const rows=sourceRows.filter(row=>matches(row,row)).map(([head,hidden,voids,...pairs])=>[head,hidden,voids,pairs]);
     contents=table(copy(["旬首","遁仪","旬空","旬内十组干支"],["Cycle head","Hidden stem","Void branches","Ten stem–branch pairs"]),rows);
     contents+=`<p class="small material-note">${copy("时干由日干起子时顺推。","Derive the hour stem from the day stem, beginning at the Zi hour.")}</p>`;
