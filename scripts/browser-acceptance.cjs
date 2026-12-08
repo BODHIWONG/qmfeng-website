@@ -269,6 +269,14 @@ async function check(name,fn){
         await p.locator("[data-auto-entry]").waitFor();
         await p.locator('nav [data-go="library"]').click();
         await p.locator("#search").waitFor();
+        assert.equal(await p.locator(".material-table tbody tr").count(),6);
+        await p.locator("#search").fill("庚子");
+        assert.equal(await p.locator(".material-table tbody tr").count(),1);
+        assert.match(await p.locator(".material-table tbody").innerText(),/甲午旬/);
+        for(const [category,rows] of [["八神",8],["九星",9],["八门",8],["节气定局",16]]){
+          await p.locator(`[data-cat="${category}"]`).click();
+          assert.equal(await p.locator(".material-table tbody tr").count(),rows);
+        }
         assert.equal(errors.length,0,errors.join("\n"));
         const sizes=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth}));assert.ok(sizes.scroll<=sizes.width+2,JSON.stringify(sizes));
         await p.locator("#app").screenshot({path:out+"/study-"+width+".png",animations:"disabled"});
