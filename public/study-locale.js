@@ -626,7 +626,6 @@ const academyEnglish = {
   "一键自动排盘 · 校准版": "Generate a chart",
   "21天课后练习": "21-day practice programme",
   "21天研习计划": "21-day study plan",
-  "12月7日标准盘": "7 Dec reference chart",
   "自动排盘 · 学员核对": "Check your hand-drawn chart",
   "先完成手工排盘，再输入同一日期和时间，一键生成完整九宫盘，逐项核对。": "Draw your chart by hand, then enter the same date and time to check each placement.",
   "先理解盘面，再训练推演与复盘。每一步都能独立核对。": "Learn the layout, practise placing the symbols, then check your work one step at a time.",
