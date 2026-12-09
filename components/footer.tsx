@@ -43,13 +43,13 @@ export default function Footer() {
               <BrandSignature className="h-12 w-12 shrink-0 text-[#B9A37A]"/>
               <div>
                 <p className="text-lg font-bold uppercase tracking-[0.12em] text-[#F5F2EC]">Qiming Dunjia</p>
-                <p className="mt-1 text-xs tracking-[0.12em] text-[#B9A37A]">{t("奇门决策 · 风水空间规划", "Decision Advisory · Feng Shui Planning")}</p>
+                <p className="mt-1 text-xs tracking-[0.12em] text-[#B9A37A]">{t("奇门课程 · 奇门决策 · 风水布局", "Courses · Decision Advisory · Feng Shui")}</p>
               </div>
             </div>
             <p className="max-w-md text-sm leading-7 text-[#DAD6CE]">
               {t(
-                "启明遁甲立足新加坡，专注奇门遁甲决策咨询与住宅、企业风水空间规划。",
-                "Singapore-based practice focused on Qimen Dunjia decision advisory and residential and commercial Feng Shui planning."
+                "启明遁甲立足新加坡，提供奇门遁甲课程、奇门决策咨询及住宅与企业风水布局。",
+                "Learn Qi Men Dun Jia in Singapore. Explore decision advisory and residential and commercial Feng Shui services."
               )}
             </p>
             <p className="mt-5 text-sm font-semibold text-[#B9A37A]">

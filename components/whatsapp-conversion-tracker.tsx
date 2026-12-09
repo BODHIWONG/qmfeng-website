@@ -64,8 +64,8 @@ export default function WhatsAppConversionTracker() {
       const placement = link.dataset.coursePlacement;
       const courseDimensions = serviceType === "course_enquiry" ? {
         ...(level && ["foundation", "intermediate", "advanced", "disciple"].includes(level) ? { course_level: level } : {}),
-        ...(placement && ["hero", "learning_brief"].includes(placement) ? { course_placement: placement } : {}),
-        page_language: window.location.pathname.startsWith("/zh/") ? "zh" : "en",
+        ...(placement && ["hero", "learning_brief", "foundation_overview", "navigation"].includes(placement) ? { course_placement: placement } : {}),
+        page_language: /^\/zh(?:\/|$)/.test(window.location.pathname) ? "zh" : "en",
       } : {};
 
       // Record a WhatsApp contact-intent conversion in OpenAI Ads.

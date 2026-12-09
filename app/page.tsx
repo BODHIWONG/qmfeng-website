@@ -3,6 +3,7 @@
 import { LanguageProvider } from "@/contexts/language-context";
 import Navbar from "@/components/navbar";
 import HeroSimple from "@/components/hero-simple";
+import FoundationOverview from "@/components/foundation-overview";
 import ServiceCards from "@/components/service-cards";
 import RealityQimenSection from "@/components/reality-qimen-section";
 import DecisionModelsSection from "@/components/decision-models-section";
@@ -19,6 +20,7 @@ export default function Home() {
         <Navbar />
         <main id="main-content">
         <HeroSimple />
+        <FoundationOverview />
         <ServiceCards />
         <RealityQimenSection />
         <DecisionModelsSection />
