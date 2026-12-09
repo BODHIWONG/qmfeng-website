@@ -3,8 +3,8 @@ import CoursesPage from "@/app/courses/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "新加坡奇门遁甲实战课程｜基础到高阶",
-  description: "新加坡奇门遁甲实战课程，包括基础课程，以及中级、高级和申请制弟子班学习路径。",
+  title: "新加坡奇门遁甲课程｜零基础班与进阶学习｜启明遁甲",
+  description: "黄启明老师亲授新加坡奇门遁甲课程。零基础可从九宫、八门、九星与八神入门，练习读盘。查看基础班与进阶学习路径，咨询中英文授课安排。",
   alternates: {
     canonical: "https://www.qmfeng.com/zh/courses",
     languages: {

@@ -3,9 +3,8 @@ import HomePage from "@/app/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "Qiming Dunjia Singapore | Qimen Decision Advisory & Feng Shui Planning",
-  description:
-    "Singapore-based Qiming Dunjia offers Qimen Dunjia decision advisory for individuals and businesses, and residential and commercial Feng Shui planning.",
+  title: "Qiming Dunjia Singapore | Qi Men Dun Jia Courses & Advisory",
+  description: "Study Qi Men Dun Jia in Singapore with Huang Qiming, from beginner chart reading to case analysis. Explore decision advisory and residential or business Feng Shui.",
   alternates: {
     canonical: "https://www.qmfeng.com/en",
     languages: {
@@ -15,8 +14,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Qiming Dunjia Singapore | Qimen Decision Advisory & Feng Shui Planning",
-    description: "Singapore-based Qiming Dunjia offers Qimen Dunjia decision advisory for individuals and businesses, and residential and commercial Feng Shui planning.",
+    title: "Qiming Dunjia Singapore | Qi Men Dun Jia Courses & Advisory",
+    description: "Study Qi Men Dun Jia in Singapore with Huang Qiming, from beginner chart reading to case analysis. Explore decision advisory and residential or business Feng Shui.",
     url: "https://www.qmfeng.com/en",
     siteName: "Qiming Dunjia | 启明遁甲",
     locale: "en_SG",
@@ -24,8 +23,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Qiming Dunjia Singapore | Qimen Decision Advisory & Feng Shui Planning",
-    description: "Singapore-based Qiming Dunjia offers Qimen Dunjia decision advisory for individuals and businesses, and residential and commercial Feng Shui planning.",
+    title: "Qiming Dunjia Singapore | Qi Men Dun Jia Courses & Advisory",
+    description: "Study Qi Men Dun Jia in Singapore with Huang Qiming, from beginner chart reading to case analysis. Explore decision advisory and residential or business Feng Shui.",
   },
 };
 

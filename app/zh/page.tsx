@@ -3,9 +3,8 @@ import HomePage from "@/app/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "启明遁甲｜新加坡奇门决策咨询与风水空间规划",
-  description:
-    "启明遁甲立足新加坡，提供个人与商业奇门遁甲决策咨询、住宅与企业风水空间规划。",
+  title: "启明遁甲｜新加坡奇门遁甲课程、决策咨询与风水",
+  description: "在新加坡跟黄启明老师学习奇门遁甲，从零基础读盘到案例分析。启明遁甲提供课程、个人与商业奇门决策咨询，以及住宅和企业风水布局。",
   alternates: {
     canonical: "https://www.qmfeng.com/zh",
     languages: {
@@ -15,8 +14,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "启明遁甲｜新加坡奇门决策咨询与风水空间规划",
-    description: "启明遁甲立足新加坡，提供个人与商业奇门遁甲决策咨询、住宅与企业风水空间规划。",
+    title: "启明遁甲｜新加坡奇门遁甲课程、决策咨询与风水",
+    description: "在新加坡跟黄启明老师学习奇门遁甲，从零基础读盘到案例分析。启明遁甲提供课程、个人与商业奇门决策咨询，以及住宅和企业风水布局。",
     url: "https://www.qmfeng.com/zh",
     siteName: "启明遁甲 Qiming Dunjia",
     locale: "zh_SG",
@@ -24,8 +23,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "启明遁甲｜新加坡奇门决策咨询与风水空间规划",
-    description: "奇门遁甲决策咨询、住宅与企业风水空间规划。",
+    title: "启明遁甲｜新加坡奇门遁甲课程、决策咨询与风水",
+    description: "在新加坡跟黄启明老师学习奇门遁甲，从零基础读盘到案例分析。启明遁甲提供课程、个人与商业奇门决策咨询，以及住宅和企业风水布局。",
   },
 };
 

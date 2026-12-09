@@ -28,7 +28,7 @@ export default function SiteStructuredData() {
       url: "https://www.qmfeng.com/en/founder",
     },
     description:
-      "Singapore-based Qiming Dunjia offers Qimen Dunjia decision advisory for individuals and businesses, and residential and commercial Feng Shui planning.",
+      "Qiming Dunjia offers Qi Men Dun Jia courses in Singapore, alongside decision advisory and residential and commercial Feng Shui planning.",
     knowsAbout: [
       "Strategic Decision Advisory",
       "Enterprise Strategic Advisory",
@@ -46,6 +46,7 @@ export default function SiteStructuredData() {
       "Strategic Environment",
     ],
     serviceType: [
+      "Qi Men Dun Jia Courses",
       "Qimen Dunjia Decision Advisory",
       "Residential Feng Shui Planning",
       "Commercial Feng Shui Planning",

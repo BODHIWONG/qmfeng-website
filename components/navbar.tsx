@@ -8,11 +8,11 @@ import { useLanguage } from "@/contexts/language-context";
 
 const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/insights","/founder","/courses","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
 const links = [
+  { href:"/courses", zh:"奇门课程", en:"Courses" },
   { href:"/personal-advisory", zh:"奇门决策", en:"Decision Advisory" },
   { href:"/feng-shui-planning", zh:"风水布局", en:"Feng Shui" },
   { href:"/#approach", zh:"方法论", en:"Approach" },
   { href:"/case-studies", zh:"企业案例", en:"Case Studies" },
-  { href:"/courses", zh:"奇门课程", en:"Courses" },
   { href:"/insights", zh:"洞察", en:"Insights" },
   { href:"/founder", zh:"关于启明", en:"About" },
 ];

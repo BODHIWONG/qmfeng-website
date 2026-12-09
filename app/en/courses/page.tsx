@@ -3,8 +3,8 @@ import CoursesPage from "@/app/courses/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "Qi Men Dun Jia Courses Singapore｜Foundation to Advanced",
-  description: "Practical Qi Men Dun Jia courses in Singapore, including the Foundation Course and structured later-level pathways.",
+  title: "Qi Men Dun Jia Course Singapore | Beginner to Advanced",
+  description: "Learn Qi Men Dun Jia with Huang Qiming in Singapore. Start with the Nine Palaces, Eight Doors, Nine Stars and Eight Deities. Ask about course dates and teaching language.",
   alternates: {
     canonical: "https://www.qmfeng.com/en/courses",
     languages: {
