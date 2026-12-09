@@ -1,19 +1,63 @@
 "use client";
 
+import { useState } from "react";
 import { useLanguage } from "@/contexts/language-context";
+
+const topics = [
+  {
+    id: "reputation",
+    label: ["传统美誉", "Traditional titles"],
+  },
+  {
+    id: "chart",
+    label: ["怎么看盘", "How to read a chart"],
+    description: [
+      "先认九宫，找到盘面上的方位，再看八门、九星和八神。以工作合作为例，先明确要讨论的问题，再结合盘面与现实条件，梳理值得进一步核实的因素。",
+      "Start with the Nine Palaces to find your bearings, then look at the Eight Doors, Nine Stars and Eight Deities. For a work partnership, first define the question, then use the chart and real-world context to identify what to check.",
+    ],
+  },
+  {
+    id: "foundation",
+    label: ["零基础怎么学", "Start as a beginner"],
+    description: [
+      "先学会辨认盘面，再跟着案例练习基础读盘。黄启明老师在新加坡 Bedok 亲授小班，可咨询中文或英文授课安排。",
+      "Learn to recognise the parts of a chart, then practise reading one through worked examples. Huang Qiming teaches small groups in Bedok, Singapore. Ask about Mandarin or English class arrangements.",
+    ],
+  },
+] as const;
 
 export default function QimenIntroduction() {
   const { t } = useLanguage();
+  const [selected, setSelected] = useState<(typeof topics)[number]["id"]>("reputation");
+  const topic = topics.find(({ id }) => id === selected);
 
   return (
-    <p className="mt-4 max-w-lg text-sm leading-7 text-[#DAD6CE]">
-      <strong className="font-semibold text-[#E0C89C]">
-        {t("「帝王之术」与「术数之王」", "The “Art of Emperors” and the “King of Chinese Metaphysical Arts”")}
-      </strong>
-      {t(
-        "是奇门遁甲在传统文化中的美誉。这门中国传统术数以九宫为框架，结合时间、方位与盘面符号来分析局势。",
-        " are traditional honorifics for Qi Men Dun Jia, a Chinese art that uses the Nine Palaces to interpret situations through time, direction and chart symbols."
-      )}
-    </p>
+    <div className="mt-4 max-w-lg">
+      <div role="group" aria-label={t("探索奇门遁甲", "Explore Qi Men Dun Jia")} className="flex flex-wrap gap-2">
+        {topics.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={selected === id}
+            aria-controls="qimen-introduction-panel"
+            onClick={() => setSelected(id)}
+            className="min-h-11 border border-[#B9A37A]/50 px-3 text-sm font-medium text-[#E0C89C] hover:border-[#E0C89C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0C89C] aria-pressed:bg-[#B9A37A] aria-pressed:text-[#202124]"
+          >
+            {t(...label)}
+          </button>
+        ))}
+      </div>
+      <p id="qimen-introduction-panel" aria-live="polite" className="mt-3 min-h-24 text-sm leading-7 text-[#DAD6CE]">
+        {selected === "reputation" ? (
+          <>
+            <strong className="font-semibold text-[#E0C89C]">
+              {t("「帝王之术」与「术数之王」", "The “Art of Emperors” and the “King of Chinese Metaphysical Arts”")}
+            </strong>
+            {t("是奇门遁甲在传统文化中的美誉。这门中国传统术数结合时间、方位与盘面符号来分析局势。",
+              " are traditional honorifics for Qi Men Dun Jia. It uses time, direction and chart symbols to interpret situations.")}
+          </>
+        ) : topic && "description" in topic && t(...topic.description)}
+      </p>
+    </div>
   );
 }
