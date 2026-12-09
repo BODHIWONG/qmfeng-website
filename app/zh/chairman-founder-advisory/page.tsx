@@ -3,7 +3,7 @@ import ChairmanFounderContent from "@/components/chairman-founder-content";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "董事长与创始人顾问 | 启明遁甲 Qimen Strategy Singapore",
+  title: "董事长与创始人顾问 | 启明遁甲 Qiming Dunjia Singapore",
   description:
     "为创始人、企业主与资深决策者提供独立、私密的重大决策支持，聚焦战略方向、投资、合作、关键人事、传承与行动时机。",
   alternates: {

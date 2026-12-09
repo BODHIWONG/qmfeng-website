@@ -1,3 +1,4 @@
+import { DocumentLanguage } from "@/components/document-language";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     "Family business succession Singapore",
     "Decision consultation Singapore",
     "Qi Men Dun Jia decision consultation Singapore",
-    "Qimen Strategy Singapore",
+    "Qiming Dunjia Singapore",
     "企业战略顾问新加坡",
     "董事长顾问",
     "创始人顾问",
@@ -55,19 +56,10 @@ export const metadata: Metadata = {
     "启明遁甲",
   ],
   authors: [{ name: "Huang Qiming" }],
-  alternates: {
-    canonical: "https://www.qmfeng.com/en",
-    languages: {
-      "en-SG": "https://www.qmfeng.com/en",
-      "zh-SG": "https://www.qmfeng.com/zh",
-      "x-default": "https://www.qmfeng.com/en",
-    },
-  },
   openGraph: {
     title: "Qiming Dunjia Singapore | Qimen Decision Advisory & Feng Shui Planning",
     description:
       "Singapore-based Qiming Dunjia offers Qimen Dunjia decision advisory for individuals and businesses, and residential and commercial Feng Shui planning.",
-    url: "https://www.qmfeng.com/en",
     siteName: "Qiming Dunjia｜启明遁甲",
     images: [
       {
@@ -100,7 +92,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-SG" className="bg-background">
+    <DocumentLanguage>
       <body className="font-sans antialiased">
         <Script id="openai-ads-pixel" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: openAiAdsPixelInit }} />
         <Script async src={googleAdsLoader} strategy="afterInteractive" />
@@ -110,6 +102,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
-    </html>
+    </DocumentLanguage>
   );
 }

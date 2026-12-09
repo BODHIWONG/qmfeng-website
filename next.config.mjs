@@ -11,6 +11,11 @@ const nextConfig = {
     return [{ source: '/study-auto.html', headers: [{ key: 'Cache-Control', value: 'no-cache, must-revalidate' }, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }, { source: '/study-auto.js', headers: [{ key: 'Cache-Control', value: 'no-cache, must-revalidate' }] }, { source: '/study.html', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Referrer-Policy', value: 'no-referrer' }] }];
   },
   async redirects() {
+    // Unprefixed pages historically render Chinese on first load.
+    const localized = ["", "/enterprise-strategic-advisory", "/chairman-founder-advisory",
+      "/family-business-succession", "/personal-advisory", "/feng-shui-planning",
+      "/case-studies", "/insights", "/founder", "/courses"];
+    const canonical = path => localized.includes(path) ? "/zh" + path : path;
     const legacyRouteRedirects = [
       ["/decision", "/personal-advisory"],
       ["/relationship-clarity-reading-singapore", "/personal-advisory"],
@@ -50,10 +55,11 @@ const nextConfig = {
 
     return [
       { source: '/study', destination: '/study.html', permanent: false },
-      ...legacyRouteRedirects.map(([source, destination]) => ({ source, destination, permanent: true })),
+      ...localized.map(path => ({ source: path || "/", destination: canonical(path), permanent: true })),
+      ...legacyRouteRedirects.map(([source, destination]) => ({ source, destination: canonical(destination), permanent: true })),
       ...insightRedirects.map(([slug, destination]) => ({
         source: `/insights/${slug}`,
-        destination,
+        destination: canonical(destination),
         permanent: true,
       })),
     ];

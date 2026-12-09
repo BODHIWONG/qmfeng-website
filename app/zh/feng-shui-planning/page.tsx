@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "新加坡风水布局｜住宅、HDB、办公室与企业空间｜启明遁甲",
     description: "启明遁甲立足新加坡，为住宅、HDB、公寓、办公室、店铺及企业经营场所提供风水评估与布局建议。服务范围根据空间用途、实际条件与客户需求确认。",
     url: "https://www.qmfeng.com/zh/feng-shui-planning",
-    siteName: "启明遁甲 Qimen Strategy",
+    siteName: "启明遁甲 Qiming Dunjia",
     locale: "zh_SG",
     type: "website",
   },

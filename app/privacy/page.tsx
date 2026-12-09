@@ -4,8 +4,8 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy｜Qimen Strategy Singapore",
-  description: "Privacy and personal data policy for Qimen Strategy and Qiming Feng Shui Wisdom Pte. Ltd. in Singapore.",
+  title: "Privacy Policy｜Qiming Dunjia Singapore",
+  description: "Privacy and personal data policy for Qiming Dunjia and Qiming Feng Shui Wisdom Pte. Ltd. in Singapore.",
   alternates: { canonical: "https://www.qmfeng.com/privacy" },
 };
 

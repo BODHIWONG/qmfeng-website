@@ -5,8 +5,8 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
-  title: "Course Registration Policy｜Qimen Strategy Academy",
-  description: "Course registration, payment, transfer, cancellation and attendance policy for Qimen Strategy Academy Singapore.",
+  title: "Course Registration Policy｜Qiming Dunjia Academy",
+  description: "Course registration, payment, transfer, cancellation and attendance policy for Qiming Dunjia Academy Singapore.",
   alternates: { canonical: "https://www.qmfeng.com/course-policy" },
 };
 

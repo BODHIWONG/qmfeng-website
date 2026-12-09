@@ -3,7 +3,7 @@ import FengShuiPlanningPage from "@/app/feng-shui-planning/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "Feng Shui Planning Singapore | Residential & Commercial | Qimen Strategy",
+  title: "Feng Shui Planning Singapore | Residential & Commercial | Qiming Dunjia",
   description: "Feng Shui planning for homes, HDB flats, apartments, offices, retail units and business premises in Singapore, with recommendations tailored to the property and its practical constraints.",
   alternates: {
     canonical: "https://www.qmfeng.com/en/feng-shui-planning",
@@ -13,16 +13,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Feng Shui Planning Singapore | Residential & Commercial | Qimen Strategy",
+    title: "Feng Shui Planning Singapore | Residential & Commercial | Qiming Dunjia",
     description: "Feng Shui planning for homes, HDB flats, apartments, offices, retail units and business premises in Singapore, with recommendations tailored to the property and its practical constraints.",
     url: "https://www.qmfeng.com/en/feng-shui-planning",
-    siteName: "Qimen Strategy | 启明遁甲",
+    siteName: "Qiming Dunjia | 启明遁甲",
     locale: "en_SG",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Feng Shui Planning Singapore | Residential & Commercial | Qimen Strategy",
+    title: "Feng Shui Planning Singapore | Residential & Commercial | Qiming Dunjia",
     description: "Feng Shui planning for homes, HDB flats, apartments, offices, retail units and business premises in Singapore, with recommendations tailored to the property and its practical constraints.",
   },
 };

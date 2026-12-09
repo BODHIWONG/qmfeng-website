@@ -6,8 +6,7 @@ export default function SiteStructuredData() {
     name: "Qiming Dunjia｜启明遁甲",
     alternateName: [
       "启明遁甲",
-      "Qimen Strategy Singapore",
-      "Qimen Strategy Strategic Decision Advisory",
+      "Qiming Dunjia Singapore",
       "Qi Men Dun Jia Decision Advisory",
     ],
     legalName: "QIMING FENG SHUI WISDOM PTE. LTD.",
@@ -26,7 +25,7 @@ export default function SiteStructuredData() {
       name: "Huang Qiming",
       alternateName: ["黄启明", "Qiming Huang"],
       jobTitle: "Founder, Qiming Dunjia · Strategic Decision Advisor",
-      url: "https://www.qmfeng.com/founder",
+      url: "https://www.qmfeng.com/en/founder",
     },
     description:
       "Singapore-based Qiming Dunjia offers Qimen Dunjia decision advisory for individuals and businesses, and residential and commercial Feng Shui planning.",
@@ -70,7 +69,7 @@ export default function SiteStructuredData() {
     "@type": "WebSite",
     "@id": "https://www.qmfeng.com/#website",
     name: "Qiming Dunjia Singapore｜启明遁甲",
-    alternateName: ["启明遁甲", "Qimen Strategy", "Qimen Strategy Singapore"],
+    alternateName: ["启明遁甲", "Qiming Dunjia Singapore"],
     url: "https://www.qmfeng.com",
     publisher: { "@id": "https://www.qmfeng.com/#organization" },
     inLanguage: ["en-SG", "zh-SG"],

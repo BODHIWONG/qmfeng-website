@@ -31,29 +31,13 @@ const localizedRoutes = [
   "/insights",
   "/founder",
   "/courses",
-  "/contact",
+  "/commercial-feng-shui",
+  "/relationship-clarity-reading-singapore",
 ];
 
 const localizedPages = ["en", "zh"].flatMap((locale) => localizedRoutes.map((path) => `/${locale}${path}`));
 
-const supportingPages = [
-  "/",
-  "/enterprise-strategic-advisory",
-  "/chairman-founder-advisory",
-  "/family-business-succession",
-  "/personal-advisory",
-  "/feng-shui-planning",
-  "/case-studies",
-  "/commercial-feng-shui",
-  "/courses",
-  "/founder",
-  "/insights",
-  "/contact",
-  "/privacy",
-  "/terms",
-  "/course-policy",
-];
-
+const supportingPages = ["/privacy", "/terms", "/course-policy"];
 const corePages = [...localizedPages, ...supportingPages];
 
 const allPosts = [
@@ -79,44 +63,8 @@ const allPosts = [
   .filter((post, index, posts) => posts.findIndex((item) => item.slug === post.slug) === index);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const priorityAdvisory = [
-    "/enterprise-strategic-advisory",
-    "/chairman-founder-advisory",
-    "/family-business-succession",
-    "/personal-advisory",
-    "/feng-shui-planning",
-  "/case-studies",
-    "/contact",
-  ];
-
-  const pageEntries = corePages.map((path) => {
-    const isLocalized = path.startsWith("/en") || path.startsWith("/zh");
-    const isHomepage = path === "/en" || path === "/zh";
-    const isPriorityAdvisory = priorityAdvisory.some((route) => path.endsWith(route));
-    const isPolicy = ["/privacy", "/terms", "/course-policy"].includes(path);
-    const isEducation = path.endsWith("/courses");
-    const isFrequentlyUpdated = isHomepage || path.endsWith("/insights");
-
-    const entry: MetadataRoute.Sitemap[number] = {
-      url: `${baseUrl}${path}`,
-      lastModified: now,
-      changeFrequency: isFrequentlyUpdated ? "weekly" : isPolicy ? "yearly" : "monthly",
-      priority: isHomepage
-        ? 1
-        : isLocalized && isPriorityAdvisory
-          ? 0.9
-          : path === "/"
-            ? 0.7
-            : isPriorityAdvisory
-              ? 0.78
-              : isEducation
-                ? 0.35
-                : isPolicy
-                  ? 0.4
-                  : 0.55,
-    };
-
+  const pageEntries = corePages.map((path): MetadataRoute.Sitemap[number] => {
+    const entry: MetadataRoute.Sitemap[number] = { url: baseUrl + path };
     const localeMatch = path.match(/^\/(en|zh)(.*)$/);
     if (localeMatch) {
       const pairedPath = localeMatch[2] || "";
@@ -133,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const insightEntries = allPosts.map((post) => ({
     url: `${baseUrl}/insights/${post.slug}`,
-    lastModified: post.date ? new Date(post.date) : now,
+    ...(post.date && Number.isFinite(Date.parse(post.date)) ? { lastModified: new Date(post.date) } : {}),
     changeFrequency: "monthly" as const,
     priority: post.category.toLowerCase().includes("business") ? 0.7 : 0.55,
   })) satisfies MetadataRoute.Sitemap;
