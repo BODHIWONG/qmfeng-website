@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import BrandSignature from "@/components/brand-signature";
+import QimenIntroduction from "@/components/qimen-introduction";
 import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
 
@@ -17,6 +18,7 @@ export default function HeroSimple(){
           <span className="block">{t("在新加坡学习","Learn Qi Men Dun Jia")}</span>
           <span className="mt-2 block text-[#E0C89C]">{t("奇门遁甲","in Singapore")}</span>
         </h1>
+        <QimenIntroduction />
         <p className="mt-4 sm:mt-6 max-w-lg text-base font-semibold leading-7 text-[#F5F2EC] sm:text-lg">{t("奇门遁甲课程 · 奇门决策咨询 · 风水布局","Courses · Decision Advisory · Feng Shui")}</p>
         <p className="mt-3 max-w-lg text-sm leading-6 sm:leading-7 text-[#DAD6CE] sm:text-base">{t("黄启明老师亲授。从零基础读盘起步，循序学习，并通过案例练习奇门在生活与商业决策中的应用。","Study with Huang Qiming, from reading your first chart to exploring practical applications through everyday and business cases.")}</p>
         <div className="mt-5 sm:mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-y-4">
