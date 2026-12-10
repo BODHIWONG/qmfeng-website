@@ -31,6 +31,7 @@ const localizedRoutes = [
   "/insights",
   "/founder",
   "/courses",
+  "/courses/foundation",
   "/commercial-feng-shui",
   "/relationship-clarity-reading-singapore",
 ];
