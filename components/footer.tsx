@@ -22,6 +22,7 @@ const insightLinks = [
 ];
 
 const companyLinks = [
+  { href: "/academy", zh: "奇门知识库", en: "Qimen Knowledge Library" },
   { href: "/courses", zh: "奇门遁甲课程", en: "Qimen Dunjia Courses" },
   { href: "/study.html", zh: "免费奇门学堂", en: "Free Qimen Study" },
   { href: "/founder", zh: "关于黄启明", en: "About Huang Qiming" },
