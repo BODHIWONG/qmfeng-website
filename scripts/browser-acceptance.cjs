@@ -255,6 +255,22 @@ async function check(name,fn){
         if([390,1440].includes(width)){await p.locator("#course-studio").screenshot({path:out+"/"+lang+"-"+width+"-course-studio.png",animations:"disabled"});await p.locator("#course-mentor").screenshot({path:out+"/"+lang+"-"+width+"-course-mentor.png",animations:"disabled"});}
       });await p.close();
     }
+    for(const lang of ["zh","en"])for(const width of [320,390,1440])await check(lang+" foundation landing "+width+"px",async()=>{
+      const p=await browser.newPage({viewport:{width,height:900}});
+      try {
+        const response=await p.goto(base+"/"+lang+"/courses/foundation");assert.equal(response.status(),200);
+        assert.equal(await p.locator("main h1").count(),1);
+        assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"),"https://www.qmfeng.com/"+lang+"/courses/foundation");
+        for(const l of ["zh","en"])assert.equal(await p.locator('link[hreflang="'+l+'-SG"]').getAttribute("href"),"https://www.qmfeng.com/"+l+"/courses/foundation");
+        const link=p.locator('#foundation-overview a[data-conversion="course_enquiry"]');
+        await link.waitFor({state:"visible"});
+        const u=new URL(await link.getAttribute("href"));assert.equal(u.hostname,"wa.me");assert.equal(u.pathname,"/6589418791");
+        const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
+        await p.screenshot({path:out+"/"+lang+"-"+width+"-foundation.png",fullPage:true});
+        await p.locator('header button[aria-label="'+(lang==="zh"?"Switch to English":"切换至中文")+'"]').click();
+        await p.waitForURL(url=>url.pathname==="/"+(lang==="zh"?"en":"zh")+"/courses/foundation");
+      }finally{await p.close()}
+    });
     await check("legacy registration redirects without public price or PayNow",async()=>{
       const p=await browser.newPage();
       try{await p.goto(base+"/course-registration?course=qimen-foundation",{waitUntil:"domcontentloaded"});assert.ok(new URL(p.url()).pathname.endsWith("/courses"));await p.locator("[data-course-whatsapp]").waitFor();assert.equal(await p.locator("main img[alt*=PayNow]").count(),0);assert.ok(!/(?:S\$|SGD)\s*\d/i.test(await p.locator("main").innerText()));}finally{await p.close();}
@@ -300,7 +316,12 @@ async function check(name,fn){
         await a.click();await p.waitForURL(url=>url.pathname==="/study.html" && (url.searchParams.get("lang")||"zh")===lang);await p.locator("nav [data-go=library]").waitFor({state:"visible"});
         assert.equal(await p.locator('nav [data-go="chart"]').count(),0);
         const autoLink=await p.locator("[data-auto-entry]").getAttribute("href");
-        assert.equal(autoLink,lang==="en"?"/study-auto.html?lang=en":"/study-auto.html");
+        const autoUrl=new URL(autoLink,p.url());
+        assert.equal(autoUrl.origin,new URL(base).origin);
+        assert.equal(autoUrl.pathname,"/study-auto.html");
+        assert.equal(autoUrl.searchParams.get("lang")||"zh",lang);
+        await p.locator("[data-auto-entry]").click();
+        await p.waitForURL(url=>url.pathname==="/study-auto.html" && (url.searchParams.get("lang")||"zh")===lang);
       }finally{await p.close()}
     });
     await check("WASM automatic chart actual browser 390px",async()=>{const p=await browser.newPage({viewport:{width:390,height:900}});try{await p.goto(base+"/study.html");await p.locator("[data-auto-entry]").click();await p.waitForURL("**/study-auto.html");await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("#auto-ref").count(),0);await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok((await p.locator("#qiming-auto").innerText()).includes("阴遁7局"));assert.ok((await p.locator('[data-auto-palace="9"]').innerText()).includes("禽芮"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();assert.ok((await p.locator("#qiming-auto [role=status]").innerText()).includes("排盘成功"));await p.locator("#auto-date").fill("2026-12-07T21:40");await p.locator("#auto-calc").click();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok(!(await p.locator("body").innerText()).includes("排盘引擎：qimen-rs"));assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-next").click();assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="5"]').getAttribute("aria-pressed"),"false");assert.ok((await p.locator('[data-auto-palace="9"] .chart-marks').innerText()).includes("○"));assert.ok((await p.locator('[data-auto-palace="4"] .chart-marks').innerText()).includes("马"));await p.locator("#auto-mask").click();assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="earth"]').innerText(),"丁");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="5"] [data-plate="heaven"]').innerText(),"");await p.locator('[data-auto-palace="1"]').click();assert.ok((await p.locator("#auto-detail").innerText()).includes("坎一"));}finally{await p.close()}});
