@@ -106,8 +106,67 @@ async function submitToLegacyWebhook(submission: ConsultationSubmission, referen
     if (value) endpoint.searchParams.set(key, value);
   });
 
-  const response = await fetch(endpoint.toString(), { method: "GET", cache: "no-store" });
+  if (endpoint.protocol !== "https:") throw new Error("LEAD_WEBHOOK_INSECURE");
+  const response = await fetch(endpoint.toString(), { method: "GET", cache: "no-store", signal: AbortSignal.timeout(12000) });
   if (!response.ok) throw new Error(`LEAD_WEBHOOK_FAILED:${response.status}`);
+  // A HTTP 2xx alone does not prove durable storage.
+  const acknowledgement = await response.json().catch(() => null);
+  if (acknowledgement?.ok === false || acknowledgement?.success === false || acknowledgement?.error) {
+    throw new Error("LEAD_WEBHOOK_REJECTED");
+  }
+  const confirmed = acknowledgement?.stored === true && acknowledgement?.reference === reference;
+  if (!confirmed) {
+    console.warn("[QimenContactStorageUnverified]", { reference, destination: "legacy_webhook" });
+    if (process.env.CONTACT_REQUIRE_STORAGE_ACK === "true") throw new Error("LEAD_STORAGE_UNVERIFIED");
+  }
+}
+
+// Notify only after the existing lead destination acknowledges the submission.
+async function notifyAdmin(submission: ConsultationSubmission, reference: string) {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    console.error("[QimenContactNotificationFailed]", { reference, reason: "missing_resend_api_key" });
+    return;
+  }
+  const from = process.env.CONTACT_EMAIL_FROM?.trim() ||
+    process.env.COURSE_EMAIL_FROM?.trim() || "Qimen Strategy <registration@qmfeng.com>";
+  const text = [
+    "启明遁甲官网新增咨询 / New website enquiry",
+    "Reference: " + reference,
+    "Received: " + new Date().toISOString(),
+    "Name: " + (submission.name || "-"),
+    "Phone / WhatsApp: " + submission.phone,
+    "Email: " + (submission.email || "-"),
+    "Consultation: " + submission.consultationType,
+    "Source: " + deriveLeadSource(submission.attribution),
+    "Message: " + (submission.message || "-"),
+  ].join("\n");
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        authorization: "Bearer " + apiKey,
+        "content-type": "application/json",
+        "Idempotency-Key": "contact-" + reference,
+      },
+      body: JSON.stringify({
+        from,
+        to: ["info@qmfeng.com"],
+        subject: "【启明遁甲】官网新增客户咨询 " + reference,
+        text,
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || typeof result?.id !== "string") {
+      console.error("[QimenContactNotificationFailed]", { reference, status: response.status });
+      return;
+    }
+    console.info("[QimenContactNotificationAccepted]", { reference, emailId: result.id });
+  } catch {
+    console.error("[QimenContactNotificationFailed]", { reference, reason: "network_or_timeout" });
+  }
 }
 
 async function processSubmission(
@@ -122,6 +181,7 @@ async function processSubmission(
       action: result.action,
       leadSource: result.leadSource,
     });
+    await notifyAdmin(submission, reference);
     return { ok: true, reference, duplicate: result.action === "update" };
   }
 
@@ -130,6 +190,7 @@ async function processSubmission(
     reference,
     reason: "zoho_not_configured",
   });
+  await notifyAdmin(submission, reference);
   return { ok: true, reference };
 }
 
@@ -188,8 +249,15 @@ export async function POST(request: NextRequest) {
 
   const active = inFlight.get(key);
   if (active) {
-    const result = await active;
-    return NextResponse.json({ ...result, duplicate: true });
+    try {
+      const result = await active;
+      return NextResponse.json({ ...result, duplicate: true });
+    } catch {
+      return NextResponse.json<ConsultationSubmissionResponse>(
+        { ok: false, error: "We could not submit your enquiry. Please try again or contact us on WhatsApp." },
+        { status: 502 }
+      );
+    }
   }
 
   const reference = referenceId();
