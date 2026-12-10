@@ -106,8 +106,19 @@ async function submitToLegacyWebhook(submission: ConsultationSubmission, referen
     if (value) endpoint.searchParams.set(key, value);
   });
 
-  const response = await fetch(endpoint.toString(), { method: "GET", cache: "no-store" });
+  if (endpoint.protocol !== "https:") throw new Error("LEAD_WEBHOOK_INSECURE");
+  const response = await fetch(endpoint.toString(), { method: "GET", cache: "no-store", signal: AbortSignal.timeout(12000) });
   if (!response.ok) throw new Error(`LEAD_WEBHOOK_FAILED:${response.status}`);
+  // A HTTP 2xx alone does not prove durable storage.
+  const acknowledgement = await response.json().catch(() => null);
+  if (acknowledgement?.ok === false || acknowledgement?.success === false || acknowledgement?.error) {
+    throw new Error("LEAD_WEBHOOK_REJECTED");
+  }
+  const confirmed = acknowledgement?.stored === true && acknowledgement?.reference === reference;
+  if (!confirmed) {
+    console.warn("[QimenContactStorageUnverified]", { reference, destination: "legacy_webhook" });
+    if (process.env.CONTACT_REQUIRE_STORAGE_ACK === "true") throw new Error("LEAD_STORAGE_UNVERIFIED");
+  }
 }
 
 // Notify only after the existing lead destination acknowledges the submission.
@@ -238,8 +249,15 @@ export async function POST(request: NextRequest) {
 
   const active = inFlight.get(key);
   if (active) {
-    const result = await active;
-    return NextResponse.json({ ...result, duplicate: true });
+    try {
+      const result = await active;
+      return NextResponse.json({ ...result, duplicate: true });
+    } catch {
+      return NextResponse.json<ConsultationSubmissionResponse>(
+        { ok: false, error: "We could not submit your enquiry. Please try again or contact us on WhatsApp." },
+        { status: 502 }
+      );
+    }
   }
 
   const reference = referenceId();
