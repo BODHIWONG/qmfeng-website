@@ -33,7 +33,7 @@ export default function FoundationOverview({ onCoursePage = false }: { onCourseP
             <li>{t("同类课程复训仅收场地费，具体安排请咨询", "Repeat the equivalent course with venue fees only, subject to scheduling")}</li>
           </ul>
           {!onCoursePage && (
-            <Link href={localizeHref("/courses#foundation-overview")} className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-[#B9A37A] text-sm font-semibold">
+            <Link href={localizeHref("/courses/foundation")} className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-[#B9A37A] text-sm font-semibold">
               {t("了解基础班", "View Foundation Course")}<ArrowUpRight size={16} />
             </Link>
           )}
