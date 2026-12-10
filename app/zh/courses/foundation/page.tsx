@@ -21,7 +21,8 @@ export default function FoundationPage() {
             <p className="text-sm tracking-widest text-[#E0C89C]">QIMING DUNJIA · SINGAPORE</p>
             <h1 className="mt-5 font-serif text-4xl leading-tight md:text-6xl">新加坡奇门遁甲基础班</h1>
             <p className="mt-5 max-w-2xl leading-7">黄启明老师亲授，两天零基础奇门遁甲课程，学习九宫、八门、九星、八神和基础读盘，提供21天课后练习。</p>
-            <a href="#foundation-overview" className="mt-6 inline-flex min-h-12 items-center bg-[#B9A37A] px-5 font-semibold text-[#202124]">课程详情与报名咨询</a>
+            <a href={"https://wa.me/6589418791?text="+encodeURIComponent("您好，我想了解新加坡奇门遁甲基础班。请问下一期的日期、授课语言及报名方式是什么？")} target="_blank" rel="noopener noreferrer" data-conversion="course_enquiry" data-course-level-id="foundation" data-course-placement="hero" className="mt-6 mr-3 inline-flex min-h-12 items-center bg-[#B9A37A] px-5 font-semibold text-[#202124]">WhatsApp 咨询下一期</a>
+            <a href="#foundation-overview" className="mt-6 inline-flex min-h-12 items-center border border-[#B9A37A] px-5 font-semibold text-[#F5F2EC]">课程详情与报名咨询</a>
           </div>
         </section>
         <FoundationOverview onCoursePage />

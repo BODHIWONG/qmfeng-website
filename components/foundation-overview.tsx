@@ -40,6 +40,7 @@ export default function FoundationOverview({ onCoursePage = false }: { onCourseP
         </div>
         <div className="border-l border-[#B9A37A] pl-5">
           <p className="text-sm font-semibold">{t("新加坡 Bedok 线下小班", "In-person small-group classes in Bedok")}</p>
+          <p className="mt-2 text-sm leading-6 text-[#55534F]">{t("开课地点以报名确认信息为准。","Confirm the venue when enrolling.")}</p>
           <p className="mt-2 text-sm leading-6 text-[#55534F]">Blk 210 New Upper Changi Road #01-729, Singapore 460210</p>
           <p className="mt-2 text-sm leading-6 text-[#55534F]">
             {t("咨询下一期日期，并确认适合你的中文或英文授课安排。",

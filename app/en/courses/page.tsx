@@ -3,8 +3,10 @@ import CoursesPage from "@/app/courses/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "Qi Men Dun Jia Course Singapore | Beginner to Advanced",
-  description: "Learn Qi Men Dun Jia with Huang Qiming in Singapore. Start with the Nine Palaces, Eight Doors, Nine Stars and Eight Deities. Ask about course dates and teaching language.",
+  title: "Qi Men Dun Jia Courses Singapore | Master Qiming",
+  description: "Learn Qi Men Dun Jia in Singapore with Master Qiming. Two-day beginner course, small-group teaching and 21 days of follow-up practice. Ask about the next intake.",
+  openGraph: {title: "Qi Men Dun Jia Courses Singapore | Master Qiming", description: "Learn Qi Men Dun Jia in Singapore with Master Qiming. Two-day beginner course, small-group teaching and 21 days of follow-up practice. Ask about the next intake.", url: "https://www.qmfeng.com/en/courses", type: "website", locale: "en_SG"},
+  twitter: {card: "summary_large_image", title: "Qi Men Dun Jia Courses Singapore | Master Qiming", description: "Learn Qi Men Dun Jia in Singapore with Master Qiming. Two-day beginner course, small-group teaching and 21 days of follow-up practice. Ask about the next intake."},
   alternates: {
     canonical: "https://www.qmfeng.com/en/courses",
     languages: {

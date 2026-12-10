@@ -262,6 +262,8 @@ async function check(name,fn){
         assert.equal(await p.locator("main h1").count(),1);
         assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"),"https://www.qmfeng.com/"+lang+"/courses/foundation");
         for(const l of ["zh","en"])assert.equal(await p.locator('link[hreflang="'+l+'-SG"]').getAttribute("href"),"https://www.qmfeng.com/"+l+"/courses/foundation");
+        const hero=p.locator('main a[data-course-placement="hero"]');
+        assert.equal(await hero.count(),1);assert.equal(new URL(await hero.getAttribute("href")).pathname,"/6589418791");
         const link=p.locator('#foundation-overview a[data-conversion="course_enquiry"]');
         await link.waitFor({state:"visible"});
         const u=new URL(await link.getAttribute("href"));assert.equal(u.hostname,"wa.me");assert.equal(u.pathname,"/6589418791");
@@ -285,6 +287,16 @@ async function check(name,fn){
           const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
           await p.locator('main a[href="/'+lang+'/courses/foundation"]').waitFor();
         }
+      }finally{await p.close()}
+    });
+    for(const lang of ["zh","en"])await check(lang+" course discovery and search snippets",async()=>{
+      const p=await browser.newPage({viewport:{width:390,height:900}});
+      try{
+        await p.goto(base+"/"+lang+"/courses");
+        assert.match(await p.title(),lang==="en"?/Master Qiming/:/黄启明/);
+        assert.match(await p.locator('meta[name="description"]').getAttribute("content"),/21/);
+        for(const slug of ["","/eight-gates","/nine-stars","/eight-deities"])assert.ok(await p.locator('main a[href="/'+lang+'/academy'+slug+'"]').count());
+        assert.ok(await p.locator('main a[href="/'+lang+'/courses/foundation"]').count());
       }finally{await p.close()}
     });
     await check("academy sitemap URLs",async()=>{
