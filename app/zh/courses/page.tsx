@@ -3,8 +3,10 @@ import CoursesPage from "@/app/courses/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "新加坡奇门遁甲课程｜零基础班与进阶学习｜启明遁甲",
-  description: "黄启明老师亲授新加坡奇门遁甲课程。零基础可从九宫、八门、九星与八神入门，练习读盘。查看基础班与进阶学习路径，咨询中英文授课安排。",
+  title: "新加坡奇门遁甲课程｜黄启明老师亲授｜启明遁甲",
+  description: "黄启明老师亲授新加坡奇门遁甲课程，两天线下精品小班，零基础可学，提供21天课后练习。了解基础至进阶课程，咨询下一期开课及中英文授课安排。",
+  openGraph: {title: "新加坡奇门遁甲课程｜黄启明老师亲授｜启明遁甲", description: "黄启明老师亲授新加坡奇门遁甲课程，两天线下精品小班，零基础可学，提供21天课后练习。了解基础至进阶课程，咨询下一期开课及中英文授课安排。", url: "https://www.qmfeng.com/zh/courses", type: "website", locale: "zh_SG"},
+  twitter: {card: "summary_large_image", title: "新加坡奇门遁甲课程｜黄启明老师亲授｜启明遁甲", description: "黄启明老师亲授新加坡奇门遁甲课程，两天线下精品小班，零基础可学，提供21天课后练习。了解基础至进阶课程，咨询下一期开课及中英文授课安排。"},
   alternates: {
     canonical: "https://www.qmfeng.com/zh/courses",
     languages: {
