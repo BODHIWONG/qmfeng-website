@@ -7,7 +7,7 @@ export default function SiteStructuredData() {
     alternateName: [
       "启明遁甲",
       "Qiming Dunjia Singapore",
-      "Qi Men Dun Jia Decision Advisory",
+      "Qi Men Dun Jia Courses",
     ],
     legalName: "QIMING FENG SHUI WISDOM PTE. LTD.",
     url: "https://www.qmfeng.com",
@@ -24,12 +24,17 @@ export default function SiteStructuredData() {
       "@type": "Person",
       name: "Huang Qiming",
       alternateName: ["黄启明", "Qiming Huang"],
-      jobTitle: "Founder, Qiming Dunjia · Strategic Decision Advisor",
+      jobTitle: "Founder and Qi Men Dun Jia Instructor",
       url: "https://www.qmfeng.com/en/founder",
     },
     description:
       "Qiming Dunjia offers Qi Men Dun Jia courses in Singapore, alongside decision advisory and residential and commercial Feng Shui planning.",
     knowsAbout: [
+      "Qi Men Dun Jia Education",
+      "Nine Palaces",
+      "Eight Gates",
+      "Nine Stars",
+      "Eight Deities",
       "Strategic Decision Advisory",
       "Enterprise Strategic Advisory",
       "Chairman and Founder Advisory",

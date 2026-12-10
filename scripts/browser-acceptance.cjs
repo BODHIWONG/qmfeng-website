@@ -271,6 +271,26 @@ async function check(name,fn){
         await p.waitForURL(url=>url.pathname==="/"+(lang==="zh"?"en":"zh")+"/courses/foundation");
       }finally{await p.close()}
     });
+    for(const lang of ["zh","en"])for(const width of [390,1440])await check(lang+" academy SEO "+width+"px",async()=>{
+      const p=await browser.newPage({viewport:{width,height:900}});
+      try{
+        const root="/"+lang+"/academy";
+        for(const [slug,rows] of [["",0],["/eight-gates",8],["/nine-stars",9],["/eight-deities",8]]){
+          const response=await p.goto(base+root+slug);assert.equal(response.status(),200);
+          assert.equal(await p.locator("main h1").count(),1);
+          assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"),"https://www.qmfeng.com"+root+slug);
+          for(const l of ["zh","en"])assert.equal(await p.locator('link[hreflang="'+l+'-SG"]').getAttribute("href"),"https://www.qmfeng.com/"+l+"/academy"+slug);
+          assert.equal(await p.locator("main table tbody tr").count(),rows);
+          assert.ok(!(await p.locator('meta[name="robots"]').getAttribute("content")).includes("noindex"));
+          const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
+          await p.locator('main a[href="/'+lang+'/courses/foundation"]').waitFor();
+        }
+      }finally{await p.close()}
+    });
+    await check("academy sitemap URLs",async()=>{
+      const p=await browser.newPage();
+      try{const response=await p.request.get(base+"/sitemap.xml");assert.equal(response.status(),200);const xml=await response.text();for(const l of ["zh","en"])for(const slug of ["","/eight-gates","/nine-stars","/eight-deities"])assert.ok(xml.includes("<loc>https://www.qmfeng.com/"+l+"/academy"+slug+"</loc>"));}finally{await p.close()}
+    });
     await check("legacy registration redirects without public price or PayNow",async()=>{
       const p=await browser.newPage();
       try{await p.goto(base+"/course-registration?course=qimen-foundation",{waitUntil:"domcontentloaded"});assert.ok(new URL(p.url()).pathname.endsWith("/courses"));await p.locator("[data-course-whatsapp]").waitFor();assert.equal(await p.locator("main img[alt*=PayNow]").count(),0);assert.ok(!/(?:S\$|SGD)\s*\d/i.test(await p.locator("main").innerText()));}finally{await p.close();}

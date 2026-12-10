@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { foundationEnquiryHref } from "@/components/foundation-overview";
 import { useLanguage } from "@/contexts/language-context";
 
-const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/insights","/founder","/courses","/courses/foundation","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
+const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/insights","/founder","/courses","/courses/foundation","/academy","/academy/eight-gates","/academy/nine-stars","/academy/eight-deities","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
 const links = [
   { href:"/courses", zh:"奇门课程", en:"Courses" },
   { href:"/personal-advisory", zh:"奇门决策", en:"Decision Advisory" },
@@ -68,6 +68,7 @@ export default function Navbar(){
         <span aria-hidden="true" className="text-xs tabular-nums text-[#6B5A40]">06</span>
         <span className="flex-1">{t("奇门课程","Courses")}</span><ArrowUpRight size={16}/>
       </a>
+      <Link href={href("/academy")} className="mb-2 ml-7 flex min-h-12 items-center justify-between border-l border-[#C9C3B8] pl-4 text-sm">{t("奇门知识库","Knowledge library")}<ArrowUpRight size={16}/></Link>
       <a href={academyHref} className="mb-2 ml-7 flex min-h-12 items-center justify-between border-l border-[#C9C3B8] pl-4 text-sm">
         {t("奇门学堂","Academy")}<ArrowUpRight size={16}/>
       </a>
@@ -85,7 +86,7 @@ export default function Navbar(){
         <span className="flex-1">{t("奇门课程","Courses")}</span><ChevronDown size={15}/>
       </summary>
       <div className={"absolute left-0 top-full w-48 border border-[#DAD6CE] bg-[#FDFBF7] p-1 shadow-md"}>
-        {[[href("/courses"),t("课程介绍","Course overview")],[academyHref,t("奇门学堂","Academy")]].map(([url,label])=>
+        {[[href("/courses"),t("课程介绍","Course overview")],[href("/academy"),t("奇门知识库","Knowledge library")],[academyHref,t("奇门学堂","Academy")]].map(([url,label])=>
           <Link key={url} href={url} aria-current={pathname===url?"page":undefined} className="flex min-h-11 items-center px-4 text-sm hover:bg-[#E9E5DD]" onClick={e=>{
             e.currentTarget.closest("details")?.removeAttribute("open");
             setOpen(false);

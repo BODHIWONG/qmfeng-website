@@ -18,8 +18,8 @@ const nextConfig = {
     const canonical = path => localized.includes(path) ? "/zh" + path : path;
     const legacyRouteRedirects = [
       ["/decision", "/personal-advisory"],
-      ["/relationship-clarity-reading-singapore", "/personal-advisory"],
-      ["/commercial-feng-shui", "/enterprise-strategic-advisory"],
+      ["/relationship-clarity-reading-singapore", "/zh/relationship-clarity-reading-singapore"],
+      ["/commercial-feng-shui", "/zh/commercial-feng-shui"],
       ["/corporate-consulting", "/enterprise-strategic-advisory"],
       ["/enterprise-strategic-health-diagnostic", "/enterprise-strategic-advisory"],
       ["/qimen-strategy-business", "/enterprise-strategic-advisory"],

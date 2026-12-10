@@ -32,6 +32,10 @@ const localizedRoutes = [
   "/founder",
   "/courses",
   "/courses/foundation",
+  "/academy",
+  "/academy/eight-gates",
+  "/academy/nine-stars",
+  "/academy/eight-deities",
   "/commercial-feng-shui",
   "/relationship-clarity-reading-singapore",
 ];
