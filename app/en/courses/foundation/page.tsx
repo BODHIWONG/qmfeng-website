@@ -21,7 +21,8 @@ export default function FoundationPage() {
             <p className="text-sm tracking-widest text-[#E0C89C]">QIMING DUNJIA · SINGAPORE</p>
             <h1 className="mt-5 font-serif text-4xl leading-tight md:text-6xl">Qi Men Dun Jia Foundation Course in Singapore</h1>
             <p className="mt-5 max-w-2xl leading-7">Two-day beginner Qi Men Dun Jia course with Huang Qiming in Singapore. Learn the Nine Palaces, Eight Doors, Nine Stars and Eight Deities with 21 days of follow-up practice.</p>
-            <a href="#foundation-overview" className="mt-6 inline-flex min-h-12 items-center bg-[#B9A37A] px-5 font-semibold text-[#202124]">Course details and enquiries</a>
+            <a href={"https://wa.me/6589418791?text="+encodeURIComponent("Hello, I would like to enquire about the Qi Men Dun Jia Foundation Course in Singapore. Could you share the next intake dates, teaching language and enrolment details?")} target="_blank" rel="noopener noreferrer" data-conversion="course_enquiry" data-course-level-id="foundation" data-course-placement="hero" className="mt-6 mr-3 inline-flex min-h-12 items-center bg-[#B9A37A] px-5 font-semibold text-[#202124]">Ask about the next intake on WhatsApp</a>
+            <a href="#foundation-overview" className="mt-6 inline-flex min-h-12 items-center border border-[#B9A37A] px-5 font-semibold text-[#F5F2EC]">Course details and enquiries</a>
           </div>
         </section>
         <FoundationOverview onCoursePage />
