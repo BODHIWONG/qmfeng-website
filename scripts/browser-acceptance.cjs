@@ -285,6 +285,12 @@ async function check(name,fn){
         await p.locator("[data-auto-entry]").waitFor();
         await p.locator('nav [data-go="library"]').click();
         await p.locator("#search").waitFor();
+        assert.deepEqual(await p.locator("[data-cat]").evaluateAll(nodes=>nodes.map(n=>n.dataset.cat)),["九宫","三奇六仪","八门","九星","八神","六十甲子旬首","节气定局","时支查驿马","十干克应"]);
+        assert.equal(await p.locator('[data-cat="九宫"]').getAttribute("aria-pressed"),"true");
+        assert.equal(await p.locator("[data-palace-study]").count(),9);
+        await p.locator('[data-palace-study="9"]').click();
+        assert.match(await p.locator(".palace-detail").innerText(),/天英/);
+        await p.locator('[data-cat="六十甲子旬首"]').click();
         assert.equal(await p.locator(".material-table tbody tr").count(),6);
         await p.locator("#search").fill("庚子");
         assert.equal(await p.locator(".material-table tbody tr").count(),1);
@@ -298,6 +304,21 @@ async function check(name,fn){
         await p.locator("#app").screenshot({path:out+"/study-"+width+".png",animations:"disabled"});
         await p.goto(base+"/zh/courses");await p.locator("[data-study-entry]").click();await p.locator("nav [data-go=library]").waitFor();
         assert.equal(new URL(p.url()).pathname,"/study.html");
+      }finally{await p.close()}
+    });
+    for(const width of [320,390,1440])await check("English grouped study materials "+width+"px",async()=>{
+      const p=await browser.newPage({viewport:{width,height:900}});
+      try{
+        await p.goto(base+"/study.html?lang=en");
+        await p.locator('nav [data-go="library"]').click();
+        assert.deepEqual(await p.locator(".material-group h2").allTextContents(),["Fundamentals","Core symbols","Chart rules","Combinations"]);
+        assert.equal(await p.locator('[data-cat="九宫"]').getAttribute("aria-pressed"),"true");
+        await p.locator('[data-palace-study="9"]').click();
+        assert.match(await p.locator(".palace-detail").innerText(),/Li 9/);
+        await p.locator('[data-cat="八门"]').click();
+        assert.equal(await p.locator(".material-table tbody tr").count(),8);
+        const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+        assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
       }finally{await p.close()}
     });
     for(const lang of ["zh","en"])for(const width of [390,1280,1440])await check(lang+" academy main navigation "+width+"px",async()=>{
