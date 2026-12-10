@@ -24,11 +24,16 @@ export default function FoundationOverview({ onCoursePage = false }: { onCourseP
             {t("奇门遁甲基础班", "Qi Men Dun Jia Foundation Course")}
           </h2>
           <p className="mt-3 max-w-lg text-sm leading-7 text-[#55534F]">
-            {t("黄启明老师亲授，适合零基础学员。从九宫、八门、九星、八神入门，通过工作与合作案例练习基础读盘。",
-              "Learn with Huang Qiming. Start with the Nine Palaces, Eight Doors, Nine Stars and Eight Deities, then practise reading a chart through work and partnership cases. Beginners are welcome.")}
+            {t("黄启明老师亲授，两天线下精品小班，适合零基础学员。从九宫、八门、九星、八神入门，通过工作与合作案例练习基础读盘。",
+              "Learn with Huang Qiming in a two-day, in-person small-group course. Start with the Nine Palaces, Eight Doors, Nine Stars and Eight Deities, then practise reading a chart through work and partnership cases. Beginners are welcome.")}
           </p>
+          <ul className="mt-4 space-y-2 text-sm leading-6 text-[#55534F]">
+            <li>{t("两天课程 · 周六及周日 10:00–16:00（具体日期请咨询）", "Two-day course · Saturday and Sunday, 10am–4pm (confirm intake dates)")}</li>
+            <li>{t("21天课后练习与群内点评", "21 days of post-course practice and group feedback")}</li>
+            <li>{t("同类课程复训仅收场地费，具体安排请咨询", "Repeat the equivalent course with venue fees only, subject to scheduling")}</li>
+          </ul>
           {!onCoursePage && (
-            <Link href={localizeHref("/courses#foundation-overview")} className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-[#B9A37A] text-sm font-semibold">
+            <Link href={localizeHref("/courses/foundation")} className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-[#B9A37A] text-sm font-semibold">
               {t("了解基础班", "View Foundation Course")}<ArrowUpRight size={16} />
             </Link>
           )}

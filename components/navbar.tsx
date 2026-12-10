@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { foundationEnquiryHref } from "@/components/foundation-overview";
 import { useLanguage } from "@/contexts/language-context";
 
-const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/insights","/founder","/courses","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
+const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/insights","/founder","/courses","/courses/foundation","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
 const links = [
   { href:"/courses", zh:"奇门课程", en:"Courses" },
   { href:"/personal-advisory", zh:"奇门决策", en:"Decision Advisory" },
@@ -93,7 +93,7 @@ export default function Navbar(){
       </div>
     </details>;
   }
-  const isCoursePage = current === "/courses";
+  const isCoursePage = current === "/courses" || current === "/courses/foundation";
   const cta = isCoursePage ? t("咨询课程", "Course enquiry") : t("预约咨询", "Consultation");
   const contactHref = isCoursePage ? foundationEnquiryHref(lang) : contact;
   const contactTracking = isCoursePage

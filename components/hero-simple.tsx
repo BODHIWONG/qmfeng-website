@@ -11,7 +11,7 @@ export default function HeroSimple(){
   const {t}=useLanguage();const localizeHref=useLocalizedHref();
   return <section aria-labelledby="hero-heading" className="bg-[#202124] pt-[72px] text-[#F5F2EC] sm:pt-20">
     <div className="mx-auto grid max-w-[1600px] lg:min-h-[min(760px,calc(100svh-80px))] lg:grid-cols-[1.05fr_1fr]">
-      <div className="relative isolate flex flex-col justify-center overflow-hidden px-6 py-8 sm:px-12 sm:py-20 lg:px-16 xl:px-20">
+      <div className="relative isolate flex flex-col justify-center overflow-hidden px-6 py-5 sm:px-12 sm:py-20 lg:px-16 xl:px-20">
         <BrandSignature className="pointer-events-none absolute -right-16 -top-16 -z-10 h-[340px] w-[340px] text-[#B9A37A]/[.065]"/>
         <div className="flex items-center gap-3 text-xs font-semibold tracking-[.18em] text-[#C9B58D]"><span className="h-px w-9 bg-[#B9A37A]"/>QIMING DUNJIA · SINGAPORE</div>
         <h1 id="hero-heading" className="mt-5 sm:mt-7 max-w-3xl font-serif text-[clamp(2.25rem,4.6vw,4.5rem)] font-medium leading-[1.12] tracking-[-.025em]">

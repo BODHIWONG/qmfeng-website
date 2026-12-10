@@ -11,6 +11,7 @@ const LOCALIZED_PATHS = new Set([
   "/commercial-feng-shui",
   "/feng-shui-planning",
   "/courses",
+  "/courses/foundation",
   "/case-studies",
   "/insights",
   "/founder",

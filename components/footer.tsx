@@ -11,7 +11,7 @@ const CONSULTATION_WHATSAPP =
 const advisoryLinks = [
   { href: "/personal-advisory", zh: "奇门遁甲决策分析", en: "Qimen Decision Analysis" },
   { href: "/feng-shui-planning", zh: "个人与企业风水布局", en: "Personal & Business Feng Shui" },
-  { href: "/enterprise-strategic-advisory", zh: "企业长期陪跑", en: "Long-term Business Advisory" },
+  { href: "/commercial-feng-shui", zh: "企业风水", en: "Corporate Feng Shui" },
 ];
 
 const insightLinks = [
@@ -23,7 +23,7 @@ const insightLinks = [
 
 const companyLinks = [
   { href: "/courses", zh: "奇门遁甲课程", en: "Qimen Dunjia Courses" },
-  { href: "/study.html", zh: "免费奇门学堂（测试版）", en: "Free Qimen Study (Beta)" },
+  { href: "/study.html", zh: "免费奇门学堂", en: "Free Qimen Study" },
   { href: "/founder", zh: "关于黄启明", en: "About Huang Qiming" },
   { href: "/#decision-models", zh: "我们的方法", en: "Our Approach" },
   { href: "/case-studies", zh: "案例研究", en: "Case Studies" },
@@ -81,7 +81,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#B9A37A]">{t("公司", "Company")}</p>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#B9A37A]">{t("课程与品牌", "Courses & About")}</p>
             <div className="space-y-2.5">
               {companyLinks.map((link) => (
                 <Link key={`${link.href}-${link.en}`} href={localizeHref(link.href)} className="block text-xs leading-5 text-[#DAD6CE] transition hover:text-[#B9A37A]">
