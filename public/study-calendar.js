@@ -10,7 +10,6 @@ const singaporeNow = new Date(Date.now() + 8 * 3600000).toISOString();
 const today = singaporeNow.slice(0,10);
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && value >= "1900-01-01" && value <= "2100-12-31" && new Date(value+"T12:00Z").toJSON()?.startsWith(value);
 let selected = validDate(params.get("date")) ? params.get("date") : today;
-let engine;
 const full = new Intl.DateTimeFormat(locale,{dateStyle:"full",timeZone:"Asia/Singapore"});
 const monthName = new Intl.DateTimeFormat(locale,{month:"short",timeZone:"UTC"});
 const weekday = new Intl.DateTimeFormat(locale,{weekday:"short",timeZone:"UTC"});
@@ -73,13 +72,13 @@ function updateDetail(){
   else get("chart").removeAttribute("href");
   get("term").textContent="";
   showAlmanac(...selected.split("-").map(Number),time,clock);
-  if(!engine||!time)return;
+  if(!time)return;
   const [year,month,day]=selected.split("-").map(Number),[hour,minute]=time.split(":").map(Number);
   try{
-    const result=engine({year,month,day,hour,minute,second:0,utc_offset_minutes:480,day_boundary:"zi_start"});
-    const term=result.calendar.solar_term.name;
-    get("term").textContent=t("节气 · "+term,"Solar term · "+(terms[term]||term));
-  }catch{get("term").textContent=t("此日期的节气暂不可用。","Solar term unavailable for this date.");}
+    const l=window.Solar.fromYmdHms(year,month,day,hour,minute,0).getLunar();
+    const format=q=>{const name=q.getName();return t(name,terms[name]||name)+" · "+q.getSolar().toYmdHms();};
+    get("term").textContent=t("当前节气：","Current solar term: ")+format(l.getPrevJieQi(false))+"\n"+t("下一节气：","Next solar term: ")+format(l.getNextJieQi(false))+"\n"+t("新加坡时间（UTC+8）","Singapore time (UTC+8)");
+  }catch(e){console.error("Solar term",e);get("term").textContent=t("此日期的节气暂不可用。","Solar term unavailable for this date.");}
 }
 function render(){
   const [y,m]=selected.split("-").map(Number);
@@ -96,7 +95,9 @@ function render(){
     small.textContent=english?"L"+l.getDay():(l.getDay()===1?monthLabel(l):l.getDayInChinese());
     const stemDay=document.createElement("small");stemDay.textContent=l.getDayInGanZhi();
     button.className="day";button.dataset.date=iso;button.textContent=d;button.append(small,stemDay);
-    button.setAttribute("aria-label",full.format(date)+" · "+small.textContent+" · "+stemDay.textContent);
+    const term=l.getJieQi();
+    if(term){const mark=document.createElement("small");mark.className="solar-term";mark.textContent=t(term,terms[term]||term);button.append(mark);}
+    button.setAttribute("aria-label",full.format(date)+" · "+small.textContent+" · "+stemDay.textContent+(term?" · "+t(term,terms[term]||term):""));
     button.setAttribute("aria-pressed",String(iso===selected));if(iso===today)button.setAttribute("aria-current","date");
     grid.append(button);
   }
@@ -115,5 +116,3 @@ get("today").onclick=()=>{selected=today;render()};
 get("grid").onclick=e=>{const b=e.target.closest("[data-date]");if(b){selected=b.dataset.date;render();get("grid").querySelector('[aria-pressed="true"]').focus({preventScroll:true});}};
 get("time").oninput=updateDetail;
 render();
-try{const wasm=await import("./vendor/qimen-0.2.1/qimen_wasm.js");await wasm.default();engine=wasm.calculate;updateDetail();}
-catch{get("term").textContent=t("节气暂不可用。","Solar term unavailable.");}
