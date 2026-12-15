@@ -41,16 +41,16 @@ export default function QimenIntroduction() {
             aria-pressed={selected === id}
             aria-controls="qimen-introduction-panel"
             onClick={() => setSelected(id)}
-            className="min-h-11 border border-[#B9A37A]/50 px-3 text-sm font-medium text-[#E0C89C] hover:border-[#E0C89C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0C89C] aria-pressed:bg-[#B9A37A] aria-pressed:text-[#202124]"
+            className="min-h-11 border border-[#C8A66B]/75 px-3 text-sm font-medium text-[#D9B574] hover:border-[#D9B574] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B574] aria-pressed:bg-[#C8A66B] aria-pressed:text-[#171B18]"
           >
             {t(...label)}
           </button>
         ))}
       </div>
-      <p id="qimen-introduction-panel" aria-live="polite" className="mt-3 min-h-24 text-sm leading-7 text-[#DAD6CE]">
+      <p id="qimen-introduction-panel" aria-live="polite" className="mt-3 min-h-24 text-sm leading-7 text-[#E6DED0]">
         {selected === "reputation" ? (
           <>
-            <strong className="font-semibold text-[#E0C89C]">
+            <strong className="font-semibold text-[#D9B574]">
               {t("「帝王之术」与「术数之王」", "The “Art of Emperors” and the “King of Chinese Metaphysical Arts”")}
             </strong>
             {t("是奇门遁甲在传统文化中的美誉。这门中国传统术数结合时间、方位与盘面符号来分析局势。",
