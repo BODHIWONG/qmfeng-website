@@ -32,7 +32,7 @@ export default function QimenIntroduction() {
   const topic = topics.find(({ id }) => id === selected);
 
   return (
-    <div className="mt-4 max-w-lg">
+    <div className="mt-6 max-w-lg">
       <div role="group" aria-label={t("探索奇门遁甲", "Explore Qi Men Dun Jia")} className="flex flex-wrap gap-2">
         {topics.map(({ id, label }) => (
           <button
@@ -41,13 +41,13 @@ export default function QimenIntroduction() {
             aria-pressed={selected === id}
             aria-controls="qimen-introduction-panel"
             onClick={() => setSelected(id)}
-            className="min-h-11 border border-[#C8A66B]/75 px-3 text-sm font-medium text-[#D9B574] hover:border-[#D9B574] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B574] aria-pressed:bg-[#C8A66B] aria-pressed:text-[#171B18]"
+            className="min-h-11 border border-[#C8A66B]/65 bg-[#FFFFFF]/[.04] px-3 text-sm font-semibold text-[#D9B574] hover:border-[#D9B574] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B574] aria-pressed:bg-[#D9AF63] aria-pressed:text-[#171B18]"
           >
             {t(...label)}
           </button>
         ))}
       </div>
-      <p id="qimen-introduction-panel" aria-live="polite" className="mt-3 min-h-24 text-sm leading-7 text-[#E6DED0]">
+      <p id="qimen-introduction-panel" aria-live="polite" className="mt-3 min-h-24 text-sm leading-7 sm:text-base text-[#E6DED0]">
         {selected === "reputation" ? (
           <>
             <strong className="font-semibold text-[#D9B574]">
