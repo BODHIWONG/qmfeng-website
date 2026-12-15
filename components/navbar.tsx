@@ -103,7 +103,20 @@ export default function Navbar(){
   return <header ref={header} className={`fixed inset-x-0 top-0 z-50 border-b bg-[#F8EFDF]/[.98] text-[#202124] backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${scrolled?"border-[#C9C3B8] shadow-[0_4px_20px_rgba(32,33,36,0.06)]":"border-[#B9975B]"}`}>
     <nav aria-label={t("主导航","Main navigation")} className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 xl:gap-4 xl:px-8">
       <Link href={href("/")} onClick={()=>setOpen(false)} aria-label={t("启明遁甲首页","Qiming Dunjia home")} className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
-        <img src="/qiming-nav-round-wood-fire.webp" alt="" width={56} height={56} data-nav-seal className="h-10 w-10 shrink-0 sm:h-14 sm:w-14 object-contain" />
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" data-nav-seal className="h-10 w-10 shrink-0 sm:h-14 sm:w-14">
+          <rect width="64" height="64" rx="3" fill="#20211E"/>
+          <g fill="none" stroke="#C7A76A" strokeWidth="1.8" strokeLinejoin="miter">
+            <path d="M7 22V7H22M42 7H57V22M57 42V57H42M22 57H7V42"/>
+            <path d="M32 11V22L42 32L32 42L22 32L32 22M11 32H22M42 32H53M32 42V53"/>
+          </g>
+          <g fill="#D9BD83" fontSize="13" fontWeight="600" fontFamily="'Noto Serif SC','Songti SC',SimSun,serif" textAnchor="middle">
+            <text x="18" y="22">启</text><text x="46" y="22">明</text>
+            <text x="18" y="51">遁</text><text x="46" y="51">甲</text>
+          </g>
+          <circle cx="32" cy="32" r="6.1" fill="#20211E" stroke="#D9BD83" strokeWidth=".7"/>
+          <path d="M32 26A6 6 0 0 1 32 38A3 3 0 0 1 32 32A3 3 0 0 0 32 26Z" fill="#D9BD83"/>
+          <circle cx="32" cy="29" r="1" fill="#D9BD83"/><circle cx="32" cy="35" r="1" fill="#20211E"/>
+        </svg>
         <span className="min-w-0">
           <span className="block whitespace-nowrap font-serif text-lg font-bold leading-tight tracking-[.08em] sm:text-xl">启明遁甲</span>
           <span className="mt-1 block whitespace-nowrap text-[9px] font-semibold leading-none tracking-[.13em] text-[#6B5A40] sm:text-[10px] sm:tracking-[.18em]">QIMING DUNJIA</span>
