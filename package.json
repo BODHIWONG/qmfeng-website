@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "node scripts/prepare-qimen-wasm.cjs && next build --webpack",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:qimen": "node scripts/prepare-qimen-wasm.cjs && node scripts/qimen-p0-regression.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
