@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { spaceEnergyBlogPosts } from "@/lib/space-energy-blog-posts";
+import { executiveWellnessPosts } from "@/lib/executive-wellness-posts";
 import { insightPosts } from "@/lib/insights-data";
 import { qimenDiagnosticPosts } from "@/lib/qimen-diagnostic-posts";
 import { qimenCaseLibraryPosts } from "@/lib/qimen-case-library-posts";
@@ -61,6 +63,8 @@ const allPosts = [
   ...qimenStrategyPositioningPosts,
   ...qimenDunJiaFoundationPosts,
   ...qimenSingaporeBilingualPosts,
+  ...spaceEnergyBlogPosts,
+  ...executiveWellnessPosts,
   ...insightPosts,
 ]
   .map((post) => applyInsightPostOverrides(post))
