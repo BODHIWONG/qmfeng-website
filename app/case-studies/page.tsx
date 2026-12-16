@@ -82,6 +82,7 @@ function CaseStudiesContent() {
             <div><h4 className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("专业服务","ADVISORY")}</h4><p className="mt-3 leading-7">{t("结合现场观察提出风水与布局建议。","Provide Feng Shui and spatial recommendations informed by site observations.")}</p></div>
           </div>
         </article>
+        <div className="mb-10 border border-[#B9A37A] bg-[#FDFBF7] p-6"><h2 className="text-2xl font-bold">{t("奇门遁甲实战案例与深度分析","Qimen Dunjia Cases & In-depth Analysis")}</h2><p className="mt-3 leading-7">{t("阅读完整案例库，了解商业决策、事业选择、合作关系及风水实践。","Explore the complete library of business decisions, career choices, partnerships and Feng Shui cases.")}</p><Link href={localizeHref("/insights")} className="mt-4 inline-flex border-b border-[#6B5A40] pb-1 font-semibold text-[#6B5A40]">{t("查看全部案例与博客","Browse all cases and articles")}</Link></div>
         {studies.map((study,index)=>(
           <article id={index===0?"singapore-sme":undefined} key={study.title} className="scroll-mt-28 grid gap-8 border-t border-[#B9A37A] py-12 md:grid-cols-[1fr_1.5fr] md:gap-16 md:py-20">
             <header>
