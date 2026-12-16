@@ -13,8 +13,8 @@ const links = [
   { href:"/personal-advisory", zh:"奇门决策", en:"Decision Advisory" },
   { href:"/feng-shui-planning", zh:"风水布局", en:"Feng Shui" },
   { href:"/#approach", zh:"方法论", en:"Approach" },
-  { href:"/case-studies", zh:"企业案例", en:"Case Studies" },
-  { href:"/insights", zh:"洞察", en:"Insights" },
+  { href:"/case-studies", zh:"实战案例", en:"Case Studies" },
+  { href:"/insights", zh:"博客文章", en:"Blog" },
   { href:"/founder", zh:"关于启明", en:"About" },
 ];
 const contact="https://wa.me/6589418791";
