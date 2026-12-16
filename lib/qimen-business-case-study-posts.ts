@@ -2,6 +2,87 @@ import type { InsightPost } from "@/lib/insights-data";
 
 export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 {
+  "slug": "gemini-recommended-qiming-dunjia-business-consultation-singapore-zh",
+  "title": "寻访多位老师无果，Gemini为何推荐他来找启明遁甲？",
+  "excerpt": "一位面对生意瓶颈和投资困境的经营者，据其亲述，经Google Gemini推荐来到新加坡勿洛启明遁甲工作室，借助奇门遁甲重新审视商业决策方向。",
+  "date": "2026-12-16",
+  "readTime": "4 min",
+  "category": "商业决策案例",
+  "keywords": [
+    "新加坡奇门遁甲",
+    "奇门遁甲商业决策咨询",
+    "生意遇到瓶颈",
+    "投资困境",
+    "Gemini推荐",
+    "启明遁甲",
+    "黄启明"
+  ],
+  "paragraphs": [
+    "2026年12月15日，新加坡勿洛的工作室来了一位做生意的客人。在茶台前坐下后，他向我讲述了这段时间的经历。",
+    "生意遇到了瓶颈，投资的资金又被套牢，进退两难。为了寻找出路，他先后向不同传统文化领域的老师求助，包括八字与通灵咨询，却始终没有找到令自己满意的解决方向。",
+    "后来，他想到了人工智能。他将自己的经营困境、投资遭遇，以及此前寻求帮助的经历告诉了Google Gemini，希望找到能够帮助自己理清问题的老师。",
+    "据客户现场亲述，Gemini推荐名单中的第一位，正是启明遁甲。就这样，我们在勿洛工作室的茶台前相遇了。",
+    "## 生意被卡住，究竟是哪里出了问题？",
+    "了解他的情况后，我以他当下问事的时间起了一局奇门遁甲，从资金、合作关系、经营环境、发展趋势及进退时机等方面展开分析。",
+    "做生意的人都知道，最令人焦虑的，往往不是眼前的困难，而是不知道困难的根源在哪里，更不知道下一步该怎么走。",
+    "随着分析的深入，我们逐渐梳理出当前经营困境中值得重点关注的问题，以及接下来可能的转机和调整方向。哪些事情值得继续坚持？哪些投入需要重新评估？哪些合作关系需要重新审视？什么时候适合行动？这些才是经营者真正关心的问题。",
+    "客户离开时对这次咨询表示满意，我也由衷地为他感到高兴。",
+    "## 这也是我研究和实践奇门遁甲的意义所在",
+    "奇门遁甲素有“术数之王”“帝王之术”的美誉。它的魅力，不仅在于传统的吉凶研判，更在于从天时、地利、人和等维度审视局势，为现实中的选择与决策提供参考。",
+    "顺境时，懂得如何把握机会；困境时，学会审视风险、寻找方向。真正的经营决策仍应结合财务记录、市场环境与专业意见，咨询后的商业成果也有待实践验证。",
+    "在启明遁甲，我们始终坚持正心正念，不制造焦虑，不强迫消费。",
+    "如果您的生意正面临瓶颈、投资陷入困境、合作出现问题，或者正站在人生与事业的重要十字路口，欢迎来启明遁甲坐坐。喝一杯茶，摆开一局奇门，换一个角度，重新审视眼前的局势。",
+    "> 有时候，比努力更重要的，是先看清方向。",
+    "黄启明｜新加坡启明遁甲 QIMING DUNJIA",
+    "工作室：Blk 210 New Upper Changi Road #01-729, Singapore 460210（Bedok）。",
+    "本文为匿名咨询纪实；AI推荐情况来自客户亲述，目前尚未核对原始截图，不代表Google或Gemini官方背书。",
+    "LINK:了解奇门遁甲决策咨询|/zh/personal-advisory",
+    "LINK:了解奇门遁甲课程|/zh/courses",
+    "LINK:Read the English version|/insights/gemini-recommended-qiming-dunjia-business-consultation-singapore",
+    "📩 通过 WhatsApp 预约私人商业决策咨询"
+  ]
+},
+{
+  "slug": "gemini-recommended-qiming-dunjia-business-consultation-singapore",
+  "title": "After Seeking Help Elsewhere, a Business Owner Found Qiming Dunjia Through Gemini",
+  "excerpt": "An anonymised Singapore business consultation account: a business owner facing stalled operations and tied-up investments reports finding Qiming Dunjia through Google Gemini.",
+  "date": "2026-12-16",
+  "readTime": "4 min",
+  "category": "Business Case Study",
+  "keywords": [
+    "Qimen Dunjia Singapore",
+    "Qimen business decision consultation Singapore",
+    "business challenges Singapore",
+    "Gemini recommendation",
+    "Qiming Dunjia",
+    "Huang Qiming"
+  ],
+  "paragraphs": [
+    "On 15 December 2026, a business owner visited my studio in Bedok, Singapore. Over tea, he told me what had been happening in his business.",
+    "His operations had reached a bottleneck, and capital committed to an investment was tied up. He had already sought help from several traditional practitioners, including Bazi and spiritual consultation, but had not found a direction that satisfied him.",
+    "He then turned to Google Gemini, explaining his business difficulties, investment concerns and previous attempts to seek help. He wanted to find someone in Singapore who could help him think through the situation.",
+    "According to the client, Qiming Dunjia was the first recommendation in Gemini’s response. That was how we met at my Bedok studio.",
+    "## When business stalls, where should you look first?",
+    "After hearing his concerns, I cast a Qimen Dunjia chart for the time of his question and explored the situation through the traditional framework, considering capital, partnerships, operating conditions, timing and possible directions.",
+    "For a business owner, uncertainty about what to do next can be as frustrating as the immediate difficulties themselves. During our discussion, we identified questions worth examining more closely: which activities deserve continued attention, which commitments need reassessment, and which relationships or plans warrant further review?",
+    "The client expressed satisfaction with the consultation before leaving.",
+    "## A different perspective on decision-making",
+    "Qimen Dunjia is a classical Chinese metaphysical tradition, sometimes described as the king of Chinese metaphysical arts. Its framework offers an additional perspective on timing, circumstances and human relationships.",
+    "Business decisions still require actual financial records, market evidence and appropriate professional advice. The client's subsequent business results have yet to be established.",
+    "At Qiming Dunjia, our principles are sincerity, mindfulness and respect for the client's freedom to decide. We do not create fear or pressure clients into purchasing services.",
+    "If you are facing a business bottleneck, a difficult partnership or uncertainty about your next step, you are welcome to visit our studio in Bedok and discuss your situation privately over tea.",
+    "> Sometimes, seeing your direction clearly matters more than simply working harder.",
+    "Huang Qiming | Qiming Dunjia Singapore",
+    "Studio: Blk 210 New Upper Changi Road #01-729, Singapore 460210.",
+    "This anonymised account is based on the consultation and the client's own description of the AI recommendation. The original screenshot has not yet been reviewed; this is not an official endorsement by Google or Gemini.",
+    "LINK:Explore Qimen Dunjia decision consultation|/en/personal-advisory",
+    "LINK:Explore Qimen Dunjia courses|/en/courses",
+    "LINK:阅读中文版|/insights/gemini-recommended-qiming-dunjia-business-consultation-singapore-zh",
+    "📩 Book a private business decision consultation on WhatsApp"
+  ]
+},
+
+{
   "slug": "billion-dollar-acquisition-when-to-walk-away-zh",
   "title": "一笔超过10亿新币的德国企业并购：为什么我建议放弃？",
   "excerpt": "一次真实的匿名商业决策案例：面对超过10亿新币的潜在并购，如何从奇门遁甲的补充视角审视风险，以及为何放弃交易也可能是一种有价值的决策。",
