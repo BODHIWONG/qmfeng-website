@@ -2,6 +2,87 @@ import type { InsightPost } from "@/lib/insights-data";
 
 export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 {
+  "slug": "singapore-factory-commercial-feng-shui-case-study-zh",
+  "title": "卡车出事、员工流失、账款难收｜新加坡工厂奇门风水实战案例",
+  "excerpt": "2026年9月，启明遁甲黄启明为新加坡一家工厂进行奇门遁甲分析与企业风水布局。约一个月后，客户反馈生意明显好转，应收账款陆续收回。",
+  "date": "2026-12-16",
+  "readTime": "4 min",
+  "category": "企业风水案例",
+  "keywords": [
+    "新加坡风水顾问",
+    "新加坡企业风水",
+    "工厂风水",
+    "商业风水布局",
+    "奇门遁甲风水",
+    "启明遁甲",
+    "黄启明"
+  ],
+  "paragraphs": [
+    "今年九月份，新加坡一位开工厂的老板找到我。他说，最近公司的事情一件接着一件：送货的卡车发生交通事故，核心员工流失，外面的账款迟迟收不回来，生意也一直不见起色。",
+    "他希望通过奇门遁甲和风水，重新审视公司的经营环境，找到值得调整的地方。",
+    "## 生意被卡住，究竟是哪里出了问题？",
+    "我通过奇门遁甲起局分析，将重点放在公司的财位与大门纳气口。结合现场空间格局，从传统风水的角度判断，财位受阻、大门纳气不畅，是此次布局需要重点处理的两个方面。",
+    "随后，我们结合奇门遁甲与现场风水，为这家工厂进行针对性的布局调整。企业风水不能简单地摆放几件吉祥物，每一家企业的空间、行业与使用需求不同，布局也需要因地制宜。",
+    "## 大约一个月后，客户传来了好消息",
+    "客户告诉我，这次调整后的变化非常明显，公司的生意开始有了起色，之前迟迟收不回来的账款，也开始陆陆续续收回来了。听到这个消息，我很替他高兴。",
+    "PHOTO:/sme-layout-plants.webp|企业风水项目现场：植物与空间布局",
+    "## 为什么企业风水要结合奇门遁甲？",
+    "风水讲究地利，奇门遁甲讲究天时，人则是整个经营活动的核心。两者结合，可以从传统文化视角审视环境、方位及调整时机。经营管理、市场与财务状况同样需要认真检视。",
+    "## 新加坡企业风水顾问可以提供哪些服务？",
+    "启明遁甲提供工厂、仓库、办公室、店铺及住宅风水咨询与布局服务，由黄启明老师结合实际空间与客户需求进行分析。",
+    "如果您的企业也遇到了经营瓶颈、回款困难、人员不稳定，或者正在筹备新公司、新工厂、新办公室，欢迎与我们交流。",
+    "> 正心正念，不制造焦虑，不强迫消费，用专业赢得信任。",
+    "黄启明｜启明遁甲 QIMING DUNJIA",
+    "本文为匿名项目纪实，经营改善来自客户本人反馈，未经独立核实，不代表风水调整与经营成果之间存在已证实的因果关系。",
+    "LINK:了解新加坡企业风水服务|/zh/commercial-feng-shui",
+    "LINK:了解住宅及商业风水布局|/zh/feng-shui-planning",
+    "LINK:查看真实实战案例|/zh/case-studies",
+    "LINK:Read the English version|/insights/singapore-factory-commercial-feng-shui-case-study",
+    "LINK:WhatsApp 预约企业风水现场勘察|https://wa.me/6589418791?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E6%96%B0%E5%8A%A0%E5%9D%A1%E4%BC%81%E4%B8%9A%E9%A3%8E%E6%B0%B4%E7%8E%B0%E5%9C%BA%E5%8B%98%E5%AF%9F%E5%8F%8A%E5%B8%83%E5%B1%80%E3%80%82"
+  ]
+},
+{
+  "slug": "singapore-factory-commercial-feng-shui-case-study",
+  "title": "Singapore Factory Feng Shui Case Study: Business Challenges and Client Feedback After One Month",
+  "excerpt": "In September 2026, Qiming Dunjia's Huang Qiming provided Qimen Dunjia analysis and commercial Feng Shui adjustments for a Singapore factory. About one month later, the owner reported improved business and recovery of outstanding payments.",
+  "date": "2026-12-16",
+  "readTime": "4 min",
+  "category": "Commercial Feng Shui Case Study",
+  "keywords": [
+    "Feng Shui Consultant Singapore",
+    "Commercial Feng Shui Singapore",
+    "Factory Feng Shui Singapore",
+    "Office Feng Shui Singapore",
+    "Qimen Dunjia Feng Shui",
+    "Qiming Dunjia",
+    "Huang Qiming"
+  ],
+  "paragraphs": [
+    "In September 2026, a factory owner in Singapore approached me with several business concerns. A delivery truck had been involved in a traffic accident, key employees had left, outstanding invoices remained unpaid, and business had stalled.",
+    "He wanted to explore his business environment through Qimen Dunjia and Feng Shui.",
+    "## Reviewing the factory layout",
+    "Using a Qimen Dunjia chart and reviewing the physical premises, I focused on two areas within the traditional Feng Shui framework: the wealth sector and the main entrance, where the flow of qi was considered obstructed.",
+    "We then carried out adjustments tailored to the factory's layout. Commercial Feng Shui is not simply about placing auspicious objects; every workplace has different operational needs and spatial conditions.",
+    "## Client feedback about one month later",
+    "The owner reported that business had improved noticeably and outstanding payments had begun to come in. I was pleased to hear his feedback.",
+    "PHOTO:/sme-layout-plants.webp|Commercial Feng Shui project photography: plants and spatial arrangement",
+    "## Why combine Qimen Dunjia and commercial Feng Shui?",
+    "Qimen Dunjia offers a traditional perspective on timing and direction, while Feng Shui focuses on the physical environment. Both can be considered alongside practical business management, market conditions and financial records.",
+    "## What does a Feng Shui consultant in Singapore offer?",
+    "Qiming Dunjia provides Feng Shui consultations and layout planning for factories, warehouses, offices, retail premises and homes. Huang Qiming considers the actual premises and the client's requirements.",
+    "If your business is facing operational challenges, or you are planning a new factory or office, you are welcome to discuss an on-site Feng Shui consultation with us.",
+    "> Sincerity, mindfulness and professional service, without fear-based selling.",
+    "Huang Qiming | Qiming Dunjia Singapore",
+    "This anonymised project account reflects the client's reported experience. The business outcomes have not been independently verified and do not establish a causal relationship with Feng Shui adjustments.",
+    "LINK:Commercial Feng Shui consultation in Singapore|/en/commercial-feng-shui",
+    "LINK:Residential and commercial Feng Shui planning|/en/feng-shui-planning",
+    "LINK:Explore our case studies|/en/case-studies",
+    "LINK:阅读中文版|/insights/singapore-factory-commercial-feng-shui-case-study-zh",
+    "LINK:Book an on-site Feng Shui consultation via WhatsApp|https://wa.me/6589418791?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20an%20on-site%20commercial%20Feng%20Shui%20consultation%20in%20Singapore."
+  ]
+},
+
+{
   "slug": "gemini-recommended-qiming-dunjia-business-consultation-singapore-zh",
   "title": "寻访多位老师无果，Gemini为何推荐他来找启明遁甲？",
   "excerpt": "一位面对生意瓶颈和投资困境的经营者，据其亲述，经Google Gemini推荐来到新加坡勿洛启明遁甲工作室，借助奇门遁甲重新审视商业决策方向。",
