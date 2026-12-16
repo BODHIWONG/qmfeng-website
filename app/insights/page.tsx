@@ -5,6 +5,8 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
+import { spaceEnergyBlogPosts } from "@/lib/space-energy-blog-posts";
+import { executiveWellnessPosts } from "@/lib/executive-wellness-posts";
 import { insightPosts } from "@/lib/insights-data";
 import { qimenDiagnosticPosts } from "@/lib/qimen-diagnostic-posts";
 import { qimenCaseLibraryPosts } from "@/lib/qimen-case-library-posts";
@@ -50,6 +52,8 @@ const allPosts = [
   ...qimenStrategyPositioningPosts,
   ...qimenDunJiaFoundationPosts,
   ...qimenSingaporeBilingualPosts,
+  ...spaceEnergyBlogPosts,
+  ...executiveWellnessPosts,
   ...insightPosts,
 ]
   .map((post) => applyInsightPostOverrides(post))
@@ -59,11 +63,7 @@ const allPosts = [
 function InsightsContent() {
   const { lang, t } = useLanguage();
   const localizeHref = useLocalizedHref();
-  const visiblePosts = allPosts.filter((post) => {
-    const text = `${post.title} ${post.excerpt}`;
-    const hasChinese = /[\u3400-\u9fff]/.test(text);
-    return lang === "zh" ? hasChinese : !hasChinese;
-  });
+  const visiblePosts = [...allPosts].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <div className="min-h-screen bg-[#F5F2EC] text-[#202124]">
@@ -72,7 +72,7 @@ function InsightsContent() {
         <div className="mb-12 max-w-4xl">
           <div className="mb-6 flex items-center gap-3"><div className="h-px w-8 bg-[#DAD6CE]" /><span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#6B5A40]">{t("启明遁甲案例与洞察", "Qiming Dunjia Insights")}</span></div>
           <h1 className="mb-5 text-4xl font-bold leading-tight md:text-6xl">{t("真实案例、决策洞察与奇门实战观点", "Cases, Decision Insights and Practical Qi Men Perspectives")}</h1>
-          <p className="text-base leading-relaxed text-[#55534F] md:text-lg">{t("先从五个核心主题进入，再阅读基于真实客户与商业场景整理的案例和观点。", "Start with one of the five core topics below, then explore selected articles and case reflections based on practical client and business situations.")}</p>
+          <p className="text-base leading-relaxed text-[#55534F] md:text-lg">{t("浏览完整中英文文章库，涵盖奇门遁甲实战案例、决策分析、课程知识与风水。", "Explore the complete Chinese and English article library, including practical cases, decision analysis, Qimen education and Feng Shui.")}</p>
         </div>
 
         <section aria-labelledby="content-hubs" className="mb-16">
@@ -89,7 +89,8 @@ function InsightsContent() {
         </section>
 
         <section aria-labelledby="latest-insights">
-          <div className="mb-8"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#6B5A40]">{t("精选内容库", "Selected Library")}</p><h2 id="latest-insights" className="mt-3 text-3xl font-bold text-[#202124] md:text-4xl">{t("最新案例与洞察", "Latest Insights")}</h2></div>
+          <div className="mb-8"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#6B5A40]">{t("完整文章库", "Full Article Library")}</p><h2 id="latest-insights" className="mt-3 text-3xl font-bold text-[#202124] md:text-4xl">{t("案例分析与博客", "Case Studies & Blog")}</h2></div>
+          <p className="mb-5 text-sm text-[#55534F]">{t(`共 ${visiblePosts.length} 篇文章（含中英文版本）`, `${visiblePosts.length} articles (including Chinese and English editions)`)}</p>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visiblePosts.map((post) => (
               <article key={post.slug} className="flex flex-col border border-[#DAD6CE] bg-[#FDFBF7] p-6 transition-colors hover:border-[#6B5A40]">
