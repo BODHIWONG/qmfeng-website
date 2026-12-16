@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { insightPosts, getInsightPost } from "@/lib/insights-data";
 import { qimenDiagnosticPosts, getQimenDiagnosticPost } from "@/lib/qimen-diagnostic-posts";
@@ -27,6 +28,9 @@ import Footer from "@/components/footer";
 type InsightDetailProps = {
   params: Promise<{ slug: string }>;
 };
+
+const factoryCaseSlug = "singapore-factory-commercial-feng-shui-case-study";
+const isFactoryCase = (slug: string) => slug === factoryCaseSlug || slug === `${factoryCaseSlug}-zh`;
 
 const businessCaseStudySlug = "business-sales-no-profit-qimen-strategy-singapore";
 
@@ -98,7 +102,7 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
     title: metadataTitle,
     description: post.excerpt,
     keywords: post.keywords,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(isFactoryCase(slug) ? { languages: { "en-SG": `https://www.qmfeng.com/insights/${factoryCaseSlug}`, "zh-SG": `https://www.qmfeng.com/insights/${factoryCaseSlug}-zh` } } : {}) },
     openGraph: {
       title: post.title,
       description: post.excerpt,
@@ -118,6 +122,11 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
 }
 
 function renderParagraph(content: string, index: number, category: string) {
+  if (content.startsWith("PHOTO:")) {
+    const [src, caption] = content.slice(6).split("|");
+    if (!src?.startsWith("/") || !caption) return null;
+    return <figure key={index} className="my-8"><Image src={src} alt={caption} width={1280} height={720} className="h-auto w-full" /><figcaption className="mt-2 text-sm text-[#55534F]">{caption}</figcaption></figure>;
+  }
   if (content.startsWith("## ")) {
     return (
       <h2
@@ -209,11 +218,12 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
       datePublished: post.date,
       dateModified: post.date,
       mainEntityOfPage: url,
-      author: {
+      author: isFactoryCase(slug) ? { "@type": "Person", name: "Huang Qiming", url: `https://www.qmfeng.com/${isChinese ? "zh" : "en"}/founder` } : {
         "@type": "Organization",
         name: "Qiming Dunjia Singapore",
         url: "https://www.qmfeng.com",
       },
+      ...(isFactoryCase(slug) ? { image: "https://www.qmfeng.com/sme-layout-plants.webp" } : {}),
       publisher: {
         "@type": "Organization",
         name: "Qiming Dunjia Singapore",
@@ -264,7 +274,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
           {post.category}
         </div>
         <h1 className="mb-4 text-3xl font-bold leading-tight md:text-4xl">{post.title}</h1>
-        <div className="mb-8 text-sm text-[#55534F]">{post.date} · {post.readTime}</div>
+        <div className="mb-8 text-sm text-[#55534F]">{post.date} · {post.readTime}{isFactoryCase(slug) ? ` · ${isChinese ? "黄启明" : "Huang Qiming"}` : ""}</div>
         <div className="mb-10 flex flex-wrap gap-2">
           {post.keywords.map((keyword) => (
             <span key={keyword} className="border border-[#DAD6CE] px-2 py-1 text-xs uppercase tracking-[0.08em] text-[#55534F]">
