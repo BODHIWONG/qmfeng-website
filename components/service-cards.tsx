@@ -39,7 +39,7 @@ export default function ServiceCards(){
         <header className="mb-10 grid gap-6 border-b border-[#C9C3B8] pb-9 md:mb-12 md:grid-cols-[1.2fr_.8fr] md:items-end">
           <div>
             <p className="text-xs font-semibold tracking-[.2em] text-[#6B5A40]">01—02 / OUR EXPERTISE</p>
-            <h2 id="services-heading" className="mt-5 max-w-2xl font-serif text-4xl leading-[1.2] tracking-[-.02em] md:text-5xl lg:text-6xl">{t("于重要选择中，找到清晰方向。","Clarity for the choices that matter.")}</h2>
+            <h2 id="services-heading" className="mt-5 max-w-2xl font-serif text-4xl leading-[1.2] tracking-[-.02em] md:text-5xl lg:text-6xl">{t("事业遇到瓶颈？从奇门决策与风水布局入手。","At a crossroads? Explore Qimen Dunjia and Feng Shui.")}</h2>
           </div>
           <p className="max-w-md text-sm leading-7 text-[#55534F] md:text-base md:leading-8">{t("从决策到空间，两项专业服务，都从理解你的实际情况开始。","From decisions to spaces, both disciplines begin with understanding your situation.")}</p>
         </header>
@@ -53,9 +53,9 @@ export default function ServiceCards(){
             <div className="mt-6 flex flex-1 flex-col">
               <p className="text-xs font-semibold tracking-[.16em] text-[#6B5A40]">QIMEN DUNJIA</p>
               <h3 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">{t("奇门遁甲决策咨询","Decision Advisory")}</h3>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-[#55534F] md:text-base">{t("面对事业转折、商业合作或重大项目，梳理关键问题、现实约束与行动时机。","When a career, partnership or major project presents a difficult choice, clarify the key question, practical constraints and timing.")}</p>
+              <p className="mt-4 max-w-lg text-sm leading-7 text-[#55534F] md:text-base">{t("生意停滞、事业转折、合作难定？黄启明老师以奇门遁甲起局，结合现实背景分析局势、时机与行动方向。个人咨询S$398起。","Facing a business bottleneck, career change or difficult partnership? Discuss timing, circumstances and possible next steps with Huang Qiming. Personal consultations from S$398.")}</p>
               <p className="mt-5 border-t border-[#DAD6CE] pt-4 text-xs leading-6 text-[#6B5A40]">{t("个人重大选择 · 商业决策 · 合作与方向","Personal decisions · Business decisions · Partnerships & direction")}</p>
-              <Link href={localizeHref("/personal-advisory")} className="mt-auto inline-flex min-h-12 items-center justify-between gap-4 border-b border-[#6B5A40] pt-5 pb-3 text-sm font-semibold hover:text-[#6B5A40]">{t("了解决策咨询","Explore decision advisory")}<ArrowUpRight size={18}/></Link>
+              <Link href={localizeHref("/personal-advisory")} className="mt-auto inline-flex min-h-12 items-center justify-between gap-4 border-b border-[#6B5A40] pt-5 pb-3 text-sm font-semibold hover:text-[#6B5A40]">{t("预约奇门决策咨询","Book a Qimen consultation")}<ArrowUpRight size={18}/></Link>
             </div>
           </article>
           <article className="group flex min-w-0 flex-col">
@@ -67,9 +67,9 @@ export default function ServiceCards(){
             <div className="mt-6 flex flex-1 flex-col">
               <p className="text-xs font-semibold tracking-[.16em] text-[#6B5A40]">02 / FENG SHUI</p>
               <h3 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">{t("风水空间规划","Feng Shui & Spatial Planning")}</h3>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-[#55534F] md:text-base">{t("从建筑环境、空间动线与实际使用需求出发，审视住宅及企业空间，厘清布局优化方向。","Consider architecture, movement and practical needs to identify spatial planning priorities for homes and businesses.")}</p>
+              <p className="mt-4 max-w-lg text-sm leading-7 text-[#55534F] md:text-base">{t("从罗盘测向到现场勘察，结合奇门遁甲、传统风水与实际空间需求，为住宅、办公室及企业制定针对性布局建议。","From compass readings to on-site surveys, we combine traditional Feng Shui, Qimen Dunjia and practical spatial needs to develop tailored layout recommendations.")}</p>
               <p className="mt-5 border-t border-[#DAD6CE] pt-4 text-xs leading-6 text-[#6B5A40]">{t("住宅 · 办公室 · 商业与企业空间","Homes · Offices · Commercial & corporate spaces")}</p>
-              <Link href={localizeHref("/feng-shui-planning")} className="mt-auto inline-flex min-h-12 items-center justify-between gap-4 border-b border-[#6B5A40] pt-5 pb-3 text-sm font-semibold hover:text-[#6B5A40]">{t("了解空间规划","Explore spatial planning")}<ArrowUpRight size={18}/></Link>
+              <Link href={localizeHref("/feng-shui-planning")} className="mt-auto inline-flex min-h-12 items-center justify-between gap-4 border-b border-[#6B5A40] pt-5 pb-3 text-sm font-semibold hover:text-[#6B5A40]">{t("预约风水勘察","Enquire about a Feng Shui survey")}<ArrowUpRight size={18}/></Link>
             </div>
           </article>
         </div>
