@@ -7,6 +7,7 @@ export default function SiteStructuredData() {
     alternateName: [
       "启明遁甲",
       "Qiming Dunjia Singapore",
+      "Qimen Strategy",
       "Qi Men Dun Jia Courses",
     ],
     legalName: "QIMING FENG SHUI WISDOM PTE. LTD.",
@@ -25,6 +26,7 @@ export default function SiteStructuredData() {
       name: "Huang Qiming",
       alternateName: ["黄启明", "Qiming Huang"],
       jobTitle: "Founder and Qi Men Dun Jia Instructor",
+      description: "18 years of practical Qimen Dunjia experience, as stated by the founder.",
       url: "https://www.qmfeng.com/en/founder",
     },
     description:
@@ -75,7 +77,7 @@ export default function SiteStructuredData() {
     "@type": "WebSite",
     "@id": "https://www.qmfeng.com/#website",
     name: "Qiming Dunjia Singapore｜启明遁甲",
-    alternateName: ["启明遁甲", "Qiming Dunjia Singapore"],
+    alternateName: ["启明遁甲", "Qiming Dunjia Singapore", "Qimen Strategy"],
     url: "https://www.qmfeng.com",
     publisher: { "@id": "https://www.qmfeng.com/#organization" },
     inLanguage: ["en-SG", "zh-SG"],
