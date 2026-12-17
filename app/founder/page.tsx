@@ -8,14 +8,14 @@ import FounderProfileContent from "@/components/founder-profile-content";
 export const metadata: Metadata = {
   title: "Huang Qiming｜Founder & Strategic Decision Advisor, Qimen Strategy",
   description:
-    "Huang Qiming is the Founder and Strategic Decision Advisor of Qimen Strategy in Singapore, combining 18 years of business operations and management experience with 16+ years of practical Qi Men Dun Jia experience.",
+    "Huang Qiming is the Founder and Strategic Decision Advisor of Qiming Dunjia (Qimen Strategy) in Singapore, combining 18 years of business operations and management experience with 18 years of practical Qi Men Dun Jia experience.",
   alternates: {
     canonical: "https://www.qmfeng.com/founder",
   },
   openGraph: {
     title: "Huang Qiming | Founder & Strategic Decision Advisor, Qimen Strategy",
     description:
-      "Founder of Qimen Strategy in Singapore, providing strategic decision advisory grounded in business experience and Qimen-based decision analysis.",
+      "Founder of Qiming Dunjia (Qimen Strategy) in Singapore, providing strategic decision advisory grounded in business experience and Qimen-based decision analysis.",
     url: "https://www.qmfeng.com/founder",
     type: "profile",
   },
@@ -30,7 +30,7 @@ const personSchema = {
     alternateName: ["黄启明"],
     jobTitle: "Founder & Strategic Decision Advisor, Qimen Strategy",
     description:
-      "Founder and Strategic Decision Advisor of Qimen Strategy in Singapore, with 18 years of business operations and management experience and more than 16 years of practical Qi Men Dun Jia experience.",
+      "Founder and Strategic Decision Advisor of Qiming Dunjia (Qimen Strategy) in Singapore, with 18 years of business operations and management experience and 18 years of practical Qi Men Dun Jia experience.",
     worksFor: {
       "@id": "https://www.qmfeng.com/#organization",
     },
