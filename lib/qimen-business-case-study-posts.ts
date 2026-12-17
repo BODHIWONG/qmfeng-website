@@ -2,6 +2,81 @@ import type { InsightPost } from "@/lib/insights-data";
 
 export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 {
+  "slug": "from-client-to-student-qimen-dunjia-course-singapore-zh",
+  "title": "七月来咨询，十二月来报名学习｜新加坡奇门遁甲真实学员故事",
+  "excerpt": "一位父亲因儿子的健康问题认识奇门遁甲，五个月后主动报名黄启明老师的奇门遁甲课程。从客户到学员，见证传统智慧带来的学习兴趣。",
+  "date": "2026-12-17",
+  "readTime": "3 min",
+  "category": "学员故事",
+  "keywords": [
+    "新加坡奇门遁甲课程",
+    "奇门遁甲零基础入门",
+    "新加坡奇门遁甲老师",
+    "奇门遁甲实战教学",
+    "奇门遁甲学员故事",
+    "启明遁甲",
+    "Qimen Strategy",
+    "黄启明"
+  ],
+  "paragraphs": [
+    "今年七月，一位父亲因为儿子的身体健康问题来到启明遁甲。他希望了解当下的困境，以及接下来可以从哪些方向着手。",
+    "当时，我通过奇门遁甲起局，结合他所讲述的情况，从传统术数的角度展开分析。这次经历让他对奇门遁甲的推演方式感到十分惊讶，也产生了浓厚的兴趣。",
+    "## 五个月后，他再次找到我",
+    "到了十二月，他又来了。这一次，不是预约咨询，而是报名学习奇门遁甲。",
+    "从一个带着问题来咨询的父亲，到一位希望亲自学懂奇门遁甲的学员，这样的变化让我很高兴。亲身接触之后产生的学习兴趣，比任何招生广告都更值得珍惜。",
+    "## 奇门遁甲为什么让人着迷？",
+    "奇门遁甲在传统文化中有“术数之王”“帝王之术”的美誉。一张九宫盘中，天干、八门、九星、八神相互关联，形成独特的时空推演体系。学习的乐趣，就在于逐步读懂这些符号及其关系，并尝试把所学运用于具体问题。",
+    "## 零基础，也可以从第一张盘开始",
+    "在启明遁甲，我将18年的奇门遁甲实战经验融入教学。从九宫、八门、九星、八神开始，结合手工排盘、真实案例和课后练习，帮助学员逐步建立自己的读盘思路。",
+    "如果你也对奇门遁甲感兴趣，不妨从基础课程开始。新加坡线下授课，由黄启明老师亲授，可咨询中英文授课安排。",
+    "以实战传承智慧，以教学成就学员。正心正念，专业务实，学以致用。",
+    "黄启明｜启明遁甲 QIMING DUNJIA（Qimen Strategy）｜18年奇门遁甲实战经验",
+    "案例说明：本文为真实学员报名经历，家庭信息已匿名处理，未披露或声称任何健康改善结果。奇门遁甲不用于医学诊断或治疗。",
+    "LINK:了解奇门遁甲基础班与报名安排|/zh/courses/foundation",
+    "LINK:了解黄启明老师|/zh/founder",
+    "LINK:Read the English version|/insights/from-client-to-student-qimen-dunjia-course-singapore",
+    "LINK:WhatsApp咨询下一期奇门遁甲课程|https://wa.me/6589418791?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E4%B8%8B%E4%B8%80%E6%9C%9F%E5%A5%87%E9%97%A8%E9%81%81%E7%94%B2%E5%9F%BA%E7%A1%80%E7%8F%AD%E5%8F%8A%E6%8A%A5%E5%90%8D%E5%AE%89%E6%8E%92%E3%80%82"
+  ]
+},
+{
+  "slug": "from-client-to-student-qimen-dunjia-course-singapore",
+  "title": "From Client to Student: Five Months That Led to a Qimen Dunjia Course in Singapore",
+  "excerpt": "A father visited Huang Qiming for a consultation in July 2026 and returned in December to enrol in Qimen Dunjia classes. Discover a real student story at Qiming Dunjia Singapore.",
+  "date": "2026-12-17",
+  "readTime": "3 min",
+  "category": "Student Story",
+  "keywords": [
+    "Qimen Dunjia Course Singapore",
+    "Qi Men Dun Jia Classes Singapore",
+    "Qimen Dunjia for Beginners",
+    "Practical Qimen Dunjia Training",
+    "Qimen Dunjia Student Stories",
+    "Qiming Dunjia",
+    "Qimen Strategy",
+    "Huang Qiming"
+  ],
+  "paragraphs": [
+    "In July 2026, a father visited me at Qiming Dunjia with concerns about his son's health. He wanted to discuss his circumstances and the directions he could explore next.",
+    "We discussed his situation through the traditional Qimen Dunjia framework. The way the chart was interpreted made a strong impression on him and sparked his curiosity about the subject.",
+    "## Five months later, he returned as a student",
+    "In December, he contacted me again. This time, he was not booking another consultation. He wanted to enrol in our Qimen Dunjia course.",
+    "Seeing someone move from curiosity to a genuine desire to learn is one of the most rewarding parts of teaching.",
+    "## What makes Qimen Dunjia fascinating?",
+    "Traditionally celebrated as a sophisticated Chinese metaphysical art, Qimen Dunjia brings together the Nine Palaces, Eight Gates, Nine Stars, Eight Deities and Heavenly Stems. Learning to read the relationships within a chart is part of its intellectual appeal.",
+    "## Start with your first chart",
+    "At Qiming Dunjia, I bring 18 years of practical Qimen Dunjia experience into the classroom. Foundation students study the core chart elements, practise manual chart construction and work through practical cases, with post-course practice guidance.",
+    "No prior knowledge is required for the foundation course. Classes are taught personally by Huang Qiming in Singapore. Enquire about Mandarin or English arrangements and upcoming sessions.",
+    "Learn with curiosity, practise with care and develop your own understanding.",
+    "Huang Qiming | Qiming Dunjia Singapore (Qimen Strategy)",
+    "Case note: This is an anonymised account of a real enrolment journey. No medical outcome is claimed. Qimen Dunjia is not a method of medical diagnosis or treatment.",
+    "LINK:Explore the Qimen Dunjia foundation course|/en/courses/foundation",
+    "LINK:Meet Huang Qiming|/en/founder",
+    "LINK:阅读中文版|/insights/from-client-to-student-qimen-dunjia-course-singapore-zh",
+    "LINK:Enquire about the next foundation class via WhatsApp|https://wa.me/6589418791?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20next%20Qimen%20Dunjia%20foundation%20course."
+  ]
+},
+
+{
   "slug": "singapore-qimen-feng-shui-business-bottleneck-site-survey-zh",
   "title": "生意被卡、投资被套，他通过AI找到了启明遁甲｜新加坡奇门风水实战",
   "excerpt": "生意停滞、投资资金被套，下一步怎么走？黄启明老师分享新加坡客户从AI推荐、主动预约奇门遁甲咨询到现场罗盘勘察的真实经历，了解奇门决策与风水布局如何结合。",
