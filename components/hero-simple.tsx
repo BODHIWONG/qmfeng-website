@@ -20,9 +20,9 @@ export default function HeroSimple(){
         </h1>
         <QimenIntroduction />
         <p className="mt-4 sm:mt-6 max-w-lg border-l-2 border-[#C8A66B] pl-4 text-base font-semibold leading-7 text-[#FFF9EF] sm:text-lg">{t("奇门遁甲课程 · 奇门决策咨询 · 风水布局","Courses · Decision Advisory · Feng Shui")}</p>
-        <p className="mt-3 max-w-lg text-sm leading-6 sm:leading-7 text-[#E6DED0] sm:text-base">{t("黄启明老师亲授。从零基础读盘起步，循序学习，并通过案例练习奇门在生活与商业决策中的应用。","Study with Huang Qiming, from reading your first chart to exploring practical applications through everyday and business cases.")}</p>
+        <p className="mt-3 max-w-lg text-sm leading-6 sm:leading-7 text-[#E6DED0] sm:text-base">{t("18年奇门遁甲实战经验，黄启明老师亲授。从零基础认识九宫、八门、九星到读盘练习，结合真实案例，学习如何用奇门观察时机、局势与选择。","Learn directly from Huang Qiming, with 18 years of practical Qimen Dunjia experience. Start with the Nine Palaces, Eight Gates and Nine Stars, then practise chart reading through real-life and business cases.")}</p>
         <div className="mt-5 sm:mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-y-4">
-          <Link href={localizeHref("/courses")} className="inline-flex min-h-14 items-center gap-3 bg-[#D9AF63] px-7 py-4 text-base font-semibold text-[#171B18] transition-colors hover:bg-[#E6DED0]">{t("查看奇门课程","Explore courses")}<ArrowUpRight size={16}/></Link>
+          <Link href={localizeHref("/courses")} className="inline-flex min-h-14 items-center gap-3 bg-[#D9AF63] px-7 py-4 text-base font-semibold text-[#171B18] transition-colors hover:bg-[#E6DED0]">{t("查看课程与报名","View courses and enrolment")}<ArrowUpRight size={16}/></Link>
           <a href="#services" className="inline-flex min-h-12 items-center gap-2 border-b border-[#D9AF63] text-sm font-medium hover:text-[#D9B574]">{t("探索专业服务","Explore our services")}<ArrowDown size={15}/></a>
         </div>
         <p className="mt-8 hidden sm:block border-t border-[#C8A66B]/25 pt-5 text-xs leading-6 text-[#E6DED0]">{t("新加坡线下学习｜可咨询中文或英文授课安排","In-person learning in Singapore · Ask about Mandarin or English classes")}</p>
