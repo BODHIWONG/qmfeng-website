@@ -10,7 +10,7 @@ const FOUNDER_IMAGE = "/master-qiming-about.jpg";
 
 const credentials = [
   { value: "18", zh: "年企业运营与管理经验", en: "Years of Business Operations & Management" },
-  { value: "16+", zh: "年奇门遁甲实战经验", en: "Years of Practical Qi Men Dun Jia" },
+  { value: "18", zh: "年奇门遁甲实战经验", en: "Years of Practical Qi Men Dun Jia" },
   { value: "SG", zh: "新加坡｜中英文私密顾问", en: "Singapore · English & Chinese Advisory" },
 ];
 
@@ -57,8 +57,8 @@ export default function FounderProfileContent() {
             </p>
             <p className="mt-8 max-w-3xl text-base leading-8 text-[#DAD6CE] md:text-lg">
               {t(
-                "黄启明拥有约18年企业运营与管理经验，以及16年以上奇门遁甲实战经验。他创立 Qiming Dunjia，希望把现实商业判断与东方决策智慧放在同一张桌面上，帮助企业主、领导者与家族企业在重大承诺之前看得更完整。",
-                "Huang Qiming brings approximately 18 years of business operations and management experience together with more than 16 years of practical Qi Men Dun Jia. He founded Qiming Dunjia to place real-world business judgement and Eastern decision intelligence on the same table, helping business owners, leaders and family enterprises see more before major commitments are made."
+                "黄启明拥有约18年企业运营与管理经验，以及18年奇门遁甲实战经验。他创立启明遁甲（Qimen Strategy），希望把现实商业判断与东方决策智慧放在同一张桌面上，帮助企业主、领导者与家族企业在重大承诺之前看得更完整。",
+                "Huang Qiming brings approximately 18 years of business operations and management experience together with 18 years of practical Qi Men Dun Jia. He founded Qiming Dunjia (Qimen Strategy) to place real-world business judgement and Eastern decision intelligence on the same table, helping business owners, leaders and family enterprises see more before major commitments are made."
               )}
             </p>
             <p className="mt-5 max-w-3xl text-base leading-8 text-[#DAD6CE]">
@@ -87,7 +87,7 @@ export default function FounderProfileContent() {
       <section className="border-b border-[#B9A37A]/15 bg-[#DAD6CE] px-4 py-12 text-[#202124]">
         <div className="container mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
           {credentials.map((item) => (
-            <div key={item.value} className="border-t border-[#6B5A40] py-6">
+            <div key={item.en} className="border-t border-[#6B5A40] py-6">
               <p className="text-4xl font-semibold text-[#202124]">{item.value}</p>
               <p className="mt-2 text-sm leading-6 text-[#55534F]">{t(item.zh, item.en)}</p>
             </div>
