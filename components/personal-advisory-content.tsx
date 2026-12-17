@@ -82,7 +82,7 @@ export default function PersonalAdvisoryContent() {
             </div>
             <div className="border-l border-[#B9A37A]/40 pl-5 text-sm leading-7 text-[#DAD6CE]">
               <p className="text-xs tracking-[.17em] text-[#B9A37A]">YOUR DECISION / YOUR PACE</p>
-              <p className="mt-3">{t("先选择，再沟通。范围及费用将在了解需求后确认。","Choose first, then start a conversation. Scope and fees are agreed after an initial enquiry.")}</p>
+              <p className="mt-3">{t("先选择，再沟通。个人专题咨询 S$398 起，商业专题 S$698 起，综合决策 S$998 起；具体范围与费用预约前确认。","Personal consultation from S$398, business from S$698 and complex decisions from S$998. Scope and fees are confirmed before booking.")}</p>
             </div>
           </div>
         </section>
@@ -101,6 +101,7 @@ export default function PersonalAdvisoryContent() {
                     <span className="flex items-center justify-between gap-3"><span className={`grid size-11 place-items-center border ${active?"border-[#B9A37A]/50 text-[#B9A37A]":"border-[#DAD6CE] text-[#6B5A40]"}`}><Icon size={21}/></span><span className={`flex items-center gap-2 text-xs tracking-widest ${active?"text-[#D8C399]":"text-[#6B5A40]"}`}>0{i+1}{active&&<CheckCircle2 size={18}/>}</span></span>
                     <span className={`mt-5 block text-xs leading-5 ${active?"text-[#D8C399]":"text-[#6B5A40]"}`}>{t(item.labelZh,item.labelEn)}</span>
                     <span className="mt-3 block font-serif text-2xl font-semibold leading-tight">{t(item.nameZh,item.nameEn)}</span>
+                    <span className="mt-3 block text-lg font-semibold">S${[398,698,998][i]} {t("起","onwards")}</span>
                     <span className={`mt-3 block text-sm leading-7 ${active?"text-[#DAD6CE]":"text-[#55534F]"}`}>{t(item.bodyZh,item.bodyEn)}</span>
                   </button>
                   <div className={`mt-5 flex-1 border-t pt-4 ${active?"border-[#B9A37A]/25":"border-[#DAD6CE]"}`}>
@@ -111,6 +112,12 @@ export default function PersonalAdvisoryContent() {
                 </article>
               })}
             </div>
+            <section className="mt-10 border-t border-[#C9C3B8] pt-8"><h2 className="font-serif text-3xl">{t("咨询流程与常见问题","Consultation Process & FAQ")}</h2><div className="mt-5 grid gap-6 md:grid-cols-2">{[
+["如何预约？","How do I book?","通过 WhatsApp 简述问题，确认咨询范围、费用及可预约时间，再安排黄启明老师亲自咨询。","Send a brief enquiry via WhatsApp. Confirm the scope, fee and available appointment before meeting Huang Qiming personally."],
+["一次咨询需要多久？","How long is a session?","根据问题复杂程度安排，具体时长在预约前确认。","Session length depends on complexity and is confirmed before booking."],
+["企业经营遇到瓶颈可以咨询吗？","Can I discuss a business bottleneck?","可以。我们结合奇门遁甲与现实背景，梳理经营、合作、时机与风险，为客户提供补充决策视角。","Yes. We use Qimen Dunjia alongside practical context to consider business operations, partnerships, timing and risk as an additional decision-making perspective."],
+["是否必须购买风水物品？","Must I purchase Feng Shui items?","不强制购买。正心正念，不制造焦虑，不强迫消费。以分析、布局建议及行动方向为重点。","No compulsory purchases. We focus on analysis, layout recommendations and possible actions, without fear-based selling or sales pressure."]
+].map(([q,e,a,b])=><div key={e}><h3 className="font-semibold">{t(q,e)}</h3><p className="mt-2 text-sm leading-7 text-[#55534F]">{t(a,b)}</p></div>)}</div></section>
             <section id="consultation-builder" ref={builder} tabIndex={-1} aria-labelledby="builder-heading" className="mt-12 scroll-mt-28 border border-[#C9C3B8] bg-[#E9E5DD] p-5 sm:p-8 md:mt-16 md:p-10">
               <div className="flex flex-wrap justify-between gap-4 border-b border-[#C9C3B8] pb-6">
                 <div><p className="text-xs font-semibold tracking-[.2em] text-[#6B5A40]">02 / {t("定制你的咨询","PERSONALISE YOUR ENQUIRY")}</p><h2 id="builder-heading" className="mt-3 font-serif text-3xl md:text-4xl">{t("从你的实际情况开始。","Start with your situation.")}</h2></div>
