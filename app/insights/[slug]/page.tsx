@@ -33,7 +33,7 @@ type InsightDetailProps = {
 const factoryCaseSlug = "singapore-factory-commercial-feng-shui-case-study";
 const isFactoryCase = (slug: string) => slug === factoryCaseSlug || slug === `${factoryCaseSlug}-zh`;
 
-const referralCaseSlugs = ["google-ai-referral-qimen-dunjia-business-decision-singapore", "gemini-recommended-qiming-dunjia-business-consultation-singapore"];
+const referralCaseSlugs = ["singapore-qimen-feng-shui-business-bottleneck-site-survey", "google-ai-referral-qimen-dunjia-business-decision-singapore", "gemini-recommended-qiming-dunjia-business-consultation-singapore"];
 const referralBase = (slug: string) => slug.replace(/-zh$/, "");
 const isReferralCase = (slug: string) => referralCaseSlugs.includes(referralBase(slug));
 
