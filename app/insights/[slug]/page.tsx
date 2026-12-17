@@ -36,6 +36,7 @@ const isFactoryCase = (slug: string) => slug === factoryCaseSlug || slug === `${
 const referralCaseSlugs = ["singapore-qimen-feng-shui-business-bottleneck-site-survey", "google-ai-referral-qimen-dunjia-business-decision-singapore", "gemini-recommended-qiming-dunjia-business-consultation-singapore"];
 const referralBase = (slug: string) => slug.replace(/-zh$/, "");
 const isReferralCase = (slug: string) => referralCaseSlugs.includes(referralBase(slug));
+const isStudentStory = (slug: string) => referralBase(slug) === "from-client-to-student-qimen-dunjia-course-singapore";
 
 const businessCaseStudySlug = "business-sales-no-profit-qimen-strategy-singapore";
 
@@ -107,7 +108,7 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
     title: metadataTitle,
     description: post.excerpt,
     keywords: post.keywords,
-    alternates: { canonical: url, ...((isFactoryCase(slug) || isReferralCase(slug)) ? { languages: { "en-SG": `https://www.qmfeng.com/insights/${referralBase(slug)}`, "zh-SG": `https://www.qmfeng.com/insights/${referralBase(slug)}-zh` } } : {}) },
+    alternates: { canonical: url, ...((isFactoryCase(slug) || isReferralCase(slug) || isStudentStory(slug)) ? { languages: { "en-SG": `https://www.qmfeng.com/insights/${referralBase(slug)}`, "zh-SG": `https://www.qmfeng.com/insights/${referralBase(slug)}-zh` } } : {}) },
     openGraph: {
       title: post.title,
       description: post.excerpt,
@@ -223,7 +224,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
       datePublished: post.date,
       dateModified: post.date,
       mainEntityOfPage: url,
-      author: (isFactoryCase(slug) || isReferralCase(slug)) ? { "@type": "Person", name: "Huang Qiming", url: `https://www.qmfeng.com/${isChinese ? "zh" : "en"}/founder` } : {
+      author: (isFactoryCase(slug) || isReferralCase(slug) || isStudentStory(slug)) ? { "@type": "Person", name: "Huang Qiming", url: `https://www.qmfeng.com/${isChinese ? "zh" : "en"}/founder` } : {
         "@type": "Organization",
         name: "Qiming Dunjia Singapore",
         url: "https://www.qmfeng.com",
@@ -279,7 +280,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
           {post.category}
         </div>
         <h1 className="mb-4 text-3xl font-bold leading-tight md:text-4xl">{post.title}</h1>
-        <div className="mb-8 text-sm text-[#55534F]">{post.date} · {post.readTime}{(isFactoryCase(slug) || isReferralCase(slug)) ? ` · ${isChinese ? "黄启明" : "Huang Qiming"}` : ""}</div>
+        <div className="mb-8 text-sm text-[#55534F]">{post.date} · {post.readTime}{(isFactoryCase(slug) || isReferralCase(slug) || isStudentStory(slug)) ? ` · ${isChinese ? "黄启明" : "Huang Qiming"}` : ""}</div>
         <div className="mb-10 flex flex-wrap gap-2">
           {post.keywords.map((keyword) => (
             <span key={keyword} className="border border-[#DAD6CE] px-2 py-1 text-xs uppercase tracking-[0.08em] text-[#55534F]">
