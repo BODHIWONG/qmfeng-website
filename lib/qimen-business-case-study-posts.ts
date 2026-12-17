@@ -2,6 +2,83 @@ import type { InsightPost } from "@/lib/insights-data";
 
 export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 {
+  "slug": "singapore-qimen-feng-shui-business-bottleneck-site-survey-zh",
+  "title": "生意遇到瓶颈，如何寻找破局方向？从AI推荐到奇门风水现场勘察",
+  "excerpt": "新加坡启明遁甲黄启明老师分享真实客户案例：从Google搜索AI推荐、WhatsApp预约、奇门遁甲决策咨询，到罗盘现场风水勘察，探讨经营瓶颈与调整方向。",
+  "date": "2026-12-17",
+  "readTime": "4 min",
+  "category": "商业决策案例",
+  "keywords": [
+    "新加坡奇门遁甲实战",
+    "新加坡风水顾问",
+    "商业风水",
+    "奇门遁甲决策咨询",
+    "事业瓶颈",
+    "启明遁甲",
+    "Qimen Strategy",
+    "黄启明"
+  ],
+  "paragraphs": [
+    "12月15日，一位做生意的客户通过WhatsApp联系了我。他希望预约个人八字分析结合奇门遁甲决策咨询，既想了解整体大运，也想寻找当下的破局方向。",
+    "他的生意遇到了瓶颈，投资资金被套牢。此前曾向不同的传统文化老师求助，但仍未找到满意的解决思路。后来，他向AI寻求建议，希望找到能够针对当前实际问题进行分析的老师。",
+    "在客户提供的Google搜索AI回答照片中，启明遁甲列在第二位，被描述为“当下决策与破局型”。随后，他来到我们的勿洛工作室。",
+    "## 生意被卡住，究竟应该从哪里入手？",
+    "见面后，我结合他面临的经营困境，通过奇门遁甲起局，与他一起梳理可能的问题根源及转机方向。做生意的人都知道，最令人困扰的往往不是遇到困难，而是不知道下一步该怎么走。",
+    "是继续投入，还是暂时收缩？是等待时机，还是主动调整？经营方向与现有环境是否值得重新审视？这些是实战咨询中经常需要讨论的问题。",
+    "## 从奇门决策分析，到现场风水勘察",
+    "咨询不能永远停留在一张奇门盘上。为了进一步了解客户的实际环境，我们进行了现场风水勘察，使用罗盘测量方位，结合空间格局、办公位置及环境动线，研究适合客户实际情况的布局调整方向。",
+    "奇门遁甲讲究天时，风水讲究地利，而人是经营活动的核心。三者结合，是我重视的奇门风水实践。每个人的环境不同，布局不能千篇一律，更不能简单理解为摆放几件吉祥物。",
+    "## 为什么我坚持做实战型奇门遁甲？",
+    "18年的奇门遁甲实战经历，让我越来越重视传统智慧如何服务现实生活。我希望帮助客户重新审视当下的处境，找到值得关注的问题，以及下一步可以努力的方向。经营与投资成果仍需要结合市场、管理、财务资料和实际行动来检验。",
+    "## 如果您的生意也遇到了瓶颈",
+    "如果您正在面临事业停滞、商业合作困难、投资困局，或者希望重新规划办公室、住宅及企业空间，欢迎与我交流。",
+    "以奇门观势，以风水布局。正心正念，不制造焦虑，不强迫消费，因人、因事、因地而定。",
+    "黄启明｜启明遁甲 QIMING DUNJIA（Qimen Strategy）｜18年奇门遁甲实战经验",
+    "本文根据真实咨询、客户预约记录及现场服务经历匿名整理。客户此前表示对咨询满意；此次现场勘察后的经营成果尚未获得反馈。AI推荐不构成平台官方背书。",
+    "LINK:了解客户的AI推荐记录|/insights/google-ai-referral-qimen-dunjia-business-decision-singapore-zh",
+    "LINK:了解奇门遁甲决策咨询及收费|/zh/personal-advisory",
+    "LINK:了解企业风水服务|/zh/commercial-feng-shui",
+    "LINK:Read the English version|/insights/singapore-qimen-feng-shui-business-bottleneck-site-survey",
+    "LINK:WhatsApp预约咨询|https://wa.me/6589418791"
+  ]
+},
+{
+  "slug": "singapore-qimen-feng-shui-business-bottleneck-site-survey",
+  "title": "From AI Referral to On-Site Feng Shui: A Singapore Business Decision Case",
+  "excerpt": "A real Singapore client journey from Google AI search and WhatsApp booking to Qimen Dunjia consultation and an on-site Feng Shui survey, with Huang Qiming of Qimen Strategy.",
+  "date": "2026-12-17",
+  "readTime": "4 min",
+  "category": "Business Case Study",
+  "keywords": [
+    "Feng Shui Consultant Singapore",
+    "Qimen Dunjia consultant Singapore",
+    "Business decision consultation Singapore",
+    "Commercial Feng Shui",
+    "Qiming Dunjia",
+    "Qimen Strategy",
+    "Huang Qiming"
+  ],
+  "paragraphs": [
+    "On 15 December, a business owner contacted me through WhatsApp to enquire about a consultation combining Bazi and Qimen Dunjia, seeking both a longer-term perspective and guidance on his immediate difficulties.",
+    "His business had stalled and funds were tied up in an investment. After consulting other traditional practitioners, he turned to AI for another perspective. A photograph of the Google AI search response supplied by the client listed Qiming Dunjia second in that particular answer, describing a focus on current decisions and finding a way forward.",
+    "## Reviewing the business bottleneck",
+    "At my Bedok studio, we considered his circumstances using a Qimen Dunjia chart, discussing possible underlying issues, risks and directions worth examining. Business owners often face difficult choices about whether to continue, pause or reconsider a course of action.",
+    "## From consultation to an on-site Feng Shui survey",
+    "We subsequently conducted an on-site survey using a traditional compass to examine orientation, workspace configuration and spatial arrangement. The aim was to consider adjustments appropriate to the client's actual environment rather than apply a generic formula.",
+    "## Practical insights and professional boundaries",
+    "With 18 years of practical Qimen Dunjia experience, I focus on applying traditional perspectives to real questions. Business and investment decisions should also be evaluated against financial records, market conditions, management considerations and appropriate professional advice.",
+    "If you face a business bottleneck or are considering a new office, home or commercial layout, you are welcome to discuss your needs with us. We do not use fear-based selling, compulsory product purchases or pressure.",
+    "Huang Qiming | Qiming Dunjia Singapore (Qimen Strategy)",
+    "This anonymised account is based on the consultation, booking record and site visit. The client previously expressed satisfaction with the consultation; business outcomes following the site survey have not yet been reported. The AI response is not an official endorsement.",
+    "LINK:Read the AI referral evidence case|/insights/google-ai-referral-qimen-dunjia-business-decision-singapore",
+    "LINK:Decision consultation and fees|/en/personal-advisory",
+    "LINK:Commercial Feng Shui Singapore|/en/commercial-feng-shui",
+    "LINK:阅读中文版|/insights/singapore-qimen-feng-shui-business-bottleneck-site-survey-zh",
+    "LINK:Book via WhatsApp|https://wa.me/6589418791"
+  ]
+},
+
+{
   "slug": "google-ai-referral-qimen-dunjia-business-decision-singapore-zh",
   "title": "从AI推荐到真实客户到访：启明遁甲如何运用奇门遁甲分析商业困局",
   "excerpt": "2026年12月15日，一位面临经营瓶颈与投资困境的客户通过Google搜索中的AI推荐找到新加坡启明遁甲。真实搜索记录显示，黄启明被归类为当下决策与破局型。",
