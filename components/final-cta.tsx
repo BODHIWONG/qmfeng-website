@@ -29,13 +29,13 @@ export default function FinalCTA() {
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-10 grid gap-4 md:grid-cols-[1.3fr_1fr_1fr]">
             <a href={CONSULTATION_WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 border-2 border-[#B9A37A] bg-[#B9A37A] px-7 py-5 text-sm font-semibold tracking-[0.03em] text-[#202124] transition hover:bg-[#DAD6CE]">
-              <MessageCircle size={20} />{t("WhatsApp 私密咨询", "WhatsApp Private Consultation")}<ArrowRight size={18} />
+              <MessageCircle size={20} />{t("WhatsApp 预约黄启明老师", "Book with Huang Qiming via WhatsApp")}<ArrowRight size={18} />
             </a>
             <Link href={localizeHref("/feng-shui-planning")} className="inline-flex items-center justify-center gap-3 border-2 border-[#B9A37A] px-7 py-5 text-sm font-bold uppercase tracking-[0.11em] text-[#C9B58D] transition hover:bg-[#B9A37A] hover:text-[#202124]">
               <BriefcaseBusiness size={20} />{t("风水空间规划", "Feng Shui Planning")}
             </Link>
-            <Link href={localizeHref("/personal-advisory")} className="inline-flex items-center justify-center gap-3 border-2 border-[#B9A37A] px-7 py-5 text-sm font-bold uppercase tracking-[0.11em] text-[#C9B58D] transition hover:bg-[#B9A37A] hover:text-[#202124]">
-              <UserRound size={20} />{t("个人决策咨询", "Decision Consultation")}
+            <Link href={localizeHref("/courses")} className="inline-flex items-center justify-center gap-3 border-2 border-[#B9A37A] px-7 py-5 text-sm font-bold uppercase tracking-[0.11em] text-[#C9B58D] transition hover:bg-[#B9A37A] hover:text-[#202124]">
+              <UserRound size={20} />{t("奇门课程报名", "Explore Qimen Courses")}
             </Link>
           </motion.div>
           <p className="mt-7 text-sm font-semibold text-[#C9B58D]">WhatsApp: +65 8941 8791 · Singapore</p>
