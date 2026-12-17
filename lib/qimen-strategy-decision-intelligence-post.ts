@@ -243,7 +243,7 @@ export const qimenStrategyDecisionIntelligencePosts: InsightPost[] = [
       "Sometimes, what appears to be a marketing problem is actually a positioning problem. Sometimes, what appears to be a financial problem is actually a timing problem.",
       "Sometimes, what appears to be a people problem is actually a misalignment of interests. Sometimes, what appears to be a temporary obstacle is a warning that the whole direction needs to be reconsidered.",
       "Qimen Strategy helps reveal these hidden structures.",
-      "After 16 years of practical experience in Feng Shui, Qi Men Dun Jia and strategic consultation, one principle has become increasingly clear to me: a serious consultant should not simply tell clients what they want to hear.",
+      "After 18 years of practical experience in Feng Shui, Qi Men Dun Jia and strategic consultation, one principle has become increasingly clear to me: a serious consultant should not simply tell clients what they want to hear.",
       "A serious consultant must help clients see what they need to see.",
       "This requires discipline. It requires emotional neutrality. It requires the ability to remain calm when the client is anxious, excited, hopeful, fearful or deeply attached to a particular outcome.",
       "When the situation shows momentum, opportunity, support and a clear path forward, I will say so. But when the structure shows obstruction, emptiness, internal conflict, unstable timing, hidden loss or people who cannot be relied upon, I will also say so directly.",
@@ -280,7 +280,7 @@ export const qimenStrategyDecisionIntelligencePosts: InsightPost[] = [
       "Not to create fantasy. Not to replace responsibility. Not to promise effortless success. But to help serious decision-makers see reality with greater precision before they act.",
       "Because in high-value decisions, one clear insight can prevent years of unnecessary loss. And one wrong move, made blindly, can cost far more than people expect.",
       "Qimen Strategy by Master Huang Qiming. Strategic Insight · Clear Decision · Better Timing.",
-      "Master Huang Qiming is a Singapore-based Qimen Strategy and Feng Shui consultant with 16 years of practical experience in Qi Men Dun Jia, Feng Shui alignment and strategic decision advisory. His work focuses on helping business owners and individuals understand timing, direction, people, environment and hidden patterns behind important decisions.",
+      "Master Huang Qiming is a Singapore-based Qimen Strategy and Feng Shui consultant with 18 years of practical experience in Qi Men Dun Jia, Feng Shui alignment and strategic decision advisory. His work focuses on helping business owners and individuals understand timing, direction, people, environment and hidden patterns behind important decisions.",
       brandSignature
     ],
   },
