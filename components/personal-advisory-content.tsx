@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { ArrowRight, CheckCircle2, UserRound, ChartNoAxesCombined, Compass, MessageCircle, RotateCcw } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import ConsultationFaq from "@/components/consultation-faq";
 import { useLanguage } from "@/contexts/language-context";
 
 const tiers = [
@@ -112,12 +113,6 @@ export default function PersonalAdvisoryContent() {
                 </article>
               })}
             </div>
-            <section className="mt-10 border-t border-[#C9C3B8] pt-8"><h2 className="font-serif text-3xl">{t("咨询流程与常见问题","Consultation Process & FAQ")}</h2><div className="mt-5 grid gap-6 md:grid-cols-2">{[
-["如何预约？","How do I book?","通过 WhatsApp 简述问题，确认咨询范围、费用及可预约时间，再安排黄启明老师亲自咨询。","Send a brief enquiry via WhatsApp. Confirm the scope, fee and available appointment before meeting Huang Qiming personally."],
-["一次咨询需要多久？","How long is a session?","根据问题复杂程度安排，具体时长在预约前确认。","Session length depends on complexity and is confirmed before booking."],
-["企业经营遇到瓶颈可以咨询吗？","Can I discuss a business bottleneck?","可以。我们结合奇门遁甲与现实背景，梳理经营、合作、时机与风险，为客户提供补充决策视角。","Yes. We use Qimen Dunjia alongside practical context to consider business operations, partnerships, timing and risk as an additional decision-making perspective."],
-["是否必须购买风水物品？","Must I purchase Feng Shui items?","不强制购买。正心正念，不制造焦虑，不强迫消费。以分析、布局建议及行动方向为重点。","No compulsory purchases. We focus on analysis, layout recommendations and possible actions, without fear-based selling or sales pressure."]
-].map(([q,e,a,b])=><div key={e}><h3 className="font-semibold">{t(q,e)}</h3><p className="mt-2 text-sm leading-7 text-[#55534F]">{t(a,b)}</p></div>)}</div></section>
             <section id="consultation-builder" ref={builder} tabIndex={-1} aria-labelledby="builder-heading" className="mt-12 scroll-mt-28 border border-[#C9C3B8] bg-[#E9E5DD] p-5 sm:p-8 md:mt-16 md:p-10">
               <div className="flex flex-wrap justify-between gap-4 border-b border-[#C9C3B8] pb-6">
                 <div><p className="text-xs font-semibold tracking-[.2em] text-[#6B5A40]">02 / {t("定制你的咨询","PERSONALISE YOUR ENQUIRY")}</p><h2 id="builder-heading" className="mt-3 font-serif text-3xl md:text-4xl">{t("从你的实际情况开始。","Start with your situation.")}</h2></div>
@@ -150,6 +145,7 @@ export default function PersonalAdvisoryContent() {
                 </aside>
               </div>
             </section>
+            <ConsultationFaq isChinese={t("zh","en")==="zh"} />
             <div className="mt-8 border-t border-[#C9C3B8] pt-6 text-sm leading-7 text-[#55534F]"><p className="font-semibold text-[#6B5A40]">{t("咨询原则","Our approach")}</p><p className="mt-2">{t("先厘清问题与现实背景，再结合实际条件进行分析。奇门提供参考视角，不代替客户作出决定。","We first clarify the question and real-world context. Qimen offers a supplementary perspective; the final decision remains yours.")}</p></div>
           </div>
         </section>
