@@ -503,6 +503,15 @@ export default function CommercialFengShuiContent() {
           </div>
         </section>
 
+        <section className="border-y border-[#d6ad63]/20 px-4 py-16">
+          <div className="container mx-auto max-w-6xl">
+            <p className="text-xs font-bold tracking-[0.24em] text-[#d6ad63]">{t("真实案例", "REAL CASE STUDY")}</p>
+            <h2 className="mt-4 text-3xl font-semibold text-[#f4dfb0]">{t("从奇门财位分析到现场风水调整", "From Qimen Wealth Sector Analysis to On-Site Feng Shui")}</h2>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-white/70">{t("客户曾咨询三位风水师。黄启明老师结合奇门盘与现场环境进行调整，一周后客户反馈经营有了起色、欠款开始收回。此为个案反馈，不代表保证经营结果。", "After consulting three Feng Shui practitioners, a business owner sought Huang Qiming’s assessment. One week after the site adjustment, the client reported improving business and recovery of outstanding payments. Individual feedback does not guarantee business outcomes.")}</p>
+            <a href={lang === "zh" ? "/insights/singapore-business-feng-shui-wealth-sector-case-zh" : "/insights/singapore-business-feng-shui-wealth-sector-case"} className="mt-6 inline-flex items-center gap-3 border border-[#d6ad63]/60 px-5 py-3 text-sm font-semibold text-[#f4dfb0] hover:bg-[#d6ad63]/10">{t("阅读完整企业风水案例", "Read the full business Feng Shui case study")}<ArrowRight size={16} /></a>
+          </div>
+        </section>
+
         <section className="px-4 py-20 text-center md:py-24">
           <div className="container mx-auto max-w-4xl">
             <MapPin className="mx-auto text-[#d6ad63]" size={28} />
