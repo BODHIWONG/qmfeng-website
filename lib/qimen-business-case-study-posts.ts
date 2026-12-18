@@ -2,6 +2,81 @@ import type { InsightPost } from "@/lib/insights-data";
 
 export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 {
+  "slug": "singapore-business-feng-shui-wealth-sector-case-zh",
+  "title": "找了三位风水师，问题仍未解决？新加坡奇门风水实战案例",
+  "excerpt": "企业经营遇到瓶颈、欠款难收。黄启明老师通过奇门遁甲分析财位受阻，结合现场勘察调整布局。一周后，客户反馈生意有了起色，欠款开始收回。",
+  "date": "2026-12-18",
+  "readTime": "4 min",
+  "category": "商业决策案例",
+  "keywords": [
+    "新加坡风水顾问",
+    "新加坡企业风水",
+    "奇门风水",
+    "办公室风水布局",
+    "启明遁甲",
+    "黄启明"
+  ],
+  "paragraphs": [
+    "生意不见起色，外面的欠款迟迟收不回来。客户先后找了三位风水师，问题依然没有解决。后来，他找到我，希望通过奇门遁甲重新寻找问题的根源。",
+    "## 先找问题，再做布局",
+    "我没有急于重新布置风水，而是先通过奇门遁甲起局，分析客户当下的经营状况。在盘中，我判断客户的财位存在受阻的情况。但这里所说的财位，并不是传统风水意义上的固定财位。",
+    "## 奇门财位与传统财位有什么区别？",
+    "很多人谈到财位，首先想到大门斜对角或招财摆件。在我的奇门风水实践中，财位的判断并非简单套用固定方位，而是结合具体的人、事、时间和空间进行分析。奇门遁甲讲究天时、地利、人和、神助。",
+    "## 从奇门盘走向实际经营场所",
+    "完成起局分析后，我亲自前往客户的经营场所，将盘中信息与现场环境相结合，进行有针对性的风水布局调整。每家企业的经营特点和空间条件不同，因此我不主张将同一套方案套用在所有客户身上。",
+    "## 一周后，客户反馈生意开始有了起色",
+    "调整约一周后，客户告诉我，生意开始有了起色，外面的欠款也开始收回。对于企业经营者而言，回款意味着现金流压力有机会得到缓解。听到这个消息，我也由衷地为客户感到高兴。",
+    "这是客户的真实反馈，并非对风水调整与经营改善之间因果关系的独立验证。企业经营仍需结合市场、财务及管理等实际因素。",
+    "## 如何选择新加坡企业风水顾问？",
+    "选择风水顾问，不仅要了解其专业背景，也要关注分析方法、实战经验及是否理解企业实际面临的问题。启明遁甲将奇门遁甲分析与现场风水勘察相结合，坚持正心正念、专业务实，不制造焦虑，不强迫消费。",
+    "如果您正面临经营瓶颈、回款困难，或计划调整办公室、店铺及工厂布局，欢迎预约交流。",
+    "黄启明｜启明遁甲创始人｜奇门遁甲决策顾问及风水实战导师",
+    "案例说明：本文根据导师提供的真实案例及客户反馈整理，未公开客户姓名、企业名称或回款金额。",
+    "LINK:了解新加坡企业风水服务|/zh/commercial-feng-shui",
+    "LINK:了解黄启明老师|/zh/founder",
+    "LINK:Read the English version|/insights/singapore-business-feng-shui-wealth-sector-case",
+    "LINK:WhatsApp预约企业风水咨询|https://wa.me/6589418791"
+  ]
+},
+{
+  "slug": "singapore-business-feng-shui-wealth-sector-case",
+  "title": "Singapore Business Feng Shui Case Study: Beyond the Conventional Wealth Sector",
+  "excerpt": "After consulting three Feng Shui practitioners, a business owner sought Huang Qiming’s Qimen Dunjia assessment. One week after a site adjustment, the client reported improving business and the recovery of outstanding payments.",
+  "date": "2026-12-18",
+  "readTime": "4 min",
+  "category": "Business Case Study",
+  "keywords": [
+    "Feng Shui Consultant Singapore",
+    "Business Feng Shui Singapore",
+    "Commercial Feng Shui Singapore",
+    "Qimen Dunjia Feng Shui",
+    "Office Feng Shui Singapore",
+    "Huang Qiming"
+  ],
+  "paragraphs": [
+    "Business was slow and outstanding payments were difficult to recover. After consulting three Feng Shui practitioners without resolving these concerns, a business owner approached me for a Qimen Dunjia assessment.",
+    "## Identify the problem before changing the layout",
+    "Rather than immediately rearranging the premises, I first interpreted a Qimen Dunjia chart in the context of the client's business concerns. Within this traditional framework, I identified what I interpreted as an obstruction in the wealth sector. This is not the conventional fixed wealth corner.",
+    "## How Qimen Feng Shui approaches the wealth sector",
+    "My approach considers the person, circumstances, timing and space together rather than applying a fixed location to every business. Qimen Dunjia traditionally considers timing, environment, human factors and symbolic spiritual influences.",
+    "## From chart interpretation to an on-site assessment",
+    "I visited the client's premises and considered the chart interpretation alongside the physical environment before making targeted Feng Shui adjustments. Each business has different operating needs and spatial conditions; a single layout formula is not appropriate for everyone.",
+    "## One week later: the client's feedback",
+    "Approximately one week after the adjustment, the client reported that business had begun to improve and outstanding payments were starting to come in. For business owners, collecting receivables can help relieve cash-flow pressure.",
+    "This is the client's reported experience, not independent evidence that Feng Shui caused the improvement. Business outcomes also depend on market conditions, financial management and operational decisions.",
+    "## Choosing a business Feng Shui consultant in Singapore",
+    "At Qiming Dunjia, we combine traditional Qimen Dunjia interpretation with on-site Feng Shui assessment. We focus on understanding the client's circumstances, without fear-based selling or pressure to purchase products.",
+    "If you are facing business bottlenecks, receivables concerns or planning an office, retail or industrial space layout, contact us to discuss your requirements.",
+    "Huang Qiming | Founder, Qiming Dunjia | Qimen Dunjia and Feng Shui Consultant",
+    "Case note: Based on the practitioner's account and client feedback. Client identity, company name and payment amounts are not disclosed.",
+    "LINK:Commercial Feng Shui Singapore|/en/commercial-feng-shui",
+    "LINK:Meet Huang Qiming|/en/founder",
+    "LINK:阅读中文版|/insights/singapore-business-feng-shui-wealth-sector-case-zh",
+    "LINK:Enquire via WhatsApp|https://wa.me/6589418791"
+  ]
+},
+
+{
   "slug": "from-client-to-student-qimen-dunjia-course-singapore-zh",
   "title": "七月来咨询，十二月来报名学习｜新加坡奇门遁甲真实学员故事",
   "excerpt": "一位父亲因儿子的健康问题认识奇门遁甲，五个月后主动报名黄启明老师的奇门遁甲课程。从客户到学员，见证传统智慧带来的学习兴趣。",
