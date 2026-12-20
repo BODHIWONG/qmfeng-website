@@ -15,17 +15,17 @@ export default function HeroSimple(){
         <BrandSignature className="pointer-events-none absolute -right-16 -top-16 -z-10 h-[340px] w-[340px] text-[#C8A66B]/[.16]"/>
         <div className="flex items-center gap-3 text-xs font-semibold tracking-[.18em] text-[#D2B67C]"><span className="h-[2px] w-12 bg-[#C8A66B]"/>QIMING DUNJIA · SINGAPORE</div>
         <h1 id="hero-heading" className="mt-5 sm:mt-7 max-w-3xl font-serif text-[clamp(2.25rem,4.6vw,4.5rem)] font-semibold leading-[1.12] tracking-[-.025em]">
-          <span className="block">{t("在新加坡学习","Learn Qi Men Dun Jia")}</span>
-          <span className="mt-2 block text-[#E2B45F]">{t("奇门遁甲","in Singapore")}</span>
+          <span className="block">{t("关键时刻","At a crossroads,")}</span>
+          <span className="mt-2 block text-[#E2B45F]">{t("先看清局势","see the situation clearly.")}</span>
         </h1>
         <QimenIntroduction />
-        <p className="mt-4 sm:mt-6 max-w-lg border-l-2 border-[#C8A66B] pl-4 text-base font-semibold leading-7 text-[#FFF9EF] sm:text-lg">{t("奇门遁甲课程 · 奇门决策咨询 · 风水布局","Courses · Decision Advisory · Feng Shui")}</p>
-        <p className="mt-3 max-w-lg text-sm leading-6 sm:leading-7 text-[#E6DED0] sm:text-base">{t("18年奇门遁甲实战经验，黄启明老师亲授。从零基础认识九宫、八门、九星到读盘练习，结合真实案例，学习如何用奇门观察时机、局势与选择。","Learn directly from Huang Qiming, with 18 years of practical Qimen Dunjia experience. Start with the Nine Palaces, Eight Gates and Nine Stars, then practise chart reading through real-life and business cases.")}</p>
+        <p className="mt-4 sm:mt-6 max-w-lg border-l-2 border-[#C8A66B] pl-4 text-base font-semibold leading-7 text-[#FFF9EF] sm:text-lg">{t("奇门遁甲决策咨询 · 奇门风水 · 专业课程","Qimen Dunjia Consultation · Feng Shui · Courses")}</p>
+        <p className="mt-3 max-w-lg text-sm leading-6 sm:leading-7 text-[#E6DED0] sm:text-base">{t("面对事业转折、生意瓶颈、合作或感情中的重要选择，黄启明老师结合18年奇门遁甲实战经验与现实情况，提供传统术数视角的决策参考、风水布局及系统教学。","Facing a career change, business bottleneck or important personal decision? Huang Qiming offers traditional Qimen Dunjia decision insights, Feng Shui planning and structured courses in Singapore, with 18 years of practical experience.")}</p>
         <div className="mt-5 sm:mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-y-4">
-          <Link href={localizeHref("/courses")} className="inline-flex min-h-14 items-center gap-3 bg-[#D9AF63] px-7 py-4 text-base font-semibold text-[#171B18] transition-colors hover:bg-[#E6DED0]">{t("查看课程与报名","View courses and enrolment")}<ArrowUpRight size={16}/></Link>
+          <Link href={localizeHref("/personal-advisory")} className="inline-flex min-h-14 items-center gap-3 bg-[#D9AF63] px-7 py-4 text-base font-semibold text-[#171B18] transition-colors hover:bg-[#E6DED0]">{t("了解决策咨询","Explore Qimen consultation")}<ArrowUpRight size={16}/></Link>
           <a href="#services" className="inline-flex min-h-12 items-center gap-2 border-b border-[#D9AF63] text-sm font-medium hover:text-[#D9B574]">{t("探索专业服务","Explore our services")}<ArrowDown size={15}/></a>
         </div>
-        <p className="mt-8 hidden sm:block border-t border-[#C8A66B]/25 pt-5 text-xs leading-6 text-[#E6DED0]">{t("新加坡线下学习｜可咨询中文或英文授课安排","In-person learning in Singapore · Ask about Mandarin or English classes")}</p>
+        <p className="mt-8 hidden sm:block border-t border-[#C8A66B]/25 pt-5 text-xs leading-6 text-[#E6DED0]">{t("新加坡 · 中英文咨询与教学 · 18年实战经验","Singapore · English & Mandarin · 18 years of practical experience")}</p>
       </div>
       <figure className="relative min-h-[340px] overflow-hidden border-t border-[#C8A66B]/35 lg:border-l bg-[#141815] sm:min-h-[480px] lg:min-h-full">
         <Image src="/master-home-hero.png" alt={t("启明遁甲创始人黄启明","Huang Qiming, founder of Qiming Dunjia")} fill priority sizes="(max-width: 1023px) 100vw, 49vw" className="object-cover object-[30%_center]"/>

@@ -26,16 +26,16 @@ const OG_IMAGE =
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.qmfeng.com"),
   title: {
-    default: "Qiming Dunjia Singapore | Qi Men Dun Jia Courses, Advisory & Feng Shui",
+    default: "Qiming Dunjia Singapore | Qimen Consultation, Feng Shui & Courses",
     template: "%s",
   },
   description:
-    "Learn Qi Men Dun Jia in Singapore with Qiming Dunjia. Explore foundation and advanced courses, decision advisory and residential and commercial Feng Shui planning.",
+    "Qiming Dunjia offers Qimen Dunjia decision consultations, residential and commercial Feng Shui planning, and structured courses in Singapore.",
   authors: [{ name: "Huang Qiming" }],
   openGraph: {
-    title: "Qiming Dunjia Singapore | Qi Men Dun Jia Courses, Advisory & Feng Shui",
+    title: "Qiming Dunjia Singapore | Qimen Consultation, Feng Shui & Courses",
     description:
-      "Learn Qi Men Dun Jia in Singapore with Qiming Dunjia. Explore foundation and advanced courses, decision advisory and residential and commercial Feng Shui planning.",
+      "Qiming Dunjia offers Qimen Dunjia decision consultations, residential and commercial Feng Shui planning, and structured courses in Singapore.",
     siteName: "Qiming Dunjia｜启明遁甲",
     images: [
       {
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Qiming Dunjia Singapore | Qi Men Dun Jia Courses, Advisory & Feng Shui",
+    title: "Qiming Dunjia Singapore | Qimen Consultation, Feng Shui & Courses",
     description:
-      "Learn Qi Men Dun Jia in Singapore with Qiming Dunjia. Explore foundation and advanced courses, decision advisory and residential and commercial Feng Shui planning.",
+      "Qiming Dunjia offers Qimen Dunjia decision consultations, residential and commercial Feng Shui planning, and structured courses in Singapore.",
     images: [OG_IMAGE],
   },
   robots: { index: true, follow: true },

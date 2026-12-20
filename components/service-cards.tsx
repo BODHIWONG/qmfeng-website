@@ -59,14 +59,14 @@ export default function ServiceCards(){
             </div>
           </article>
           <article className="group flex min-w-0 flex-col">
-            <Link href={localizeHref("/feng-shui-planning")} aria-label={t("了解风水空间规划","Explore Feng Shui and spatial planning")} className="relative isolate block aspect-[16/10] overflow-hidden bg-[#DAD6CE]">
+            <Link href={localizeHref("/feng-shui-planning")} aria-label={t("了解奇门风水布局","Explore Feng Shui and spatial planning")} className="relative isolate block aspect-[16/10] overflow-hidden bg-[#DAD6CE]">
               <Image src="/enterprise-4619.webp" alt={t("理士电池企业空间规划项目现场实景","Actual interior at the Leoch corporate spatial planning project")} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.025]"/>
               <div className="absolute bottom-0 left-0 max-w-[calc(100%-3rem)] bg-[#F5F2EC] px-3 py-2 text-[10px] font-medium tracking-wide text-[#202124] sm:px-4 sm:text-xs">{t("项目实景 · 理士电池","Project photograph · Leoch")}</div>
               <span aria-hidden="true" className="absolute right-0 top-0 grid h-11 w-11 place-items-center bg-[#F5F2EC] text-[#202124]"><ArrowUpRight size={19}/></span>
             </Link>
             <div className="mt-6 flex flex-1 flex-col">
               <p className="text-xs font-semibold tracking-[.16em] text-[#6B5A40]">02 / FENG SHUI</p>
-              <h3 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">{t("风水空间规划","Feng Shui & Spatial Planning")}</h3>
+              <h3 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">{t("奇门风水布局","Qimen Feng Shui")}</h3>
               <p className="mt-4 max-w-lg text-sm leading-7 text-[#55534F] md:text-base">{t("从罗盘测向到现场勘察，结合奇门遁甲、传统风水与实际空间需求，为住宅、办公室及企业制定针对性布局建议。","From compass readings to on-site surveys, we combine traditional Feng Shui, Qimen Dunjia and practical spatial needs to develop tailored layout recommendations.")}</p>
               <p className="mt-5 border-t border-[#DAD6CE] pt-4 text-xs leading-6 text-[#6B5A40]">{t("住宅 · 办公室 · 商业与企业空间","Homes · Offices · Commercial & corporate spaces")}</p>
               <Link href={localizeHref("/feng-shui-planning")} className="mt-auto inline-flex min-h-12 items-center justify-between gap-4 border-b border-[#6B5A40] pt-5 pb-3 text-sm font-semibold hover:text-[#6B5A40]">{t("预约风水勘察","Enquire about a Feng Shui survey")}<ArrowUpRight size={18}/></Link>
@@ -74,8 +74,8 @@ export default function ServiceCards(){
           </article>
         </div>
         <div className="mt-12 flex flex-col gap-4 border-t border-[#C9C3B8] pt-7 md:flex-row md:items-center md:justify-between">
-          <p className="text-sm text-[#55534F]">{t("如需企业专项与长期顾问支持，可进一步沟通。","Specialist and ongoing business advisory is also available by enquiry.")}</p>
-          <Link href={localizeHref("/enterprise-strategic-advisory")} className="inline-flex min-h-11 items-center gap-3 self-start text-sm font-semibold text-[#6B5A40] hover:text-[#202124]">{t("探索长期合作","Explore ongoing support")}<ArrowUpRight size={15}/></Link>
+          <p className="text-sm text-[#55534F]">{t("企业经营、合作与重大选择也可预约专项咨询。","Business owners may also enquire about specific business decisions.")}</p>
+          <Link href={localizeHref("/personal-advisory")} className="inline-flex min-h-11 items-center gap-3 self-start text-sm font-semibold text-[#6B5A40] hover:text-[#202124]">{t("了解商业决策咨询","Explore business decision consultation")}<ArrowUpRight size={15}/></Link>
         </div>
       </div>
     </section>

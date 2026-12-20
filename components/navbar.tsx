@@ -9,9 +9,9 @@ import { useLanguage } from "@/contexts/language-context";
 
 const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/insights","/founder","/courses","/courses/foundation","/academy","/academy/eight-gates","/academy/nine-stars","/academy/eight-deities","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
 const links = [
+  { href:"/personal-advisory", zh:"奇门决策", en:"Qimen Consultation" },
+  { href:"/feng-shui-planning", zh:"奇门风水", en:"Feng Shui" },
   { href:"/courses", zh:"奇门课程", en:"Courses" },
-  { href:"/personal-advisory", zh:"奇门决策", en:"Decision Advisory" },
-  { href:"/feng-shui-planning", zh:"风水布局", en:"Feng Shui" },
   { href:"/#approach", zh:"方法论", en:"Approach" },
   { href:"/case-studies", zh:"实战案例", en:"Case Studies" },
   { href:"/insights", zh:"博客文章", en:"Blog" },
@@ -65,7 +65,7 @@ export default function Navbar(){
   function courseMenu(mobile:boolean){
     if(mobile)return <div key="courses" className="border-b border-[#DAD6CE]">
       <a href={href("/courses")} aria-current={current==="/courses"?"page":undefined} className="flex min-h-14 items-center gap-4 py-3">
-        <span aria-hidden="true" className="text-xs tabular-nums text-[#6B5A40]">06</span>
+        <span aria-hidden="true" className="text-xs tabular-nums text-[#6B5A40]">04</span>
         <span className="flex-1">{t("奇门课程","Courses")}</span><ArrowUpRight size={16}/>
       </a>
       <Link href={href("/academy")} className="mb-2 ml-7 flex min-h-12 items-center justify-between border-l border-[#C9C3B8] pl-4 text-sm">{t("奇门知识库","Knowledge library")}<ArrowUpRight size={16}/></Link>
