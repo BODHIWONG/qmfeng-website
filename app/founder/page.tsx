@@ -6,16 +6,14 @@ import FloatingActions from "@/components/floating-actions";
 import FounderProfileContent from "@/components/founder-profile-content";
 
 export const metadata: Metadata = {
-  title: "Huang Qiming｜Founder & Strategic Decision Advisor, Qimen Strategy",
-  description:
-    "Huang Qiming is the Founder and Strategic Decision Advisor of Qiming Dunjia (Qimen Strategy) in Singapore, combining 18 years of business operations and management experience with 18 years of practical Qi Men Dun Jia experience.",
+  title: "Huang Qiming | Qimen Dunjia Instructor, Feng Shui & Decision Consultant",
+  description: "Huang Qiming, founder of Qimen Strategy, brings 18 years of Qimen Dunjia practice to his classes, decision consultations and Feng Shui work in Singapore.",
   alternates: {
     canonical: "https://www.qmfeng.com/founder",
   },
   openGraph: {
-    title: "Huang Qiming | Founder & Strategic Decision Advisor, Qimen Strategy",
-    description:
-      "Founder of Qiming Dunjia (Qimen Strategy) in Singapore, providing strategic decision advisory grounded in business experience and Qimen-based decision analysis.",
+    title: "Huang Qiming | Qimen Dunjia Instructor, Feng Shui & Decision Consultant",
+    description: "Huang Qiming, founder of Qimen Strategy, brings 18 years of Qimen Dunjia practice to his classes, decision consultations and Feng Shui work in Singapore.",
     url: "https://www.qmfeng.com/founder",
     type: "profile",
   },
@@ -28,9 +26,8 @@ const personSchema = {
     "@type": "Person",
     name: "Huang Qiming",
     alternateName: ["黄启明"],
-    jobTitle: "Founder & Strategic Decision Advisor, Qimen Strategy",
-    description:
-      "Founder and Strategic Decision Advisor of Qiming Dunjia (Qimen Strategy) in Singapore, with 18 years of business operations and management experience and 18 years of practical Qi Men Dun Jia experience.",
+    jobTitle: "Qimen Dunjia Instructor, Feng Shui & Decision Consultant",
+    description: "Huang Qiming, founder of Qimen Strategy, brings 18 years of Qimen Dunjia practice to his classes, decision consultations and Feng Shui work in Singapore.",
     worksFor: {
       "@id": "https://www.qmfeng.com/#organization",
     },

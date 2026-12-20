@@ -25,7 +25,7 @@ export default function SiteStructuredData() {
       "@type": "Person",
       name: "Huang Qiming",
       alternateName: ["黄启明", "Qiming Huang"],
-      jobTitle: "Founder and Qi Men Dun Jia Instructor",
+      jobTitle: "Qimen Dunjia Instructor, Feng Shui & Decision Consultant",
       description: "18 years of practical Qimen Dunjia experience, as stated by the founder.",
       url: "https://www.qmfeng.com/en/founder",
     },

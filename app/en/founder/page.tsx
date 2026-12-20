@@ -3,9 +3,8 @@ import FounderPage from "@/app/founder/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "Huang Qiming｜Founder & Strategic Decision Advisor, Qiming Dunjia",
-  description:
-    "Huang Qiming is the Founder and Strategic Decision Advisor of Qiming Dunjia (Qimen Strategy) in Singapore, combining 18 years of business operations and management experience with 18 years of practical Qi Men Dun Jia experience.",
+  title: "Huang Qiming | Qimen Dunjia Instructor, Feng Shui & Decision Consultant",
+  description: "Huang Qiming, founder of Qimen Strategy, brings 18 years of Qimen Dunjia practice to his classes, decision consultations and Feng Shui work in Singapore.",
   alternates: {
     canonical: "https://www.qmfeng.com/en/founder",
     languages: {
