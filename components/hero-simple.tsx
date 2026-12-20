@@ -1,7 +1,8 @@
 "use client";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Compass, House, BookOpen, CalendarDays } from "lucide-react";
+import { ArrowUpRight, Compass, House, BookOpen, CalendarDays, ChevronDown } from "lucide-react";
 import BrandSignature from "@/components/brand-signature";
 
 import { useLanguage } from "@/contexts/language-context";
@@ -9,6 +10,14 @@ import { useLocalizedHref } from "@/hooks/use-localized-href";
 
 export default function HeroSimple(){
   const {t}=useLanguage();const localizeHref=useLocalizedHref();
+  const [selected, setSelected] = useState<string | null>(null);
+  const options = [
+    { id: "decision", label: t("面临重要选择", "Facing an important decision"), name: t("奇门预测与决策咨询", "Qimen Consultation"), description: t("适合事业发展、工作选择、合作洽谈等具体问题。","For questions about career, work choices or business collaboration."), href: localizeHref("/personal-advisory") },
+    { id: "space", label: t("想改善家居或办公环境", "Improving home or workplace"), name: t("奇门风水布局", "Feng Shui Planning"), description: t("了解住宅、办公室及商业空间的实地勘察与布局服务。","Explore on-site assessments and Feng Shui planning for homes and businesses."), href: localizeHref("/feng-shui-planning") },
+    { id: "learning", label: t("想系统学习奇门遁甲", "Learning Qimen Dunjia"), name: t("奇门遁甲课程", "Qimen Courses"), description: t("从基础知识、排盘与读盘开始，了解循序渐进的课程体系。","Explore structured courses starting with the fundamentals, charting and interpretation."), href: localizeHref("/courses") },
+    { id: "annual", label: t("想了解2027年流年", "Exploring the year ahead"), name: t("2027 八字流年咨询 · S$168", "2027 Annual BaZi Consultation · S$168"), description: t("了解事业、财运、感情及生活方面的传统命理参考。","Explore traditional BaZi guidance on career, wealth, relationships and life."), href: "#annual-bazi" },
+  ];
+  const recommendation = options.find(option => option.id === selected);
   return <section aria-labelledby="hero-heading" className="bg-[#0D1511] pt-[72px] text-[#FFF9EF] sm:pt-20">
     <div className="mx-auto grid max-w-[1600px] lg:min-h-[min(760px,calc(100svh-80px))] lg:grid-cols-[1.05fr_1fr]">
       <div className="relative isolate flex flex-col border-t border-[#C8A66B]/35 justify-center overflow-hidden px-4 py-8 sm:px-10 sm:py-14 lg:px-10 xl:px-16">
@@ -37,6 +46,32 @@ export default function HeroSimple(){
           <span>{t("2027 丁未年 · 八字流年咨询","2027 Annual BaZi Consultation")}</span>
           <strong className="ml-auto whitespace-nowrap">S$168</strong><ArrowUpRight size={16} aria-hidden className="shrink-0"/>
         </a>
+        <details className="group mt-3 rounded-sm border-b border-[#C8A66B]/35">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 text-sm text-[#E2C48A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E2C48A] [&::-webkit-details-marker]:hidden">
+            <span>{t("不确定选择哪项服务？","Not sure which service suits you?")}</span>
+            <ChevronDown aria-hidden size={17} className="shrink-0 motion-safe:transition-transform group-open:rotate-180"/>
+          </summary>
+          <div className="pb-4 pt-1">
+            <p className="mb-3 text-sm text-[#E7E1D5]">{t("您目前最关注什么？","What matters most to you right now?")}</p>
+            <div role="group" aria-label={t("选择您的需求","Choose your area of interest")} className="grid gap-2 sm:grid-cols-2">
+              {options.map(option => (
+                <button key={option.id} type="button" aria-pressed={selected === option.id} onClick={() => setSelected(option.id)} className={`min-h-11 border px-3 py-2 text-left text-sm leading-snug focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E2C48A] ${selected === option.id ? "border-[#E2C48A] bg-[#E2C48A] text-[#101B16]" : "border-[#C8A66B]/45 bg-[#15251D] text-[#FFF9EF] hover:bg-[#294032]"}`}>
+                  {option.label}
+                </button>
+              ))}
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              {recommendation && (
+                <div className="mt-3 border-l-2 border-[#C8A66B] bg-[#15251D] p-3">
+                  <p className="text-xs text-[#D2B67C]">{t("建议了解","Suggested service")}</p>
+                  <p className="mt-1 font-semibold text-[#FFF9EF]">{recommendation.name}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#E7E1D5]">{recommendation.description}</p>
+                  <Link href={recommendation.href} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#E2C48A] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E2C48A]">{t("查看服务详情","Explore this service")}<ArrowUpRight size={15} aria-hidden/></Link>
+                </div>
+              )}
+            </div>
+          </div>
+        </details>
         <Link href={localizeHref("/founder")} className="mt-4 inline-flex min-h-10 items-center gap-2 self-start text-sm text-[#E7E1D5] hover:underline">{t("了解黄老师的教学与实践","Meet Huang Qiming")}<ArrowUpRight size={15}/></Link>
       </div>
       <figure className="relative min-h-[340px] overflow-hidden border-t border-[#C8A66B]/35 lg:border-l bg-[#141815] sm:min-h-[480px] lg:min-h-full">
