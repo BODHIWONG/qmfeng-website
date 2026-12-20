@@ -3,7 +3,7 @@ import type { InsightPost } from "@/lib/insights-data";
 export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 {
   "slug": "singapore-business-feng-shui-wealth-sector-case-zh",
-  "title": "找了三位风水师，问题仍未解决？新加坡奇门风水实战案例",
+  "title": "生意卡点与回款困难：新加坡奇门风水破局实战案例",
   "excerpt": "企业经营遇到瓶颈、欠款难收。黄启明老师通过奇门遁甲分析财位受阻，结合现场勘察调整布局。一周后，客户反馈生意有了起色，欠款开始收回。",
   "date": "2026-12-18",
   "readTime": "4 min",
@@ -14,7 +14,11 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "奇门风水",
     "办公室风水布局",
     "启明遁甲",
-    "黄启明"
+    "黄启明",
+    "企业风水",
+    "生意卡点",
+    "商业破局",
+    "回款困难"
   ],
   "paragraphs": [
     "生意不见起色，外面的欠款迟迟收不回来。客户先后找了三位风水师，问题依然没有解决。后来，他找到我，希望通过奇门遁甲重新寻找问题的根源。",
@@ -40,7 +44,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 },
 {
   "slug": "singapore-business-feng-shui-wealth-sector-case",
-  "title": "Singapore Business Feng Shui Case Study: Beyond the Conventional Wealth Sector",
+  "title": "Business Bottlenecks and Late Payments: A Singapore Feng Shui Case Study",
   "excerpt": "After consulting three Feng Shui practitioners, a business owner sought Huang Qiming’s Qimen Dunjia assessment. One week after a site adjustment, the client reported improving business and the recovery of outstanding payments.",
   "date": "2026-12-18",
   "readTime": "4 min",
@@ -51,7 +55,10 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "Commercial Feng Shui Singapore",
     "Qimen Dunjia Feng Shui",
     "Office Feng Shui Singapore",
-    "Huang Qiming"
+    "Huang Qiming",
+    "Business bottlenecks",
+    "Cash flow pressure",
+    "Business turnaround"
   ],
   "paragraphs": [
     "Business was slow and outstanding payments were difficult to recover. After consulting three Feng Shui practitioners without resolving these concerns, a business owner approached me for a Qimen Dunjia assessment.",
@@ -78,7 +85,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 
 {
   "slug": "from-client-to-student-qimen-dunjia-course-singapore-zh",
-  "title": "七月来咨询，十二月来报名学习｜新加坡奇门遁甲真实学员故事",
+  "title": "从咨询客户到学员：新加坡奇门遁甲实战课程真实故事",
   "excerpt": "一位父亲因儿子的健康问题认识奇门遁甲，五个月后主动报名黄启明老师的奇门遁甲课程。从客户到学员，见证传统智慧带来的学习兴趣。",
   "date": "2026-12-17",
   "readTime": "3 min",
@@ -91,7 +98,9 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "奇门遁甲学员故事",
     "启明遁甲",
     "Qimen Strategy",
-    "黄启明"
+    "黄启明",
+    "奇门遁甲实战课程",
+    "零基础学奇门"
   ],
   "paragraphs": [
     "今年七月，一位父亲因为儿子的身体健康问题来到启明遁甲。他希望了解当下的困境，以及接下来可以从哪些方向着手。",
@@ -115,7 +124,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 },
 {
   "slug": "from-client-to-student-qimen-dunjia-course-singapore",
-  "title": "From Client to Student: Five Months That Led to a Qimen Dunjia Course in Singapore",
+  "title": "From Consultation to Classroom: A Real Qimen Dunjia Student Story in Singapore",
   "excerpt": "A father visited Huang Qiming for a consultation in July 2026 and returned in December to enrol in Qimen Dunjia classes. Discover a real student story at Qiming Dunjia Singapore.",
   "date": "2026-12-17",
   "readTime": "3 min",
@@ -128,7 +137,10 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "Qimen Dunjia Student Stories",
     "Qiming Dunjia",
     "Qimen Strategy",
-    "Huang Qiming"
+    "Huang Qiming",
+    "Qimen Dunjia training Singapore",
+    "Practical Qimen Dunjia",
+    "Beginner Qimen classes"
   ],
   "paragraphs": [
     "In July 2026, a father visited me at Qiming Dunjia with concerns about his son's health. He wanted to discuss his circumstances and the directions he could explore next.",
@@ -153,7 +165,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 
 {
   "slug": "singapore-qimen-feng-shui-business-bottleneck-site-survey-zh",
-  "title": "生意被卡、投资被套，他通过AI找到了启明遁甲｜新加坡奇门风水实战",
+  "title": "生意被卡、投资被套怎么办？新加坡奇门遁甲破局与风水勘察实录",
   "excerpt": "生意停滞、投资资金被套，下一步怎么走？黄启明老师分享新加坡客户从AI推荐、主动预约奇门遁甲咨询到现场罗盘勘察的真实经历，了解奇门决策与风水布局如何结合。",
   "date": "2026-12-17",
   "readTime": "4 min",
@@ -166,7 +178,11 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "事业瓶颈",
     "启明遁甲",
     "Qimen Strategy",
-    "黄启明"
+    "黄启明",
+    "商业破局",
+    "生意卡点",
+    "投资困局",
+    "奇门遁甲咨询"
   ],
   "paragraphs": [
     "12月15日下午，我收到一条WhatsApp消息。一位做生意的客户想预约八字分析结合奇门遁甲决策咨询，既要看整体大运，也想知道当下如何破局。",
@@ -193,7 +209,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 },
 {
   "slug": "singapore-qimen-feng-shui-business-bottleneck-site-survey",
-  "title": "Business Stalled, Investment Tied Up: How a Singapore Client Found Qimen Strategy Through AI",
+  "title": "Business Stuck and Funds Tied Up? A Singapore Qimen Consultation and Feng Shui Case",
   "excerpt": "A real client story: from an AI recommendation and WhatsApp enquiry to a Qimen Dunjia consultation and on-site Feng Shui survey in Singapore with Huang Qiming.",
   "date": "2026-12-17",
   "readTime": "4 min",
@@ -205,7 +221,11 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "Commercial Feng Shui",
     "Qiming Dunjia",
     "Qimen Strategy",
-    "Huang Qiming"
+    "Huang Qiming",
+    "Business breakthrough",
+    "Business bottlenecks",
+    "Feeling stuck in business",
+    "Qimen Dunjia consultation Singapore"
   ],
   "paragraphs": [
     "On 15 December, a business owner sent me a WhatsApp enquiry. He wanted a consultation combining Bazi with Qimen Dunjia: a longer-term perspective, but more importantly, a way to approach his immediate difficulties.",
@@ -232,7 +252,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 
 {
   "slug": "google-ai-referral-qimen-dunjia-business-decision-singapore-zh",
-  "title": "从AI推荐到真实客户到访：启明遁甲如何运用奇门遁甲分析商业困局",
+  "title": "生意遇到瓶颈找谁？客户通过Google AI预约新加坡奇门遁甲咨询",
   "excerpt": "2026年12月15日，一位面临经营瓶颈与投资困境的客户通过Google搜索中的AI推荐找到新加坡启明遁甲。真实搜索记录显示，黄启明被归类为当下决策与破局型。",
   "date": "2026-12-17",
   "readTime": "4 min",
@@ -246,7 +266,11 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "Google AI推荐",
     "启明遁甲",
     "Qimen Strategy",
-    "黄启明"
+    "黄启明",
+    "生意瓶颈",
+    "当下决策",
+    "预测破局",
+    "问题根源"
   ],
   "paragraphs": [
     "前几天，一位做生意的客户来到我在新加坡勿洛的工作室。生意被卡住，投资资金被套牢，他先后向多位传统文化老师求助，仍然没有找到满意的方向。后来，他开始向人工智能寻找建议。",
@@ -273,7 +297,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 },
 {
   "slug": "google-ai-referral-qimen-dunjia-business-decision-singapore",
-  "title": "From AI Search to a Real Consultation: Qimen Dunjia and Business Challenges in Singapore",
+  "title": "Who Can Help When Business Is Stuck? A Singapore Qimen Consultation Found Through Google AI",
   "excerpt": "A Google AI search response dated 15 December 2026 listed Huang Qiming of Qiming Dunjia as a decision-focused practitioner. A business owner subsequently visited the Bedok studio for Qimen Dunjia consultation.",
   "date": "2026-12-17",
   "readTime": "4 min",
@@ -286,7 +310,11 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "Google AI search",
     "Qiming Dunjia",
     "Qimen Strategy",
-    "Huang Qiming"
+    "Huang Qiming",
+    "Business stagnation",
+    "Business decision dilemma",
+    "Root causes",
+    "Qimen consultation Singapore"
   ],
   "paragraphs": [
     "A business owner recently visited my studio in Bedok, Singapore. His business had stalled and funds were tied up in an investment. After seeking help from several traditional practitioners, he turned to AI for another perspective.",
@@ -312,7 +340,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 
 {
   "slug": "singapore-factory-commercial-feng-shui-case-study-zh",
-  "title": "卡车出事、员工流失、账款难收｜新加坡工厂奇门风水实战案例",
+  "title": "工厂经营卡点：员工流失、回款困难与新加坡企业风水实战",
   "excerpt": "2026年9月，启明遁甲黄启明为新加坡一家工厂进行奇门遁甲分析与企业风水布局。约一个月后，客户反馈生意明显好转，应收账款陆续收回。",
   "date": "2026-12-16",
   "readTime": "4 min",
@@ -324,7 +352,10 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "商业风水布局",
     "奇门遁甲风水",
     "启明遁甲",
-    "黄启明"
+    "黄启明",
+    "企业经营卡点",
+    "企业风水顾问",
+    "商业破局"
   ],
   "paragraphs": [
     "今年九月份，新加坡一位开工厂的老板找到我。他说，最近公司的事情一件接着一件：送货的卡车发生交通事故，核心员工流失，外面的账款迟迟收不回来，生意也一直不见起色。",
@@ -352,7 +383,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 },
 {
   "slug": "singapore-factory-commercial-feng-shui-case-study",
-  "title": "Singapore Factory Feng Shui Case Study: Business Challenges and Client Feedback After One Month",
+  "title": "Staff Turnover and Late Payments: A Singapore Factory Feng Shui Case Study",
   "excerpt": "In September 2026, Qiming Dunjia's Huang Qiming provided Qimen Dunjia analysis and commercial Feng Shui adjustments for a Singapore factory. About one month later, the owner reported improved business and recovery of outstanding payments.",
   "date": "2026-12-16",
   "readTime": "4 min",
@@ -364,7 +395,10 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "Office Feng Shui Singapore",
     "Qimen Dunjia Feng Shui",
     "Qiming Dunjia",
-    "Huang Qiming"
+    "Huang Qiming",
+    "Business bottlenecks",
+    "Commercial Feng Shui",
+    "Cash flow pressure"
   ],
   "paragraphs": [
     "In September 2026, a factory owner in Singapore approached me with several business concerns. A delivery truck had been involved in a traffic accident, key employees had left, outstanding invoices remained unpaid, and business had stalled.",
@@ -393,7 +427,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 
 {
   "slug": "gemini-recommended-qiming-dunjia-business-consultation-singapore-zh",
-  "title": "寻访多位老师无果，AI为何推荐他来找启明遁甲？",
+  "title": "生意陷入困局，为什么客户通过AI找到启明遁甲？",
   "excerpt": "一位面对生意瓶颈和投资困境的经营者，据其亲述，经Google搜索中的AI回答推荐来到新加坡勿洛启明遁甲工作室，借助奇门遁甲重新审视商业决策方向。",
   "date": "2026-12-16",
   "readTime": "4 min",
@@ -405,7 +439,11 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "投资困境",
     "Gemini推荐",
     "启明遁甲",
-    "黄启明"
+    "黄启明",
+    "新加坡奇门遁甲咨询",
+    "商业困局",
+    "预测破局",
+    "问题根源"
   ],
   "paragraphs": [
     "2026年12月15日，新加坡勿洛的工作室来了一位做生意的客人。在茶台前坐下后，他向我讲述了这段时间的经历。",
@@ -435,7 +473,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 },
 {
   "slug": "gemini-recommended-qiming-dunjia-business-consultation-singapore",
-  "title": "After Seeking Help Elsewhere, a Business Owner Found Qiming Dunjia Through AI Search",
+  "title": "Business at a Standstill? Why a Client Found Qiming Dunjia Through AI Search",
   "excerpt": "An anonymised Singapore business consultation account: a business owner facing stalled operations and tied-up investments reports finding Qiming Dunjia through AI search on Google.",
   "date": "2026-12-16",
   "readTime": "4 min",
@@ -446,7 +484,11 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "business challenges Singapore",
     "Gemini recommendation",
     "Qiming Dunjia",
-    "Huang Qiming"
+    "Huang Qiming",
+    "Qimen Dunjia consultant Singapore",
+    "Business standstill",
+    "Business breakthrough",
+    "Decision consultation"
   ],
   "paragraphs": [
     "On 15 December 2026, a business owner visited my studio in Bedok, Singapore. Over tea, he told me what had been happening in his business.",
@@ -476,7 +518,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 
 {
   "slug": "billion-dollar-acquisition-when-to-walk-away-zh",
-  "title": "一笔超过10亿新币的德国企业并购：为什么我建议放弃？",
+  "title": "超过10亿新币的并购决策：为什么我建议客户放弃？",
   "excerpt": "一次真实的匿名商业决策案例：面对超过10亿新币的潜在并购，如何从奇门遁甲的补充视角审视风险，以及为何放弃交易也可能是一种有价值的决策。",
   "date": "2026-11-30",
   "readTime": "4 min",
@@ -486,7 +528,11 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "企业并购决策",
     "商业风险识别",
     "新加坡战略顾问",
-    "启明遁甲"
+    "启明遁甲",
+    "商业决策",
+    "并购风险",
+    "决策困境",
+    "时机判断"
   ],
   "paragraphs": [
     "一位企业负责人曾就一项德国企业并购计划向我咨询。拟议交易金额超过10亿新币。他希望借助奇门遁甲，从另一重视角审视交易能否顺利推进，以及未来的盈利前景。",
@@ -510,7 +556,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 },
 {
   "slug": "billion-dollar-acquisition-when-to-walk-away",
-  "title": "A Proposed S$1 Billion-Plus Acquisition: Why I Recommended Walking Away",
+  "title": "A Proposed S$1 Billion-Plus Acquisition: When Walking Away Is the Decision",
   "excerpt": "An anonymised account of a proposed German acquisition exceeding S$1 billion, exploring Qimen Dunjia as a supplementary perspective and the value of knowing when not to proceed.",
   "date": "2026-11-30",
   "readTime": "4 min",
@@ -520,7 +566,11 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "M&A decision-making",
     "business risk assessment",
     "strategic advisory Singapore",
-    "Qiming Dunjia"
+    "Qiming Dunjia",
+    "Business decision-making",
+    "M&A risk assessment",
+    "Decision dilemma",
+    "Strategic timing"
   ],
   "paragraphs": [
     "A business leader approached me regarding a proposed acquisition of a German company, with a contemplated transaction value exceeding S$1 billion. The client wanted an additional Qimen Dunjia perspective on the prospects of completing the transaction and its potential future profitability.",

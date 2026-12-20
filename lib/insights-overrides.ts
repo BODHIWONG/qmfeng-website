@@ -128,6 +128,9 @@ const LEGAL_NAME_TOKEN = "__QIMING_FENG_SHUI_WISDOM_PTE_LTD__";
 
 function normaliseBrandText(value: string) {
   return value
+    .replace(/6589909257/g, "6589418791")
+    .replace(/89909257/g, "89418791")
+    .replace(/8990[\s-]+9257/g, "8941 8791")
     .replace(/QIMING FENG SHUI WISDOM PTE\. LTD\./gi, LEGAL_NAME_TOKEN)
     .replace(/启明大师黄启明/g, "黄启明")
     .replace(/黄启明大师/g, "黄启明")
@@ -136,8 +139,8 @@ function normaliseBrandText(value: string) {
     .replace(/启明大师/g, "黄启明")
     .replace(/QiMing Feng Shui/gi, "Qimen Strategy")
     .replace(/Qiming Feng Shui/gi, "Qimen Strategy")
-    .replace(/奇明風水/g, "启明遁甲决策智库")
-    .replace(/奇明风水/g, "启明遁甲决策智库")
+    .replace(/奇明風水/g, "启明遁甲")
+    .replace(/奇明风水/g, "启明遁甲")
     .replace(new RegExp(LEGAL_NAME_TOKEN, "g"), "QIMING FENG SHUI WISDOM PTE. LTD.");
 }
 

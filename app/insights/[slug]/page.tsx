@@ -38,6 +38,8 @@ const referralBase = (slug: string) => slug.replace(/-zh$/, "");
 const isReferralCase = (slug: string) => referralCaseSlugs.includes(referralBase(slug));
 const isStudentStory = (slug: string) => referralBase(slug) === "from-client-to-student-qimen-dunjia-course-singapore";
 
+const isRecentCase = (slug: string) => qimenBusinessCaseStudyPosts.some(p => p.slug === slug && p.date >= "2026-11-01");
+
 const businessCaseStudySlug = "business-sales-no-profit-qimen-strategy-singapore";
 
 const allDynamicPosts = [
@@ -108,7 +110,7 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
     title: metadataTitle,
     description: post.excerpt,
     keywords: post.keywords,
-    alternates: { canonical: url, ...((isFactoryCase(slug) || isReferralCase(slug) || isStudentStory(slug)) ? { languages: { "en-SG": `https://www.qmfeng.com/insights/${referralBase(slug)}`, "zh-SG": `https://www.qmfeng.com/insights/${referralBase(slug)}-zh` } } : {}) },
+    alternates: { canonical: url, ...((isRecentCase(slug) && allDynamicPosts.some(p => p.slug === (slug.endsWith("-zh") ? referralBase(slug) : slug + "-zh"))) ? { languages: { "en-SG": `https://www.qmfeng.com/insights/${referralBase(slug)}`, "zh-SG": `https://www.qmfeng.com/insights/${referralBase(slug)}-zh` } } : {}) },
     openGraph: {
       title: post.title,
       description: post.excerpt,
@@ -222,9 +224,9 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
       headline: post.title,
       description: post.excerpt,
       datePublished: post.date,
-      dateModified: post.date,
+      dateModified: isRecentCase(slug) ? "2026-12-20" : post.date,
       mainEntityOfPage: url,
-      author: (isFactoryCase(slug) || isReferralCase(slug) || isStudentStory(slug)) ? { "@type": "Person", name: "Huang Qiming", url: `https://www.qmfeng.com/${isChinese ? "zh" : "en"}/founder` } : {
+      author: (isRecentCase(slug) && allDynamicPosts.some(p => p.slug === (slug.endsWith("-zh") ? referralBase(slug) : slug + "-zh"))) ? { "@type": "Person", name: "Huang Qiming", url: `https://www.qmfeng.com/${isChinese ? "zh" : "en"}/founder` } : {
         "@type": "Organization",
         name: "Qiming Dunjia Singapore",
         url: "https://www.qmfeng.com",
@@ -280,7 +282,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
           {post.category}
         </div>
         <h1 className="mb-4 text-3xl font-bold leading-tight md:text-4xl">{post.title}</h1>
-        <div className="mb-8 text-sm text-[#55534F]">{post.date} · {post.readTime}{(isFactoryCase(slug) || isReferralCase(slug) || isStudentStory(slug)) ? ` · ${isChinese ? "黄启明" : "Huang Qiming"}` : ""}</div>
+        <div className="mb-8 text-sm text-[#55534F]">{post.date} · {post.readTime}{(isRecentCase(slug) && allDynamicPosts.some(p => p.slug === (slug.endsWith("-zh") ? referralBase(slug) : slug + "-zh"))) ? ` · ${isChinese ? "黄启明" : "Huang Qiming"}` : ""}</div>
         <div className="mb-10 flex flex-wrap gap-2">
           {post.keywords.map((keyword) => (
             <span key={keyword} className="border border-[#DAD6CE] px-2 py-1 text-xs uppercase tracking-[0.08em] text-[#55534F]">
@@ -288,10 +290,28 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
             </span>
           ))}
         </div>
+        <p className="mb-8 border-l-2 border-[#A4854F] pl-4 text-lg leading-8 text-[#55534F]">{post.excerpt}</p>
         <div className="space-y-6 text-base leading-8 text-[#202124] md:text-lg">
           {post.paragraphs.map((paragraph, index) => renderParagraph(paragraph, index, post.category))}
         </div>
         {isReferralCase(slug) && <ConsultationFaq isChinese={isChinese} />}
+        {(() => {
+          const locale = isChinese ? "zh" : "en";
+          const student = isStudentStory(slug) || /course|学员|课程/.test(post.category.toLowerCase());
+          const feng = /feng-shui|wealth-sector|factory/.test(slug) && !student;
+          const label = student ? (isChinese ? "了解奇门遁甲课程" : "Explore Qimen Dunjia courses") : feng ? (isChinese ? "了解奇门风水布局" : "Explore Feng Shui services") : (isChinese ? "了解奇门遁甲咨询 · S$398起" : "Qimen Dunjia consultation · from S$398");
+          const service = student ? "/courses" : feng ? "/feng-shui-planning" : "/personal-advisory";
+          const message = isChinese ? "您好，我想咨询。" : "Hello, I’d like to make an enquiry.";
+          return <aside aria-label={isChinese ? "预约咨询" : "Book a consultation"} className="mt-12 border border-[#B9975B] bg-[#17372B] p-6 text-[#FFF9EF] sm:p-8">
+            <p className="text-xs font-semibold tracking-widest text-[#D9BD83]">QIMING DUNJIA · SINGAPORE</p>
+            <h2 className="mt-3 font-serif text-2xl">{isChinese ? "您是否也正在面对类似的问题？" : "Facing a similar challenge?"}</h2>
+            <p className="mt-3 text-sm leading-7 text-[#E6DED0]">{isChinese ? "黄启明老师 · 18年奇门遁甲实战经验 · 中英文咨询与教学。欢迎沟通您的实际需求。" : "Huang Qiming · 18 years of practical Qimen Dunjia experience · English and Mandarin consultations and teaching."}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <Link href={"/"+locale+service} className="inline-flex min-h-12 items-center border border-[#D9BD83] px-4 text-sm font-semibold text-[#FFF9EF]">{label} ↗</Link>
+              <a href={"https://wa.me/6589418791?text="+encodeURIComponent(message)} data-conversion="article_enquiry" data-article-slug={slug} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center bg-[#D9AF63] px-4 text-sm font-semibold text-[#171B18]">{isChinese ? "WhatsApp 预约黄老师" : "Enquire on WhatsApp"} ↗</a>
+            </div>
+          </aside>;
+        })()}
       </div>
       <Footer />
     </div>
