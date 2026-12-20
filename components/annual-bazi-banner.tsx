@@ -3,10 +3,10 @@ import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 export default function AnnualBaziBanner() {
   const { lang, t } = useLanguage();
-  const message = lang === "zh" ? "您好，我想咨询。" : "Hello, I would like to enquire.";
+  const message = lang === "zh" ? "您好，我想咨询。" : "Hello, I’d like to make an enquiry.";
   const href = "https://wa.me/6589418791?text=" + encodeURIComponent(message);
   return (
-    <section aria-labelledby="annual-bazi-heading" className="bg-[#F5F2EC] px-6 py-10 sm:px-8 md:py-16">
+    <section id="annual-bazi" aria-labelledby="annual-bazi-heading" className="scroll-mt-24 bg-[#F5F2EC] px-6 py-10 sm:px-8 md:py-16">
       <div className="mx-auto grid max-w-6xl gap-6 border border-[#B9975B] bg-[#202124] p-6 text-[#FFF9EF] sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
         <div>
           <p className="text-xs font-semibold tracking-[.16em] text-[#D9BD83]">{t("2027 丁未年 · 年度专题", "2027 · ANNUAL CONSULTATION")}</p>

@@ -3,7 +3,7 @@ import HomePage from "@/app/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "启明遁甲｜新加坡奇门遁甲决策咨询、风水与课程",
+  title: "黄启明｜启明遁甲 · 新加坡奇门遁甲预测破局、风水布局与课程教学",
   description: "黄启明老师18年奇门遁甲实战经验。启明遁甲在新加坡提供个人与商业决策咨询、住宅及企业风水布局、中英文奇门遁甲课程。",
   alternates: {
     canonical: "https://www.qmfeng.com/zh",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "启明遁甲｜新加坡奇门遁甲决策咨询、风水与课程",
+    title: "黄启明｜启明遁甲 · 新加坡奇门遁甲预测破局、风水布局与课程教学",
     description: "黄启明老师18年奇门遁甲实战经验。启明遁甲在新加坡提供个人与商业决策咨询、住宅及企业风水布局、中英文奇门遁甲课程。",
     url: "https://www.qmfeng.com/zh",
     siteName: "启明遁甲 Qiming Dunjia",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "启明遁甲｜新加坡奇门遁甲决策咨询、风水与课程",
+    title: "黄启明｜启明遁甲 · 新加坡奇门遁甲预测破局、风水布局与课程教学",
     description: "黄启明老师18年奇门遁甲实战经验。启明遁甲在新加坡提供个人与商业决策咨询、住宅及企业风水布局、中英文奇门遁甲课程。",
   },
 };
