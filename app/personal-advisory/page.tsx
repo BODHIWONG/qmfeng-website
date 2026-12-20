@@ -3,7 +3,7 @@ import { LanguageProvider } from "@/contexts/language-context";
 import PersonalAdvisoryContent from "@/components/personal-advisory-content";
 
 export const metadata: Metadata = {
-  title: "Decision Consultation Singapore｜Qiming Dunjia",
+  title: "Qimen Dunjia Consultation Singapore｜Qiming Dunjia",
   description:
     "Private decision consultation in Singapore for business, career, partnerships, relationships, relocation and major life decisions. Service scope and fees are confirmed after an initial enquiry.",
   keywords: [
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "Partnership decision consultation Singapore",
     "Major life decision consultation Singapore",
     "重大决策咨询新加坡",
+    "新加坡奇门遁甲咨询",
     "奇门遁甲决策咨询",
     "个人决策咨询",
     "事业决策咨询",
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     canonical: "https://www.qmfeng.com/personal-advisory",
   },
   openGraph: {
-    title: "Decision Consultation Singapore | Qiming Dunjia",
+    title: "Qimen Dunjia Consultation Singapore | Qiming Dunjia",
     description:
       "Decision consultation for personal matters, business and complex decisions. Service scope and fees are confirmed after an initial enquiry.",
     url: "https://www.qmfeng.com/personal-advisory",
@@ -37,8 +38,8 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Qiming Dunjia Decision Consultation",
-  alternateName: "启明遁甲决策咨询",
+  name: "Qimen Dunjia Consultation",
+  alternateName: "奇门遁甲咨询",
   provider: {
     "@id": "https://www.qmfeng.com/#organization",
   },

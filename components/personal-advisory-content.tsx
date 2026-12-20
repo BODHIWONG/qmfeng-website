@@ -77,9 +77,9 @@ export default function PersonalAdvisoryContent() {
         <section className="bg-[#202124] px-6 pb-12 pt-28 text-[#F5F2EC] md:pb-16 md:pt-36">
           <div className="mx-auto grid max-w-6xl gap-7 md:grid-cols-[1.5fr_.5fr] md:items-end">
             <div>
-              <p className="text-xs font-semibold tracking-[.22em] text-[#B9A37A]">QIMING DUNJIA / DECISION ADVISORY</p>
-              <h1 className="mt-5 max-w-4xl font-serif text-4xl leading-[1.18] md:text-5xl lg:text-6xl">{t("个人、商业与综合决策咨询","Personal, Business & Complex Decision Advisory")}</h1>
-              <p className="mt-5 max-w-3xl text-base leading-8 text-[#DAD6CE]">{t("每一个重要选择，都值得慎重。选择与你的情况最相关的咨询方向，开启一次有针对性的沟通。","Every important choice deserves careful thought. Choose the advisory area that best fits your situation to begin a focused conversation.")}</p>
+              <p className="text-xs font-semibold tracking-[.22em] text-[#B9A37A]">QIMING DUNJIA / CONSULTATION</p>
+              <h1 className="mt-5 max-w-4xl font-serif text-4xl leading-[1.18] md:text-5xl lg:text-6xl">{t("奇门遁甲咨询","Qimen Dunjia Consultation")}</h1>
+              <p className="mt-5 max-w-3xl text-base leading-8 text-[#DAD6CE]">{t("个人、商业与综合决策咨询。针对您当下的具体问题，结合奇门遁甲与现实情况分析局势、时机与可行方向。","Personal, business and complex decision consultations in Singapore. Explore timing, circumstances and possible next steps through Qimen Dunjia and real-world context.")}</p>
             </div>
             <div className="border-l border-[#B9A37A]/40 pl-5 text-sm leading-7 text-[#DAD6CE]">
               <p className="text-xs tracking-[.17em] text-[#B9A37A]">YOUR DECISION / YOUR PACE</p>

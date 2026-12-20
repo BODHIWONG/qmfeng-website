@@ -9,7 +9,7 @@ import { useLanguage } from "@/contexts/language-context";
 
 const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/insights","/founder","/courses","/courses/foundation","/academy","/academy/eight-gates","/academy/nine-stars","/academy/eight-deities","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
 const links = [
-  { href:"/personal-advisory", zh:"预测破局", en:"Qimen Consultation" },
+  { href:"/personal-advisory", zh:"奇门遁甲咨询", en:"Qimen Consultation" },
   { href:"/feng-shui-planning", zh:"风水布局", en:"Feng Shui" },
   { href:"/courses", zh:"课程教学", en:"Courses" },
   { href:"/#approach", zh:"方法论", en:"Approach" },

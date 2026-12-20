@@ -36,10 +36,10 @@ export default function ServiceCards(){
   const services = [
     {
       key:"decision", path:"/personal-advisory", category:"QIMEN STRATEGY",
-      title:t("奇门预测与决策","Qimen Decision Advisory"),
+      title:t("奇门遁甲咨询","Qimen Dunjia Consultation"),
       description:t("事业转折、商业合作、人生选择。黄启明老师以奇门遁甲结合现实背景，分析局势、时机与行动方向。个人咨询 S$398 起。","Discuss career changes, business partnerships and important life choices with Huang Qiming, combining Qimen Dunjia with real-world context. Personal consultations from S$398."),
       topics:t("个人决策 · 商业决策 · 合作洽谈","Personal decisions · Business · Partnerships"),
-      action:t("了解决策咨询","Explore decision advisory"),
+      action:t("了解奇门遁甲咨询","Explore Qimen consultation"),
     },
     {
       key:"feng-shui", path:"/feng-shui-planning", category:"FENG SHUI",
