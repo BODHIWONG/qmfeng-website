@@ -1,3 +1,4 @@
+import { enquiryMessage } from "@/lib/whatsapp-enquiry";
 import { NextRequest, NextResponse } from "next/server";
 
 const sources: Record<string, string> = {
@@ -11,11 +12,10 @@ export function GET(request: NextRequest) {
   const source = params.get("src") || "";
   const label = Object.prototype.hasOwnProperty.call(sources, source) ? sources[source] : "";
   const english = params.get("lang") === "en";
-  const message = english
-    ? "Hi Master Huang, I'd like to book the S$168 2027 Annual BaZi Consultation. What times are available?"
-    : "您好，黄启明老师，我想预约2027年S$168八字流年咨询，请问有哪些时间可以预约？";
+  if (label) console.info("WhatsApp referral", label, english ? "en" : "zh");
+  const message = enquiryMessage(english);
   const destination = new URL("https://wa.me/6589418791");
-  destination.searchParams.set("text", message + (label ? "\n来源 / Source: " + label : ""));
+  destination.searchParams.set("text", message);
   const response = NextResponse.redirect(destination, 307);
   response.headers.set("Cache-Control", "no-store");
   response.headers.set("X-Robots-Tag", "noindex, nofollow");

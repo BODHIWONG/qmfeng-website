@@ -1,5 +1,6 @@
 "use client";
 
+import { enquiryMessage } from "@/lib/whatsapp-enquiry";
 import { useEffect } from "react";
 
 const WHATSAPP_CONVERSION_SEND_TO = "AW-17926881970/wGZiCKyN1sscELKFmuRC";
@@ -52,13 +53,40 @@ declare global {
 
 export default function WhatsAppConversionTracker() {
   useEffect(() => {
+    const originals = new WeakMap<HTMLAnchorElement, string>();
+    function sync(link: HTMLAnchorElement) {
+      if (!isWhatsAppLink(link.href)) return;
+      const url = new URL(link.href);
+      const phone = url.hostname === "wa.me" ? url.pathname.slice(1) : url.searchParams.get("phone");
+      if (!["wa.me", "api.whatsapp.com", "send"].includes(url.hostname) ||
+          phone?.replace(/\D/g, "") !== "6589418791") return;
+      const message = enquiryMessage(document.documentElement.lang.startsWith("en"));
+      if (url.searchParams.get("text") === message) return;
+      if (!originals.has(link)) originals.set(link, inferServiceType(link));
+      url.searchParams.set("text", message);
+      link.href = url.href;
+    }
+    function scan(root: Element) {
+      if (root instanceof HTMLAnchorElement) sync(root);
+      root.querySelectorAll<HTMLAnchorElement>("a[href]").forEach(sync);
+    }
+    scan(document.body);
+    const observer = new MutationObserver(records => {
+      for (const record of records) {
+        if (record.attributeName === "lang") scan(document.body);
+        else if (record.target instanceof HTMLAnchorElement) sync(record.target);
+        record.addedNodes.forEach(node => { if (node instanceof Element) scan(node); });
+      }
+    });
+    observer.observe(document.documentElement, { subtree: true, childList: true, attributeFilter: ["href", "lang"] });
     const handleWhatsAppClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       const link = target?.closest?.("a[href]") as HTMLAnchorElement | null;
 
       if (!link || !isWhatsAppLink(link.href)) return;
 
-      const serviceType = inferServiceType(link);
+      sync(link);
+      const serviceType = originals.get(link) ?? inferServiceType(link);
       // Only approved, non-personal course dimensions may enter analytics.
       const level = link.dataset.courseLevelId;
       const placement = link.dataset.coursePlacement;
@@ -125,7 +153,7 @@ export default function WhatsAppConversionTracker() {
     };
 
     document.addEventListener("click", handleWhatsAppClick, true);
-    return () => document.removeEventListener("click", handleWhatsAppClick, true);
+    return () => { observer.disconnect(); document.removeEventListener("click", handleWhatsAppClick, true); };
   }, []);
 
   return null;
