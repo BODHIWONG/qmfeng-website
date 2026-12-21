@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { foundationEnquiryHref } from "@/components/foundation-overview";
 import { useLanguage } from "@/contexts/language-context";
 
-const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/insights","/founder","/courses","/courses/foundation","/academy","/academy/eight-gates","/academy/nine-stars","/academy/eight-deities","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
+const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/case-studies/stay-or-change-jobs","/insights","/founder","/courses","/courses/foundation","/academy","/academy/eight-gates","/academy/nine-stars","/academy/eight-deities","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
 const links = [
   { href:"/personal-advisory", zh:"奇门遁甲咨询", en:"Qimen Consultation" },
   { href:"/feng-shui-planning", zh:"风水布局", en:"Feng Shui" },

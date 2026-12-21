@@ -60,9 +60,13 @@ function CaseStudiesContent() {
       <section className="bg-[#202124] text-[#F5F2EC] px-6 pb-24 pt-32 md:pb-36 md:pt-44">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs tracking-[0.28em] text-[#C9B58D]">QIMING DUNJIA / SELECTED CASES</p>
-          <h1 className="mt-8 max-w-4xl text-5xl leading-tight md:text-7xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("战略实践档案","The Strategic Archive")}</h1>
-          <h2 className="mt-5 text-xl md:text-3xl">{t("真实项目与决策洞察","Perspectives on complex decisions")}</h2>
-          <p className="mt-8 max-w-2xl text-base leading-8 text-[#DAD6CE]">{t("从时机、人事关系到商业空间，以东方战略智慧审视现实情境。","Exploring timing, human dynamics and business environments through Eastern strategic wisdom and real-world perspectives.")}</p>
+          <h1 className="mt-8 max-w-4xl text-5xl leading-tight md:text-7xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("奇门遁甲与风水实战案例","Qimen and Feng Shui case studies")}</h1>
+          <Link href={localizeHref("/case-studies/stay-or-change-jobs")} className="mt-8 block max-w-3xl border-t border-[#B9A37A] pt-6">
+            <span className="text-sm text-[#E2C48A]">{t("职业选择 · 新加坡","CAREER DECISIONS · SINGAPORE")}</span>
+            <h2 className="my-4 font-serif text-2xl md:text-3xl">{t("在一家公司工作了十多年，该走还是该留？","After a decade with one employer, should I stay or move on?")}</h2>
+            <p className="leading-7">{t("同一天，两位客户带来了同一个问题。新工作更有前途吗？留下来就一定更稳吗？","Two clients, one question. Would a new job offer more room to grow, and is staying really safer?")}</p>
+            <span className="mt-4 inline-block text-[#E2C48A]">{t("阅读案例","Read the case")} →</span>
+          </Link>
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-28">

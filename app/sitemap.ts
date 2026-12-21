@@ -29,7 +29,7 @@ const localizedRoutes = [
   "/family-business-succession",
   "/personal-advisory",
   "/feng-shui-planning",
-  "/case-studies",
+  "/case-studies","/case-studies/stay-or-change-jobs",
   "/insights",
   "/founder",
   "/courses",

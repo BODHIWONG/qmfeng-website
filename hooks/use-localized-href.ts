@@ -13,7 +13,7 @@ const LOCALIZED_PATHS = new Set([
   "/courses",
   "/courses/foundation",
   "/academy",
-  "/case-studies",
+  "/case-studies","/case-studies/stay-or-change-jobs",
   "/insights",
   "/founder",
   "/contact",
