@@ -500,3 +500,243 @@ export const ratArticle: Record<ZodiacLocale, Guide> = {
   }
 };
 export const ratSources = [zodiacSources[0], zodiacSources[1], {zh:"Gross, J. J. (1998). Antecedent- and response-focused emotion regulation. Journal of Personality and Social Psychology, 74(1), 224–237.",en:"Gross, J. J. (1998). Antecedent- and response-focused emotion regulation. Journal of Personality and Social Psychology, 74(1), 224–237.",href:"https://pubmed.ncbi.nlm.nih.gov/9457784/"}];
+
+export const oxArticle: Record<ZodiacLocale, Guide> = {
+  "zh": {
+    "title": "2027年属牛运势详解：丑未相冲，事业、财运与人生如何变中求稳？",
+    "description": "新加坡启明遁甲2027属牛运势指南：冲太岁、丑未冲、事业财运、感情、出生年、十二节气流月与心理韧性。",
+    "intro": "一份做了十年的工作，忽然要重新分配职责；经营多年的店铺，租约即将到期；原本安排好的家庭计划，又遇上新的现实条件。真正令人不安的，往往不是变化本身，而是过去熟悉的办法突然不再适用。2027年属牛的朋友，不妨先问自己：哪些东西值得守住，哪些做法已经到了需要改变的时候？",
+    "sections": [
+      [
+        "一、丑未相冲：冲太岁不等于一整年不顺",
+        [
+          "丑、未同属阴土，但丑为冬末湿寒之土，藏己、癸、辛；未为夏末偏燥之土，藏己、丁、乙。丁未年与生肖丑构成六冲之一，传统称冲太岁；两支也属于丑未戌三刑体系。不能因两支相见便断定完整三刑已经成立。",
+          "《三命通会》卷二《论地支》指出丑见未则冲，《论冲击》则讨论冲的不同结果。四库之冲不能机械地说成开财库，更不能一见冲就论灾。月令、日主、透干、藏干及大运的配合，才是个案判断的基础。以年支观察变化，只是传统命理的第一层。"
+        ]
+      ],
+      [
+        "二、事业与经营：主动调整，比被动应付更重要",
+        [
+          "如果组织正在重组，不必急着证明自己不可替代。先确认新岗位的权限、考核方式、资源与发展空间。将多年积累的能力整理成可展示的成果，同时保留其他职业选择。真正值得守住的是能力与信誉，而非某一个职位。",
+          "经营者可把租约、固定成本、客户集中度和供应商依赖列在一张表上。假如原有门店的经营模式已不适合当前需求，比较续租、缩小规模与迁址的真实成本，包括装修、停业时间、押金和客源变化。先算清楚，再决定是否动。"
+        ]
+      ],
+      [
+        "三、财运与感情：给变化留下缓冲",
+        [
+          "丑未皆土不代表每位属牛人都遇到财星；十神必须以日主为参照。大额开支之前，核实收入稳定性、负债和现金储备。对投资或借贷，不凭冲太岁作决定，也不把所谓冲开财库当作收益保证。必要时寻求独立专业意见。",
+          "家庭成员面对变化的速度未必一致。有人希望马上搬家，有人担心孩子上学和照顾长辈。先把共同目标与各自不能承受的代价说清楚，再谈方案。关系的稳定来自协商，而不是要求所有人按照自己的节奏改变。"
+        ]
+      ],
+      [
+        "四、同属牛，年柱和人生阶段各有不同",
+        [
+          "1949、2009己丑；1961、2021辛丑；1973癸丑；1985乙丑；1997丁丑（立春后年柱示例）。五组年干不同，不能据此替代日主或确定用神。完整四柱及大运仍须另行分析。",
+          "例如1973年出生者可能考虑事业交接，1985年出生者可能关注职业与家庭资源分配，1997年出生者可能探索职业方向。这些是人生阶段的例子，不是出生年份决定的命运。"
+        ]
+      ],
+      [
+        "五、以奇门审时度势：变不变，要看条件",
+        [
+          "面对迁址、转职或合作调整，时家奇门须针对具体事项起局，选取用神，分析相关宫位的生克、旺衰、八门九星及空亡等。生肖六冲不能直接推导奇门宫位，也不等同于奇门反吟。",
+          "识局：原来的方案为何失效？察势：哪些条件已经变化？谋局：比较维持、试行调整和全面改变的代价。破局：先完成可逆的小步骤，设置复核节点。没有现实条件支持的变化，不应仅凭一个冲字启动。"
+        ]
+      ],
+      [
+        "六、以心理学强大内心：韧性不是硬撑",
+        [
+          "心理学家George A. Bonanno在2004年的研究综述中区分了韧性与恢复，并指出面对严重不利事件，人们的适应路径并不只有一种。这不是要求每个人保持乐观，也不是生肖预测的科学依据。",
+          "借这一思想做一份变化清单：第一栏写必须维持的基本生活功能，如睡眠、家庭照顾和必要收入；第二栏写可以调整的做法；第三栏写能够提供支持的人或资源。每周复核一次。若压力持续影响日常功能，及时寻求专业帮助。"
+        ]
+      ]
+    ],
+    "monthTitle": "七、十二节气流月：为变化安排节奏",
+    "monthIntro": "按丁年壬寅起月顺排，以交节为界，不以农历初一为界。以下是传统支象与行动提示，并非个案月度预测。",
+    "months": [
+      [
+        "壬寅月｜立春—惊蛰",
+        "先做年度资源盘点，列出不可中断的责任与可调整的计划。"
+      ],
+      [
+        "癸卯月｜惊蛰—清明",
+        "春木渐旺，检视新项目是否有足够人力与预算，避免同时改变过多事项。"
+      ],
+      [
+        "甲辰月｜清明—立夏",
+        "部分传统体系论辰丑相破。借此检查旧流程中的漏洞，不据此断定损失。"
+      ],
+      [
+        "乙巳月｜立夏—芒种",
+        "巳丑属巳酉丑三合金体系的两支，尚不能径论成局。试行能提升效率的新流程。"
+      ],
+      [
+        "丙午月｜芒种—小暑",
+        "丑午相害。检查合作与家庭安排中未明确的责任，及时沟通。"
+      ],
+      [
+        "丁未月｜小暑—立秋",
+        "年、月均未，丑未冲主题突出。重要变动前比较方案、预算及退出成本。"
+      ],
+      [
+        "戊申月｜立秋—白露",
+        "从夏入秋，复核上半年调整的实际成效，保留有效做法。"
+      ],
+      [
+        "己酉月｜白露—寒露",
+        "酉丑属三合金体系的两支。整理技能、工具及流程，先验证实际效益。"
+      ],
+      [
+        "庚戌月｜寒露—立冬",
+        "丑、未、戌三支在生肖、年、月层面齐备；不等于个人命局必然成刑。优先处理积压争议和合同责任。"
+      ],
+      [
+        "辛亥月｜立冬—大雪",
+        "冬水渐旺，留出休息与复盘时间，避免疲劳状态下作重大决定。"
+      ],
+      [
+        "壬子月｜大雪—小寒",
+        "子丑六合，同时子未相害。合作条件需要逐项核实，不能机械论合解冲。"
+      ],
+      [
+        "癸丑月｜小寒—次年立春",
+        "月支与生肖同丑，并与年支未相冲。总结哪些调整值得延续，安排下一年度资源。"
+      ]
+    ],
+    "closingTitle": "启明一问",
+    "closing": "你舍不得放下的，究竟是值得坚守的原则，还是已经不适合今天的做法？守住根本，调整方法，才有可能在变化中找到新的出路。",
+    "faq": [
+      [
+        "2027年属牛犯太岁吗？",
+        "按传统生肖年支关系，丑未相冲，称冲太岁；并不代表全年必然不顺。"
+      ],
+      [
+        "冲太岁可以搬家或换工作吗？",
+        "应结合真实需求、合同、成本与个人处境判断，不能仅凭生肖决定。"
+      ],
+      [
+        "丑未冲一定会冲开财库吗？",
+        "不能。四库刑冲的作用须结合完整命局、旺衰和喜忌，不可视为获利保证。"
+      ]
+    ],
+    "disclaimer": "本文介绍传统生肖文化与心理学反思方法，不是个人八字、实际奇门排盘或确定性预测。重大财务、法律、健康事项请寻求相关专业意见。"
+  },
+  "en": {
+    "title": "Ox Horoscope 2027: Tai Sui Clash, Career, Finances and Finding Stability in Change",
+    "description": "A Singapore guide to the Ox in the Fire Goat year: Chou–Wei clash, career, finances, relationships, birth years, twelve solar months and psychological resilience.",
+    "intro": "A job you have held for ten years is reorganised. A long-running shop reaches the end of its lease. A carefully planned family arrangement meets a new constraint. What unsettles us is often not change itself, but the discovery that familiar methods no longer work. For the Ox in 2027, a useful question is what deserves to be preserved and what needs to be done differently.",
+    "sections": [
+      [
+        "1. Chou–Wei clash: not a verdict on the whole year",
+        [
+          "Chou and Wei both represent Yin Earth, but Chou is associated with cold, damp late winter and contains Ji, Gui and Xin; Wei is associated with relatively dry late summer and contains Ji, Ding and Yi. In the Ding Wei year, Chou and Wei form one of the Six Clashes, commonly called a Tai Sui clash. They also belong to the Chou–Wei–Xu punishment grouping, but two branches do not establish the full three-branch configuration.",
+          "San Ming Tong Hui, Volume 2, discusses Chou's clash with Wei and the differing implications of clashes. A clash involving storage branches does not automatically release wealth or bring misfortune. Seasonal strength, the day stem, exposed and hidden stems and longer cycles matter in individual traditional analysis."
+        ]
+      ],
+      [
+        "2. Career and business: prepare for change rather than merely react",
+        [
+          "If your organisation is restructuring, clarify the authority, performance criteria, resources and prospects of the new role. Document transferable achievements and keep other options available. Your capability and reputation may be more important than a particular job title.",
+          "Business owners can list lease commitments, fixed costs, customer concentration and supplier dependence. Compare renewal, downsizing and relocation, including renovation, downtime, deposits and changes in customer access. Calculate the real costs before deciding."
+        ]
+      ],
+      [
+        "3. Money and relationships: leave room for adjustment",
+        [
+          "Earth is not automatically a wealth indicator for every Ox; the Ten Gods depend on the day stem. Before major expenditure, review income stability, liabilities and cash reserves. Do not invest or borrow on the basis of a zodiac clash or a supposed release of a wealth store. Seek independent professional advice when appropriate.",
+          "Family members may adapt at different speeds. One person wants to move immediately while another worries about schooling or caring for older relatives. Clarify shared goals and unacceptable costs before choosing a solution. Stability in relationships comes from negotiation, not imposing one person's pace."
+        ]
+      ],
+      [
+        "4. Different Ox birth years and life stages",
+        [
+          "Selected year pillars after Li Chun: Ji Chou (1949, 2009), Xin Chou (1961, 2021), Gui Chou (1973), Yi Chou (1985) and Ding Chou (1997). Their year stems differ, but none substitutes for the day stem or establishes the useful element. A complete chart and longer cycles are needed.",
+          "Someone born in 1973 may be considering succession; someone born in 1985 may be balancing career and family resources; a person born in 1997 may be exploring career directions. These are examples of life stages, not destiny determined by birth year."
+        ]
+      ],
+      [
+        "5. Qimen strategy: assess the conditions before moving",
+        [
+          "For a specific relocation, career or partnership question, traditional time-based Qimen requires a chart for the question, relevant indicators and analysis of palace interactions, strength, Gates, Stars and emptiness. A zodiac clash cannot assign Qimen palace positions or establish a reverse-repetition configuration (Fan Yin).",
+          "Read the situation: why has the existing approach stopped working? Assess: which conditions have changed? Plan: compare maintaining the status quo, a trial adjustment and a full transition. Act: take a reversible step and set a review date. A clash symbol alone is not a reason to initiate change."
+        ]
+      ],
+      [
+        "6. Psychological resilience is not simply enduring more",
+        [
+          "In a 2004 review, psychologist George A. Bonanno distinguished resilience from recovery and described multiple pathways of adaptation after serious adversity. This does not require everyone to remain optimistic and does not provide scientific evidence for zodiac predictions.",
+          "Make a three-column transition inventory: essential functions to maintain, such as sleep, family care and necessary income; methods you can change; and people or resources that can support you. Review it weekly. Seek appropriate professional help if distress persistently disrupts everyday functioning."
+        ]
+      ]
+    ],
+    "monthTitle": "7. Twelve solar-term months: pacing change",
+    "monthIntro": "The Ding-year sequence begins with Ren Yin at Li Chun. Months change at the relevant solar term, not the lunar month's first day. These traditional symbols offer reflection prompts, not personal forecasts.",
+    "months": [
+      [
+        "Ren Yin | Li Chun–Jing Zhe",
+        "Review resources and distinguish essential obligations from adjustable plans."
+      ],
+      [
+        "Gui Mao | Jing Zhe–Qing Ming",
+        "As spring Wood strengthens, check staffing and budgets before starting multiple changes."
+      ],
+      [
+        "Jia Chen | Qing Ming–Li Xia",
+        "Some traditional systems describe Chen–Chou as a break pairing. Review gaps in existing processes without assuming losses."
+      ],
+      [
+        "Yi Si | Li Xia–Mang Zhong",
+        "Si and Chou belong to the Metal harmony grouping; two branches do not establish transformation. Test a more efficient process."
+      ],
+      [
+        "Bing Wu | Mang Zhong–Xiao Shu",
+        "Chou and Wu form a harm pairing. Clarify unresolved responsibilities in partnerships and family arrangements."
+      ],
+      [
+        "Ding Wei | Xiao Shu–Li Qiu",
+        "Wei appears in year and month. Compare alternatives, budgets and exit costs before major transitions."
+      ],
+      [
+        "Wu Shen | Li Qiu–Bai Lu",
+        "Review the measurable results of earlier changes and retain methods that work."
+      ],
+      [
+        "Ji You | Bai Lu–Han Lu",
+        "You and Chou belong to the Metal harmony grouping. Review skills, tools and processes; verify actual benefits."
+      ],
+      [
+        "Geng Xu | Han Lu–Li Dong",
+        "Chou, Wei and Xu appear across sign, year and month. This does not establish punishment in a personal chart. Resolve outstanding disputes and contractual obligations."
+      ],
+      [
+        "Xin Hai | Li Dong–Da Xue",
+        "As winter Water strengthens, allow time for rest and reflection. Avoid major decisions when exhausted."
+      ],
+      [
+        "Ren Zi | Da Xue–Xiao Han",
+        "Zi–Chou combination and Zi–Wei harm coexist symbolically. Verify partnership conditions rather than assuming a combination cancels a clash."
+      ],
+      [
+        "Gui Chou | Xiao Han–next Li Chun",
+        "The month shares Chou with the sign and clashes with the year's Wei. Review which changes should continue and allocate next year's resources."
+      ]
+    ],
+    "closingTitle": "A question from Qiming",
+    "closing": "Are you holding on to a principle worth preserving, or a method that no longer suits your circumstances? Keep what matters, change what does not work, and make room for a new way forward.",
+    "faq": [
+      [
+        "Does the Ox offend Tai Sui in 2027?",
+        "In traditional year-branch relations, Chou and Wei form a clash, often called a Tai Sui clash. It does not determine individual fortune."
+      ],
+      [
+        "Can an Ox move home or change jobs in a clash year?",
+        "Assess actual needs, contracts, costs and circumstances. A zodiac sign cannot decide this."
+      ],
+      [
+        "Does the Chou–Wei clash release wealth?",
+        "Not automatically. Storage-branch clashes require interpretation of the full chart and cannot guarantee financial returns."
+      ]
+    ],
+    "disclaimer": "This guide introduces traditional zodiac culture and psychological reflection methods. It is not an individual BaZi or Qimen chart or a guaranteed forecast. Seek appropriate professional advice for significant financial, legal or health matters."
+  }
+};
+export const oxSources = [zodiacSources[0], zodiacSources[1], {zh:"Bonanno, G. A. (2004). Loss, trauma, and human resilience. American Psychologist, 59(1), 20–28.",en:"Bonanno, G. A. (2004). Loss, trauma, and human resilience. American Psychologist, 59(1), 20–28.",href:"https://pubmed.ncbi.nlm.nih.gov/14736317/"}];

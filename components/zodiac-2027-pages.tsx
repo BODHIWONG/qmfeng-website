@@ -3,11 +3,11 @@ import Link from "next/link";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { FixedLanguageProvider } from "@/contexts/language-context";
-import { zodiacAnimals, rabbitArticle, ratArticle, ratSources, zodiacSources, hubInfo, zodiacBase, zodiacHref, annualBookingHref, type ZodiacLocale } from "@/lib/zodiac-2027";
+import { zodiacAnimals, rabbitArticle, ratArticle, ratSources, oxArticle, oxSources, zodiacSources, hubInfo, zodiacBase, zodiacHref, annualBookingHref, type ZodiacLocale } from "@/lib/zodiac-2027";
 
-export function zodiacMetadata(locale: ZodiacLocale, article: boolean | "rat" = false): Metadata {
-  const info = article === "rat" ? ratArticle[locale] : article ? rabbitArticle[locale] : hubInfo[locale];
-  const animal = article === "rat" ? "rat" : article ? "rabbit" : undefined;
+export function zodiacMetadata(locale: ZodiacLocale, article: boolean | "rat" | "ox" = false): Metadata {
+  const info = article === "ox" ? oxArticle[locale] : article === "rat" ? ratArticle[locale] : article ? rabbitArticle[locale] : hubInfo[locale];
+  const animal = article === "ox" ? "ox" : article === "rat" ? "rat" : article ? "rabbit" : undefined;
   const canonical = zodiacBase + zodiacHref(locale, animal);
   return {
     title: info.title,
@@ -31,8 +31,8 @@ function Booking({ locale }: { locale: ZodiacLocale }) {
     <a href={annualBookingHref(locale)} data-conversion="annual_bazi_enquiry" className="mt-5 inline-flex min-h-12 items-center justify-center bg-[#D9AF63] px-5 py-3 font-semibold text-[#171B18] hover:bg-[#E6DED0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{zh ? "WhatsApp 预约流年咨询" : "Book on WhatsApp"} →</a>
   </aside>;
 }
-function LanguageLink({locale, article=false}: {locale:ZodiacLocale; article?:boolean | "rat"}) {
-  return <Link href={zodiacHref(locale === "zh" ? "en" : "zh", article === "rat" ? "rat" : article ? "rabbit" : undefined)} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 text-[#6B5A40]">{locale === "zh" ? "Read in English" : "阅读中文版"}</Link>;
+function LanguageLink({locale, article=false}: {locale:ZodiacLocale; article?:boolean | "rat" | "ox"}) {
+  return <Link href={zodiacHref(locale === "zh" ? "en" : "zh", article === "ox" ? "ox" : article === "rat" ? "rat" : article ? "rabbit" : undefined)} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 text-[#6B5A40]">{locale === "zh" ? "Read in English" : "阅读中文版"}</Link>;
 }
 export function ZodiacHub({ locale }: { locale: ZodiacLocale }) {
   const zh = locale === "zh";
@@ -46,7 +46,7 @@ export function ZodiacHub({ locale }: { locale: ZodiacLocale }) {
       <section className="mt-8" aria-labelledby="zodiac-list"><h2 id="zodiac-list" className="font-serif text-2xl font-semibold">{zh ? "选择您的生肖" : "Choose your zodiac sign"}</h2>
       <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
         {zodiacAnimals.map(([slug,cn,en]) => <li key={slug} className="min-w-0">
-          {(slug === "rabbit" || slug === "rat") ? <Link href={zodiacHref(locale,slug)} className="flex min-h-28 flex-col justify-center border border-[#B9A37A] bg-[#17372B] p-4 text-[#FFF9EF] hover:bg-[#29463A]"><span className="font-serif text-xl font-semibold">{zh?cn:en}</span><span className="mt-2 text-sm text-[#E6C58D]">{zh?"阅读全文 →":"Read full guide →"}</span></Link>
+          {(slug === "rabbit" || slug === "rat" || slug === "ox") ? <Link href={zodiacHref(locale,slug)} className="flex min-h-28 flex-col justify-center border border-[#B9A37A] bg-[#17372B] p-4 text-[#FFF9EF] hover:bg-[#29463A]"><span className="font-serif text-xl font-semibold">{zh?cn:en}</span><span className="mt-2 text-sm text-[#E6C58D]">{zh?"阅读全文 →":"Read full guide →"}</span></Link>
           : <div className="flex min-h-28 flex-col justify-center border border-[#DAD6CE] bg-[#FDFBF7] p-4"><span className="font-serif text-xl font-semibold">{zh?cn:en}</span><span className="mt-2 text-sm text-[#55534F]">{zh?"后续发布":"Coming later"}</span></div>}
         </li>)}
       </ul></section>
@@ -54,19 +54,20 @@ export function ZodiacHub({ locale }: { locale: ZodiacLocale }) {
       <Booking locale={locale}/>
     </main><Footer/></div></FixedLanguageProvider>;
 }
-export function RabbitGuide({locale, animal="rabbit"}:{locale:ZodiacLocale; animal?:"rabbit"|"rat"}) {
+export function RabbitGuide({locale, animal="rabbit"}:{locale:ZodiacLocale; animal?:"rabbit"|"rat"|"ox"}) {
   const zh = locale === "zh";
   const rat = animal === "rat";
-  const a = rat ? ratArticle[locale] : rabbitArticle[locale];
-  const sources = rat ? ratSources : zodiacSources;
+  const ox = animal === "ox";
+  const a = ox ? oxArticle[locale] : rat ? ratArticle[locale] : rabbitArticle[locale];
+  const sources = ox ? oxSources : rat ? ratSources : zodiacSources;
   const canonical = zodiacBase + zodiacHref(locale,animal);
   const schema = {"@context":"https://schema.org","@type":"Article",headline:a.title,description:a.description,inLanguage:zh?"zh-SG":"en-SG",datePublished:"2026-12-21",mainEntityOfPage:canonical,author:{"@type":"Organization",name:"启明遁甲 · Qimen Strategy",url:zodiacBase},publisher:{"@id":zodiacBase+"/#organization"},citation:sources.map(s=>s.href)};
   return <FixedLanguageProvider lang={locale}><div className="min-h-screen bg-[#F5F2EC] text-[#202124]"><Navbar/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
     <main id="main-content" lang={zh?"zh-SG":"en-SG"} className="mx-auto max-w-4xl px-5 pb-20 pt-32 sm:px-8 md:pt-40">
-      <div className="flex flex-wrap items-center justify-between gap-3"><Link className="text-sm font-semibold text-[#6B5A40] underline underline-offset-4" href={zodiacHref(locale)}>{zh?"← 返回十二生肖专题":"← All zodiac signs"}</Link><LanguageLink locale={locale} article={rat ? "rat" : true}/></div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><Link className="text-sm font-semibold text-[#6B5A40] underline underline-offset-4" href={zodiacHref(locale)}>{zh?"← 返回十二生肖专题":"← All zodiac signs"}</Link><LanguageLink locale={locale} article={ox ? "ox" : rat ? "rat" : true}/></div>
       <article className="mt-6 min-w-0 break-words">
-        <header className="border-y border-[#B9A37A] py-7 sm:py-10"><p className="font-semibold tracking-wide text-[#6B5A40]">{rat ? (zh?"丁未年 · 属鼠 · 2027":"FIRE GOAT YEAR · RAT · 2027") : (zh?"丁未年 · 属兔 · 2027":"FIRE GOAT YEAR · RABBIT · 2027")}</p><h1 className="mt-4 font-serif text-3xl font-semibold leading-tight sm:text-5xl">{a.title}</h1><p className="mt-4 text-sm text-[#55534F]">{zh?"启明遁甲专题编辑 · 2026年12月21日 · 新加坡":"Qimen Strategy Editorial · 21 December 2026 · Singapore"}</p><p className="mt-3 text-sm leading-7">{rat ? (zh?"常见属鼠出生年：1948、1960、1972、1984、1996、2008、2020（年初出生者核对农历新年）。":"Selected Rat birth years: 1948, 1960, 1972, 1984, 1996, 2008, 2020 (check Lunar New Year for early-year births).") : (zh?"常见属兔出生年：1951、1963、1975、1987、1999、2011、2023（年初出生者核对农历新年）。":"Selected Rabbit birth years: 1951, 1963, 1975, 1987, 1999, 2011, 2023 (check Lunar New Year for early-year births).")} </p></header>
+        <header className="border-y border-[#B9A37A] py-7 sm:py-10"><p className="font-semibold tracking-wide text-[#6B5A40]">{ox ? (zh?"丁未年 · 属牛 · 2027":"FIRE GOAT YEAR · OX · 2027") : rat ? (zh?"丁未年 · 属鼠 · 2027":"FIRE GOAT YEAR · RAT · 2027") : (zh?"丁未年 · 属兔 · 2027":"FIRE GOAT YEAR · RABBIT · 2027")}</p><h1 className="mt-4 font-serif text-3xl font-semibold leading-tight sm:text-5xl">{a.title}</h1><p className="mt-4 text-sm text-[#55534F]">{zh?"启明遁甲专题编辑 · 2026年12月21日 · 新加坡":"Qimen Strategy Editorial · 21 December 2026 · Singapore"}</p><p className="mt-3 text-sm leading-7">{ox ? (zh?"常见属牛出生年：1949、1961、1973、1985、1997、2009、2021（年初出生者核对农历新年）。":"Selected Ox birth years: 1949, 1961, 1973, 1985, 1997, 2009, 2021 (check Lunar New Year for early-year births).") : rat ? (zh?"常见属鼠出生年：1948、1960、1972、1984、1996、2008、2020（年初出生者核对农历新年）。":"Selected Rat birth years: 1948, 1960, 1972, 1984, 1996, 2008, 2020 (check Lunar New Year for early-year births).") : (zh?"常见属兔出生年：1951、1963、1975、1987、1999、2011、2023（年初出生者核对农历新年）。":"Selected Rabbit birth years: 1951, 1963, 1975, 1987, 1999, 2011, 2023 (check Lunar New Year for early-year births).")} </p></header>
         <p className="my-8 text-lg leading-9 text-[#343430]">{a.intro}</p>
         <nav aria-label={zh?"文章目录":"Article contents"} className="mb-10 border border-[#DAD6CE] bg-[#FDFBF7] p-5"><p className="mb-3 font-semibold">{zh?"本文目录":"In this guide"}</p><ul className="space-y-2 text-sm leading-6 text-[#6B5A40]">{a.sections.map(([title],i)=><li key={title}><a href={`#part-${i+1}`} className="underline underline-offset-2">{title}</a></li>)}<li><a href="#months" className="underline">{a.monthTitle}</a></li></ul></nav>
         {a.sections.map(([title,body],i)=><section key={title} id={`part-${i+1}`} className="mb-9 scroll-mt-28"><h2 className="mb-4 font-serif text-2xl font-semibold leading-snug sm:text-3xl">{title}</h2>{body.map(p=><p key={p} className="mb-4 text-base leading-8 text-[#343430]">{p}</p>)}</section>)}
