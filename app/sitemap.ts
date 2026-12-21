@@ -31,6 +31,8 @@ const localizedRoutes = [
   "/feng-shui-planning",
   "/case-studies","/case-studies/stay-or-change-jobs",
   "/insights",
+  "/zodiac-2027",
+  "/zodiac-2027/rabbit",
   "/founder",
   "/courses",
   "/courses/foundation",

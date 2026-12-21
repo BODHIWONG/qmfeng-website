@@ -75,6 +75,7 @@ function InsightsContent() {
           <p className="text-base leading-relaxed text-[#55534F] md:text-lg">{t("浏览完整中英文文章库，涵盖奇门遁甲实战案例、决策分析、课程知识与风水。", "Explore the complete Chinese and English article library, including practical cases, decision analysis, Qimen education and Feng Shui.")}</p>
         </div>
 
+        <Link href={localizeHref("/zodiac-2027")} className="mb-8 flex min-h-24 flex-wrap items-center justify-between gap-4 border border-[#B9A37A] bg-[#17372B] p-5 text-[#FFF9EF] hover:bg-[#29463A]"><span><span className="block font-serif text-2xl">{t("2027年十二生肖运势专题", "2027 Chinese Zodiac Horoscope")}</span><span className="mt-1 block text-sm text-[#E6DED0]">{t("传统命理 · 决策智慧 · 积极心理学", "Traditional astrology · decision wisdom · positive psychology")}</span></span><span className="font-semibold text-[#E6C58D]">{t("查看专题", "Explore the guide")} →</span></Link>
         <section aria-labelledby="content-hubs" className="mb-16">
           <h2 id="content-hubs" className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-[#6B5A40]">{t("五大内容中心", "Core Topics")}</h2>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">

@@ -36,16 +36,16 @@ export default function FounderProfileContent() {
             </p>
             <p className="mt-8 max-w-3xl text-base leading-8 text-[#DAD6CE] md:text-lg">
               {t(
-                "黄启明老师拥有18年奇门遁甲实战经验，在新加坡亲授奇门遁甲课程。他将工作选择、合作洽谈与生意经营中的真实案例带进课堂，从手工排盘讲起，带学员一步步练习读盘、预测与破局。",
-                "Huang Qiming brings 18 years of Qimen Dunjia practice to his classes in Singapore. Students learn to draw charts by hand, interpret them and explore possible outcomes through real cases involving career moves, partnerships and business decisions."
+                "黄启明老师拥有18年奇门遁甲实战经验，在新加坡以个人及商业决策咨询、住宅与企业风水服务为核心，同时亲授奇门遁甲课程，将真实案例与实战经验传承给学员。",
+                "With 18 years of practical Qimen Dunjia experience, Huang Qiming focuses on personal and business decision consultations and residential and commercial Feng Shui in Singapore. He also teaches structured courses grounded in real cases."
               )}
             </p>
             <p className="mt-5 max-w-3xl text-base leading-8 text-[#DAD6CE]">
               {t("在个人与商业咨询中，黄老师从天时、地利、人和、神助四个角度分析局势，结合当事人的实际处境，探讨行动时机与可行选择。他也为住宅和商业空间提供风水布局建议。", "In consultations, he considers timing, environment, relationships and spiritual influences alongside the circumstances of each decision. He also advises on Feng Shui for homes and business premises.")}
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-              <Link href={localizeHref("/courses")} className="inline-flex items-center justify-center gap-3 bg-[#B9A37A] px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-[#202124] hover:bg-[#F5F2EC]">
-                {t("探索奇门课程", "Explore courses")}<ArrowRight size={17} />
+              <Link href={localizeHref("/personal-advisory")} className="inline-flex items-center justify-center gap-3 bg-[#B9A37A] px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-[#202124] hover:bg-[#F5F2EC]">
+                {t("了解决策咨询", "Explore decision consultations")}<ArrowRight size={17} />
               </Link>
               <a href="https://wa.me/6589418791" data-conversion="founder_whatsapp" className="inline-flex items-center justify-center gap-3 border border-[#B9A37A]/65 px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-[#F5F2EC] hover:bg-[#B9A37A]/10">
                 {t("预约黄老师咨询", "Contact Huang Qiming")}<ArrowRight size={17} />
@@ -65,6 +65,22 @@ export default function FounderProfileContent() {
 
       <section className="border-b border-[#B9A37A]/15 bg-[#DAD6CE] px-4 py-12 text-[#202124]">
         <FounderCredentials />
+      </section>
+
+      <section className="bg-[#17372B] px-5 py-14 text-[#F5F2EC] md:py-20">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="font-serif text-3xl font-semibold text-[#E6C58D] sm:text-4xl">{t("正心正念 · 精准破局", "Integrity in purpose. Precision in practice.")}</h2>
+          <p className="mt-5 max-w-3xl leading-8">{t("正心正念并非少数人才有的能力，而是每个人都可以实践的选择：以真诚面对他人，以清醒面对问题，以善意和责任落实行动。启明遁甲重视实战分析、现实核验与可行方案，不以焦虑促成消费，不依赖法器销售，不替客户承诺无法保证的结果。","Integrity is a choice available to everyone: sincerity towards others, clarity about problems, and responsible action. Qimen Strategy emphasises practical analysis, real-world verification and feasible solutions. We do not sell through fear, rely on talisman sales, or promise outcomes beyond our control.")}</p>
+          <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+            {[
+              [t("以命理认识自己","Know yourself through classical metaphysics"),t("以传统命理为认识自身与反思选择的文化视角。","Use traditional metaphysics as a cultural lens for self-reflection.")],
+              [t("以奇门审时度势","Read circumstances through Qimen"),t("针对实际问题识局、察势、谋局、破局，并与事实互证。","Examine the question, circumstances, options and practical next steps alongside evidence.")],
+              [t("以心理学强大内心","Build inner strength through psychology"),t("借鉴积极心理学的希望、目标与行动方法，增强自主选择能力；不替代临床心理服务。","Draw on hope, goal-setting and action strategies from positive psychology; not a substitute for clinical mental health care.")],
+              [t("以智慧指导行动","Act with wisdom"),t("把分析化为清晰、实际、可复核的下一步。","Turn reflection into clear, practical and reviewable next steps.")],
+            ].map(([title,body])=><li key={title} className="border border-[#B9A37A]/45 p-4"><h3 className="font-semibold text-[#E6C58D]">{title}</h3><p className="mt-2 text-sm leading-7">{body}</p></li>)}
+          </ul>
+          <Link href={localizeHref("/zodiac-2027")} className="mt-6 inline-flex min-h-11 items-center text-[#E6C58D] underline underline-offset-4">{t("阅读2027年生肖专题","Explore the 2027 Chinese zodiac")} →</Link>
+        </div>
       </section>
 
       <section className="bg-[#F5F2EC] px-4 py-20 text-[#202124] md:py-28">

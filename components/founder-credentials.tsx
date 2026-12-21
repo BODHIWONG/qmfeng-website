@@ -4,7 +4,7 @@ import { useLanguage } from "@/contexts/language-context";
 const background = [
   ["18年奇门遁甲实战经验", "18 years of practical Qimen Dunjia experience"],
   ["18年企业运营与管理经验", "18 years in business operations and management"],
-  ["清华大学积极心理学指导师", "Positive Psychology Instructor (Tsinghua University programme)"],
+  ["清华大学社会科学学院积极心理学指导师培训（2022年，56学时）", "Positive Psychology Instructor training, School of Social Sciences, Tsinghua University (2022, 56 hours)"],
   ["逾12年禅修与修行经历", "Over 12 years of Zen meditation and spiritual practice"],
 ];
 
