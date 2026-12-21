@@ -185,4 +185,163 @@ export const additionalGuides: Partial<Record<string, AdditionalGuide>> = {
   "Zi and Chen are two members of the Water combination. Check receivables, delivery and long-term client relationships.",
   "Chou and Chen form a conventional Six Break pair. Resolve unfinished commitments and decide what to delegate, reduce or end."
 ]),disclaimer:disclaimer.en}}},
+  snake: { years:"1953、1965、1977、1989、2001、2013、2025", date:"2026-12-22", sources:[classical,calendar,{zh:"香港天文台：2028年历法",en:"Hong Kong Observatory: 2028 calendar",href:"https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2028.pdf"},{
+  "zh": "《滴天髓阐微》上篇〈方局〉，任铁樵注",
+  "en": "Di Tian Sui Chan Wei, chapter on directional gatherings (Ren Tieqiao commentary)",
+  "href": "https://shuyuan.zhiming.life/read/%E6%BB%B4%E5%A4%A9%E9%AB%93%E9%98%90%E5%BE%AE/11"
+},{zh:"Kashdan, T. B., & Rottenberg, J. (2010). Psychological flexibility as a fundamental aspect of health. Clinical Psychology Review, 30(7), 865–878.",en:"Kashdan, T. B., & Rottenberg, J. (2010). Psychological flexibility as a fundamental aspect of health. Clinical Psychology Review, 30(7), 865–878.",href:"https://pubmed.ncbi.nlm.nih.gov/21151705/"}],article:{zh:{
+  "title": "2027年属蛇运势详解｜巳未相见，如何在变化中保持清醒？",
+  "description": "丁未羊年属蛇运势：巳午未方局、职场与经营、财富感情、十二流月及心理灵活性练习。新加坡启明遁甲。",
+  "intro": "你是否经历过这样的时刻：所有资料已经看完，风险也想过一遍，仍然迟迟不能决定？另一种情形是计划刚执行，市场或家庭条件突然改变；明知原安排已经不合适，却舍不得修改。认真谋划是优势，过度依赖原计划则可能变成阻力。属蛇篇的年度主题，不是算准每一个变数，而是在变数出现时，仍有能力作出清醒选择。",
+  "sections": [
+    [
+      "一、巳未与南方火：看似同气，仍须条件齐备",
+      [
+        "巳为蛇年支，属阴火，传统藏丙、庚、戊；未为阴土，藏己、丁、乙。丁未流年的丁火与巳火有五行同类之意，火亦生土。《滴天髓阐微》〈方局〉任铁樵注将巳、午、未归为南方；当午亦在真实有效的命局或岁运位置出现，方可讨论三会结构及是否得势，不可将出生年的巳和流年的未直接说成三会火局。",
+        "巳未也不是常见六冲、六合、六害、六破或直接三刑配对。即便火的条件增强，仍须结合月令、根气、天干透出与全局喜忌，不能断定有利或不利。传统火象可借来反思行动中的注意力：聚力重要，但聚错目标时，继续加力未必是智慧。"
+      ]
+    ],
+    [
+      "二、事业：不要把周密准备变成延迟行动",
+      [
+        "有些人并不是能力不足，而是一直等待一个不会出错的时机。准备面试时，可以预先设定三个必须了解的事实：团队职责、绩效指标、真实薪资范围。收到明确答复后再决定是否继续，而非无止境扩大信息范围。",
+        "商业经营可采用小规模验证：先试一个新品、一个渠道或一类客户，用事先定义的指标判断是否值得扩大。市场反馈与预想相反时，不急着证明自己是对的，修改假设比维护面子更重要。"
+      ]
+    ],
+    [
+      "三、财务与感情：保留改变主意的权利",
+      [
+        "决定投入资源前写明最大损失、预算和复核日，重大投资以独立财务尽调为主。年支巳不能让丁火自动成为某类十神，也不能凭生肖预测收益。",
+        "感情中的谨慎有时会表现为不愿说出需要，或者猜测对方用意。试着把推断说成问题：我看到这件事时有些担心，你如何理解？给双方留下诚实表达和改变做法的余地。遇到安全或长期控制问题，寻求适当专业支持。"
+      ]
+    ],
+    [
+      "四、出生年干不同，不以生肖替代命盘",
+      [
+        "1953、2013癸巳；1965、2025乙巳；1977丁巳；1989己巳；2001辛巳（以各年立春后年柱为例）。年干五行不同，且月日时与大运均不相同。1977年出生者可能正在优化长期职业安排，1989年出生者可能在专业发展和家庭之间选择，2001年出生者可能重视职业探索。这些仅为人生阶段例子。"
+      ]
+    ],
+    [
+      "五、奇门实战：调整路径，而不是执着一个答案",
+      [
+        "面对合作方向发生变化，需就当下具体课题起局，按照用神规则比较自身、对方、所求之事与八门九星等宫位结构。若出现门迫、空亡等传统信号，可视为优先核查的假设，仍要核对协议、信息来源和合作方履约记录。不能用巳未关系代替这些分析。",
+        "识局，明确自己真正的需求；察势，区分事实与猜测；谋局，列出至少两条满足核心需求的路径；破局，选择成本可承受的小步行动，并规定何时根据现实反馈重新判断。"
+      ]
+    ],
+    [
+      "六、心理灵活性：有原则，但不固执",
+      [
+        "Kashdan与Rottenberg（2010）在综述中强调心理灵活性的重要性：根据变化的情境调整行为，同时保持与重要价值相符。这是现代心理学的独立研究，并非方局预测的实验证据。",
+        "做一个一周的练习：遇到卡住的事情，分别写下我看见的事实、我的解释、我在乎的价值、可以试的新行动。每晚检查一次有没有把解释当成事实。正心正念的意义，不是永远掌控局势，而是即使计划被打乱，仍愿意真诚、负责地回应现实。"
+      ]
+    ]
+  ],
+  "monthTitle": "属蛇2027十二节气流月：十二次调整练习",
+  "closingTitle": "启明一问｜改变计划，是失败还是智慧？",
+  "closing": "你坚持的是正确的价值，还是自己最初的设想？不必为了证明过去的选择而牺牲未来的可能。心正则方向不乱，念清则行动有据。",
+  "faq": [
+    [
+      "属蛇2027犯太岁吗？",
+      "巳与未没有常见直接值、冲、刑、害、破太岁关系，不能以此判断个人命局吉凶。"
+    ],
+    [
+      "巳午未出现是否代表大旺？",
+      "是否成方及其喜忌必须看完整命局；传统结构本身不等于好运。"
+    ],
+    [
+      "属蛇哪月适合跳槽？",
+      "需结合具体工作条件、个人需求及实际机会判断，生肖流月不能保证结果。"
+    ]
+  ]
+,monthIntro:monthIntro.zh,months:months("zh",[
+  "寅巳为传统刑害关联。面对紧迫要求先确认真实边界，避免把外部催促当成必须认同的决定。",
+  "卯木生火的意象提醒关注新信息。给自己的判断设一个反证问题：什么资料会让我改变主意？",
+  "辰土与巳火体现火土相生的传统关系。把已有资料变成一个清晰原型，而非继续累积资料。",
+  "巳月与巳年支重见，并非即构成自刑。审视旧方法是否仍适用，删除一个已经失效的步骤。",
+  "午与出生年巳、流年未组成南方三支的象征结构；能否成方仍看全局。加快执行之前确认人员与质量。",
+  "未与流年重复。检查上半年的承诺，区分可改变的计划与应遵守的原则。",
+  "巳申既有六合，也有刑、破等不同传统关系。共同利益不等于永无冲突；先约定分工与争议处理。",
+  "巳酉为巳酉丑组合两支，不能判为已化金。与擅长不同领域的伙伴先做一次互补性测试。",
+  "戌月关注已投入成本及合同边界。不因为已经做了很久就继续加码。",
+  "巳亥为六冲。面对突如其来的不同意见，先延迟情绪化回应，再核对信息与备选方案。",
+  "子月不与巳形成直接六冲。把结余精力用于补齐基础技能，避免被年末焦虑推着走。",
+  "巳丑同为金局三合组成成员，缺酉不径论成局。总结今年哪些改变有效，保留一个能复制的新习惯。"
+]),disclaimer:disclaimer.zh},en:{
+  "title": "Snake Horoscope 2027: Staying Clear-Minded When Plans Change",
+  "description": "2027 Fire Goat year Snake horoscope: directional Fire gathering, career, money, relationships, twelve solar months and psychological flexibility. Qimen Strategy Singapore.",
+  "intro": "Have you ever read every document, considered every risk and still been unable to decide? Or started a carefully designed plan only to find that the market or family circumstances changed? Planning is a strength. Clinging to a plan long after its assumptions fail can become a constraint. This year's question is not how to foresee every variable, but how to respond wisely when one changes.",
+  "sections": [
+    [
+      "1. Si and Wei: directional Fire requires the right conditions",
+      [
+        "The Snake corresponds to Si, traditionally Yin Fire with Bing, Geng and Wu hidden within it. Wei is Yin Earth containing Ji, Ding and Yi. The annual Ding stem shares Fire imagery with Si, and Fire generates Earth in the five-phase system. In the directional-gatherings chapter of Di Tian Sui Chan Wei, Ren Tieqiao associates Si, Wu and Wei with the southern direction. Si and Wei alone do not establish a full Fire gathering; the actual chart, its timing and strength matter.",
+        "Si and Wei do not form a direct standard harmony, clash, harm, break or punishment pair. Stronger Fire does not by itself establish beneficial or adverse personal circumstances. Its cultural imagery offers an opportunity to consider focus: concentrating effort is valuable, but not if it is directed towards the wrong objective."
+      ]
+    ],
+    [
+      "2. Career: do not let preparation replace action",
+      [
+        "Choose three facts you must establish before accepting a job interview or offer: responsibilities, assessment criteria and the realistic compensation range. Once those questions are answered, decide the next step rather than extending your research indefinitely.",
+        "In business, test a product, channel or customer segment on a small scale against a predefined criterion. If feedback contradicts your assumptions, revise them instead of trying to protect your earlier judgement."
+      ]
+    ],
+    [
+      "3. Money and relationships: leave room to change your mind",
+      [
+        "Before committing resources, define the budget, tolerable downside and review date. Important investments require independent financial due diligence. The Snake year branch cannot establish a particular Ten God or investment return.",
+        "Carefulness in relationships can become silent guessing. Turn an interpretation into a question: 'I felt concerned when this happened; how did you see it?' Make room for both people to respond honestly and change their behaviour. Seek appropriate support for persistent controlling or unsafe behaviour."
+      ]
+    ],
+    [
+      "4. Birth-year differences",
+      [
+        "1953 and 2013 are Gui Si; 1965 and 2025 Yi Si; 1977 Ding Si; 1989 Ji Si; 2001 Xin Si, using the customary BaZi Li Chun boundary. Year stems, other pillars and luck cycles differ. A person born in 1977 may be reviewing a long-term career, someone born in 1989 balancing professional and family responsibilities, and someone born in 2001 exploring early career options. These are illustrative life stages, not predictions."
+      ]
+    ],
+    [
+      "5. Qimen in practice: revise the route, not the principle",
+      [
+        "When a partnership changes direction, a reading requires a chart for the specific question, relevant significators and evaluation of the Gates, Stars and palace relationships. Traditional signals such as Gate pressure or emptiness may prompt questions for verification against the written agreement, information sources and delivery history. Si–Wei cannot replace that analysis.",
+        "Read the board: identify the genuine need. Track the shift: separate facts from assumptions. Plan the move: find at least two routes that serve the core need. Act: take an affordable small step and establish when you will reconsider it in light of evidence."
+      ]
+    ],
+    [
+      "6. Psychological flexibility: principles without rigidity",
+      [
+        "Kashdan and Rottenberg's 2010 review highlights flexibility in responding to changing circumstances while acting in line with important values. Psychological research stands independently of traditional directional-gathering interpretations; it does not substantiate fortune forecasts.",
+        "For one week, write down four things when stuck: the observable facts, your interpretation, the value that matters to you, and one new action you could try. Each evening, ask whether you mistook an interpretation for a fact. Right intention does not mean controlling every event; it means responding to change responsibly and honestly."
+      ]
+    ]
+  ],
+  "monthTitle": "Snake's twelve solar-month exercises for 2027",
+  "closingTitle": "A question from Qiming: Is changing your plan a failure or a form of wisdom?",
+  "closing": "Are you defending a sound value, or merely your original idea? Do not sacrifice future opportunities to justify a past decision. A grounded intention keeps direction clear; a clear mind lets evidence guide the next action.",
+  "faq": [
+    [
+      "Does the Snake offend Tai Sui in 2027?",
+      "Si and Wei have no usual direct same-branch, clash, punishment, harm or break relation. Personal charts require separate interpretation."
+    ],
+    [
+      "Does a Si–Wu–Wei directional gathering mean guaranteed luck?",
+      "It depends on the full chart and its conditions. A symbolic structure is not a guaranteed outcome."
+    ],
+    [
+      "Which month is good for a job change for Snakes?",
+      "Assess actual job terms, personal needs and opportunities. A zodiac month cannot guarantee success."
+    ]
+  ]
+,monthIntro:monthIntro.en,months:months("en",[
+  "Yin and Si have traditional punishment and harm associations. Check the real deadline before letting someone else's urgency determine your decision.",
+  "Mao Wood generating Fire suggests learning. Ask what evidence would make you change your mind.",
+  "Chen Earth and Si Fire imagery invites turning accumulated knowledge into a tangible prototype.",
+  "Si repeats your birth branch; this is not one of the traditional self-punishment branches. Remove an outdated step from your routine.",
+  "Si, Wu and the annual Wei make the three southern branches available for examination; no transformation is guaranteed. Check quality and staffing before increasing pace.",
+  "The annual Wei repeats. Review commitments and distinguish negotiable plans from principles worth keeping.",
+  "Si–Shen has several traditional relations, including harmony and punishment. Agree on responsibilities and how disagreements will be handled.",
+  "Si and You are two members of the Metal combination. Test complementary skills with a limited collaboration.",
+  "Review sunk costs and contractual boundaries. Past effort alone is not a reason to commit more.",
+  "Si–Hai is a traditional clash. Pause before reacting to a surprise disagreement; verify facts and alternative routes.",
+  "Zi does not directly clash with Si. Reinforce an essential skill rather than responding to year-end pressure.",
+  "Si and Chou belong to the Metal combination, with You absent here. Identify which changes worked and keep one repeatable habit."
+]),disclaimer:disclaimer.en}}},
 };
