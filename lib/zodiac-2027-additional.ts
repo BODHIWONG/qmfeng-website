@@ -540,7 +540,7 @@ export const additionalGuides: Partial<Record<string, AdditionalGuide>> = {
 ,monthIntro:monthIntro.zh,months:months("zh",["寅木与未土的传统木土关系可作重整的提示。先梳理一个最消耗自己的安排，不必全盘翻新。","卯未为亥卯未木局的两支。不用期望贵人必来，主动与一位愿意共同承担的人交流需求。","辰未均为土库之支，不构成直接冲合。确认年度预算和家庭需要，清楚知道自己能够承诺多少。","巳与未属于南方三支中的两支。把注意力留给真正有价值的任务，减少被担忧推着走的决定。","午未六合。合作前对齐职责，也保留拒绝过度要求的空间。","丁未流月与流年同柱。给自己半年的总结：哪些习惯已经改变，哪些还需要支持？未未不是自刑。","申金与未土可作输出与积累的比喻。用一个具体成果整理自己上半年学到的东西。","酉月不与未形成直接六冲。收拾闲置事项，保留时间给有意义的关系和日常生活。","戌未有传统刑及六破关系。遇到安排冲突时核实事实，避免把摩擦放大为灾祸。","亥未为亥卯未三合的两支。重视主动求助，和支持你的人约一次认真交流。","子未六害。把口头承诺写清楚，尤其是跨年度账目、家庭分工和工作的交付界限。","丑未六冲，且属于传统丑戌未三刑结构成员。复核变动方案的风险与资源，不因冲象害怕，也不冲动行动。"]),disclaimer:disclaimer.zh},en:{
   "title": "Goat Horoscope 2027: Your Zodiac Year Without Fear",
   "description": "2027 Fire Goat horoscope: Ben Ming Nian and Tai Sui, birth-year differences, career, money, relationships, twelve solar months and self-compassion. Singapore Qimen Strategy.",
-  "intro": "Mention a zodiac one's own year, or Ben Ming Nian, and people often wonder whether every step must be taken with caution or whether they need to buy something to stay safe. I prefer another question. Who have you become over the past twelve years, and what now deserves attention? This familiar calendar cycle need not create a year of fear. Everyone can act with right intention, beginning with something real and manageable.",
+  "intro": "Mention the return of one's own zodiac year, or Ben Ming Nian, and people often wonder whether every step must be taken with caution or whether they need to buy something to stay safe. I prefer another question. Who have you become over the past twelve years, and what now deserves attention? This familiar calendar cycle need not create a year of fear. Everyone can act with right intention, beginning with something real and manageable.",
   "sections": [
     [
       "1. The Goat's own year: repeated branch versus repeated pillar",
@@ -989,4 +989,133 @@ export const additionalGuides: Partial<Record<string, AdditionalGuide>> = {
     ]
   ]
 ,monthIntro:monthIntro.en,months:months("en",["Yin and Xu are two members of the Fire combination. Find someone who can share responsibility and clarify roles.","Mao–Xu harmony invites one verifiable shared commitment rather than a vague collaboration.","Chen–Xu clash prompts a check of constraints and reversible options if plans change.","Si Fire and Xu Earth offer a resource-building metaphor. Learn a skill or use a tool that reduces recurrent burdens.","Wu and Xu are two Fire combination members. Align a team objective instead of taking sole credit or blame.","Annual Xu–Wei concerns recur as Wei arrives. Check obligations, household roles and authority without fear-driven decisions.","Shen and Xu are two western grouping members. Ask an experienced person one specific professional question.","You–Xu is a traditional Harm pair. State expectations and facts before misunderstandings accumulate.","Xu repeats Xu, which is not a conventional self-punishment pair. Review which responsibilities genuinely belong to you.","Hai does not directly clash with Xu. Reconnect with a trusted friend and share what is happening.","Zi Water and Xu Earth imagery invites a practical financial review of receivables and reserves.","Chou, Xu and annual Wei present the three branches for chart-specific analysis, not a guaranteed event. Resolve outstanding obligations and permit yourself to ask for support."]),disclaimer:disclaimer.en}}},
+  pig: { years:"1959、1971、1983、1995、2007、2019", date:"2026-12-22", sources:[classical,calendar,{zh:"香港天文台：2028年历法",en:"Hong Kong Observatory: 2028 calendar",href:"https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2028.pdf"},{zh:"Emmons, R. A., & McCullough, M. E. (2003). Counting blessings versus burdens: An experimental investigation of gratitude and subjective well-being in daily life. Journal of Personality and Social Psychology, 84(2), 377–389.",en:"Emmons, R. A., & McCullough, M. E. (2003). Counting blessings versus burdens: An experimental investigation of gratitude and subjective well-being in daily life. Journal of Personality and Social Psychology, 84(2), 377–389.",href:"https://pubmed.ncbi.nlm.nih.gov/12585811/"}],article:{zh:{
+  "title": "2027年属猪运势详解｜亥未相见：以感恩积累，以智慧完成",
+  "description": "2027属猪运势，亥未与亥卯未三合木局的条件、事业财运感情、十二流月与感恩积极心理学。启明遁甲新加坡。",
+  "intro": "回望过去一年，我们很容易记住没有实现的愿望、迟迟没回来的钱、那些没能理解自己的人，却忘了有些力量一直默默托着我们。感恩并不是否认困难，而是认清自己仍拥有什么。2027年的最后一篇生肖专题，从亥未两支与木局的传统结构出发，讨论如何辨认尚未完成的条件，把已有的善缘和资源变成真正可持续的积累。",
+  "sections": [
+    [
+      "一、亥未是三合木局成员，但不是木局已成",
+      [
+        "亥对应猪，为阴水，传统藏壬、甲；未对应羊，为阴土，藏己、丁、乙。2027为丁未，亥与未为亥卯未三合木局中的两支，传统上可讨论拱卯的意向，有流派称半合或拱合；缺少中间旺支卯，不宜简单等同亥卯半合，更不可认定已化成木局。",
+        "《三命通会》卷二〈论支元三合〉解释三合从生、旺、收的关系，并明确三字缺一不可以三合化局论。命局真正是否成局、有没有作用，还需月令、透干及其他关系等条件。本文借这种三阶段结构反思现实：起点、成长、完成，哪一环最需要补足？"
+      ]
+    ],
+    [
+      "二、事业与商业：把现有积累推进到交付",
+      [
+        "机会不一定来自陌生领域。先盘点完成过的工作、客户给予的正面反馈、已掌握的技能和仍需要弥补的不足。选一个曾经有效的方向做深，再决定是否进入新行业。",
+        "经营者可分类整理旧客户的实际需求，重新联系时先问对方的问题，而非一开始就销售产品。对需要改进之处诚恳承认，用交付与服务兑现承诺。善缘应该通过长期真实贡献维护，不依靠模糊的人情交换。"
+      ]
+    ],
+    [
+      "三、财务与感情：感恩并不等于不设边界",
+      [
+        "金钱方面，亥水、未土、丁火的年支关系不能推出个人财富。即使合作来自熟人，也须查清成本、付款条件及权责；不为表示谢意而答应自己承担不起的财务要求。",
+        "感情方面，试着具体指出一件你欣赏对方做过的事情。与此同时，若存在长期忽视、控制或伤害，感恩并不要求忍耐，也不替代求助和保护自身安全。"
+      ]
+    ],
+    [
+      "四、不同出生年柱的属猪人",
+      [
+        "1959、2019己亥；1971辛亥；1983癸亥；1995乙亥；2007丁亥（各年立春后年柱为例）。2007丁亥与2027丁未天干相同但地支不同，亦非同柱。不同出生年、完整四柱及大运不宜作统一的财富或性格推断。1971年出生者可能在考虑长期工作和家庭规划，1983年出生者可能重视事业持续性，1995年出生者可能在积累专业技能。"
+      ]
+    ],
+    [
+      "五、奇门实战：检验尚未齐备的关键条件",
+      [
+        "如果面前是一项迟迟不能完成的合作，应该针对这一课题起局，按照问事的用神、宫位规则看双方与事项，再分析八门九星、生克、旺衰与格局。盘面上的传统合象，不代表合同已签、资金已到；需要以真实承诺与执行能力核对。",
+        "识局，从自己的目标开始；察势，明确目前已拥有什么、还缺什么；谋局，找到可以验证的补足方式；破局，落实阶段性成果和责任。看清盘面，再决定要不要落子。"
+      ]
+    ],
+    [
+      "六、积极心理学：感恩是一项具体修习",
+      [
+        "Emmons与McCullough（2003）的三项实验比较感恩记录与其他对照活动，在部分、而非全部幸福感指标上发现益处，积极情绪方面的结果更稳定。它不意味着感恩可以保证好运，更不证明命理预测。",
+        "每天晚上写下一件值得感恩的具体事、一位可以真诚感谢的人，以及明天自己愿意做的一件有价值的事。保持一周后，观察是否更能看见手边资源、珍惜关系且敢于面对难题。正心正念是行为，不是口号；感恩更要体现在诚信、善意和实质帮助之中。"
+      ]
+    ]
+  ],
+  "monthTitle": "2027属猪十二节气流月指南",
+  "closingTitle": "启明一问｜如果已经拥有的也算作财富，你还缺什么？",
+  "closing": "感恩不是停止追求，也不是回避问题。是知道自己从哪里得到力量，愿意把力量用于善待他人、实质行动。以命理认识自己，以奇门审时度势，以心理学强大内心，以智慧指导行动。正心正念，始于自己，也落实在每一件事上。",
+  "faq": [
+    [
+      "属猪2027犯太岁吗？",
+      "亥未不是典型直接值、冲、刑、害、破太岁关系，两支同属木局三合组合。完整命局仍需另看。"
+    ],
+    [
+      "亥未半合一定带来贵人吗？",
+      "亥未缺卯，部分流派称拱合，不等同三合已成或必获帮助。现实支持取决于关系、资源与行动。"
+    ],
+    [
+      "感恩会让财运更好吗？",
+      "心理学的感恩研究关注主观幸福感等结果，不能据此保证收入、财富或投资回报。"
+    ]
+  ]
+,monthIntro:monthIntro.zh,months:months("zh",["寅亥有六合、同时亦见于常用六破表。珍惜互助机会，先确认彼此的实际需要和边界。","亥卯未在本命年支、流月和年度关系中支齐，可供完整命局讨论，非必然化木。把已有合作推进一项可交付成果。","辰月关注资源梳理。整理已完成项目及可证明的成绩，找出一处需要补足的技能。","巳亥六冲。计划遇到不同条件时，先暂停冲动回应，核对现实与替代方案。","午火与亥水的五行差异可用于反思关系。听完异议，找出可以一起解决的事情。","未与亥仍是三合成员两支。核对上半年项目缺的究竟是资金、权限、能力还是执行。","申亥六害。把人情中的隐含期望说清楚，不以善意跳过书面约定。","酉月与亥没有直接六冲。记录一项技能的进步，向给过具体帮助的人表达感谢。","戌月关注长期积累是否稳固。处理工作收尾和客户后续服务。","亥与本命亥相见为传统自刑。减少无意义反刍，给自己一个能够完成的小行动。","亥子属于北方三支的两支，尚缺丑。检查家庭和工作的支持资源，主动补齐一个缺口。","丑、子、亥属于北方三支，但本月只见丑与本命亥，不能径论全会。清理年末应收与承诺，带着感恩和清醒迎接下一年。"]),disclaimer:disclaimer.zh},en:{
+  "title": "Pig Horoscope 2027: Build on Gratitude and Complete What Matters",
+  "description": "Pig horoscope for the 2027 Fire Goat year: Hai–Wei and the Hai–Mao–Wei Wood combination, career, money, relationships, twelve solar months and gratitude psychology. Singapore.",
+  "intro": "Looking back on a year, we may remember wishes that failed to materialise, money still outstanding and people who did not understand us, while overlooking the resources that quietly sustained us. Gratitude does not deny difficulty. It helps us notice what remains available. In the final guide of this zodiac series, the Hai–Wei relationship provides a cultural starting point for completing what matters and turning support already received into sustainable value.",
+  "sections": [
+    [
+      "1. Hai and Wei: two members, not a completed Wood combination",
+      [
+        "Hai, the Pig branch, is Yin Water, traditionally containing Ren and Jia. Wei is Yin Earth containing Ji, Ding and Yi. In 2027, Hai and Wei belong to the Hai–Mao–Wei Wood combination. Some practitioners call these two outer members an arch or partial combination. Without the middle flourishing branch Mao, it should not simply be equated with Hai–Mao or treated as a complete transformation.",
+        "San Ming Tong Hui, vol. 2, describes the stages of generation, flourishing and storage, and says that a Three Harmony transformation cannot be assumed with a member absent. Actual conditions depend on the entire chart. The image invites a practical question: of beginning, developing and completing, which stage needs your attention?"
+      ]
+    ],
+    [
+      "2. Career and business: carry existing progress through to delivery",
+      [
+        "Opportunities need not come from unfamiliar sectors. Review work completed, meaningful customer feedback, skills acquired and gaps remaining. Deepen a proven direction before choosing a new industry.",
+        "Business owners can organise existing customers by actual needs and reconnect by listening rather than immediately pitching a product. Acknowledge service gaps and follow through on promises. Maintain goodwill through useful work rather than vague favours."
+      ]
+    ],
+    [
+      "3. Money and relationships: gratitude with boundaries",
+      [
+        "Hai Water, Wei Earth and Ding Fire cannot determine wealth. Even when a friend introduces a deal, examine costs, payment terms and obligations. Gratitude does not require a commitment you cannot afford.",
+        "Name one specific action that you appreciate in a partner. At the same time, gratitude does not require tolerating persistent neglect, controlling behaviour or harm. Seeking support and protecting your safety remain important."
+      ]
+    ],
+    [
+      "4. Birth-year differences among Pigs",
+      [
+        "1959 and 2019 are Ji Hai; 1971 Xin Hai; 1983 Gui Hai; 1995 Yi Hai; and 2007 Ding Hai for the relevant Li Chun year. Ding Hai 2007 shares the Ding stem with 2027, not the entire pillar. A person born in 1971 might be considering long-term work and family arrangements, someone born in 1983 sustainable career development, and someone born in 1995 professional skill-building. The illustrations do not prescribe personal fortune."
+      ]
+    ],
+    [
+      "5. Qimen for completing a decision",
+      [
+        "For a partnership that remains unfinished, construct a chart for that question, choose relevant significators and examine palace interactions, Gates, Stars and relative strength. A symbolic harmony does not mean a contract is signed or funds have arrived. Verify commitments and capacity against actual evidence.",
+        "Read the board: identify your aim. Track the shift: distinguish resources already available from those still missing. Plan the move: find verifiable ways to address the gap. Act: establish intermediate deliverables and responsibilities. Read the board before you move."
+      ]
+    ],
+    [
+      "6. Positive psychology: practise gratitude concretely",
+      [
+        "Emmons and McCullough's 2003 experiments compared gratitude recording with other activities. The gratitude groups showed benefits on some, though not all, well-being measures; evidence for positive affect was particularly consistent. This neither promises good fortune nor validates metaphysical forecasts.",
+        "Each evening, record one specific thing you appreciate, one person you could thank sincerely and one valuable action you will take tomorrow. After a week, notice whether it helps you recognise available resources, value relationships and confront difficulties. Right intention is behaviour, expressed through honesty, kindness and useful assistance."
+      ]
+    ]
+  ],
+  "monthTitle": "Pig's twelve solar-month reflections for 2027",
+  "closingTitle": "A question from Qiming: If what you already have counts as wealth, what is still missing?",
+  "closing": "Gratitude is neither giving up ambition nor avoiding difficulties. It means knowing where your strength comes from and using it to treat others kindly and act meaningfully. Know yourself through classical metaphysics, read circumstances through Qimen, build inner strength through psychology, and act with wisdom. Right intention starts within and is expressed through what we do.",
+  "faq": [
+    [
+      "Does the Pig offend Tai Sui in 2027?",
+      "Hai–Wei is not a usual direct same-branch, clash, punishment, harm or break relation. Both belong to the Three Harmony Wood combination, but a personal chart needs separate assessment."
+    ],
+    [
+      "Does Hai–Wei guarantee helpful people?",
+      "Without Mao, it is an incomplete combination, sometimes described as an arch. Real support depends on relationships, resources and action."
+    ],
+    [
+      "Can gratitude improve financial fortune?",
+      "Gratitude research concerns outcomes such as subjective well-being. It cannot guarantee income, wealth or investment returns."
+    ]
+  ]
+,monthIntro:monthIntro.en,months:months("en",["Yin–Hai appears in both harmony and conventional break tables. Value cooperation while clarifying needs and boundaries.","Hai, Mao and annual Wei provide all three branches for chart-specific assessment, not guaranteed Wood transformation. Move an existing collaboration to one tangible delivery.","Review completed work and evidence of achievement. Identify a skill gap worth addressing.","Si–Hai is a traditional clash. Pause before reacting to changed terms; verify alternatives.","Wu Fire and Hai Water provide contrasting imagery. Hear disagreement and identify one shared problem to solve.","Hai and Wei remain two members of the Wood combination. Establish whether the missing condition is funding, authority, capability or execution.","Shen–Hai is a traditional Harm pair. Clarify expectations; goodwill does not remove the need for written agreements.","You does not directly clash with Hai. Record progress in a skill and thank someone who helped you make it.","Review long-term foundations and finish outstanding client service tasks.","Hai meets Hai, a traditional self-punishment pair. Reduce repetitive unproductive thinking and take one achievable step.","Hai and Zi are two northern grouping members without Chou here. Review your support resources and fill one gap.","Hai and Chou belong to the northern grouping; Zi is absent from these two branches. Settle outstanding obligations and enter the next year with gratitude and clarity."]),disclaimer:disclaimer.en}}},
 };
