@@ -20,6 +20,8 @@ import { qimenLifeCrossroadsDecisionAdvisoryPosts } from "@/lib/qimen-life-cross
 import { applyInsightPostOverrides } from "@/lib/insights-overrides";
 import { isRedirectedInsightSlug } from "@/lib/redirected-insight-slugs";
 
+import { additionalGuides } from "@/lib/zodiac-2027-additional";
+
 const baseUrl = "https://www.qmfeng.com";
 
 const localizedRoutes = [
@@ -36,6 +38,7 @@ const localizedRoutes = [
   "/zodiac-2027/rat",
   "/zodiac-2027/ox",
   "/zodiac-2027/tiger",
+  ...Object.keys(additionalGuides).map(slug => `/zodiac-2027/${slug}`),
   "/founder",
   "/courses",
   "/courses/foundation",
