@@ -30,7 +30,7 @@ export default function RealityQimenSection() {
     {
       label:t("可能结果","Outcomes"),
       title:t("两张盘，两个不同的判断","Two charts, two different readings"),
-      body:t("我当时判断，第一位客户换到新岗位，工作负担会轻很多。第二位客户的盘面则提示了一个离开的时间点。两项判断都还要等后续反馈来验证。","My reading suggested a lighter workload in the first client’s new role. In the second chart, a time frame for leaving stood out. Both predictions await follow-up."),
+      body:t("我当时的判断很明确。第一位客户换到新岗位，工作会轻松很多。第二位客户会在2027年4月6日之后离开原公司。这是当时的预测，结果有待印证。","I predicted that the first client would find the new job much less demanding and that the second would leave his employer after 6 April 2027. Neither outcome has been confirmed."),
       action:t("把新工作的日常职责问清楚，再比较两份工作的得失。","Ask about day-to-day responsibilities before comparing the two roles.")
     }
   ] : [

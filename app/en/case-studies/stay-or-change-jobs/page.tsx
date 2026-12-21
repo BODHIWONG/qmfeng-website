@@ -30,7 +30,7 @@ export default function CareerCase(){
     <p className="mb-5">My assessment at the time was that the new role would be considerably less demanding.</p>
     <p className="mb-5">Alongside pay and seniority, I felt one question deserved his attention.</p>
     <p className="my-7 font-serif text-2xl leading-relaxed text-[#654920]">Would you want to work at this pace for another three years? Could you keep it up?</p>
-    <p className="mb-5">I raised this as a concern about his workload. A medical assessment is something only a healthcare professional can provide.</p>
+    <p className="mb-5">Your payslip tells you what you earn each month. It leaves out the evenings and weekends you give up to earn it. Those count, too.</p>
     <h2 className="mb-5 mt-12 font-serif text-2xl font-semibold leading-snug md:text-3xl">The second client had a supportive manager and was unhappy at work</h2>
     <p className="mb-5">Two things stood out in the second chart. His work was demanding, and his manager looked out for him. Yet he took little pleasure in the job itself.</p>
     <p className="mb-5">You can be grateful to a manager and still want to leave the role. There is room for both feelings.</p>
@@ -50,9 +50,9 @@ export default function CareerCase(){
     <p className="mt-7 font-serif text-xl">Huang Qiming · Founder of Qimen Strategy</p>
     <p className="mt-2 text-base">Qimen Dunjia Instructor, Feng Shui & Decision Consultant</p>
     <aside className="mt-12 border-t border-[#C8B893] pt-6">
-     <p>If you would like to talk, tell me what you would miss most about your current job and what worries you most about the new one.</p>
+     <p>Have an offer but still unsure whether to take it? Bring the details of both roles to a one-to-one Qimen Dunjia consultation. We’ll compare your prospects if you stay with the workload, job security and less obvious risks of the new role.</p>
      <div className="mt-5 flex flex-wrap items-center gap-5 text-base">
-      <a className="bg-[#14251F] px-5 py-3 text-white" data-conversion="career_case_whatsapp" href="https://wa.me/6589418791?text=Hello%2C%20I%E2%80%99d%20like%20to%20make%20an%20enquiry.">Chat with Huang Qiming on WhatsApp</a>
+      <a className="bg-[#14251F] px-5 py-3 text-white" data-conversion="career_case_whatsapp" href="https://wa.me/6589418791?text=Hello%2C%20I%E2%80%99d%20like%20to%20make%20an%20enquiry.">Book a career consultation</a>
       <Link className="underline underline-offset-4" href="/en/personal-advisory">Explore Qimen consultations</Link>
      </div>
     </aside>

@@ -27,11 +27,11 @@ export default function CareerCase(){
     <p className="mb-5">我自己也有18年的企业运营与管理经历。一个人在同一家公司做了十多年，积累下来的经验、人脉，还有同事之间的感情，哪一样是说放就能放下的？</p>
     <p className="mb-5">我分别为两位客户起了奇门遁甲盘。天盘看天时，地盘看地利，人盘看人和，神盘看神助。四盘合参，再结合两个人各自的处境，先看眼下的状况，再分别推演留下来和换工作，接下来可能会怎样。</p>
     <h2 className="mb-5 mt-12 font-serif text-2xl font-semibold leading-snug md:text-3xl">第一位客户，工作很努力，身体却未必吃得消</h2>
-    <p className="mb-5">从第一张盘来看，他在原公司的工作压力很大。平时任劳任怨，付出了很多。我当时特别担心，这样的工作强度持续下去，身体会不会吃不消。</p>
+    <p className="mb-5">从第一张盘来看，他在原公司的工作压力很大。平时任劳任怨，付出了很多。我当时就提醒他，长期这样扛下去，要特别留意工作压力给身体带来的隐患。</p>
     <p className="mb-5">再看新的工作机会，我当时的判断是，换过去以后，他的工作负担会轻很多。</p>
     <p className="mb-5">对这位客户来说，比较两份工作的时候，有一个问题值得和薪水、职位放在一起考虑。</p>
     <p className="my-7 font-serif text-2xl leading-relaxed text-[#654920]">照现在的节奏，再做三年，自己愿不愿意？身体又能不能承受？</p>
-    <p className="mb-5">这是我根据当时的工作压力给他的提醒。身体的实际状况，还得由医生来评估。</p>
+    <p className="mb-5">每个月多赚了多少，工资单上写得清清楚楚。为了挣这份钱，自己付出了多少精力、牺牲了多少休息时间，这笔账也值得算一算。</p>
     <h2 className="mb-5 mt-12 font-serif text-2xl font-semibold leading-snug md:text-3xl">第二位客户，领导很关照他，他却干得并不开心</h2>
     <p className="mb-5">第二张盘里，有两点让我印象很深。他在公司做得很辛苦，领导对他也确实比较关照。可说到这份工作本身，他并不快乐。</p>
     <p className="mb-5">一个人可以很感激自己的领导，同时也很想离开现在的岗位。这两种心情，完全可以同时存在。</p>
@@ -51,9 +51,9 @@ export default function CareerCase(){
     <p className="mt-7 font-serif text-xl">正心正念，用心服务，诚信待人。</p>
     <p className="mt-2 text-base">黄启明｜启明遁甲（Qimen Strategy）创始人 · 奇门遁甲实战派导师、风水与决策顾问</p>
     <aside className="mt-12 border-t border-[#C8B893] pt-6">
-     <p>想和我谈谈你的去留？可以先告诉我，你最舍不得现在这份工作的什么，又最担心新工作的哪一点。</p>
+     <p>手上已经有了新的工作机会，迟迟下不了决定？带着两份工作的具体情况来找我。我会为你起一张奇门盘，把留下来的发展空间、换工作后的压力与稳定性，以及容易忽略的风险，逐一分析给你听。</p>
      <div className="mt-5 flex flex-wrap items-center gap-5 text-base">
-      <a className="bg-[#14251F] px-5 py-3 text-white" data-conversion="career_case_whatsapp" href="https://wa.me/6589418791?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E3%80%82">WhatsApp 咨询黄老师</a>
+      <a className="bg-[#14251F] px-5 py-3 text-white" data-conversion="career_case_whatsapp" href="https://wa.me/6589418791?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E3%80%82">预约黄老师一对一事业咨询</a>
       <Link className="underline underline-offset-4" href="/zh/personal-advisory">了解奇门遁甲咨询</Link>
      </div>
     </aside>
