@@ -35,6 +35,7 @@ const localizedRoutes = [
   "/zodiac-2027/rabbit",
   "/zodiac-2027/rat",
   "/zodiac-2027/ox",
+  "/zodiac-2027/tiger",
   "/founder",
   "/courses",
   "/courses/foundation",

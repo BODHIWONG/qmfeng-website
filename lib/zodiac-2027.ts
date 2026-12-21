@@ -740,3 +740,243 @@ export const oxArticle: Record<ZodiacLocale, Guide> = {
   }
 };
 export const oxSources = [zodiacSources[0], zodiacSources[1], {zh:"Bonanno, G. A. (2004). Loss, trauma, and human resilience. American Psychologist, 59(1), 20–28.",en:"Bonanno, G. A. (2004). Loss, trauma, and human resilience. American Psychologist, 59(1), 20–28.",href:"https://pubmed.ncbi.nlm.nih.gov/14736317/"}];
+
+export const tigerArticle: Record<ZodiacLocale, Guide> = {
+  "zh": {
+    "title": "2027年属虎运势详解：寅木生丁火，事业财运如何谋定而后动？",
+    "description": "启明遁甲新加坡2027属虎运势：丁未羊年寅木五行、事业财运、感情、出生年份、十二节气流月及自我效能。",
+    "intro": "机会来了，究竟该不该接？有人手上已经有两三个项目，却仍然舍不得放下新的邀约；有人明明有能力，却迟迟不敢迈出第一步。两种处境看似相反，背后都需要回答同一个问题：我有没有足够的条件，把想做的事真正做好？2027年属虎的朋友，可以把这一年当作检验行动力与承载力的契机。",
+    "sections": [
+      [
+        "一、丁未羊年与寅虎：有生克，不等于有定论",
+        [
+          "寅为阳木，藏甲、丙、戊；丁为阴火，未为阴土，藏己、丁、乙。传统五行中木生火、火生土，寅木与丁火有生的关系，与未土有克的关系。寅未之间没有直接的六合、六冲、六害或三合关系。不能因为没有冲太岁便认定全年顺利，也不能把寅木生丁火直接断为个人泄气破财。",
+          "在完整八字中，十神须以日主为基准。若木为喜用与木为忌神，生泄的意义可能不同；月令、透干、根气、大运均须合参。寅支所藏丙火也不能直接等同于流年丁火。生肖分析提供的是传统象意，而非个人命局结论。"
+        ]
+      ],
+      [
+        "二、事业与经营：机会越多，越要选择",
+        [
+          "面对升职、跨部门项目或创业邀约，不妨先核实三个条件：有没有决定权、有没有可调用的资源、有没有明确的交付标准。一个看似重要的头衔，若只有责任而没有资源，可能并不值得接受。",
+          "经营者可以把新项目分为三类：已经验证需求、需要小规模试验、暂时缺少证据。把主要资源投入第一类，给第二类设定试验预算和截止日期，第三类暂不承诺。与其同时开拓五条业务线，不如先把一项真正有需求的服务做扎实。"
+        ]
+      ],
+      [
+        "三、财运与感情：行动需要边界",
+        [
+          "寅木克未土不能直接推导为属虎人得财。财星取决于日主，实际财务表现还取决于收入、成本、负债及市场。签约或投资之前，明确最坏情形下的损失、退出条件及资金来源；重大投资应寻求独立专业意见。",
+          "感情中的主动，不等于替对方决定。讨论共同生活、购房或家庭责任时，先询问对方的真实意愿。若自己总是承担所有任务，也可以练习提出明确的协助请求。真正的担当既包括行动，也包括尊重他人的选择。"
+        ]
+      ],
+      [
+        "四、不同出生年份：同为寅虎，不同命局",
+        [
+          "1950、2010庚寅；1962、2022壬寅；1974甲寅；1986丙寅；1998戊寅（立春后年柱示例）。年干五行分别为金、水、木、火、土。不能用年干代替日主，也不能凭这些组合给不同年份的属虎人排列吉凶。",
+          "1974年出生者可能关注事业接续与家庭资源，1986年出生者可能面临管理责任和专业发展之间的选择，1998年出生者可能正在建立职业技能。这些是可能的人生阶段，而不是命理预测。"
+        ]
+      ],
+      [
+        "五、以奇门审时度势：先判断局势，再决定投入",
+        [
+          "若咨询一项商业合作，时家奇门应针对实际问题起局，依事项取用神，考察宫位生克、旺衰、九星八门八神以及空亡等。生肖的木火土关系不能替代奇门盘，也不能直接判定某个宫位吉凶。",
+          "例如一个尚未验证的项目，先辨明客户需求与资源缺口，再比较试行、延后与放弃的代价。若决定试行，明确预算、交付指标及停止条件。识局是为了看清限制，谋局是为了找到合适的行动，而非证明自己永远正确。"
+        ]
+      ],
+      [
+        "六、以心理学强大内心：用行动建立自我效能",
+        [
+          "班杜拉在1977年的自我效能研究中讨论了四类信息来源：亲身完成任务的经验、观察他人、言语鼓励及生理状态。自我效能是对完成特定任务能力的判断，不等同于自尊，也不意味着相信自己就一定成功。该理论并非生肖预测的科学依据。",
+          "选一件你一直想做却没有开始的事，把它拆成一个七天内能够完成的任务。例如想开发新客户，先访谈三位潜在客户，记录他们真正需要什么；观察一位有经验的人如何沟通，再根据反馈改进。每次记录实际完成的动作与证据，让信心建立在经验上，而不是口号上。"
+        ]
+      ]
+    ],
+    "monthTitle": "七、十二节气流月：让行动有节奏",
+    "monthIntro": "丁年以壬寅起月，交节为界。以下结合传统地支象意提出反思方向，并非个人月运预测。",
+    "months": [
+      [
+        "壬寅月｜立春—惊蛰",
+        "月支与生肖同寅。选定年度最重要的目标，不把同支直接论作伏吟或凶兆。"
+      ],
+      [
+        "癸卯月｜惊蛰—清明",
+        "寅卯同属春木。把学习与拓展转化为一项可以验证的实际成果。"
+      ],
+      [
+        "甲辰月｜清明—立夏",
+        "寅辰属于寅卯辰三会木体系，但缺卯不能径论成会。盘点现有资源及尚未补齐的条件。"
+      ],
+      [
+        "乙巳月｜立夏—芒种",
+        "寅巳相害，并属寅巳申三刑体系。核对合作分工，避免以口头理解代替书面约定。"
+      ],
+      [
+        "丙午月｜芒种—小暑",
+        "寅午属寅午戌三合火体系的两支。检查项目扩张是否超过人力和资金承载能力。"
+      ],
+      [
+        "丁未月｜小暑—立秋",
+        "年、月同未。回顾投入与产出的差距，减少没有验证需求的支出。"
+      ],
+      [
+        "戊申月｜立秋—白露",
+        "寅申相冲。遇到计划调整时，先比较替代方案及转换成本，不凭冲象决定去留。"
+      ],
+      [
+        "己酉月｜白露—寒露",
+        "秋金渐旺。借季节象意检查流程、质量标准及合同履约情况。"
+      ],
+      [
+        "庚戌月｜寒露—立冬",
+        "寅戌属于三合火体系的两支，缺午不能直接论成局。整理已取得的成果与下一阶段资源。"
+      ],
+      [
+        "辛亥月｜立冬—大雪",
+        "寅亥六合，部分传统体系也论相破；不能机械地以合论吉。合作须核实双方真实承诺。"
+      ],
+      [
+        "壬子月｜大雪—小寒",
+        "冬水当令。留出学习、休息和复盘时间，避免以忙碌代替有效行动。"
+      ],
+      [
+        "癸丑月｜小寒—次年立春",
+        "丑未冲发生在月支与年支之间，并非寅虎直接受冲。整理年度账目及下一年的优先事项。"
+      ]
+    ],
+    "closingTitle": "启明一问",
+    "closing": "你现在缺少的究竟是机会，还是把已有机会做好所需要的能力与资源？真正的行动力，不是每一次都冲在前面，而是知道什么时候出手、为什么出手，以及怎样把事情做成。",
+    "faq": [
+      [
+        "2027年属虎犯太岁吗？",
+        "按常见年支关系，寅未没有直接的冲、刑、害、破或同支值太岁关系。但这不能决定个人全年运势。"
+      ],
+      [
+        "属虎2027年适合创业吗？",
+        "先验证市场需求、资金、人力与风险承受能力；生肖不能决定创业成败。"
+      ],
+      [
+        "寅木生丁火是不是代表财运好？",
+        "不能直接这样判断。五行生克和十神须结合日主及完整命局分析。"
+      ]
+    ],
+    "disclaimer": "本文介绍传统生肖文化与心理学行动方法，不是个人八字、实际奇门排盘或确定性预测。重大财务、法律、健康事项请寻求相关专业意见。"
+  },
+  "en": {
+    "title": "Tiger Horoscope 2027: Career, Wealth and the Wisdom of Acting with Purpose",
+    "description": "Qimen Strategy Singapore's Tiger guide for the 2027 Fire Goat year: Yin Wood, career, finances, relationships, birth years, twelve solar months and self-efficacy.",
+    "intro": "Should you accept the next opportunity? Some people already have several projects but cannot turn down another invitation. Others have the skills but hesitate to take the first step. Both situations raise a useful question: do I have the conditions to do this well? For readers born in the Year of the Tiger, 2027 offers an occasion to examine the relationship between ambition and capacity.",
+    "sections": [
+      [
+        "1. Yin Wood and the Fire Goat year: relationships are not verdicts",
+        [
+          "Yin represents Yang Wood and contains Jia, Bing and Wu. Ding represents Yin Fire; Wei represents Yin Earth and contains Ji, Ding and Yi. In the traditional five-phase cycle, Wood generates Fire and Fire generates Earth; Wood controls Earth. Yin and Wei do not form a direct combination, clash, harm or three-harmony pairing. Neither the absence of a Tai Sui clash nor the Wood–Fire relationship establishes personal fortune.",
+          "In Four Pillars analysis, the Ten Gods depend on the day stem. Whether Wood is favourable depends on the full chart, seasonal strength, roots and longer cycles. Bing Fire hidden in Yin is not identical to the year's Ding Fire. Zodiac symbolism is not a personal chart conclusion."
+        ]
+      ],
+      [
+        "2. Career and business: choose opportunities rather than collecting them",
+        [
+          "Before accepting a promotion, cross-functional project or business invitation, establish your authority, available resources and delivery criteria. A prestigious title with responsibility but no resources may not be worth accepting.",
+          "Separate new projects into those with demonstrated demand, those needing a small test and those lacking evidence. Concentrate resources on the first group, set a trial budget and deadline for the second, and avoid commitments to the third. One well-developed service may be more valuable than five unfinished initiatives."
+        ]
+      ],
+      [
+        "3. Finances and relationships: initiative needs boundaries",
+        [
+          "Yin Wood controlling Wei Earth does not mean every Tiger gains wealth. Traditional wealth indicators depend on the day stem; actual finances depend on income, costs, liabilities and markets. Before a contract or investment, establish potential losses, exit terms and funding. Seek independent professional advice for significant investments.",
+          "Taking initiative in a relationship does not mean deciding for someone else. When discussing living arrangements, property or family responsibilities, ask what the other person actually wants. If you routinely carry every task, practise making a specific request for help. Responsibility includes respecting another person's choices."
+        ]
+      ],
+      [
+        "4. Tiger birth years and individual circumstances",
+        [
+          "Selected year pillars after Li Chun: Geng Yin (1950, 2010), Ren Yin (1962, 2022), Jia Yin (1974), Bing Yin (1986) and Wu Yin (1998). The stems represent Metal, Water, Wood, Fire and Earth. None substitutes for the day stem or permits a ranking of personal fortune.",
+          "Someone born in 1974 may be considering succession and family resources; someone born in 1986 may be balancing management and professional development; someone born in 1998 may be building career skills. These are possible life stages, not predictions."
+        ]
+      ],
+      [
+        "5. Qimen strategy: understand the situation before committing resources",
+        [
+          "For a specific business question, traditional time-based Qimen requires a chart, relevant indicators and analysis of palace relationships, strength, Stars, Gates, Deities and emptiness. Zodiac Wood–Fire–Earth relationships cannot substitute for a Qimen chart or establish a palace's interpretation.",
+          "For an untested project, identify customer demand and resource gaps, then compare a trial, postponement and withdrawal. If proceeding with a trial, define the budget, delivery measures and stopping conditions. Reading the situation is about recognising constraints; planning is about choosing a workable action, not proving yourself right."
+        ]
+      ],
+      [
+        "6. Psychology: build self-efficacy through experience",
+        [
+          "Albert Bandura's 1977 research described four sources of efficacy information: personal accomplishments, observing others, verbal persuasion and physiological states. Self-efficacy concerns perceived ability to perform a particular task. It is not general self-esteem or a guarantee of success, and does not validate zodiac predictions.",
+          "Choose something you have postponed and define a task you can complete within seven days. If you want to develop new customers, interview three potential clients, observe how an experienced colleague communicates and improve your approach using feedback. Record what you actually accomplished. Build confidence on experience rather than slogans."
+        ]
+      ]
+    ],
+    "monthTitle": "7. Twelve solar-term months: give action a rhythm",
+    "monthIntro": "The Ding-year sequence starts with Ren Yin at Li Chun. Months change at the relevant solar term. These symbolic associations are reflection prompts, not individual forecasts.",
+    "months": [
+      [
+        "Ren Yin | Li Chun–Jing Zhe",
+        "The month shares Yin with the sign. Choose the year's most important goal without treating repetition as an adverse omen."
+      ],
+      [
+        "Gui Mao | Jing Zhe–Qing Ming",
+        "Yin and Mao share the spring Wood association. Turn learning into a verifiable result."
+      ],
+      [
+        "Jia Chen | Qing Ming–Li Xia",
+        "Yin and Chen belong to the Yin–Mao–Chen seasonal grouping; without Mao the full grouping is not established. Identify missing resources."
+      ],
+      [
+        "Yi Si | Li Xia–Mang Zhong",
+        "Yin and Si form a harm pairing and belong to the Yin–Si–Shen punishment grouping. Confirm responsibilities in writing."
+      ],
+      [
+        "Bing Wu | Mang Zhong–Xiao Shu",
+        "Yin and Wu belong to the Fire harmony grouping. Check whether expansion exceeds staffing or funding capacity."
+      ],
+      [
+        "Ding Wei | Xiao Shu–Li Qiu",
+        "Wei appears in both year and month. Review returns on effort and reduce spending on unvalidated demand."
+      ],
+      [
+        "Wu Shen | Li Qiu–Bai Lu",
+        "Yin and Shen form a clash. Compare alternatives and transition costs rather than deciding on the symbol alone."
+      ],
+      [
+        "Ji You | Bai Lu–Han Lu",
+        "As autumn Metal strengthens, review processes, quality standards and contractual delivery."
+      ],
+      [
+        "Geng Xu | Han Lu–Li Dong",
+        "Yin and Xu belong to the Fire harmony grouping; without Wu the full grouping is not established. Document results and resources."
+      ],
+      [
+        "Xin Hai | Li Dong–Da Xue",
+        "Yin and Hai form a combination and are also described as a break pairing in some systems. Verify commitments rather than assuming favourable outcomes."
+      ],
+      [
+        "Ren Zi | Da Xue–Xiao Han",
+        "As winter Water strengthens, allow time for learning, rest and review. Activity is not the same as progress."
+      ],
+      [
+        "Gui Chou | Xiao Han–next Li Chun",
+        "Chou clashes with the year's Wei, not directly with Yin. Close the annual accounts and choose next year's priorities."
+      ]
+    ],
+    "closingTitle": "A question from Qiming",
+    "closing": "Do you lack opportunities, or the capabilities and resources to make the most of those you already have? Effective action is not about always being first. It is knowing when to act, why to act and how to finish well.",
+    "faq": [
+      [
+        "Does the Tiger offend Tai Sui in 2027?",
+        "Under common year-branch conventions, Yin and Wei do not form a direct clash, punishment, harm, break or same-branch Tai Sui relation. This does not establish personal fortune."
+      ],
+      [
+        "Is 2027 a good year for Tigers to start a business?",
+        "Verify demand, funding, staffing and risk capacity. A zodiac sign cannot determine business success."
+      ],
+      [
+        "Does Yin Wood generating Ding Fire indicate wealth?",
+        "Not by itself. Traditional five-phase and Ten Gods interpretation requires the day stem and full chart."
+      ]
+    ],
+    "disclaimer": "This guide introduces traditional zodiac culture and psychological action methods. It is not a personal BaZi or Qimen chart or a guaranteed forecast. Seek appropriate professional advice for significant financial, legal or health matters."
+  }
+};
+export const tigerSources = [zodiacSources[0], zodiacSources[1], {zh:"Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. Psychological Review, 84(2), 191–215.",en:"Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. Psychological Review, 84(2), 191–215.",href:"https://pubmed.ncbi.nlm.nih.gov/847061/"}];
