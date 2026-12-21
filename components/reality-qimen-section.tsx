@@ -41,9 +41,9 @@ export default function RealityQimenSection() {
         <p className="mt-4 max-w-4xl leading-8">{t("黄启明老师将天盘、地盘、人盘、神盘合在一起，结合当事人的实际处境，看清当下的状况，研判事情的发展趋势，推演不同选择可能带来的结果。", "Huang Qiming reads the Heaven, Earth, Human and Spirit Plates together in the context of your situation. He examines what is happening now, how events may unfold and where different choices could lead.")}</p>
         <ul className="my-8 grid grid-cols-2 gap-5 lg:grid-cols-4">
           {layers.map(([zh,en,key,meaning,desc,detail])=>(
-            <li key={en} className="border-t border-[#99805B] pt-4">
-              <h3 className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl">{t(zh,en)}<span className="text-base text-[#69512D]">{t(key,meaning)}</span></h3>
-              <p className="mt-2 text-sm leading-6">{t(desc,detail)}</p>
+            <li key={en} className="border-t-2 border-[#91703F] pt-4">
+              <h3 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-[1.75rem] font-bold leading-tight text-[#09251C] sm:text-[2rem] xl:text-4xl">{t(zh,en)}<span className="text-base font-semibold leading-snug text-[#583A16] sm:text-lg">{t(key,meaning)}</span></h3>
+              <p className="mt-3 text-[0.9375rem] leading-7 text-[#20231F]">{t(desc,detail)}</p>
             </li>
           ))}
         </ul>
