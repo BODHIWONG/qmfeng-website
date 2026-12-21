@@ -48,8 +48,8 @@ export default function CareerCase(){
     <p>Both clients later told me they had a clearer sense of direction and had noticed risks they had previously overlooked.</p>
     <p className="mt-5">After 18 years of practising Qimen Dunjia, messages like this still mean a great deal to me.</p>
     <p className="mt-5">I often feel that a Qimen reading can do more than help someone see a way forward. At times, there is a kind of healing in that conversation.</p>
-    <p className="mt-5">When you’re walking in the dark, the hardest part is wondering whether there’s still a path ahead. A single lamp, even one that lights only the next few steps, can steady you.</p>
-    <p className="my-8 border-l-2 border-[#B28F52] pl-5 font-serif text-xl leading-9 text-[#123629]">When someone feels lost, I hope I can light that lamp for them. I want them to see a way forward, to feel hopeful about the future again and, in their darkest moments, even to find the courage to keep living.</p>
+    <p className="mt-5">Under intense pressure, it can be hard to see how you’ll get through tomorrow, let alone imagine life three or five years from now.</p>
+    <p className="my-8 border-l-2 border-[#B28F52] pl-5 font-serif text-xl leading-9 text-[#123629]">When someone feels lost, even in despair, I hope I can light a lamp for them. It may only illuminate the next few steps. Sometimes seeing that there is still a path ahead can bring back hope for the future, even the courage to keep living.</p>
     <p className="mt-7 font-serif text-xl">Huang Qiming · Founder of Qimen Strategy</p>
     <p className="mt-2 text-base">Qimen Dunjia Instructor, Feng Shui & Decision Consultant</p>
     <aside className="mt-12 border-t border-[#C8B893] pt-6">
