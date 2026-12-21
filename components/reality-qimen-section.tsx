@@ -1,90 +1,69 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, Compass, ListChecks } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 
-const perspectives = [
-  {
-    label: ["现实条件", "Practical checks"],
-    icon: ListChecks,
-    title: ["先核实这家店能否经营下去", "Check whether the shop can sustain itself"],
-    points: [
-      ["算清成本", "Calculate costs", "把租金、装修和人手算进去，每天要做多少生意才能打平？", "Including rent, fit-out and staffing, how much daily revenue would break even?"],
-      ["验证客源", "Verify demand", "分时段观察人流，再看周边客户是否需要你的产品。", "Observe foot traffic at different times and check whether nearby customers want what you sell."],
-      ["看清退路", "Review the exit terms", "如果试营不顺，现金能撑多久？租约允许提前退出吗？", "If the trial is slow, how long can cash last? Does the lease allow an early exit?"],
-    ],
-  },
-  {
-    label: ["奇门视角", "Qimen perspective"],
-    icon: Compass,
-    title: ["换个角度，梳理时机与阻力", "Consider timing and possible obstacles"],
-    points: [
-      ["时机", "Timing", "现在签约，还是先试营一段时间？有哪些条件值得等一等？", "Sign now or run a trial first? What might be worth waiting for?"],
-      ["人事", "People", "合伙人的分工、投入和决策权，还有哪些需要先谈清楚？", "Which responsibilities, commitments and decision rights still need to be agreed?"],
-      ["阻力", "Obstacles", "如果推进受阻，最可能卡在哪里？有哪些迹象可以先核实？", "If progress stalls, where might it happen? What signs can you verify early?"],
-    ],
-  },
-] as const;
+const layers = [
+  ["天盘", "Heaven", "天时", "Timing", "看九星，分析时机与形势。", "The Nine Stars suggest how favourable the timing may be."],
+  ["地盘", "Earth", "地利", "Setting", "看九宫与地盘干，了解所处环境和已有条件。", "The Nine Palaces and Earth Plate stems describe the setting and existing conditions."],
+  ["人盘", "Human", "人和", "People", "看八门，分析人的选择、行动与彼此配合。", "The Eight Gates reflect decisions, actions and cooperation."],
+  ["神盘", "Spirit", "神助", "Subtle influences", "看八神，留意潜在的助力与阻力。", "The Eight Spirits point to less obvious sources of support or friction."],
+];
 
 export default function RealityQimenSection() {
   const { t } = useLanguage();
   const [active, setActive] = useState(0);
-  const perspective = perspectives[active];
-
+  const stages = [
+    {
+      label: t("当下状况", "Present"),
+      title: t("铺位合适，开店的条件齐了吗？", "The location looks good. Are you ready to open?"),
+      body: t("假设这间店临街，租金也合适，但合伙人的出资还没到位，装修工期也没定。地利虽有优势，人和与天时却还没跟上。眼下要弄清的，是谁能在什么时候把事情落实。", "Suppose the shop has street frontage and affordable rent, but your partner’s funding and the renovation schedule are still uncertain. The location looks promising. The immediate question is who can commit to what, and by when."),
+      action: t("先确认出资日期、交铺时间和最早开业日。", "Confirm when funds will arrive, when you get the keys and when you can open.")
+    },
+    {
+      label: t("发展趋势", "Trend"),
+      title: t("时间往后推，局面会怎么变？", "What changes if opening day slips?"),
+      body: t("如果租期先开始，装修却一再延后，店还没开就得付租金。原本的时机问题，可能逐渐变成资金压力，甚至影响合伙关系。再结合神盘看潜在助力，比如业主是否愿意给装修宽限期。", "If rent starts before renovations are complete, a delay can turn into cash pressure and strain the partnership. The Spirit Plate invites a further question about possible support. Would the landlord allow a rent-free fit-out period?"),
+      action: t("把开业日推迟一个月试算，看看多出的成本由谁承担。", "Model a one-month delay and agree who would cover the extra cost.")
+    },
+    {
+      label: t("可能结果", "Outcomes"),
+      title: t("现在签，还是谈妥条件再签？", "Sign now or negotiate first?"),
+      body: t("按原条件签，可能保住铺位，却要承担空付租金的风险。等出资落实、免租期写进合约再签，开业压力会小一些，但也可能错过铺位。四盘合参，最终要看哪些条件会改变结果。", "Signing now may secure the shop but leave you paying rent before you can trade. Waiting for funding and a written rent-free period may ease the pressure, though another tenant could take the space. Reading all four plates together highlights what could change the outcome."),
+      action: t("如果最担心开业延误，先和业主谈起租日，再决定是否签约。", "If delays are the main concern, discuss the rent start date before deciding.")
+    }
+  ];
+  const stage = stages[active];
   return (
     <section id="approach" aria-labelledby="approach-heading" className="scroll-mt-24 bg-[var(--brand-stone)] px-5 py-12 text-[var(--brand-ink)] sm:px-8 md:py-20">
       <div className="mx-auto max-w-6xl">
-        <header className="mb-7 grid gap-3 md:grid-cols-[1.2fr_1fr] md:items-end">
-          <h2 id="approach-heading" className="text-4xl leading-tight md:text-6xl">Reality × Qimen</h2>
-          <p className="max-w-md text-sm leading-7 text-[var(--brand-body)] sm:text-base">
-            {t("切换视角，看看如何用现实条件与奇门遁甲分析同一个问题。",
-              "Switch perspectives to see how practical checks and Qi Men Dun Jia approach the same decision.")}
-          </p>
-        </header>
-
+        <h2 id="approach-heading" className="font-serif text-3xl leading-tight md:text-5xl">{t("奇门遁甲，如何看清一件事？", "How does a Qimen reading work?")}</h2>
+        <p className="mt-4 max-w-4xl leading-8">{t("黄启明老师将天盘、地盘、人盘、神盘合在一起，结合当事人的实际处境，看清当下的状况，研判事情的发展趋势，推演不同选择可能带来的结果。", "Huang Qiming reads the Heaven, Earth, Human and Spirit Plates together in the context of your situation. He examines what is happening now, how events may unfold and where different choices could lead.")}</p>
+        <ul className="my-8 grid grid-cols-2 gap-5 lg:grid-cols-4">
+          {layers.map(([zh,en,key,meaning,desc,detail])=>(
+            <li key={en} className="border-t border-[#99805B] pt-4">
+              <h3 className="flex flex-wrap items-baseline gap-x-3 font-serif text-2xl">{t(zh,en)}<span className="text-base text-[#69512D]">{t(key,meaning)}</span></h3>
+              <p className="mt-2 text-sm leading-6">{t(desc,detail)}</p>
+            </li>
+          ))}
+        </ul>
         <div className="grid border border-[#B8B0A3] bg-[var(--brand-paper)] md:grid-cols-[1fr_2.15fr]">
-          <div className="flex flex-col justify-center bg-[var(--brand-ink)] p-6 text-[var(--brand-paper)] md:p-8">
-            <h3 className="text-2xl leading-snug md:text-3xl">
-              {t("看中一个店面，现在该签约吗？", "You found a shop space. Should you sign the lease?")}
-            </h3>
-            <p className="mt-3 text-sm leading-7 text-[#DAD6CE]">
-              {t("假设租金在预算内，但客流和开业安排还未确认。", "The rent fits your budget, but foot traffic and opening plans are still uncertain.")}
-            </p>
+          <div className="flex flex-col justify-center bg-[#14251F] p-6 text-[#FFF9EF] md:p-8">
+            <p className="text-sm tracking-widest text-[#E2C48A]">{t("四盘合参 · 情境示例","ILLUSTRATIVE EXAMPLE")}</p>
+            <h3 className="mt-4 font-serif text-2xl leading-snug md:text-3xl">{t("看中一个店面，现在该签约吗？","Should I sign the lease for this shop?")}</h3>
           </div>
-
-          <div className="p-4 sm:p-6 md:p-8">
-            <div role="group" aria-label={t("选择分析视角", "Choose a perspective")} className="grid grid-cols-2 gap-2">
-              {perspectives.map(({ label, icon: Icon }, index) => (
-                <button key={label[1]} type="button" aria-controls="approach-perspective" aria-pressed={active === index} onClick={() => setActive(index)}
-                  className="flex min-h-12 items-center justify-center gap-2 border border-[#ADA394] px-2 py-2 text-sm font-semibold leading-snug transition-colors hover:border-[#6B5A40] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B5A40] aria-pressed:border-[#B9A37A] aria-pressed:bg-[#B9A37A] sm:px-4">
-                  <Icon size={17} className="shrink-0" aria-hidden="true" />
-                  {t(...label)}
-                </button>
+          <div className="p-4 sm:p-8">
+            <div role="group" aria-label={t("切换分析阶段","Explore the reading")} className="grid grid-cols-3 gap-2">
+              {stages.map(({label},index)=>(
+                <button key={index} type="button" aria-controls="approach-perspective" aria-pressed={active===index} onClick={()=>setActive(index)}
+                  className="min-h-12 border border-[#ADA394] text-xs font-semibold hover:border-[#6B5A40] focus-visible:outline-offset-2 aria-pressed:border-[#B9A37A] aria-pressed:bg-[#B9A37A] sm:text-base">{label}</button>
               ))}
             </div>
-
-            <div id="approach-perspective" aria-live="polite" className="mt-5">
-              <h3 className="text-2xl leading-tight">{t(...perspective.title)}</h3>
-              <ul className="mt-4 grid gap-2 sm:grid-cols-3">
-                {perspective.points.map(([labelZh, labelEn, descZh, descEn]) => (
-                  <li key={labelEn} className="border-t border-[#B8B0A3] px-1 pt-3">
-                    <p className="text-sm font-semibold">{t(labelZh, labelEn)}</p>
-                    <p className="mt-1 text-sm leading-6 text-[var(--brand-body)]">{t(descZh, descEn)}</p>
-                  </li>
-                ))}
-              </ul>
+            <div id="approach-perspective" aria-live="polite" aria-atomic="true" className="mt-6">
+              <h4 className="font-serif text-2xl leading-snug">{stage.title}</h4>
+              <p className="mt-3 leading-7">{stage.body}</p>
+              <p className="mt-5 border-l-2 border-[#B9A37A] pl-4 text-sm leading-6"><strong className="mr-3">{t("破局思路","Next step")}</strong>{stage.action}</p>
             </div>
-          </div>
-        </div>
-
-        <div className="mt-4 flex items-start gap-3 border-l-2 border-[#B9A37A] bg-[var(--brand-paper)] px-4 py-3">
-          <Check size={18} className="mt-0.5 shrink-0 text-[#6B5A40]" aria-hidden="true" />
-          <div className="text-sm leading-6">
-            <span className="font-semibold">{t("综合下一步", "Putting both views together")}</span>
-            <ArrowRight size={14} className="mx-2 inline align-middle" aria-hidden="true" />
-            <span className="text-[var(--brand-body)]">{t("先验证客流和成本，再谈试营与租约退出条件。奇门视角提出的问题，也要回到现实中核实。",
-              "Check demand and costs first, then discuss a trial and exit terms. Use the Qimen questions to guide further checks.")}</span>
           </div>
         </div>
       </div>
