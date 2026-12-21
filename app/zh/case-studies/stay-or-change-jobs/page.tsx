@@ -47,7 +47,10 @@ export default function CareerCase(){
      <footer className="mt-3 text-sm text-[#E2C48A]">其中一位客户的 WhatsApp 留言节选，中文为译文</footer>
     </blockquote>
     <p>两位客户后来都告诉我，自己对接下来要走的方向清楚了很多，也注意到了一些之前忽略的隐患。</p>
-    <p className="mt-5">从事奇门遁甲实战18年，每当有客户带着一肚子的疑问来找我，聊完以后，离开的时候心里有了底，我就很开心。</p>
+    <p className="mt-5">做了18年奇门遁甲，收到这样的留言，我心里还是很高兴。</p>
+    <p className="mt-5">我常常觉得，奇门遁甲除了帮人看清未来的方向，有时候，也是一种心灵的疗愈。</p>
+    <p className="mt-5">一个人走在黑暗里，最难熬的时候，是不知道前面还有没有路。这个时候，哪怕只有一盏灯，照亮脚下的几步，他心里也会多一份踏实。</p>
+    <p className="my-8 border-l-2 border-[#B28F52] pl-5 font-serif text-xl leading-9 text-[#123629]">我希望，在一个人最迷茫的时候，我能为他点亮这样一盏灯。让他看见前面的路，对未来重新充满希望，甚至在最艰难的时候，重新找到活下去的勇气。</p>
     <p className="mt-7 font-serif text-xl">正心正念，用心服务，诚信待人。</p>
     <p className="mt-2 text-base">黄启明｜启明遁甲（Qimen Strategy）创始人 · 奇门遁甲实战派导师、风水与决策顾问</p>
     <aside className="mt-12 border-t border-[#C8B893] pt-6">
