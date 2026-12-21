@@ -83,7 +83,7 @@ export default function PersonalAdvisoryContent() {
             </div>
             <div className="border-l border-[#B9A37A]/40 pl-5 text-sm leading-7 text-[#DAD6CE]">
               <p className="text-xs tracking-[.17em] text-[#B9A37A]">YOUR DECISION / YOUR PACE</p>
-              <p className="mt-3">{t("先选择，再沟通。个人专题咨询 S$398 起，商业专题 S$698 起，综合决策 S$998 起；具体范围与费用预约前确认。","Personal consultation from S$398, business from S$698 and complex decisions from S$998. Scope and fees are confirmed before booking.")}</p>
+              <p className="mt-3">{t("先选择，再沟通。个人专题咨询 S$398 起，商业专题 S$698 起，综合决策 S$1,698 起；具体范围与费用预约前确认。","Personal consultation from S$398, business from S$698 and complex decisions from S$1,698. Scope and fees are confirmed before booking.")}</p>
             </div>
           </div>
         </section>
@@ -102,7 +102,7 @@ export default function PersonalAdvisoryContent() {
                     <span className="flex items-center justify-between gap-3"><span className={`grid size-11 place-items-center border ${active?"border-[#B9A37A]/50 text-[#B9A37A]":"border-[#DAD6CE] text-[#6B5A40]"}`}><Icon size={21}/></span><span className={`flex items-center gap-2 text-xs tracking-widest ${active?"text-[#D8C399]":"text-[#6B5A40]"}`}>0{i+1}{active&&<CheckCircle2 size={18}/>}</span></span>
                     <span className={`mt-5 block text-xs leading-5 ${active?"text-[#D8C399]":"text-[#6B5A40]"}`}>{t(item.labelZh,item.labelEn)}</span>
                     <span className="mt-3 block font-serif text-2xl font-semibold leading-tight">{t(item.nameZh,item.nameEn)}</span>
-                    <span className="mt-3 block text-lg font-semibold">S${[398,698,998][i]} {t("起","onwards")}</span>
+                    <span className="mt-3 block text-lg font-semibold">S${[398,698,1698][i].toLocaleString("en-SG")} {t("起","onwards")}</span>
                     <span className={`mt-3 block text-sm leading-7 ${active?"text-[#DAD6CE]":"text-[#55534F]"}`}>{t(item.bodyZh,item.bodyEn)}</span>
                   </button>
                   <div className={`mt-5 flex-1 border-t pt-4 ${active?"border-[#B9A37A]/25":"border-[#DAD6CE]"}`}>

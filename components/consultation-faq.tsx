@@ -22,11 +22,11 @@ const rows = [
   {
     "zh": [
       "启明遁甲怎么收费？会强制购买风水物品吗？",
-      "个人专题咨询S$398起，商业专题咨询S$698起，综合决策咨询S$998起。住宅与企业风水勘察按项目需求报价。预约前确认服务范围、咨询时长及费用。我们坚持正心正念，不制造焦虑、不强迫消费、不强制购买风水物品。"
+      "个人专题咨询S$398起，商业专题咨询S$698起，综合决策咨询S$1,698起。住宅与企业风水勘察按项目需求报价。预约前确认服务范围、咨询时长及费用。我们坚持正心正念，不制造焦虑、不强迫消费、不强制购买风水物品。"
     ],
     "en": [
       "How much does a consultation cost? Must I purchase Feng Shui products?",
-      "Personal consultations start at S$398, business consultations at S$698, and complex decision consultations at S$998. Residential and commercial Feng Shui projects are quoted according to scope. Session length, scope and fees are confirmed before booking. We do not use fear-based selling, pressure clients or require product purchases."
+      "Personal consultations start at S$398, business consultations at S$698, and complex decision consultations at S$1,698. Residential and commercial Feng Shui projects are quoted according to scope. Session length, scope and fees are confirmed before booking. We do not use fear-based selling, pressure clients or require product purchases."
     ]
   },
   {
