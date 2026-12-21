@@ -7,7 +7,7 @@ import { FixedLanguageProvider } from "@/contexts/language-context";
 const title = "After a decade with one employer, should I stay or move on?";
 const description = "Two Singapore career consultations with Huang Qiming explore how to compare job security, growth and the risks of changing employers after more than ten years.";
 export const metadata: Metadata = {
- title, description,
+ title: "Should I Change Jobs? Qimen Dunjia Career Reading Singapore", description,
  alternates:{canonical:"https://www.qmfeng.com/en/case-studies/stay-or-change-jobs",languages:{"zh-SG":"https://www.qmfeng.com/zh/case-studies/stay-or-change-jobs","en-SG":"https://www.qmfeng.com/en/case-studies/stay-or-change-jobs"}},
  openGraph:{title,description,url:"https://www.qmfeng.com/en/case-studies/stay-or-change-jobs",type:"article",publishedTime:"2026-12-21",authors:["Huang Qiming"]}
 };
@@ -20,30 +20,35 @@ export default function CareerCase(){
     <Link className="text-sm text-[#654920] underline underline-offset-4" href="/en/case-studies">← Case studies</Link>
     <h1 className="mt-7 font-serif text-4xl leading-tight md:text-5xl">{title}</h1>
     <p className="mb-9 mt-5 border-b border-[#C8B893] pb-5 text-sm">Huang Qiming · Singapore · 21 December 2026</p>
-    <p className="mb-6 font-serif text-2xl leading-relaxed text-[#704D1D]">You have already given one company more than ten years. Would you choose to give it ten more?</p>
-    <p className="mb-5">On 19 December, two clients came to my studio in Singapore for separate consultations. Each had spent more than a decade with the same employer. Both were weighing a new job opportunity.</p>
-    <p className="mb-5">They wanted to know whether a move would be an improvement and whether the new job would last. What stayed with me was the question they had about the job they already knew.</p>
-    <h2 className="mb-5 mt-12 font-serif text-2xl font-semibold leading-snug md:text-3xl">Is this still worth doing?</h2>
-    <p className="mb-5">After ten years, you probably know who to call when something goes wrong. You know which problems you can handle yourself. Yet you may find it surprisingly hard to say where another three years in the same role would take you.</p>
-    <p className="mb-5">The trust and experience you have built count for a great deal. Your first decade can have been time well spent even if you decide to spend the next one elsewhere.</p>
-    <h2 className="mb-5 mt-12 font-serif text-2xl font-semibold leading-snug md:text-3xl">Two people, two separate Qimen charts</h2>
-    <p className="mb-5">I drew a separate chart for each client. We started with their present circumstances, then considered how things might develop if they stayed or moved. Which path might address the concern that brought them in? What could they be overlooking?</p>
-    <p className="mb-5">I read four plates together. The Heaven Plate concerns timing. The Earth Plate reflects the conditions already in place. The Human Plate brings people and their actions into view. The Spirit Plate draws attention to less obvious sources of support or resistance.</p>
-    <p className="mb-5">Consider someone waiting for a promotion. Their manager may be a strong supporter, yet the department has no approved opening. There is a difference between having an advocate, having a funded position and having a date when the move can happen.</p>
-    <p className="mb-5">When a reading suggests someone may help, I want to know more. Does that person have the authority to make the change when it matters?</p>
-    <h2 className="mb-5 mt-12 font-serif text-2xl font-semibold leading-snug md:text-3xl">How secure is the new job? Ask why it is open.</h2>
-    <p className="mb-5">A higher salary matters to some people. Others would happily take a little less for a job they could settle into. If that sounds like you, try asking one question at the interview.</p>
-    <p className="mb-5">Was this role created because the business is growing, or would I be taking over from someone?</p>
-    <p className="mb-5">For a new role, has the team budget been approved? For a replacement, how long did the last person stay, and what will be the hardest part of the handover? The answers can tell you more about your working day than the title on your offer.</p>
-    <p className="mb-5">These examples illustrate the method. The individual charts and personal circumstances remain private.</p>
-    <h2 className="mb-5 mt-12 font-serif text-2xl font-semibold leading-snug md:text-3xl">A message after the session</h2>
+    <p className="mb-5">On 19 December, two clients came to my studio in Singapore for separate career consultations. Each had spent more than ten years with the same employer. Both had a new job opportunity to consider.</p>
+    <p className="mb-5">Would the new job be better? How secure would it be? How much room was there to grow if they stayed? Eventually, both came back to the same question.</p>
+    <p className="my-7 font-serif text-2xl leading-relaxed text-[#654920]">Is the job I have now still worth doing?</p>
+    <p className="mb-5">I spent 18 years in business operations and management myself. I know how much it means to have colleagues you trust and a place you have earned over the years. It can be hard to walk away.</p>
+    <p className="mb-5">I drew a separate Qimen Dunjia chart for each client. I read the Heaven, Earth, Human and Spirit Plates together, considering timing, circumstances, relationships and less obvious sources of support or resistance. We looked at where each person stood and how things might unfold if they stayed or changed jobs.</p>
+    <h2 className="mb-5 mt-12 font-serif text-2xl font-semibold leading-snug md:text-3xl">The first client had been carrying a heavy workload</h2>
+    <p className="mb-5">My reading of the first chart was that he was under considerable pressure at work. He had quietly taken on a great deal. I was concerned about what keeping up that pace might mean for his health over time.</p>
+    <p className="mb-5">My assessment at the time was that the new role would be considerably less demanding.</p>
+    <p className="mb-5">Alongside pay and seniority, I felt one question deserved his attention.</p>
+    <p className="my-7 font-serif text-2xl leading-relaxed text-[#654920]">Would you want to work at this pace for another three years? Could you keep it up?</p>
+    <p className="mb-5">I raised this as a concern about his workload. A medical assessment is something only a healthcare professional can provide.</p>
+    <h2 className="mb-5 mt-12 font-serif text-2xl font-semibold leading-snug md:text-3xl">The second client had a supportive manager and was unhappy at work</h2>
+    <p className="mb-5">Two things stood out in the second chart. His work was demanding, and his manager looked out for him. Yet he took little pleasure in the job itself.</p>
+    <p className="mb-5">You can be grateful to a manager and still want to leave the role. There is room for both feelings.</p>
+    <p className="mb-5">A date also stood out in this reading.</p>
+    <p className="my-7 font-serif text-2xl leading-relaxed text-[#654920]">My prediction was that he would leave his current employer after 6 April 2027.</p>
+    <p className="mb-5">I made that prediction during the consultation on 19 December. It remains unverified at the time of writing.</p>
+    <h2 className="mb-5 mt-12 font-serif text-2xl font-semibold leading-snug md:text-3xl">The same question, two different concerns</h2>
+    <p className="mb-5">The first consultation made me think about the personal cost of holding on to a stable job. The second reminded me how easily gratitude to a good manager can become tangled up with the question of whether you still enjoy the work.</p>
+    <p className="mb-5">Both clients told me the conversations had helped things fall into place. One later sent me this message on WhatsApp.</p>
     <blockquote className="my-7 border-l-4 border-[#BA9655] bg-[#14251F] p-6 text-[#FAF6EA]">
      <p lang="en" className="font-serif text-2xl">“It was quite an insightful session.”</p>
      
      <footer className="mt-3 text-sm text-[#E2C48A]">Excerpt from one client’s WhatsApp message</footer>
     </blockquote>
-    <p>Both clients later told me they had a clearer sense of direction and had noticed risks they had overlooked. Whether they ultimately changed jobs is a separate question.</p>
-    <p className="mt-6">If you are weighing two jobs, imagine they paid exactly the same. A year from now, where would you rather spend an ordinary Monday?</p>
+    <p>Both clients later told me they had a clearer sense of direction and had noticed risks they had previously overlooked.</p>
+    <p className="mt-5">After 18 years of Qimen Dunjia practice, I still take real pleasure in seeing someone arrive with a head full of questions and leave with a better sense of what matters to them.</p>
+    <p className="mt-7 font-serif text-xl">Huang Qiming · Founder of Qimen Strategy</p>
+    <p className="mt-2 text-base">Qimen Dunjia Instructor, Feng Shui & Decision Consultant</p>
     <aside className="mt-12 border-t border-[#C8B893] pt-6">
      <p>If you would like to talk, tell me what you would miss most about your current job and what worries you most about the new one.</p>
      <div className="mt-5 flex flex-wrap items-center gap-5 text-base">

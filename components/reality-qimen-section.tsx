@@ -17,21 +17,21 @@ export default function RealityQimenSection() {
   const stages = career ? [
     {
       label:t("当下状况","Present"),
-      title:t("工作很熟悉，心里为什么没底？","Why does a familiar job feel uncertain?"),
-      body:t("同一天，两位在各自公司工作了十多年的客户来找黄老师。两人都想知道，新工作会不会更好、更稳定。把问题倒过来想一想：如果没有这次新机会，你还愿意在原来的岗位上做三年吗？","Two clients came to see Huang Qiming on the same day. Each had spent over a decade with one employer. Both wondered if a new role would be better and more secure. Turn the question around. If the new opportunity disappeared, would you still want three more years in your current role?"),
-      action:t("先写下你想离开的原因，再写下新工作吸引你的地方。","List your reasons for leaving separately from what attracts you to the new role.")
+      title:t("两人都工作了十多年，为什么想走？","Why consider leaving after ten years?"),
+      body:t("12月19日，两位客户先后来咨询工作。我分别起盘，看到第一位客户任劳任怨，长期承受很大的工作压力。第二位客户也很辛苦，领导对他颇为关照，他却干得并不开心。","On 19 December I read two charts. The first client had quietly carried a demanding workload for years. The second had a supportive manager but found little joy in the work."),
+      action:t("先问问自己，最想改变的是工作强度，还是工作本身？","What would you most like to change, the pace or the work itself?")
     },
     {
       label:t("发展趋势","Trend"),
-      title:t("留下来，下一步能走到哪里？","What would another year bring?"),
-      body:t("四盘合参，既看时机与环境，也看人事配合和潜在阻力。比如上司愿意提拔你，部门却迟迟没有空缺。有人支持是一回事，岗位何时出现、谁能拍板，又是另一回事。","A reading considers timing, circumstances, people and less visible obstacles together. A supportive manager, for example, may have no vacancy to offer. When might a role open up, and who can approve it?"),
-      action:t("把已经确定的安排，和还在等的承诺分开。","Separate confirmed plans from promises still waiting for approval.")
+      title:t("留下来，照现在的节奏还能做多久？","Can you sustain the current pace?"),
+      body:t("第一位客户让我担心的是，长期承受这样的压力，身体会不会吃不消。到了第二位客户，我更在意的是，领导的关照能不能改变他每天工作的感受。","I was concerned about the toll of sustained pressure on the first client. For the second, I wondered whether support from a manager could change how he felt about the job each day."),
+      action:t("想一想，留在原公司，哪些让你辛苦的事有机会改变？","What could realistically change if you stayed?")
     },
     {
       label:t("可能结果","Outcomes"),
-      title:t("换了公司，原来的难题会跟着你走吗？","Could the same problem follow you?"),
-      body:t("假如你想离开，是因为一直没有机会带团队，新职位虽然升了一级，却没有人员编制，换过去可能仍要独自扛下所有工作。看清两个岗位的实际差别，才能判断这一步值不值得走。","Suppose you want to lead a team. A more senior title without approved headcount could leave you doing the same work alone. Compare what you could actually do in each role."),
-      action:t("问清新职位上任半年后，能调动哪些资源、对什么结果负责。","Ask what resources you will have and what you will be accountable for after six months.")
+      title:t("两张盘，两个不同的判断","Two charts, two different readings"),
+      body:t("我当时判断，第一位客户换到新岗位，工作负担会轻很多。第二位客户的盘面则提示了一个离开的时间点。两项判断都还要等后续反馈来验证。","My reading suggested a lighter workload in the first client’s new role. In the second chart, a time frame for leaving stood out. Both predictions await follow-up."),
+      action:t("把新工作的日常职责问清楚，再比较两份工作的得失。","Ask about day-to-day responsibilities before comparing the two roles.")
     }
   ] : [
     {
