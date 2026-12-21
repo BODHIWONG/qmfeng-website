@@ -260,3 +260,243 @@ export function zodiacHref(locale: ZodiacLocale, animal?: string) {
 export function annualBookingHref(locale: ZodiacLocale) {
   return `/liunian?src=web&lang=${locale}`;
 }
+
+export const ratArticle: Record<ZodiacLocale, Guide> = {
+  "zh": {
+    "title": "2027年属鼠运势详解：子未相害，如何稳住事业、财运与人际关系？",
+    "description": "2027丁未羊年属鼠运势：子未相害、害太岁、事业财运、感情、不同出生年份、十二节气流月与认知重评。启明遁甲新加坡。",
+    "intro": "有些消耗，不是来自一场激烈的争执，而是来自那些没有说清楚的事情。合作伙伴迟迟不确认付款日期，主管的口头承诺没有下文，家人明明关心彼此，却总是说不到一起。对属鼠的朋友而言，2027年不妨把注意力放在这些容易被忽略的细节上。稳，不是停下来什么都不做，而是知道什么值得继续，什么需要重新谈清楚。",
+    "sections": [
+      [
+        "一、丁未年子未相害：害太岁究竟是什么意思？",
+        [
+          "子属阳水，藏癸水；未属阴土，藏己、丁、乙。2027丁未，丁火在上、未土在下，子未在传统地支关系中属于六害。《三命通会》卷二《论六害》以未土与子水的关系解释子未之害，又从午未合与子午冲的关系说明六害的结构。与丑未直接相冲不同，子未之害可从关系牵制、条件不协调的角度理解。",
+          "但年支只是八字的一部分。子水是否得令、有无金水扶助、未土在全局中的作用，以及大运如何参与，都影响传统个案判断。不能只凭一个害字就断定小人、破财或疾病，更不能据此要求客户购买所谓化解物品。"
+        ]
+      ],
+      [
+        "二、事业与经营：先理清责任，再谈发展",
+        [
+          "职场上，最值得留意的是责任和权限不匹配：任务已经交给你，资源和决定权却仍在别人手里。接受新项目之前，问清谁批准、谁提供资源、何时验收。若出现不同意见，先确认事实，再选择合适的沟通渠道。",
+          "经营者宜把注意力放在毛利、回款周期、交付成本与合作协议上。不要为了维护关系而长期垫付，也不要把尚未签订的订单当成确定收入。可以先设定一个小规模试行阶段，双方明确验收和终止条件，再决定是否扩大合作。"
+        ]
+      ],
+      [
+        "三、财运与感情：守住边界，不等于拒绝机会",
+        [
+          "传统命理中的财星必须以日主为参照，不能把未土一概认作属鼠人的财星。对固定收入、经营收入及投资，应分别核对现金流和风险承受能力。重大投资应有独立专业判断，不因害太岁而恐慌出售，也不因所谓吉日而冒险投入。",
+          "亲密关系中的不舒服，有时源于未表达的期待。与其问对方为什么不理解自己，不如说明具体发生了什么、自己的感受以及希望对方怎样协助。善良并不意味着无限让步；若有威胁或控制，应优先保障安全。"
+        ]
+      ],
+      [
+        "四、不同出生年份的属鼠人",
+        [
+          "1948、2008戊子；1960、2020庚子；1972壬子；1984甲子；1996丙子（以立春后的年柱为例）。同为子支，天干分别有土、金、水、木、火的区别。不能以年干替代日干，更不能仅按出生年份排出财富或吉凶名次。",
+          "1972年出生者可能更关心事业接续与家庭安排，1984年出生者可能同时承担经营和家庭责任，1996年出生者可能处在职业积累阶段。这些只是人生阶段的例子。个人的真实处境和完整命局，才是进一步分析的基础。"
+        ]
+      ],
+      [
+        "五、以奇门审时度势：从暗耗中找出卡点",
+        [
+          "若有人咨询合作能否继续，时家奇门需针对具体问题起局，结合日干、时干及所取用神，观察宫位之间的生克、八门九星、空亡及四害等。生肖子未相害不能直接等同于奇门的门迫、击刑、入墓或空亡。",
+          "识局，先辨明是资金、能力还是沟通出了问题；察势，核实对方履约和现实资源；谋局，比较继续、调整与退出三种方案；破局，设定下一次评估的时间和证据。正心正念，不是把所有阻力归咎于别人，而是在复杂关系中守住诚意与判断力。"
+        ]
+      ],
+      [
+        "六、以心理学强大内心：认知重评，不是压抑情绪",
+        [
+          "心理学家James J. Gross在1998年的实验研究中比较认知重评与表达抑制，发现两者对情绪体验和生理反应的影响不同。认知重评是尝试重新理解事件，而不是强迫自己不难过；该研究并不证明生肖预测。",
+          "遇到客户迟迟不回消息时，写下三句话：事实是三天没有回复；我的解释是对方不重视我；另一种可能是对方尚未获得批准。接下来发一次清楚的跟进信息，并设定合理期限。重新理解不是为违约找借口，而是避免在证据不足时被情绪推着做决定。"
+        ]
+      ]
+    ],
+    "monthTitle": "七、十二节气流月：把风险管理落实到每个月",
+    "monthIntro": "以下采用丁年壬寅起月的节气月口径，交节为界，并非农历初一。传统支象用作年度反思线索，不是个案吉凶预测。",
+    "months": [
+      [
+        "壬寅月｜立春—惊蛰",
+        "春木渐旺，先盘点年度责任、可用资金和时间。不要把所有计划同时启动。"
+      ],
+      [
+        "癸卯月｜惊蛰—清明",
+        "子卯刑的传统关系提醒沟通边界。重要事项用书面确认，避免以猜测代替事实。"
+      ],
+      [
+        "甲辰月｜清明—立夏",
+        "申子辰三合水体系中的子辰两支相见。可回顾已有资源，但不能径断化水；先验证合作条件。"
+      ],
+      [
+        "乙巳月｜立夏—芒种",
+        "夏火渐起，检查支出与收入到账的时间差，避免项目越多、现金反而越紧。"
+      ],
+      [
+        "丙午月｜芒种—小暑",
+        "子午相冲。遇到意见分歧或计划变更，先留出复核时间，不凭冲象作辞职或投资决定。"
+      ],
+      [
+        "丁未月｜小暑—立秋",
+        "年、月皆未，子未相害主题突出。检查长期未解决的职责、付款和家庭沟通问题。"
+      ],
+      [
+        "戊申月｜立秋—白露",
+        "申子属于三合水体系中的两支。重新审视能提供实际支持的资源，不把口头意向视为承诺。"
+      ],
+      [
+        "己酉月｜白露—寒露",
+        "部分传统体系称子酉相破。可借此检查细小但反复出现的交付漏洞，勿将其当作必然损失。"
+      ],
+      [
+        "庚戌月｜寒露—立冬",
+        "戌未属丑未戌三刑体系。这里是年、月关系，非生肖子直接受刑；整理合同及年度未结事项。"
+      ],
+      [
+        "辛亥月｜立冬—大雪",
+        "亥子同属冬水，借季节象意放慢节奏，复盘精力分配与人际消耗。"
+      ],
+      [
+        "壬子月｜大雪—小寒",
+        "月支与生肖同为子。重新确认自己的目标和边界，避免把同支简单说成伏吟凶兆。"
+      ],
+      [
+        "癸丑月｜小寒—次年立春",
+        "子丑六合与丑未冲同时出现于生肖、月、年关系。不可机械论合解冲；把尚未结清的承诺逐项核实。"
+      ]
+    ],
+    "closingTitle": "启明一问",
+    "closing": "如果一件事情长期消耗你，真正的问题是别人不够理解你，还是你始终没有把自己的边界说清楚？正心正念，以善待人，也以清醒保护自己。",
+    "faq": [
+      [
+        "属鼠2027年犯太岁吗？",
+        "按传统年支关系，子未相害，俗称害太岁。但这不是对个人全年吉凶的判决。"
+      ],
+      [
+        "害太岁需要购买化解物品吗？",
+        "不需要因生肖标签而被迫消费。先辨明现实问题，尊重个人信仰和自主选择。"
+      ],
+      [
+        "2027年属鼠适合投资或换工作吗？",
+        "生肖不足以决定。应核实合同、财务、职业条件及个人风险承受能力，必要时寻求相关专业意见。"
+      ]
+    ],
+    "disclaimer": "本文为传统生肖文化及心理学行动方法的普及，不是个人八字、实际奇门排盘或确定性预测。重大财务、法律、健康问题请寻求相关专业意见。"
+  },
+  "en": {
+    "title": "Rat Horoscope 2027: Navigating Tai Sui Harm, Career, Money and Relationships",
+    "description": "A Singapore guide to the Rat in the 2027 Fire Goat year: Zi–Wei harm, career, finances, relationships, birth years, twelve solar months and cognitive reappraisal.",
+    "intro": "Some of the most draining situations begin without a single argument. A partner never confirms the payment date. A manager's verbal promise goes nowhere. Family members care about one another but keep talking past each other. For readers born in the Year of the Rat, 2027 offers a useful occasion to examine these overlooked details. Stability does not mean standing still. It means knowing which commitments deserve your effort and which need to be clarified.",
+    "sections": [
+      [
+        "1. Zi–Wei harm in the Fire Goat year: what does it mean?",
+        [
+          "Zi (Rat) represents Yang Water and contains Gui Water; Wei (Goat) represents Yin Earth and contains Ji, Ding and Yi. In the traditional Ding Wei year, Ding Fire sits above Wei Earth. Zi and Wei form one of the Six Harm pairings. The classical San Ming Tong Hui, Volume 2, discusses this pairing through Water and Earth and through the interaction of the Wu–Wei combination and Zi–Wu clash. Unlike the direct Chou–Wei clash, it can serve as a symbolic lens on conflicting obligations and poorly aligned conditions.",
+          "The birth-year branch is only one part of a Four Pillars chart. Seasonal strength, supporting elements, Wei's role in the full chart and longer cycles all matter in traditional interpretation. A harm pairing alone does not establish betrayal, financial loss or illness, and is not a reason to pressure anyone into buying remedies."
+        ]
+      ],
+      [
+        "2. Career and business: clarify responsibility before expanding",
+        [
+          "At work, look for a mismatch between responsibility and authority: you have been assigned a task but somebody else controls the resources or decisions. Before accepting a new project, clarify approval, resources and acceptance criteria. When opinions differ, establish the facts before choosing how to communicate.",
+          "Business owners can review gross margins, collection periods, delivery costs and agreements. Do not keep financing a partner's obligations merely to preserve goodwill, or count unsigned orders as confirmed income. Test a manageable project with agreed acceptance and exit conditions before expanding."
+        ]
+      ],
+      [
+        "3. Money and relationships: boundaries need not close doors",
+        [
+          "Traditional wealth indicators depend on the day stem; Wei Earth is not automatically a wealth star for every Rat. Review cash flow and risk capacity separately for employment income, business earnings and investments. Seek independent professional advice for major investments; neither a harm year nor an auspicious date should determine a transaction.",
+          "Discomfort in close relationships sometimes comes from unspoken expectations. Describe what happened, how it affected you and what help you would like, rather than demanding that the other person read your mind. Kindness does not require unlimited concessions. Prioritise safety where there is coercion or abuse."
+        ]
+      ],
+      [
+        "4. Different Rat birth years, different circumstances",
+        [
+          "Selected year pillars after Li Chun: Wu Zi (1948, 2008), Geng Zi (1960, 2020), Ren Zi (1972), Jia Zi (1984) and Bing Zi (1996). The year stems represent Earth, Metal, Water, Wood and Fire respectively. The year stem is not the day stem, and these dates cannot rank anyone's wealth or fortune.",
+          "Someone born in 1972 may be considering succession and family arrangements; a person born in 1984 may balance business and family obligations; someone born in 1996 may be developing a career. These are life-stage examples, not predictions. The full chart and actual circumstances are needed for individual interpretation."
+        ]
+      ],
+      [
+        "5. Qimen decision thinking: identify the source of friction",
+        [
+          "For a specific partnership question, a traditional time-based Qimen practitioner casts a chart, selects relevant indicators including the day and hour stems where appropriate, and examines palace interactions, Gates, Stars, emptiness and adverse configurations. Zi–Wei harm in zodiac analysis is not equivalent to Gate Pressure, Punishment, Tomb or Emptiness in Qimen.",
+          "Read the situation: is the problem capital, capability or communication? Assess developments: verify delivery and available resources. Plan: compare continuation, renegotiation and exit. Act: set a review date and measurable evidence. Integrity means keeping both goodwill and judgement rather than blaming every obstacle on somebody else."
+        ]
+      ],
+      [
+        "6. Psychology: reappraisal is not emotional suppression",
+        [
+          "In a 1998 experiment, psychologist James J. Gross compared cognitive reappraisal and expressive suppression and found different effects on emotional experience and physiological responses. Reappraisal means reconsidering how we interpret an event, not forcing ourselves to feel nothing. The research does not validate zodiac forecasts.",
+          "If a client has not replied, write three sentences: the fact is that there has been no reply for three days; my interpretation is that the client does not value me; another possibility is that approval is pending. Send one clear follow-up and set a reasonable deadline. Reappraisal is not an excuse for broken commitments; it helps prevent decisions driven by unsupported assumptions."
+        ]
+      ]
+    ],
+    "monthTitle": "7. Twelve solar-term months: practical risk management",
+    "monthIntro": "The Ding-year month sequence starts with Ren Yin at Li Chun. Months change at the relevant solar term, not on the first day of the lunar month. These traditional symbols are reflection prompts, not personalised predictions.",
+    "months": [
+      [
+        "Ren Yin | Li Chun–Jing Zhe",
+        "As spring begins, review responsibilities, cash and available time. Avoid starting every project at once."
+      ],
+      [
+        "Gui Mao | Jing Zhe–Qing Ming",
+        "The traditional Zi–Mao punishment pairing prompts a review of communication. Confirm important matters in writing."
+      ],
+      [
+        "Jia Chen | Qing Ming–Li Xia",
+        "Zi and Chen belong to the Shen–Zi–Chen Water grouping. Review existing resources without assuming transformation; verify partnership conditions."
+      ],
+      [
+        "Yi Si | Li Xia–Mang Zhong",
+        "As summer begins, check the timing of expenses and incoming payments. More projects need not mean more cash."
+      ],
+      [
+        "Bing Wu | Mang Zhong–Xiao Shu",
+        "Zi and Wu form a traditional clash. Allow time to review disagreements or changes; do not resign or invest on that basis alone."
+      ],
+      [
+        "Ding Wei | Xiao Shu–Li Qiu",
+        "Wei appears in both year and month. Review unresolved responsibilities, payment dates and family communication."
+      ],
+      [
+        "Wu Shen | Li Qiu–Bai Lu",
+        "Shen and Zi belong to the Water harmony grouping. Reassess practical sources of support; verbal interest is not commitment."
+      ],
+      [
+        "Ji You | Bai Lu–Han Lu",
+        "Some traditional systems describe Zi–You as a break pairing. Use this as a prompt to review recurring delivery gaps, not as a prediction of loss."
+      ],
+      [
+        "Geng Xu | Han Lu–Li Dong",
+        "Xu and Wei belong to the Chou–Wei–Xu punishment grouping. This concerns the year and month, not a direct punishment of Zi; review unfinished contracts."
+      ],
+      [
+        "Xin Hai | Li Dong–Da Xue",
+        "Hai and Zi share the seasonal Water association. Review energy, workload and draining commitments."
+      ],
+      [
+        "Ren Zi | Da Xue–Xiao Han",
+        "The month and zodiac share Zi. Reconfirm goals and boundaries; this alone is not an adverse chart repetition."
+      ],
+      [
+        "Gui Chou | Xiao Han–next Li Chun",
+        "Zi–Chou combination and Chou–Wei clash appear among sign, month and year. Do not assume one cancels the other; verify outstanding commitments."
+      ]
+    ],
+    "closingTitle": "A question from Qiming",
+    "closing": "If a situation has been draining you for a long time, is the real problem that others do not understand you, or that you have never clearly expressed your boundaries? Act with integrity, treat others kindly and protect your own judgement.",
+    "faq": [
+      [
+        "Does the Rat offend Tai Sui in 2027?",
+        "In traditional year-branch relations, Zi and Wei form a harm pairing, often called harm Tai Sui. This is not a verdict on individual fortune."
+      ],
+      [
+        "Do I need to buy remedies for Tai Sui harm?",
+        "A zodiac label is not a reason for compulsory purchases. Identify the practical problem and respect personal beliefs and choices."
+      ],
+      [
+        "Should a Rat invest or change jobs in 2027?",
+        "A sign cannot decide this. Review contracts, finances, career conditions and risk capacity, and seek appropriate professional advice."
+      ]
+    ],
+    "disclaimer": "This guide introduces traditional zodiac culture and psychological reflection methods. It is not a personal BaZi or Qimen chart or a guaranteed forecast. Seek appropriate professional advice for significant financial, legal or health matters."
+  }
+};
+export const ratSources = [zodiacSources[0], zodiacSources[1], {zh:"Gross, J. J. (1998). Antecedent- and response-focused emotion regulation. Journal of Personality and Social Psychology, 74(1), 224–237.",en:"Gross, J. J. (1998). Antecedent- and response-focused emotion regulation. Journal of Personality and Social Psychology, 74(1), 224–237.",href:"https://pubmed.ncbi.nlm.nih.gov/9457784/"}];
