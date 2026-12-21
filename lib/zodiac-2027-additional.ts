@@ -344,4 +344,133 @@ export const additionalGuides: Partial<Record<string, AdditionalGuide>> = {
   "Zi does not directly clash with Si. Reinforce an essential skill rather than responding to year-end pressure.",
   "Si and Chou belong to the Metal combination, with You absent here. Identify which changes worked and keep one repeatable habit."
 ]),disclaimer:disclaimer.en}}},
+  horse: { years:"1954、1966、1978、1990、2002、2014、2026", date:"2026-12-22", sources:[classical,calendar,{zh:"香港天文台：2028年历法",en:"Hong Kong Observatory: 2028 calendar",href:"https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2028.pdf"},{zh:"Deci, E. L., & Ryan, R. M. (2000). The ‘What’ and ‘Why’ of Goal Pursuits: Human Needs and the Self-Determination of Behavior. Psychological Inquiry, 11(4), 227–268.",en:"Deci, E. L., & Ryan, R. M. (2000). The ‘What’ and ‘Why’ of Goal Pursuits: Human Needs and the Self-Determination of Behavior. Psychological Inquiry, 11(4), 227–268.",href:"https://doi.org/10.1207/S15327965PLI1104_01"}],article:{zh:{
+  "title": "2027年属马运势详解｜午未六合：合作之外，别忘了自己的方向",
+  "description": "2027丁未羊年属马运势，午未六合、事业合作、财务感情、十二流月与自我决定理论。启明遁甲新加坡。",
+  "intro": "一个新的合作邀约，一位愿意拉你一把的朋友，一份条件诱人的职位，都会给人带来希望。但如果接受之后，自己的时间、方向与判断却全交给别人，这究竟是机会，还是另一种束缚？2027年属马篇以午未六合为起点，探讨一件事：如何借助关系，又不丢失自己的选择权。",
+  "sections": [
+    [
+      "一、午未六合：有合象，并非所有合都成局",
+      [
+        "午为阳火，藏丁、己；未为阴土，藏己、丁、乙。丁未岁与马年支午相见，为传统六合。《三命通会》卷二〈论支元六合〉明确将午未归入六合，并讨论不同组合的条件；六合不是一律化土，也不能仅凭年支定贵人、财运或婚姻。是否合化及其喜忌要看全局、月令与透干。",
+        "午未同属巳午未南方三支中的两支，三会须另有巳与相应条件。传统合象提示互相联系的可能性。现实中，联系能否形成共同成果，还要看目标和权责是否一致。"
+      ]
+    ],
+    [
+      "二、事业与商业：选择能承托你长期成长的伙伴",
+      [
+        "有机会与更强的团队合作时，先问清谁决定预算、谁承担执行责任、个人能积累哪些技能。不要只因对方声望或承诺就接受不合适的安排。升职也应核对权限、支持与工作强度，而非只盯着名义职级。",
+        "企业合作适宜把双方资源写得具体：客户资源对应怎样的交付，资金对应哪些权利，谁承担失败成本？先做一个可复核的合作项目，定期检查目标是否仍一致。"
+      ]
+    ],
+    [
+      "三、财务与感情：有情有义，也有边界",
+      [
+        "亲友推荐的投资不必因为交情好便当作低风险。以书面资料、现金流、资金用途和退出机制验证，自身承受能力比人情更重要。午未合不能推出个人财星或投资回报。",
+        "亲密关系中的默契，不代表永远有同一意见。每个人都需要合理空间；与伴侣商量哪些决定共同做、哪些决定个人负责，对方不同意时先听理由，不用爱作施压条件。"
+      ]
+    ],
+    [
+      "四、同属马，不同的任务",
+      [
+        "1954、2014甲午；1966、2026丙午；1978戊午；1990庚午；2002壬午（各年立春后年柱示例）。年干有别，其余三柱、大运不同；例如1978年生者可能面对中长期经营和家庭资源安排，1990年生者可能面临管理角色与个人生活的平衡，2002年生者可能探索独立发展。这些不是年龄决定的运势结论。"
+      ]
+    ],
+    [
+      "五、以奇门看合作：先看双方的用神，再看事态",
+      [
+        "判断合作是否适宜，应针对实际问题起局，按问事规则找自身与对方对应的用神、宫位，参考双方宫间生克和相关门、星结构。若出现方向不一致的信号，需要核对各自的利益、授权和实际行动。午未六合不等同于奇门合作盘一定吉利。",
+        "识局：我为什么需要这次合作？察势：双方的资源与承诺是否已经落实？谋局：合作、独立尝试或阶段性合作各有什么成本？破局：先以可验证的小成果确认是否值得继续。"
+      ]
+    ],
+    [
+      "六、积极心理学应用：让目标真正属于自己",
+      [
+        "Deci与Ryan（2000）的自我决定理论讨论自主、胜任与联结三种基本心理需要；支持这些需要的环境，与更好的动机和幸福感相关。自主不是拒绝合作，而是认可自己行动的理由。此研究与生肖命理彼此独立。",
+        "做一周三问练习：今天这件事是否是我真正认可的？我有没有在学习、变得更能胜任？它是否有助于建立真诚关系？把其中最弱的一项变成一次可落实的调整。正心正念是在互惠与诚信之中作选择，不把依赖误认成信任。"
+      ]
+    ]
+  ],
+  "monthTitle": "2027属马十二节气流月指南",
+  "closingTitle": "启明一问｜你是在选择合作，还是害怕独自选择？",
+  "closing": "真正值得珍惜的关系，让你拥有更多力量，也保留你的自主。愿你以善意待人，以诚信立约，以清醒作决定。合而有度，同行而不失己。",
+  "faq": [
+    [
+      "属马2027犯太岁吗？",
+      "午未在常用传统体系中属于六合，不是典型的直接犯太岁关系。但六合不代表个人必然顺利。"
+    ],
+    [
+      "午未合土是否一定旺财？",
+      "不能这样断定。是否合化、是否为喜用及十神关系需根据完整命局。"
+    ],
+    [
+      "属马2027适合合作吗？",
+      "可以把六合当作反思合作条件的文化视角，实际以双方利益、契约、资源与风险为准。"
+    ]
+  ]
+,monthIntro:monthIntro.zh,months:months("zh",["寅午为火局三合中两支。联系潜在伙伴前先表述自己的目标及不能放弃的条件。","卯午为常见六破关系。核对双方默认的责任安排；误会出现时先确认具体事实。","辰月关注落地基础，特别是预算和时间表。为一项合作设置可验收的第一阶段。","巳午与流年未同属南方三支，能否成方仍看全局。忙起来时，别让所有会议侵占独立工作时间。","午与本命午相见，传统自刑意象。重点检查过度承诺、急于表现和重复性压力。","午未六合在未月再次出现。审视已有关系是否真正互利，而非把所有邀约都答应。","申月适合把想法落到事实核对：请伙伴提供明确预算、履约资料和负责人。","酉月不与午直接形成六冲。整理能够独立交付的专业能力，避免单一合作依赖。","午戌为寅午戌组合两支。重新连接互补资源，但不把意向当已达成协议。","亥水与午火可从五行角度观察差异。保留复盘时间，不因暂时冷淡便否定关系价值。","子午六冲。对冲的象征不是必然决裂；面对分歧先明确事实、底线和可谈方案。","丑午六害。年末将未结账款、共享资源及下一年度责任写入共同确认的清单。"]),disclaimer:disclaimer.zh},en:{
+  "title": "Horse Horoscope 2027: Harmony Without Losing Your Direction",
+  "description": "Horse horoscope for the 2027 Fire Goat year: Wu–Wei Six Harmony, career and partnerships, money, relationships, twelve solar months and self-determination theory. Singapore.",
+  "intro": "A promising partnership, a supportive friend or an attractive job offer can bring fresh optimism. Yet if accepting means giving someone else control of your time, direction and judgement, is it an opportunity or a new constraint? This Horse guide uses Wu–Wei harmony as a cultural starting point for a practical question: how can you draw strength from relationships without giving up the right to choose?",
+  "sections": [
+    [
+      "1. Wu–Wei Six Harmony: an association, not guaranteed transformation",
+      [
+        "Wu is Yang Fire with Ding and Ji hidden within it; Wei is Yin Earth containing Ji, Ding and Yi. Wu and Wei are a Six Harmony pair, as described in the branch-harmony chapter of San Ming Tong Hui, volume 2. Harmony alone does not establish an Earth transformation, beneficial people, wealth or marriage; those interpretations depend on the full chart, month and exposed stems.",
+        "Wu and Wei are also two of the three southern branches, Si–Wu–Wei. A directional gathering requires the remaining conditions. We use harmony as an image of connection: real cooperation depends on compatible objectives and clearly allocated responsibility."
+      ]
+    ],
+    [
+      "2. Career and business: choose partners who support long-term growth",
+      [
+        "When considering a stronger team, clarify who controls the budget, who carries delivery responsibility, and which skills you can develop. A person's reputation is not proof that a proposal fits your needs. A promotion should be assessed by authority, support and workload as well as title.",
+        "Business partners should document the resources each brings. Which services match the customer network? What rights follow the investment? Who bears the cost of a disappointing outcome? Start with a reviewable project and check continuing alignment."
+      ]
+    ],
+    [
+      "3. Money and relationships: kindness with boundaries",
+      [
+        "Do not assume a friend's investment recommendation is low risk. Review written evidence, cash flow, use of funds and exit terms. Your own ability to withstand loss matters more than social pressure. Wu–Wei harmony establishes neither a personal wealth star nor returns.",
+        "Intimacy does not mean permanent agreement. Each person needs room for individual decisions. Discuss which responsibilities are shared and which remain yours, and hear disagreements without treating affection as a reason for compliance."
+      ]
+    ],
+    [
+      "4. Different life tasks across Horse birth years",
+      [
+        "1954 and 2014 are Jia Wu; 1966 and 2026 Bing Wu; 1978 Wu Wu; 1990 Geng Wu; and 2002 Ren Wu, for births after the relevant Li Chun. Full charts and personal circumstances differ. A 1978-born adult might review long-term business and household obligations, a 1990-born adult balance leadership and personal life, and a 2002-born adult explore independent career options. These are illustrations, not forecasts."
+      ]
+    ],
+    [
+      "5. Qimen for cooperation: examine both parties and the question",
+      [
+        "A cooperation decision requires its own Qimen chart. Select relevant significators according to the question and consider palace relations, Gates and Stars. If an interpretation suggests competing interests, verify mandates, incentives and demonstrated actions. Wu–Wei harmony is not evidence that a Qimen chart guarantees a successful partnership.",
+        "Read the board: why do I need the collaboration? Track the shift: are resources and commitments verified? Plan the move: compare joining, working independently and a limited trial. Act: use an observable shared result before expanding."
+      ]
+    ],
+    [
+      "6. Self-determination: choose goals you can endorse",
+      [
+        "Deci and Ryan's 2000 paper discusses autonomy, competence and relatedness as basic needs; contexts that support these needs can foster better motivation and well-being. Autonomy is not refusing cooperation; it involves endorsing one's reasons for acting. The research is independent of astrology.",
+        "For a week, ask: do I genuinely endorse today's task? Am I developing competence? Does this strengthen an honest relationship? Choose one area to improve through a specific adjustment. Right intention supports mutual benefit and integrity; trust is not the same as dependency."
+      ]
+    ]
+  ],
+  "monthTitle": "Horse's twelve solar-month reflections for 2027",
+  "closingTitle": "A question from Qiming: Are you choosing collaboration, or afraid to choose alone?",
+  "closing": "A valuable relationship gives you more strength while respecting your agency. Meet people with goodwill, honour commitments and decide with clarity. Togetherness need not mean losing yourself.",
+  "faq": [
+    [
+      "Does the Horse offend Tai Sui in 2027?",
+      "Wu–Wei forms the conventional Six Harmony relation rather than a usual direct Tai Sui offence. It does not guarantee a smooth personal year."
+    ],
+    [
+      "Does Wu–Wei harmony always transform into Earth or wealth?",
+      "No. Transformation, useful elements and the Ten Gods depend on the full chart."
+    ],
+    [
+      "Is 2027 good for Horse partnerships?",
+      "Harmony offers a cultural lens for reviewing cooperation, but real decisions depend on aligned interests, agreements, resources and risk."
+    ]
+  ]
+,monthIntro:monthIntro.en,months:months("en",["Yin and Wu are two members of the Fire combination. State your aim and non-negotiable conditions before contacting a partner.","Mao–Wu is a conventional Break pair. Check assumed responsibilities and establish facts when a misunderstanding arises.","Establish the practical foundation: budget, schedule and a first deliverable for a collaboration.","Si, Wu and the year branch Wei belong to the southern grouping. Whether it forms depends on the whole chart. Protect independent work time from unnecessary meetings.","Wu repeats Wu, a traditional self-punishment association. Examine overcommitment, pressure to impress and repetitive strain.","Wu–Wei harmony recurs with the Wei month. Check whether existing relationships are genuinely reciprocal.","Move from ideas to verification: ask partners for clear budgets, evidence of previous delivery and accountable contacts.","You does not directly clash with Wu. Develop skills you can deliver independently rather than depending entirely on one partnership.","Wu and Xu are two members of the Fire combination. Explore complementary resources without treating interest as agreement.","Hai Water and Wu Fire provide contrasting imagery. Leave time to reflect rather than dismissing a relationship after a quiet period.","Zi–Wu is a traditional clash. Disagreement is not inevitable separation; clarify facts, boundaries and negotiable options.","Chou–Wu is a traditional Harm pair. Confirm outstanding payments, shared resources and responsibilities for the coming year in writing."]),disclaimer:disclaimer.en}}},
 };
