@@ -731,4 +731,133 @@ export const additionalGuides: Partial<Record<string, AdditionalGuide>> = {
     ]
   ]
 ,monthIntro:monthIntro.en,months:months("en",["Yin–Shen is a conventional clash with punishment associations. Verify a new opportunity before switching tracks.","Mao Wood and Shen Metal invite a focus check. Remove an activity that has produced little meaningful output.","Shen and Chen are two members of the Water combination. Test a small complementary collaboration.","Si–Shen has harmony and other traditional relationships. Specify deliverables and exit terms.","Wu Fire and Shen Metal invite attention to pressure: improve the task rather than personalising criticism.","Ding Wei repeats the annual pillar. Compare revenue, retention and repeatable processes rather than novelty.","Shen repeats Shen, not a conventional self-punishment branch. Document recurrent work for a colleague.","You and Shen are members of the western grouping; the three-branch gathering is not complete. Exchange practical professional feedback.","Xu and Shen are two western branches, without You here. Choose a professional resource worth maintaining.","Shen–Hai is a traditional Harm pair. Verify communication rather than expecting people to read each other's minds.","Shen and Zi are two Water combination members. Consolidate the tested results into a direction for next year.","Chou Earth generating Metal offers a foundation-building image. Organise contracts, receivables and delivery records."]),disclaimer:disclaimer.en}}},
+  rooster: { years:"1957、1969、1981、1993、2005、2017", date:"2026-12-22", sources:[classical,calendar,{zh:"香港天文台：2028年历法",en:"Hong Kong Observatory: 2028 calendar",href:"https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2028.pdf"},{zh:"Kluger, A. N., & DeNisi, A. (1996). The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory. Psychological Bulletin, 119(2), 254–284.",en:"Kluger, A. N., & DeNisi, A. (1996). The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory. Psychological Bulletin, 119(2), 254–284.",href:"https://doi.org/10.1037/0033-2909.119.2.254"}],article:{zh:{
+  "title": "2027年属鸡运势详解｜丁未遇酉金：精益求精，不必事事完美",
+  "description": "2027属鸡运势：酉金与丁未五行关系、事业财运感情、十二节气流月及建设性反馈心理学。启明遁甲新加坡。",
+  "intro": "如果一份工作已经做到九成，你是否还会反复修改，直到错过最佳交付时间？如果别人提出意见，你是否会把它理解为对自己整个人的否定？高标准帮助我们建立信用，也可能成为负担。属鸡篇讨论怎样保留专业的严谨，却不让完美主义挡住行动。",
+  "sections": [
+    [
+      "一、丁火、未土与酉金：不能见克便论凶",
+      [
+        "酉为阴金，传统独藏辛；丁为阴火，未为阴土，藏己、丁、乙。火克金、土生金是不同的五行作用。金是否需要火炼、是否得土承托，要看全命局而定。《三命通会》卷二〈论天干阴阳生死〉讨论辛金的传统性质及不同条件，不宜将古籍意象机械用于所有酉年出生者。",
+        "酉与未没有常见直接冲合刑害破关系；酉逢酉有自刑说，辰酉为六合、卯酉为六冲。2027不能从年支断定原局是否喜火土，也不能仅以本命酉直接推导十神。"
+      ]
+    ],
+    [
+      "二、事业与经营：建立可交付的标准",
+      [
+        "有时坚持修改，是因为交付标准未明确。每份任务约定用途、期限和验收条件，再决定细节需要做到什么程度。面对上司负面反馈，询问应改变的具体行为，而不是一再揣测评价。",
+        "经营者区分质量与奢侈的复杂度；若一个流程耗时翻倍却没有改善客户体验，就回到真实交易和服务数据。真正的专业，既讲质量，也讲效率与诚信。"
+      ]
+    ],
+    [
+      "三、财务与感情：不用结果衡量整个人",
+      [
+        "年度财务以收入、支出、备用金和真实负债为依据。不能凭单个生肖预测财运或投资盈亏。遇到不能核实的收益承诺，先做独立尽调。",
+        "与伴侣讨论不满时，说清楚事件、感受和希望发生的行为，不用一句话否定对方。你也可以要求反馈以尊重为前提，不把每一个批评都当作必须接受的事实。"
+      ]
+    ],
+    [
+      "四、同属鸡的不同年柱",
+      [
+        "1957、2017丁酉；1969己酉；1981辛酉；1993癸酉；2005乙酉（立春后年柱示例）。丁酉与丁未同干但不同支，不是同柱本命年；其他出生年亦须看完整八字。1981年生者可能面对专业管理任务，1993年生者可能重视晋升与生活平衡，2005年生者可能在学习和职业初期建立技能，均为示例。"
+      ]
+    ],
+    [
+      "五、以奇门审时度势：分清事实和评价",
+      [
+        "遇到工作考核或客户合作是否继续的问题，应以具体事由起局选择用神，比较自身、对象、事由相关宫位，并看八门、九星、格局等传统结构。门迫或其他象意并非他人态度的客观证据，应与明确反馈和实际成果核对。",
+        "识局，确认真正的绩效要求；察势，识别最影响结果的具体变量；谋局，制定一个可测试的调整；破局，在下一次交付时观察效果。"
+      ]
+    ],
+    [
+      "六、心理学应用：把反馈留在任务层面",
+      [
+        "Kluger与DeNisi（1996）的反馈干预元分析发现，反馈平均有助于表现，但超过三分之一的干预反而降低表现。研究提示注意力若从任务转向自我评价，反馈效果可能减弱。这是有关反馈的独立实证研究，并非对生肖或命盘的验证。",
+        "做一个两周练习：每次反馈写成三栏——可观察的事实、具体可改变的行为、下一次如何测试。对人格评判不照单全收。正心正念也包括不苛责自己和他人，诚实地改善能够改善的部分。"
+      ]
+    ]
+  ],
+  "monthTitle": "属鸡2027十二节气流月指南",
+  "closingTitle": "启明一问｜你要的是做好事情，还是证明自己不能犯错？",
+  "closing": "真正的专业，不是永无瑕疵，而是勇于承认、持续改善、守住诚信。把注意力放回事情本身，才能在严谨之中保有温度。",
+  "faq": [
+    [
+      "属鸡2027犯太岁吗？",
+      "酉未没有常见直接值冲刑害破关系，但不能代替个人命局分析。"
+    ],
+    [
+      "丁火克酉金是否一定事业受损？",
+      "并非如此，须看月令、日主及五行喜忌；不能由年支判断工作结果。"
+    ],
+    [
+      "酉酉自刑一定发生坏事吗？",
+      "传统刑象并非结果保证，也不是科学的心理或健康诊断。"
+    ]
+  ]
+,monthIntro:monthIntro.zh,months:months("zh",["寅木与酉金可作能力与标准的观察。选一个技能，明确什么成果算完成。","卯酉六冲。收到不同意见时先追问事实、目标和实际影响。","辰酉六合。和一位擅长补充你弱项的同伴共同完成一个项目。","巳酉为巳酉丑三合的两支。不以合象跳过审校，制定共享质量标准。","午火克金的传统意象可提醒面对考核。将反馈写成可执行的改进点。","未土生金的意象提醒巩固基础。优化一项减少返工的操作流程。","申酉同为西方组合成员，少戌不能直接论全局。用对照测试检验工作方法。","酉与酉相见为传统自刑。检查自己是否将高标准变成无法交付的反复修改。","酉戌六害。重要沟通用具体语言，不借猜测评价对方的动机。","亥月不直接冲酉。与家人分享实际需要，不只谈效率和任务。","子酉常见六破。清点合作中的细节缺口、未回应反馈和延期事项。","酉丑为金局两支，缺巳不能径化。年末把有效改进整理为清晰的标准清单。"]),disclaimer:disclaimer.zh},en:{
+  "title": "Rooster Horoscope 2027: Excellence Without Perfectionism",
+  "description": "2027 Fire Goat Rooster horoscope: You Metal and Ding Wei, career, money, relationships, twelve solar months and constructive feedback psychology. Singapore.",
+  "intro": "Do you keep revising a task that is almost finished until its ideal delivery window passes? Does criticism of one piece of work feel like criticism of your entire identity? High standards can earn trust, but they can also obstruct progress. The Rooster guide examines how to retain rigour without allowing perfectionism to delay worthwhile action.",
+  "sections": [
+    [
+      "1. Ding Fire, Wei Earth and You Metal",
+      [
+        "You is Yin Metal, traditionally containing Xin alone. Ding is Yin Fire and Wei Yin Earth, containing Ji, Ding and Yi. Fire controlling Metal and Earth generating Metal are different relationships. Whether a particular chart benefits from either depends on the whole chart. San Ming Tong Hui, vol. 2, discusses Xin Metal in relation to its conditions; its imagery cannot be mechanically applied to every Rooster-born reader.",
+        "You and Wei are not a direct conventional harmony, clash, punishment, harm or break pairing. You–You is traditionally self-punishment; Chen–You is harmony and Mao–You a clash. Year branches cannot establish the chart's useful elements or Ten Gods."
+      ]
+    ],
+    [
+      "2. Career and business: set deliverable standards",
+      [
+        "Clarify the purpose, deadline and acceptance criteria before revising a task. Ask a supervisor which observable behaviour should change rather than speculating about their view of you.",
+        "Separate quality from expensive complexity in business. If a process takes twice as long but does not improve customer experience, investigate actual service and sales evidence. Professionalism involves quality, efficiency and integrity."
+      ]
+    ],
+    [
+      "3. Money and relationships: outcomes are not identity",
+      [
+        "Base financial reviews on income, expenses, reserves and actual liabilities. A zodiac sign cannot establish investment returns. Verify promised gains independently.",
+        "In conversations about disappointment, describe what happened, how you felt and the behaviour you would like to see. Do not reduce a person to a single mistake, and do not treat every negative comment as a fact about yourself."
+      ]
+    ],
+    [
+      "4. Different Rooster year pillars",
+      [
+        "1957 and 2017 are Ding You; 1969 Ji You; 1981 Xin You; 1993 Gui You; and 2005 Yi You, after Li Chun. Ding You shares the Ding stem with 2027 but not the branch. Individual charts are different. A person born in 1981 might have professional management responsibilities, a 1993-born adult seek career–life balance, and a 2005-born adult develop early-career skills. These are examples only."
+      ]
+    ],
+    [
+      "5. Qimen: distinguish evidence from evaluation",
+      [
+        "For an assessment or client decision, use a question-specific Qimen chart, relevant significators and palace relations, Gates, Stars and configurations. Interpretive indications such as Gate pressure are not objective evidence of another person's attitude; compare them with explicit feedback and actual results.",
+        "Read the board: establish the performance requirement. Track the shift: identify the factor most affecting outcomes. Plan the move: define a testable adjustment. Act: assess the next deliverable."
+      ]
+    ],
+    [
+      "6. Psychology: keep feedback focused on the task",
+      [
+        "Kluger and DeNisi's 1996 meta-analysis found an average performance benefit from feedback interventions, but more than a third reduced performance. Their analysis suggests that directing attention towards the self rather than the task can reduce effectiveness. This evidence concerns feedback, not zodiac forecasts.",
+        "For two weeks, record feedback under observable fact, changeable action and next test. Do not automatically accept character judgements. Right intention includes treating yourself and others fairly while improving what can actually be improved."
+      ]
+    ]
+  ],
+  "monthTitle": "Rooster's twelve solar-month reflections for 2027",
+  "closingTitle": "A question from Qiming: Are you trying to do good work, or prove you can never make a mistake?",
+  "closing": "Professional excellence is not the absence of flaws. It is honesty, steady improvement and the willingness to acknowledge mistakes. Return your attention to the task, and retain warmth alongside rigour.",
+  "faq": [
+    [
+      "Does the Rooster offend Tai Sui in 2027?",
+      "You and Wei have no usual direct same-branch, clash, punishment, harm or break relationship. Personal charts still require separate assessment."
+    ],
+    [
+      "Does Ding Fire controlling Metal guarantee career setbacks?",
+      "No. The full chart, season and useful elements matter; the year branch alone cannot determine employment outcomes."
+    ],
+    [
+      "Does You self-punishment guarantee misfortune?",
+      "No. A traditional symbolic relation is neither a guaranteed event nor a scientific diagnosis."
+    ]
+  ]
+,monthIntro:monthIntro.en,months:months("en",["Define one skill and its completion criterion rather than demanding indefinite improvement.","Mao–You is a clash. Ask for facts, objectives and actual impact when opinions differ.","Chen–You harmony invites testing collaboration with someone who complements your skills.","Si and You are two Metal combination members. Agree on shared quality standards instead of skipping review.","Wu Fire and Metal imagery invites task-specific responses to pressure. Translate feedback into an action.","Wei Earth and Metal imagery suggests strengthening foundations. Improve one process that reduces rework.","Shen and You belong to the western grouping without Xu here. Compare methods using a real test.","You–You is a traditional self-punishment pair. Check whether repeated revisions are preventing delivery.","You–Xu is a traditional Harm pair. Use concrete language instead of guessing motives.","Hai does not directly clash with You. Share needs with family, not only tasks and efficiency.","Zi–You is a conventional Break pair. Review missing responses, unclear commitments and delays.","You and Chou are two Metal combination members. Document proven improvements as a usable checklist."]),disclaimer:disclaimer.en}}},
 };
