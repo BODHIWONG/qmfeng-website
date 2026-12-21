@@ -860,4 +860,133 @@ export const additionalGuides: Partial<Record<string, AdditionalGuide>> = {
     ]
   ]
 ,monthIntro:monthIntro.en,months:months("en",["Define one skill and its completion criterion rather than demanding indefinite improvement.","Mao–You is a clash. Ask for facts, objectives and actual impact when opinions differ.","Chen–You harmony invites testing collaboration with someone who complements your skills.","Si and You are two Metal combination members. Agree on shared quality standards instead of skipping review.","Wu Fire and Metal imagery invites task-specific responses to pressure. Translate feedback into an action.","Wei Earth and Metal imagery suggests strengthening foundations. Improve one process that reduces rework.","Shen and You belong to the western grouping without Xu here. Compare methods using a real test.","You–You is a traditional self-punishment pair. Check whether repeated revisions are preventing delivery.","You–Xu is a traditional Harm pair. Use concrete language instead of guessing motives.","Hai does not directly clash with You. Share needs with family, not only tasks and efficiency.","Zi–You is a conventional Break pair. Review missing responses, unclear commitments and delays.","You and Chou are two Metal combination members. Document proven improvements as a usable checklist."]),disclaimer:disclaimer.en}}},
+  dog: { years:"1958、1970、1982、1994、2006、2018", date:"2026-12-22", sources:[classical,calendar,{zh:"香港天文台：2028年历法",en:"Hong Kong Observatory: 2028 calendar",href:"https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2028.pdf"},{"zh":"地支六破配对表（现代常用命理关系表，用于与古籍三刑区分）","en":"Conventional Six Break pairs (modern reference, distinguished from classical punishment)","href":"https://baihuamingli.com/zh-hans/bazi/tables/branch_six_destructions/"},{zh:"Cohen, S., & Wills, T. A. (1985). Stress, social support, and the buffering hypothesis. Psychological Bulletin, 98(2), 310–357.",en:"Cohen, S., & Wills, T. A. (1985). Stress, social support, and the buffering hypothesis. Psychological Bulletin, 98(2), 310–357.",href:"https://pubmed.ncbi.nlm.nih.gov/3901065/"}],article:{zh:{
+  "title": "2027年属狗运势详解｜戌未刑破：守住原则，也学会借力",
+  "description": "2027属狗运势：戌未刑破、太岁关系、丑戌未三刑的条件、事业财运感情、十二流月及社会支持心理学。新加坡启明遁甲。",
+  "intro": "有些人习惯把困难留给自己，把好消息留给别人。工作出问题先承担，家里有事先照顾，累了也不好意思开口。认真负责是一种可贵的品质，但长期独自扛住所有事情，并不是责任的唯一表现。2027年属狗篇从传统的戌未刑破出发，讨论如何面对结构性摩擦，而不因所谓犯太岁就陷入恐惧。",
+  "sections": [
+    [
+      "一、戌未刑破：关系名称，不是灾难预告",
+      [
+        "戌为阳土，藏戊、辛、丁；未为阴土，藏己、丁、乙。《三命通会》卷二〈论三刑〉列丑戌未为传统三刑结构，并明确讨论戌刑未。常见六破关系表也列戌未相破。2027属于丁未，故属狗者在常用民俗分类中有刑、破太岁的说法，但戌未两支并不等同丑戌未三个位置已经齐全。不同流派对两支刑及成局条件有差别。",
+        "古籍同章也强调不能见刑便断凶，应结合其他五行与命局条件。这里的刑与破是特定传统关系名，并非法律纠纷、疾病或损失的证据。面对它，更有意义的是主动识别现有责任与资源是否匹配，不恐惧、不花钱购买所谓保证。"
+      ]
+    ],
+    [
+      "二、事业与经营：把责任从个人转化为机制",
+      [
+        "如果同一问题总发生在你负责的环节，先问这是否只是个人表现问题，还是人手不足、权限不清、流程缺失。和团队讨论真实的责任分工，让每项事务有负责人、期限与反馈规则。",
+        "企业遇到拖款、执行反复时，应记录协议和实际履约情况。提前确认负责人、升级处理方式与可承受成本。需要时委托会计或法律专业人士，不以生肖代替证据。"
+      ]
+    ],
+    [
+      "三、财务与关系：承担责任之前先问能力",
+      [
+        "替人担保、借贷、代付等可能带来重大责任，应先评估法律条款、自己的承受能力并获取独立专业意见。善良不要求对所有请求说是，也不需要因为戌未刑破而额外消费。",
+        "当你在家里感觉自己承担太多，不妨从一项明确请求开始：这周能否由另一位家庭成员负责某件事？说明希望得到的具体支持，让对方有机会回应，而不是等到精疲力尽才爆发。"
+      ]
+    ],
+    [
+      "四、不同出生年层次",
+      [
+        "1958、2018戊戌；1970庚戌；1982壬戌；1994甲戌；2006丙戌（立春后年柱为例）。同为戌支，干支和其他三柱、大运各异。1970年出生者可能处理事业接续与家庭照顾，1982年出生者可能面对管理及子女教育责任，1994年出生者可能需要建立团队协作边界。这些是人生情境示例。"
+      ]
+    ],
+    [
+      "五、以奇门审时度势：从独自承担到找准制约",
+      [
+        "面对经营停滞或团队沟通问题，应在具体起局中观察自身、对方与所求事项用神，再比较相关宫位生克、旺衰、门星及格局。若某种传统制约象出现，要回到现实查证：资源是否到位、权责是否清楚、执行是否得到支持。戌未年支关系不等于实际奇门盘已出现刑格。",
+        "识局，找出反复发生的瓶颈；察势，确认哪些责任超出个人权限；谋局，列出可协作的人和资源；破局，先建立一个清楚的协作机制。"
+      ]
+    ],
+    [
+      "六、心理学：可靠的支持是力量，不是软弱",
+      [
+        "Cohen与Wills（1985）综述社会支持与压力缓冲假说，区分社会联系的普遍益处以及合适支持可能缓冲压力影响的条件。不是所有帮助都有效，支持应与实际需要匹配。它不证明刑破吉凶。",
+        "写一张支持地图：谁能提供实务帮助？谁能诚实倾听？遇到专业问题应该找谁？每周主动提出一个具体、合理的请求，也用自己力所能及的方式帮助别人。真正的正心正念，既能承担责任，也能接受别人的善意。"
+      ]
+    ]
+  ],
+  "monthTitle": "2027属狗十二节气流月指南",
+  "closingTitle": "启明一问｜你为什么一定要一个人扛？",
+  "closing": "责任并不等于孤军奋战。你可以守住承诺、尊重原则，也可以坦诚说明能力的边界。真正有担当的人，会让自己与他人都有机会持续成长。",
+  "faq": [
+    [
+      "属狗2027犯太岁吗？",
+      "传统常用口径称刑、破太岁，因为戌未有刑破关系。两支不能直接说三刑全成，也不代表必有灾祸。"
+    ],
+    [
+      "戌未刑破要购买化解物吗？",
+      "没有可靠证据证明特定物品能保证改变结果；不应因担忧强迫购买。"
+    ],
+    [
+      "2027属狗适合签约吗？",
+      "核对条款、预算及履约机制，必要时寻求独立法律意见，不凭生肖日期判断合同安全。"
+    ]
+  ]
+,monthIntro:monthIntro.zh,months:months("zh",["寅戌同属寅午戌三合的两支。寻找能共同承担责任的人，从明确分工开始。","卯戌六合。将有意合作的资源变成一次可验证的具体协作。","辰戌六冲。若既有安排改变，先查实际限制与可逆选项。","巳火生戌土的意象提示资源建设。为自己补充一项能减少长期负担的能力或工具。","午戌是火局三合两支。邀团队明确目标，不把所有结果归于个人。","丁未月重复年度戌未刑破关系。检查合同义务、家庭分工与权限，不做恐惧性决策。","申戌属西方三支中的两支。向有相关经验的人询问一个专业问题。","酉戌六害。及时说明期待与事实，避免沉默变成长期误解。","戌月重复本命年支，戌戌并非自刑。回顾过去的责任是否仍应由自己承担。","亥月不直接冲戌。恢复日常交流，向一位可信任的朋友说明近况。","子水与戌土的传统五行差异可作财务检查提醒。处理实际应收及生活缓冲。","丑月与本命戌、流年未形成三刑支组合供完整盘面讨论；不等于确定之灾。优先处理未结责任并准许自己求助。"]),disclaimer:disclaimer.zh},en:{
+  "title": "Dog Horoscope 2027: Staying Principled While Accepting Support",
+  "description": "Dog horoscope for the 2027 Fire Goat year: Xu–Wei punishment and break, Tai Sui, career, money, relationships, twelve solar months and social support psychology. Singapore.",
+  "intro": "Some people keep problems to themselves and share only the good news. They take responsibility at work, look after family and hesitate to ask for help even when exhausted. Responsibility is valuable, but carrying everything alone is not its only expression. Using the traditional Xu–Wei relationship, this Dog guide considers how to recognise structural friction without fear of Tai Sui.",
+  "sections": [
+    [
+      "1. Xu–Wei punishment and break: a name, not a disaster forecast",
+      [
+        "Xu is Yang Earth containing Wu, Xin and Ding; Wei is Yin Earth containing Ji, Ding and Yi. The Three Punishments chapter of San Ming Tong Hui, vol. 2, describes Chou–Xu–Wei and specifically Xu punishing Wei. Conventional Six Break tables also pair Xu and Wei. Thus common folk classifications describe the Dog as encountering punishment and break Tai Sui in Ding Wei 2027. Two branches alone do not establish the full three-branch structure; schools distinguish these conditions differently.",
+        "The same classical chapter cautions against interpreting punishment alone as misfortune. These labels are not evidence of legal problems, illness or financial loss. Use them as a cultural prompt to review whether resources and responsibilities match, not to purchase guarantees."
+      ]
+    ],
+    [
+      "2. Career and business: create shared responsibility",
+      [
+        "If a problem repeatedly occurs in your area, ask whether the cause is performance, inadequate staffing, unclear authority or missing procedures. Agree on accountable people, deadlines and review rules with your team.",
+        "When payments or execution are delayed, document agreements and real delivery. Confirm the person responsible, escalation options and affordability. Consult accountants or lawyers when appropriate instead of using zodiac symbolism as evidence."
+      ]
+    ],
+    [
+      "3. Money and relationships: capacity before responsibility",
+      [
+        "Guarantees, lending or paying on behalf of others can create serious obligations. Assess legal terms and financial capacity and seek independent professional advice. Kindness does not mean accepting every request or spending out of fear of Xu–Wei.",
+        "At home, start with a clear request: could someone else take responsibility for one specific activity this week? Explain what support would help rather than waiting until resentment accumulates."
+      ]
+    ],
+    [
+      "4. Different Dog birth-year pillars",
+      [
+        "1958 and 2018 are Wu Xu; 1970 Geng Xu; 1982 Ren Xu; 1994 Jia Xu; and 2006 Bing Xu, after Li Chun. Stems, other pillars and cycles differ. Someone born in 1970 may consider succession or caregiving, a 1982-born adult management and family commitments, and a 1994-born adult collaboration boundaries. These are examples of situations, not destiny."
+      ]
+    ],
+    [
+      "5. Qimen: identify constraints rather than carrying them alone",
+      [
+        "For business stagnation or communication issues, analyse a chart for the specific question with relevant significators, palace relationships and Gates, Stars and configurations. Verify any suggested constraint against resources, responsibility and delivery support. Xu–Wei in the year branches does not establish a Qimen configuration.",
+        "Read the board: name the recurring bottleneck. Track the shift: identify responsibilities exceeding your authority. Plan the move: list potential collaborators and resources. Act: establish one clear shared process."
+      ]
+    ],
+    [
+      "6. Psychology: appropriate support is a strength",
+      [
+        "Cohen and Wills' 1985 review examines general benefits of social connection and conditions under which appropriate social support may buffer stress. Help is not automatically effective; it should fit the person's needs. This research does not substantiate punishment or break predictions.",
+        "Draw a support map: who could provide practical help, listen honestly or offer qualified professional advice? Make one reasonable, specific request each week and reciprocate when you can. Right intention includes carrying responsibilities and accepting the goodwill of others."
+      ]
+    ]
+  ],
+  "monthTitle": "Dog's twelve solar-month reflections for 2027",
+  "closingTitle": "A question from Qiming: Why must you carry everything alone?",
+  "closing": "Responsibility need not mean fighting every battle alone. Keep your commitments and principles while being honest about capacity. People who take responsibility well create room for both themselves and others to grow.",
+  "faq": [
+    [
+      "Does the Dog offend Tai Sui in 2027?",
+      "Common classifications call Xu–Wei punishment and break Tai Sui. Two branches do not establish the entire Three Punishments structure or guarantee adversity."
+    ],
+    [
+      "Must Dogs purchase remedies for Xu–Wei?",
+      "No reliable evidence shows that a particular object guarantees changed outcomes. Concern should not be used to pressure purchases."
+    ],
+    [
+      "Can Dogs sign a contract in 2027?",
+      "Assess terms, budgets and actual delivery arrangements, consulting a lawyer if needed. A zodiac date cannot establish contractual safety."
+    ]
+  ]
+,monthIntro:monthIntro.en,months:months("en",["Yin and Xu are two members of the Fire combination. Find someone who can share responsibility and clarify roles.","Mao–Xu harmony invites one verifiable shared commitment rather than a vague collaboration.","Chen–Xu clash prompts a check of constraints and reversible options if plans change.","Si Fire and Xu Earth offer a resource-building metaphor. Learn a skill or use a tool that reduces recurrent burdens.","Wu and Xu are two Fire combination members. Align a team objective instead of taking sole credit or blame.","Annual Xu–Wei concerns recur as Wei arrives. Check obligations, household roles and authority without fear-driven decisions.","Shen and Xu are two western grouping members. Ask an experienced person one specific professional question.","You–Xu is a traditional Harm pair. State expectations and facts before misunderstandings accumulate.","Xu repeats Xu, which is not a conventional self-punishment pair. Review which responsibilities genuinely belong to you.","Hai does not directly clash with Xu. Reconnect with a trusted friend and share what is happening.","Zi Water and Xu Earth imagery invites a practical financial review of receivables and reserves.","Chou, Xu and annual Wei present the three branches for chart-specific analysis, not a guaranteed event. Resolve outstanding obligations and permit yourself to ask for support."]),disclaimer:disclaimer.en}}},
 };
