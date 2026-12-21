@@ -473,4 +473,133 @@ export const additionalGuides: Partial<Record<string, AdditionalGuide>> = {
     ]
   ]
 ,monthIntro:monthIntro.en,months:months("en",["Yin and Wu are two members of the Fire combination. State your aim and non-negotiable conditions before contacting a partner.","Mao–Wu is a conventional Break pair. Check assumed responsibilities and establish facts when a misunderstanding arises.","Establish the practical foundation: budget, schedule and a first deliverable for a collaboration.","Si, Wu and the year branch Wei belong to the southern grouping. Whether it forms depends on the whole chart. Protect independent work time from unnecessary meetings.","Wu repeats Wu, a traditional self-punishment association. Examine overcommitment, pressure to impress and repetitive strain.","Wu–Wei harmony recurs with the Wei month. Check whether existing relationships are genuinely reciprocal.","Move from ideas to verification: ask partners for clear budgets, evidence of previous delivery and accountable contacts.","You does not directly clash with Wu. Develop skills you can deliver independently rather than depending entirely on one partnership.","Wu and Xu are two members of the Fire combination. Explore complementary resources without treating interest as agreement.","Hai Water and Wu Fire provide contrasting imagery. Leave time to reflect rather than dismissing a relationship after a quiet period.","Zi–Wu is a traditional clash. Disagreement is not inevitable separation; clarify facts, boundaries and negotiable options.","Chou–Wu is a traditional Harm pair. Confirm outstanding payments, shared resources and responsibilities for the coming year in writing."]),disclaimer:disclaimer.en}}},
+  goat: { years:"1955、1967、1979、1991、2003、2015、2027", date:"2026-12-22", sources:[classical,calendar,{zh:"香港天文台：2028年历法",en:"Hong Kong Observatory: 2028 calendar",href:"https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2028.pdf"},{zh:"Neff, K. D. (2003). Self-Compassion: An Alternative Conceptualization of a Healthy Attitude Toward Oneself. Self and Identity, 2(2), 85–101.",en:"Neff, K. D. (2003). Self-Compassion: An Alternative Conceptualization of a Healthy Attitude Toward Oneself. Self and Identity, 2(2), 85–101.",href:"https://doi.org/10.1080/15298860309032"}],article:{zh:{
+  "title": "2027年属羊本命年运势详解｜丁未值太岁：不必害怕，学会重新安定自己",
+  "description": "2027丁未羊年属羊本命年、值太岁、不同出生年、事业财运感情、十二节气流月及自我关怀。启明遁甲新加坡。",
+  "intro": "一提到本命年，不少人第一反应就是担心：是不是做什么都要小心？是不是非要买些什么才能安心？我更愿意把问题反过来问：过去十二年，你逐渐成为了怎样的人，今年又有哪些生活需要重新梳理？本命年是传统历法中熟悉的循环，不应变成一整年的恐惧来源。正心正念，每个人都可以从真实而具体的行动开始。",
+  "sections": [
+    [
+      "一、丁未本命年：值太岁与同柱不是一回事",
+      [
+        "未属阴土，传统藏己、丁、乙；2027为丁未，属羊人的年支与流年年支同为未，民俗称值太岁或本命年。《三命通会》卷二〈论太岁〉区别出生年的当生太岁及逐年轮转的游行太岁，并以出生年干支再次出现讨论真太岁，再参照大运与日主。",
+        "因此1967年丁未出生者逢丁未，可讨论干支同柱；1979己未、1991辛未等仅年支相同。未未也不是传统辰午酉亥自刑组合。无论哪一种，不能凭本命年一词判断灾祸、破财或不得结婚。传统文化中的提醒，可以成为重新校准生活的契机，而不是强迫消费的理由。"
+      ]
+    ],
+    [
+      "二、事业与经营：整理自己的生活底盘",
+      [
+        "过去的经验也许还能帮助你，也许已不适合现在的环境。先把工作按价值、负担及学习机会归类。面对组织重组或岗位调整，了解实际条件后再决定，不因本命年而拒绝变化，也不为了证明自己而故意冒险。",
+        "经营者可把一年分为先梳理后调整：清点现有客户、产品质量、应收账款和员工负荷。先把重复出现的问题解决，再考虑增加规模。做决定的依据是实际数据，不是对本命年的恐惧。"
+      ]
+    ],
+    [
+      "三、财务与感情：将安全感建立在可验证的事实中",
+      [
+        "不要因为担心年份不利而支付自己承担不起的费用，更不要为了所谓转运贸然借贷或投资。检视固定支出、备用金与协议；需要时向合资格专业人士求助。没有证据表明购买特定物品就能保证一年平安。",
+        "在亲密关系中，面对自己不确定的地方，可以诚实表达需要，不必表现得永远坚强。安排一次不争对错的交流，商量彼此都承担得起的变化。"
+      ]
+    ],
+    [
+      "四、不同出生年代的属羊人",
+      [
+        "1955、2015乙未；1967、2027丁未；1979己未；1991辛未；2003癸未（以立春后年柱为例）。1967年出生者在传统六十甲子中逢同年柱，有些人正迎接退休或重新规划工作；1979年出生者可能关心家庭和事业的资源分配；1991年出生者可能在寻求长期职业与关系目标。不同人生阶段并非命理的必然结论。"
+      ]
+    ],
+    [
+      "五、以奇门审时度势：让担忧变成问题",
+      [
+        "若本命年最担心的是工作、伴侣或签约，可以将模糊担忧转化为一个清楚的问事，例如现有岗位能否继续承托个人发展。奇门需按具体问题起局选用神，分析相应宫位与门星、旺衰等，结合现实反馈理解所见。不能因属羊就预设整张盘的凶吉。",
+        "识局，写下真正想改变的事；察势，列出现有证据和未知信息；谋局，寻找可以验证、风险可控的选择；破局，先解决一个自己能够行动的环节。"
+      ]
+    ],
+    [
+      "六、以心理学强大内心：自我关怀不是纵容",
+      [
+        "Kristin Neff（2003）提出自我关怀包含善待自己、理解困境是共同人类经验，以及以平衡的觉察面对痛苦感受。它不同于逃避责任或强迫积极，也不证明本命年吉凶。",
+        "每天留三分钟：承认今天确实不容易；想象你会怎样安慰一位处境相同的朋友；把一句温和但真实的话送给自己，然后写下明天可以采取的一个行动。好的心念，不是要求自己没有难处，而是在难处面前仍守住善意、判断力与责任。"
+      ]
+    ]
+  ],
+  "monthTitle": "属羊本命年十二节气流月指南",
+  "closingTitle": "启明一问｜如果今年不需要证明自己，你会怎样善待自己？",
+  "closing": "不必因为本命年恐惧未来，也不必把所有责任都揽在身上。正心正念，善良待人，同样善待自己。真正值得珍惜的安定，是无论时局如何变化，内心仍懂得如何作出负责而清醒的行动。",
+  "faq": [
+    [
+      "属羊2027本命年一定不好吗？",
+      "不一定。值太岁是年支重复的传统关系，无法单独决定个人结果。"
+    ],
+    [
+      "属羊本命年必须买生肖法器吗？",
+      "没有可靠证据证明购买某种物品可以保证平安。启明遁甲不以焦虑推动消费。"
+    ],
+    [
+      "1967年羊年与1991年羊年有什么不同？",
+      "1967为丁未，与2027同干支；1991为辛未，年支相同。完整个人分析仍需其他三柱与岁运。"
+    ]
+  ]
+,monthIntro:monthIntro.zh,months:months("zh",["寅木与未土的传统木土关系可作重整的提示。先梳理一个最消耗自己的安排，不必全盘翻新。","卯未为亥卯未木局的两支。不用期望贵人必来，主动与一位愿意共同承担的人交流需求。","辰未均为土库之支，不构成直接冲合。确认年度预算和家庭需要，清楚知道自己能够承诺多少。","巳与未属于南方三支中的两支。把注意力留给真正有价值的任务，减少被担忧推着走的决定。","午未六合。合作前对齐职责，也保留拒绝过度要求的空间。","丁未流月与流年同柱。给自己半年的总结：哪些习惯已经改变，哪些还需要支持？未未不是自刑。","申金与未土可作输出与积累的比喻。用一个具体成果整理自己上半年学到的东西。","酉月不与未形成直接六冲。收拾闲置事项，保留时间给有意义的关系和日常生活。","戌未有传统刑及六破关系。遇到安排冲突时核实事实，避免把摩擦放大为灾祸。","亥未为亥卯未三合的两支。重视主动求助，和支持你的人约一次认真交流。","子未六害。把口头承诺写清楚，尤其是跨年度账目、家庭分工和工作的交付界限。","丑未六冲，且属于传统丑戌未三刑结构成员。复核变动方案的风险与资源，不因冲象害怕，也不冲动行动。"]),disclaimer:disclaimer.zh},en:{
+  "title": "Goat Horoscope 2027: Your Zodiac Year Without Fear",
+  "description": "2027 Fire Goat horoscope: Ben Ming Nian and Tai Sui, birth-year differences, career, money, relationships, twelve solar months and self-compassion. Singapore Qimen Strategy.",
+  "intro": "Mention a zodiac one's own year, or Ben Ming Nian, and people often wonder whether every step must be taken with caution or whether they need to buy something to stay safe. I prefer another question. Who have you become over the past twelve years, and what now deserves attention? This familiar calendar cycle need not create a year of fear. Everyone can act with right intention, beginning with something real and manageable.",
+  "sections": [
+    [
+      "1. The Goat's own year: repeated branch versus repeated pillar",
+      [
+        "Wei is traditionally Yin Earth containing Ji, Ding and Yi. The 2027 Ding Wei year repeats Wei for Goat-born readers, popularly called Ben Ming Nian or meeting one's own Tai Sui. San Ming Tong Hui, volume 2, distinguishes the natal year from the rotating annual Tai Sui and discusses the return of the same stem–branch pair in relation to the wider chart and luck cycle.",
+        "Someone born in Ding Wei 1967 encounters the same year pillar; Ji Wei 1979 and Xin Wei 1991 repeat only the branch. Wei–Wei is not one of the four conventional self-punishment pairs. Neither relationship establishes misfortune, loss or a prohibition on marriage. Treat the cultural cycle as an opportunity to reflect, not a reason to buy protection."
+      ]
+    ],
+    [
+      "2. Career and business: strengthen the foundations",
+      [
+        "Review your work by its relative value, demands and learning potential. Understand the real terms of a reorganisation or new role before responding. Do not reject change out of zodiac-year fear or seek unnecessary risk to prove something.",
+        "For business owners, review existing customers, product quality, outstanding payments and staff workload. Resolve recurrent weaknesses before expanding. Use verifiable information rather than fear about the year."
+      ]
+    ],
+    [
+      "3. Money and relationships: ground security in evidence",
+      [
+        "Avoid spending beyond your means because you fear an unlucky year. Do not borrow or invest in order to seek supposed good fortune. Review essential expenses, reserves and agreements, and consult qualified advisers when needed. No particular object has been shown to guarantee a safe year.",
+        "In close relationships, express needs honestly rather than pretending to be strong at all times. Have one conversation that prioritises mutual understanding over being right, and agree on a change both can carry."
+      ]
+    ],
+    [
+      "4. The Goat across generations",
+      [
+        "1955 and 2015 are Yi Wei; 1967 and 2027 Ding Wei; 1979 Ji Wei; 1991 Xin Wei; and 2003 Gui Wei, for births from the Li Chun boundary. A person born in 1967 may be planning a changed work pattern or retirement, someone born in 1979 allocating resources across business and family, and someone born in 1991 considering long-term career and relationships. Life-stage examples are not destiny."
+      ]
+    ],
+    [
+      "5. Qimen decision practice: turn fear into a specific question",
+      [
+        "If you worry about work, a relationship or a contract, formulate an actual decision such as whether your role still supports your development. Qimen analysis calls for a chart for that question, relevant significators, palace interactions, Gates and Stars, with comparison against real circumstances. The Goat sign cannot predefine a chart's outcome.",
+        "Read the board: identify what needs to change. Track the shift: separate evidence from unknowns. Plan the move: identify testable choices with manageable risks. Act: begin with one part you can influence."
+      ]
+    ],
+    [
+      "6. Self-compassion: kindness is compatible with responsibility",
+      [
+        "Kristin Neff's 2003 article describes being kind to oneself, understanding suffering as part of shared human experience, and holding difficult feelings with balanced awareness. Self-compassion is neither avoiding responsibility nor forced positivity. It does not establish the fortune of a zodiac year.",
+        "Take three minutes each day: acknowledge what was genuinely hard, imagine how you would respond to a friend in the same situation, and offer yourself an honest, kind sentence. Then write down one action for tomorrow. Right intention includes retaining kindness, judgement and responsibility even when things are difficult."
+      ]
+    ]
+  ],
+  "monthTitle": "Goat's twelve solar-month reflections for the zodiac year",
+  "closingTitle": "A question from Qiming: If you did not need to prove yourself this year, how would you treat yourself?",
+  "closing": "You need not fear the future because it is your zodiac year or shoulder every responsibility yourself. Practise right intention and kindness towards other people and yourself. Real steadiness means retaining the capacity to act responsibly when circumstances change.",
+  "faq": [
+    [
+      "Is the Goat's own zodiac year necessarily unlucky?",
+      "No. A repeated year branch is a traditional relationship, not a reliable determination of individual outcomes."
+    ],
+    [
+      "Must Goats buy zodiac protection objects in 2027?",
+      "There is no reliable evidence that buying a particular object guarantees safety. Qimen Strategy does not encourage purchases through fear."
+    ],
+    [
+      "How do Goat birth years 1967 and 1991 differ in 2027?",
+      "1967 is Ding Wei, the same stem–branch pair as 2027; 1991 is Xin Wei, sharing the branch. A personal chart still needs the other pillars and individual circumstances."
+    ]
+  ]
+,monthIntro:monthIntro.en,months:months("en",["Yin Wood and Wei Earth invite review. Identify one draining routine rather than attempting to change everything.","Mao and Wei are two members of the Wood combination. Instead of waiting for a benefactor, tell a supportive person what you need.","Chen and Wei are Earth storage branches without a direct clash or harmony. Confirm annual budgets and what you can realistically commit.","Si and Wei are two southern branches. Protect attention for worthwhile tasks rather than decisions pushed by worry.","Wu–Wei harmony invites cooperation. Align duties while retaining the right to decline unreasonable requests.","Ding Wei repeats the annual pillar. Review progress and support needs; Wei–Wei is not a conventional self-punishment.","Shen Metal and Wei Earth imagery invites output. Convert one lesson from the first half-year into a tangible result.","You does not directly clash with Wei. Clear unfinished tasks and preserve time for meaningful relationships.","Xu–Wei has traditional punishment and break associations. Check what happened before interpreting an ordinary conflict as disaster.","Hai and Wei are two members of the Wood combination. Arrange an honest conversation with someone supportive.","Zi–Wei is a traditional Harm pair. Clarify informal commitments, year-end accounts and shared responsibilities in writing.","Chou–Wei forms a traditional clash and belongs to the Chou–Xu–Wei punishment grouping. Review risks and resources for changes without fearful or impulsive action."]),disclaimer:disclaimer.en}}},
 };
