@@ -602,4 +602,133 @@ export const additionalGuides: Partial<Record<string, AdditionalGuide>> = {
     ]
   ]
 ,monthIntro:monthIntro.en,months:months("en",["Yin Wood and Wei Earth invite review. Identify one draining routine rather than attempting to change everything.","Mao and Wei are two members of the Wood combination. Instead of waiting for a benefactor, tell a supportive person what you need.","Chen and Wei are Earth storage branches without a direct clash or harmony. Confirm annual budgets and what you can realistically commit.","Si and Wei are two southern branches. Protect attention for worthwhile tasks rather than decisions pushed by worry.","Wu–Wei harmony invites cooperation. Align duties while retaining the right to decline unreasonable requests.","Ding Wei repeats the annual pillar. Review progress and support needs; Wei–Wei is not a conventional self-punishment.","Shen Metal and Wei Earth imagery invites output. Convert one lesson from the first half-year into a tangible result.","You does not directly clash with Wei. Clear unfinished tasks and preserve time for meaningful relationships.","Xu–Wei has traditional punishment and break associations. Check what happened before interpreting an ordinary conflict as disaster.","Hai and Wei are two members of the Wood combination. Arrange an honest conversation with someone supportive.","Zi–Wei is a traditional Harm pair. Clarify informal commitments, year-end accounts and shared responsibilities in writing.","Chou–Wei forms a traditional clash and belongs to the Chou–Xu–Wei punishment grouping. Review risks and resources for changes without fearful or impulsive action."]),disclaimer:disclaimer.en}}},
+  monkey: { years:"1956、1968、1980、1992、2004、2016", date:"2026-12-22", sources:[classical,calendar,{zh:"香港天文台：2028年历法",en:"Hong Kong Observatory: 2028 calendar",href:"https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2028.pdf"},{zh:"Fredrickson, B. L. (2001). The role of positive emotions in positive psychology: The broaden-and-build theory of positive emotions. American Psychologist, 56(3), 218–226.",en:"Fredrickson, B. L. (2001). The role of positive emotions in positive psychology: The broaden-and-build theory of positive emotions. American Psychologist, 56(3), 218–226.",href:"https://pubmed.ncbi.nlm.nih.gov/11315248/"}],article:{zh:{
+  "title": "2027年属猴运势详解｜申金遇丁未：从灵活应变走向长期积累",
+  "description": "2027属猴运势：丁火、未土与申金的关系、事业财运、感情、十二流月及积极情绪拓展建构理论。新加坡启明遁甲。",
+  "intro": "你是否试过一口气抓住许多机会，却在年末回头时发现，最初的几件事都没有做深？灵活不是不断换方向，而是识别什么值得长期积累。2027年属猴篇，以丁火、未土和申金的生克关系为文化起点，讨论怎样把好奇心和新机会沉淀成能力、关系与信用。",
+  "sections": [
+    [
+      "一、申金与丁未：生克同时存在",
+      [
+        "申为阳金，传统藏庚、壬、戊；丁为阴火，未为阴土。传统五行中火克金、土生金、火生土，因此不能只截取其中一条关系断申金受克或得生。《三命通会》卷二〈论五行旺相休囚死并寄生十二宫〉将五行状态结合四时讨论。没有出生月令及完整日主，丁未也不能直接称某种印星、官星。",
+        "申与未不属于常见直接六合、六冲、六害、六破、三刑对应。申为申子辰水局一员，亦为巳申六合一员，实际岁月若有相应地支仍须辨认条件。传统多重作用的结构可提醒人不要只看单一指标。"
+      ]
+    ],
+    [
+      "二、事业与商业：多试，但少做无效切换",
+      [
+        "在职业发展中，选定一项能复用的技能，例如沟通、数据分析或交付管理。每接触一项新工具，就附带一个真实项目验证。不断收藏技能课程，却没有实际输出，不代表竞争力在增长。",
+        "经营者给新机会设置试验预算、时间与成败指标。新增渠道若只带来浏览量而没有有效客户，不妨与旧渠道作比较。保护真正形成客户信任的长期业务。"
+      ]
+    ],
+    [
+      "三、财务与感情：分清新鲜感与长期价值",
+      [
+        "不要将短期收益或热闹讨论误读为投资能力。申金遇丁火并不能预测收益。重要财务决定须核实项目、成本和风险，留足周转空间，寻求合资格专业意见。",
+        "与家人或伴侣相处，不只分享成功的新鲜事，也分享自己真正焦虑或需要帮助的时刻。把一段关系经营深，比认识更多人更能形成彼此信任。"
+      ]
+    ],
+    [
+      "四、出生年柱与人生阶段",
+      [
+        "1956、2016丙申；1968戊申；1980庚申；1992壬申；2004甲申，均以立春后年柱为例。不同年干及完整命局不可互换。1980年出生者可能侧重长期经营，1992年出生者可能在多个职业赛道中取舍，2004年出生者可能需要建立初入职场的基础。这些是情境示例。"
+      ]
+    ],
+    [
+      "五、奇门视角：多选项放在同一课题比较",
+      [
+        "遇到同时出现的多个方案，按具体问事起局，选定自身及各选项的用神，结合宫位生克、八门九星判断传统意义上的条件差别，再与实际机会成本与交付数据验证。不能直接以本命申支断所有选择的方向。",
+        "识局：哪个目标最重要？察势：哪些选项真正具备资源？谋局：哪些可在有限成本内试验？破局：到期复盘并把成功经验转成可复制流程。"
+      ]
+    ],
+    [
+      "六、积极心理学：积极情绪不是兴奋，而是扩展资源",
+      [
+        "Fredrickson（2001）提出积极情绪的拓展—建构理论，认为积极体验可能拓宽当下的思考与行为选择，并有助于积累较长期的资源；研究亦指出尚待检验的问题。不能把积极感受当成行情预测或财运指标。",
+        "每周做一次资源记录：本周哪次体验让我学到新方法？谁给予我真实帮助？哪些创造性的尝试值得再做？选择一件转化为具体行动，例如感谢并回馈帮助者、整理一份可复用模板。善意和好奇心要落到真实贡献中。"
+      ]
+    ]
+  ],
+  "monthTitle": "2027属猴十二节气流月指南",
+  "closingTitle": "启明一问｜你正在收集机会，还是在建立能力？",
+  "closing": "真正的灵活不是永远追逐下一件新鲜事。发现、试验、积累，并真诚回馈那些帮助你的人，才让智慧留在自己身上。",
+  "faq": [
+    [
+      "属猴2027犯太岁吗？",
+      "申未无常见直接值、冲、刑、害、破关系，不代表个人结果已经确定。"
+    ],
+    [
+      "丁火克申金是否必然不好？",
+      "不能这样推断，五行生克须结合月令、全局和喜忌。"
+    ],
+    [
+      "属猴2027适合转换职业吗？",
+      "从真实职业条件、可迁移能力、资金与家庭承受力判断，再分析具体决策。"
+    ]
+  ]
+,monthIntro:monthIntro.zh,months:months("zh",["寅申六冲并有传统刑关联。遇到变化先确认新条件是否已经落实，避免一时兴奋就换赛道。","卯木与申金可作选择范围的反思。砍掉一个长期不产出成果的活动。","申辰是水局三合的两支。小范围试验与别人技能互补的项目。","巳申有六合及刑破的传统关系。清晰写明交付与退出边界。","午火与申金体现火克金关系。面对考核，把精力用于提升具体任务能力，不把压力人格化。","丁未重复年柱。复盘收入、客户留存与可复制流程，区分新鲜感和成效。","申月与年支相同但不属自刑。把重复工作整理成一份可交接的记录。","酉与申同属西方金的组成部分，尚未构成三会全局。与专业同伴交换实际反馈。","戌与申同属西方组合两支，仍需酉及全局条件。选择值得长期维护的一项专业资源。","申亥六害。碰到隐含分歧先核实沟通事实，避免要求双方猜测对方。","申子属申子辰水局两支。将已验证的试验结果整合为下一年的一个方向。","丑土生金的意象提醒巩固基础。清点合同、应收与交付文件后再布局下一阶段。"]),disclaimer:disclaimer.zh},en:{
+  "title": "Monkey Horoscope 2027: Turning Curiosity into Lasting Capability",
+  "description": "2027 Fire Goat year Monkey horoscope: Ding Fire, Wei Earth and Shen Metal, career, money, relationships, twelve solar months and positive psychology in Singapore.",
+  "intro": "Have you pursued a dozen promising ideas only to realise at year-end that none had time to mature? Adaptability is not endless switching. It is recognising which opportunities deserve sustained effort. This Monkey guide uses the relationships between Ding Fire, Wei Earth and Shen Metal to reflect on building enduring skills, relationships and trust.",
+  "sections": [
+    [
+      "1. Shen Metal and Ding Wei: multiple relationships",
+      [
+        "Shen is Yang Metal, traditionally containing Geng, Ren and Wu. Ding is Yin Fire, Wei Yin Earth. Fire controls Metal, Earth generates Metal and Fire generates Earth in the five-phase framework. Taking just one relationship cannot establish personal fortune. San Ming Tong Hui, volume 2, discusses elemental strength in relation to the seasons; the full chart and Day Master are essential to Ten Gods interpretation.",
+        "Shen and Wei do not form a direct conventional harmony, clash, harm, break or punishment pair. Shen also belongs to the Shen–Zi–Chen Water combination and the Si–Shen harmony. Relevant branches and conditions must actually be present. Multiple interacting relationships offer a reminder to avoid judging a decision by only one indicator."
+      ]
+    ],
+    [
+      "2. Career and business: experiment without constant switching",
+      [
+        "Choose a transferable skill such as communication, data analysis or delivery management. Apply every new technique to a real task. Collecting courses without producing anything does not necessarily build competitive advantage.",
+        "Set an experiment budget, a time limit and a success measure for new business opportunities. Compare channels by qualified enquiries or other meaningful results, not simply views. Protect the activities that earn genuine long-term customer trust."
+      ]
+    ],
+    [
+      "3. Money and relationships: novelty is not lasting value",
+      [
+        "Do not mistake a short winning streak or an exciting conversation for investment skill. Metal meeting Fire does not establish returns. Verify costs, evidence and downside, preserve liquidity and consult qualified advisers for significant decisions.",
+        "Share concerns and needs with close family or partners, not just exciting successes. Deepening an existing relationship can matter more than meeting more people."
+      ]
+    ],
+    [
+      "4. Birth-year and life-stage differences",
+      [
+        "1956 and 2016 are Bing Shen; 1968 Wu Shen; 1980 Geng Shen; 1992 Ren Shen; and 2004 Jia Shen, for the relevant Li Chun year. Year stems and full charts differ. Someone born in 1980 may focus on growing a sustainable business, someone born in 1992 compare career tracks, and someone born in 2004 establish early career skills. These examples are not predictions."
+      ]
+    ],
+    [
+      "5. Qimen: compare options in the same decision",
+      [
+        "With competing proposals, a dedicated Qimen chart needs relevant significators, palace relations, Gates and Stars. Compare traditional indications against actual opportunity costs and delivery evidence. A Shen birth branch does not determine the direction of every decision.",
+        "Read the board: what matters most? Track the shift: which options have real resources? Plan the move: what can be tested within an affordable limit? Act: review the outcome and convert proven methods into a repeatable process."
+      ]
+    ],
+    [
+      "6. Positive emotions: broaden choices and build resources",
+      [
+        "Fredrickson's 2001 broaden-and-build theory proposes that positive emotions can widen momentary possibilities for thought and action and contribute to enduring resources. The paper also identifies research questions still to be tested. Feeling optimistic is not an investment signal or proof of zodiac fortune.",
+        "Keep a weekly resource record: which experience taught you a new method, who offered real help, and what creative trial is worth repeating? Convert one entry into an action, such as thanking someone and reciprocating or creating a reusable template. Make curiosity and goodwill practical."
+      ]
+    ]
+  ],
+  "monthTitle": "Monkey's twelve solar-month reflections for 2027",
+  "closingTitle": "A question from Qiming: Are you collecting opportunities or building capability?",
+  "closing": "Flexibility is not the pursuit of perpetual novelty. Discover, test, accumulate and reciprocate the help you receive. That is how wisdom becomes part of your own resources.",
+  "faq": [
+    [
+      "Does the Monkey offend Tai Sui in 2027?",
+      "Shen and Wei have no conventional direct same-branch, clash, punishment, harm or break pairing. It does not settle personal fortune."
+    ],
+    [
+      "Is Ding Fire controlling Shen Metal necessarily bad?",
+      "No. Traditional relationships depend on season, the full chart and useful elements."
+    ],
+    [
+      "Should Monkeys switch careers in 2027?",
+      "Assess actual job terms, transferable skills, household capacity and risk; then examine the concrete choice."
+    ]
+  ]
+,monthIntro:monthIntro.en,months:months("en",["Yin–Shen is a conventional clash with punishment associations. Verify a new opportunity before switching tracks.","Mao Wood and Shen Metal invite a focus check. Remove an activity that has produced little meaningful output.","Shen and Chen are two members of the Water combination. Test a small complementary collaboration.","Si–Shen has harmony and other traditional relationships. Specify deliverables and exit terms.","Wu Fire and Shen Metal invite attention to pressure: improve the task rather than personalising criticism.","Ding Wei repeats the annual pillar. Compare revenue, retention and repeatable processes rather than novelty.","Shen repeats Shen, not a conventional self-punishment branch. Document recurrent work for a colleague.","You and Shen are members of the western grouping; the three-branch gathering is not complete. Exchange practical professional feedback.","Xu and Shen are two western branches, without You here. Choose a professional resource worth maintaining.","Shen–Hai is a traditional Harm pair. Verify communication rather than expecting people to read each other's minds.","Shen and Zi are two Water combination members. Consolidate the tested results into a direction for next year.","Chou Earth generating Metal offers a foundation-building image. Organise contracts, receivables and delivery records."]),disclaimer:disclaimer.en}}},
 };
