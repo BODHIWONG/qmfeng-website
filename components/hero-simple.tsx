@@ -15,7 +15,7 @@ export default function HeroSimple(){
     { id: "decision", label: t("面临重要选择", "Facing an important decision"), name: t("奇门遁甲咨询", "Qimen Dunjia Consultation"), description: t("适合事业发展、工作选择、合作洽谈等具体问题。","For questions about career, work choices or business collaboration."), href: localizeHref("/personal-advisory") },
     { id: "space", label: t("想改善家居或办公环境", "Improving home or workplace"), name: t("奇门风水布局", "Feng Shui Planning"), description: t("了解住宅、办公室及商业空间的实地勘察与布局服务。","Explore on-site assessments and Feng Shui planning for homes and businesses."), href: localizeHref("/feng-shui-planning") },
     { id: "learning", label: t("想系统学习奇门遁甲", "Learning Qimen Dunjia"), name: t("奇门遁甲课程", "Qimen Courses"), description: t("从基础知识、排盘与读盘开始，了解循序渐进的课程体系。","Explore structured courses starting with the fundamentals, charting and interpretation."), href: localizeHref("/courses") },
-    { id: "annual", label: t("想了解2027年流年", "Exploring the year ahead"), name: t("2027 八字命理流年咨询 · S$168", "2027 Annual BaZi Consultation · S$168"), description: t("了解事业、财运、感情及生活方面的传统命理参考。","Explore traditional BaZi guidance on career, wealth, relationships and life."), href: "#annual-bazi" },
+    { id: "annual", label: t("想了解2027年流年", "Exploring the year ahead"), name: t("2027 八字命理流年咨询 · S$168 起", "2027 Annual BaZi Consultation · From S$168"), description: t("了解事业、财运、感情及生活方面的传统命理参考。","Explore traditional BaZi guidance on career, wealth, relationships and life."), href: "#annual-bazi" },
   ];
   const recommendation = options.find(option => option.id === selected);
   return <section aria-labelledby="hero-heading" className="bg-[#0D1511] pt-[72px] text-[#FFF9EF] sm:pt-20">
@@ -44,7 +44,7 @@ export default function HeroSimple(){
         <a href="#annual-bazi" className="mt-5 flex min-h-14 items-center gap-2 border-y border-[#C8A66B]/35 py-3 text-sm text-[#E2C48A] hover:text-white sm:text-base">
           <CalendarDays size={18} className="shrink-0" aria-hidden/>
           <span>{t("2027 丁未年 · 八字命理流年咨询","2027 Annual BaZi Consultation")}</span>
-          <strong className="ml-auto whitespace-nowrap">S$168</strong><ArrowUpRight size={16} aria-hidden className="shrink-0"/>
+          <strong className="ml-auto whitespace-nowrap">{t("S$168 起","From S$168")}</strong><ArrowUpRight size={16} aria-hidden className="shrink-0"/>
         </a>
         <details className="group mt-3 rounded-sm border-b border-[#C8A66B]/35">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 text-sm text-[#E2C48A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E2C48A] [&::-webkit-details-marker]:hidden">

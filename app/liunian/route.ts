@@ -13,8 +13,8 @@ export function GET(request: NextRequest) {
   const english = params.get("lang") === "en";
   if (label) console.info("WhatsApp referral", label, english ? "en" : "zh");
   const message = english
-    ? "Hello Master Qiming, I would like to book the 2027 Annual BaZi Consultation (S$168 per person). Could you let me know the available appointments?"
-    : "您好黄老师，我想预约2027丁未年八字流年咨询（S$168／人），请问有哪些时间可以预约？";
+    ? "Hello Master Qiming, I would like to book the 2027 Annual BaZi Consultation (from S$168). Could you confirm the fee for my needs and the available appointments?"
+    : "您好黄老师，我想预约2027丁未年八字流年咨询（S$168起），请问具体收费及可预约时间？";
   const destination = new URL("https://wa.me/6589418791");
   destination.searchParams.set("text", message);
   const response = NextResponse.redirect(destination, 307);

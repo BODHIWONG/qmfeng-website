@@ -30,8 +30,8 @@ export function zodiacMetadata(locale: ZodiacLocale, article: boolean | Animal =
 function Booking({ locale }: { locale: ZodiacLocale }) {
   const zh = locale === "zh";
   return <aside className="my-12 border border-[#B9A37A] bg-[#17372B] p-6 text-[#FFF9EF] sm:p-8">
-    <h2 className="font-serif text-2xl font-semibold sm:text-3xl">{zh ? "2027八字命理流年咨询 · S$168／人" : "2027 Annual BaZi Consultation · S$168 per person"}</h2>
-    <p className="mt-3 max-w-2xl leading-7 text-[#E6DED0]">{zh ? "由黄启明老师亲自咨询，结合出生年月日时与现实处境，梳理个人年度关注点。新加坡中英文服务。" : "Discuss your personal year ahead with Huang Qiming, considering your birth details and present circumstances. Available in Mandarin and English in Singapore."}</p>
+    <h2 className="font-serif text-2xl font-semibold sm:text-3xl">{zh ? "2027八字命理流年咨询 · S$168 起" : "2027 Annual BaZi Consultation · From S$168"}</h2>
+    <p className="mt-3 max-w-2xl leading-7 text-[#E6DED0]">{zh ? "由黄启明老师亲自咨询，结合出生年月日时与现实处境，梳理个人年度关注点。新加坡中英文服务。具体收费按咨询范围确定，预约前明确报价。" : "Discuss your personal year ahead with Huang Qiming, considering your birth details and present circumstances. Available in Mandarin and English in Singapore. Your fee is confirmed before booking based on the scope of your consultation."}</p>
     <a href={annualBookingHref(locale)} data-conversion="annual_bazi_enquiry" className="mt-5 inline-flex min-h-12 items-center justify-center bg-[#D9AF63] px-5 py-3 font-semibold text-[#171B18] hover:bg-[#E6DED0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{zh ? "WhatsApp 预约流年咨询" : "Book on WhatsApp"} →</a>
   </aside>;
 }
