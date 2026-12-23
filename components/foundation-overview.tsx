@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import QimenIntroduction from "@/components/qimen-introduction";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
@@ -39,6 +40,7 @@ export default function FoundationOverview({ onCoursePage = false }: { onCourseP
               {t("了解基础班", "View Foundation Course")}<ArrowUpRight size={16} />
             </Link>
           )}
+          {!onCoursePage && <div className="mt-5 border-t border-[#B9975B]/50 pt-4"><h3 className="font-serif text-xl font-semibold">{t("认识奇门遁甲","Explore Qimen Dunjia")}</h3><QimenIntroduction tone="light" /></div>}
         </div>
         <div className="border-l-4 border-[#B9975B] bg-[#17372B] p-6 text-[#FFF9EF] sm:p-8">
           <p className="text-base font-semibold text-[#E6C58D]">{t("新加坡 Bedok 线下课程", "In-person classes in Bedok")}</p>

@@ -26,13 +26,14 @@ const topics = [
   },
 ] as const;
 
-export default function QimenIntroduction() {
+export default function QimenIntroduction({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const { t } = useLanguage();
+  const isLight = tone === "light";
   const [selected, setSelected] = useState<(typeof topics)[number]["id"]>("reputation");
   const topic = topics.find(({ id }) => id === selected);
 
   return (
-    <div className="mt-6 max-w-lg">
+    <div className="mt-6 w-full">
       <div role="group" aria-label={t("探索奇门遁甲", "Explore Qi Men Dun Jia")} className="flex flex-wrap gap-2">
         {topics.map(({ id, label }) => (
           <button
@@ -41,16 +42,16 @@ export default function QimenIntroduction() {
             aria-pressed={selected === id}
             aria-controls="qimen-introduction-panel"
             onClick={() => setSelected(id)}
-            className="min-h-11 border border-[#C8A66B]/65 bg-[#FFFFFF]/[.04] px-3 text-sm font-semibold text-[#D9B574] hover:border-[#D9B574] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B574] aria-pressed:bg-[#D9AF63] aria-pressed:text-[#171B18]"
+            className={"min-h-11 flex-1 border px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 " + (isLight ? "border-[#9B7950]/65 text-[#364B3E] hover:bg-[#E9D9BF] aria-pressed:border-[#4D252A] aria-pressed:bg-[#4D252A] aria-pressed:text-[#FFF4E5] focus-visible:outline-[#4D252A]" : "border-[#C8A66B]/65 bg-[#FFFFFF]/[.04] text-[#D9B574] hover:border-[#D9B574] focus-visible:outline-[#D9B574] aria-pressed:bg-[#D9AF63] aria-pressed:text-[#171B18]")}
           >
             {t(...label)}
           </button>
         ))}
       </div>
-      <p id="qimen-introduction-panel" aria-live="polite" className="mt-3 min-h-24 text-sm leading-7 sm:text-base text-[#E6DED0]">
+      <p id="qimen-introduction-panel" aria-live="polite" className={"mt-3 min-h-24 text-sm leading-7 sm:text-base " + (isLight ? "text-[#45483F]" : "text-[#E6DED0]")}>
         {selected === "reputation" ? (
           <>
-            <strong className="font-semibold text-[#D9B574]">
+            <strong className={"font-semibold " + (isLight ? "text-[#4D252A]" : "text-[#D9B574]")}>
               {t("「帝王之术」与「术数之王」", "The “Art of Emperors” and the “King of Chinese Metaphysical Arts”")}
             </strong>
             {t("是奇门遁甲在传统文化中的美誉。这门中国传统术数结合时间、方位与盘面符号来分析局势。",

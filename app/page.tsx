@@ -1,7 +1,6 @@
 "use client";
 
 import { LanguageProvider, useLanguage } from "@/contexts/language-context";
-import QimenIntroduction from "@/components/qimen-introduction";
 import Navbar from "@/components/navbar";
 import HeroSimple from "@/components/hero-simple";
 import FoundationOverview from "@/components/foundation-overview";
@@ -74,7 +73,6 @@ export default function Home() {
         <DecisionModelsSection />
         <LeadCaptureForm />
         <FoundationOverview />
-        <div className="bg-[#0D1511] px-6 py-8"><div className="mx-auto max-w-4xl"><QimenIntroduction /></div></div>
         <FinalCTA />
         </main>
         <Footer />

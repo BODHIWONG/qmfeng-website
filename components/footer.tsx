@@ -36,34 +36,34 @@ export default function Footer() {
   const localizeHref = useLocalizedHref();
 
   return (
-    <footer className="border-t border-[#B9A37A]/20 bg-[#191A1C]">
-      <div className="container py-12 md:py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.35fr_0.85fr_0.85fr_0.85fr]">
+    <footer className="border-t border-[#D1B47D]/20 bg-[#14271F]">
+      <div className="container py-10 md:py-14">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_0.85fr_0.85fr] lg:gap-10">
           <div>
             <div className="mb-5 flex items-center gap-4">
-              <BrandSignature className="h-12 w-12 shrink-0 text-[#B9A37A]"/>
+              <BrandSignature className="h-12 w-12 shrink-0 text-[#D1B47D]"/>
               <div>
                 <p className="text-lg font-bold uppercase tracking-[0.12em] text-[#F5F2EC]">Qiming Dunjia</p>
-                <p className="mt-1 text-xs tracking-[0.12em] text-[#B9A37A]">{t("奇门决策 · 风水布局 · 课程传承", "Decision Advisory · Feng Shui · Education")}</p>
+                <p className="mt-1 text-xs tracking-[0.12em] text-[#D1B47D]">{t("奇门决策 · 风水布局 · 课程传承", "Decision Advisory · Feng Shui · Education")}</p>
               </div>
             </div>
-            <p className="max-w-md text-sm leading-7 text-[#DAD6CE]">
+            <p className="max-w-md text-sm leading-7 text-[#E5E1D8]">
               {t(
                 "启明遁甲立足新加坡，以奇门遁甲决策咨询、住宅与企业风水布局为核心，并传承奇门遁甲专业课程。",
                 "Qiming Dunjia specialises in Qimen decision advisory and residential and commercial Feng Shui in Singapore, with structured courses for continued learning."
               )}
             </p>
-            <p className="mt-5 text-sm font-semibold text-[#B9A37A]">
+            <p className="mt-5 text-sm font-semibold text-[#D1B47D]">
               {t("内修其心，外谋其事。", "Eastern wisdom. Strategic clarity. Spatial harmony.")}
             </p>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#C6C1B8]">Reality × Qimen · Target Theory · Gyroscope Theory</p>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#D3C9B7]">Reality × Qimen · Target Theory · Gyroscope Theory</p>
           </div>
 
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#B9A37A]">{t("顾问服务", "Advisory")}</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#D1B47D]">{t("顾问服务", "Advisory")}</p>
             <div className="space-y-2.5">
               {advisoryLinks.map((link) => (
-                <Link key={link.href} href={localizeHref(link.href)} className="block text-xs leading-5 text-[#DAD6CE] transition hover:text-[#B9A37A]">
+                <Link key={link.href} href={localizeHref(link.href)} className="block text-sm leading-6 text-[#E5E1D8] transition hover:text-[#D1B47D]">
                   {t(link.zh, link.en)}
                 </Link>
               ))}
@@ -71,10 +71,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#B9A37A]">{t("洞察", "Insights")}</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#D1B47D]">{t("洞察", "Insights")}</p>
             <div className="space-y-2.5">
               {insightLinks.map((link) => (
-                <Link key={`${link.href}-${link.en}`} href={localizeHref(link.href)} className="block text-xs leading-5 text-[#DAD6CE] transition hover:text-[#B9A37A]">
+                <Link key={`${link.href}-${link.en}`} href={localizeHref(link.href)} className="block text-sm leading-6 text-[#E5E1D8] transition hover:text-[#D1B47D]">
                   {t(link.zh, link.en)}
                 </Link>
               ))}
@@ -82,10 +82,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#B9A37A]">{t("课程与品牌", "Courses & About")}</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#D1B47D]">{t("课程与品牌", "Courses & About")}</p>
             <div className="space-y-2.5">
               {companyLinks.map((link) => (
-                <Link key={`${link.href}-${link.en}`} href={localizeHref(link.href)} className="block text-xs leading-5 text-[#DAD6CE] transition hover:text-[#B9A37A]">
+                <Link key={`${link.href}-${link.en}`} href={localizeHref(link.href)} className="block text-sm leading-6 text-[#E5E1D8] transition hover:text-[#D1B47D]">
                   {t(link.zh, link.en)}
                 </Link>
               ))}
@@ -93,23 +93,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-7 border-y border-[#B9A37A]/20 py-8 md:grid-cols-2 md:items-center">
-          <div className="text-xs leading-6 text-[#C6C1B8]">
-            <p className="font-semibold text-[#B9A37A]">QIMING FENG SHUI WISDOM PTE. LTD.</p>
+        <div className="mt-8 grid gap-6 border-y border-[#D1B47D]/20 py-6 md:grid-cols-2 md:items-center">
+          <div className="text-sm leading-6 text-[#D3C9B7]">
+            <p className="font-semibold text-[#D1B47D]">QIMING FENG SHUI WISDOM PTE. LTD.</p>
             <p className="mt-2">Blk 210 New Upper Changi Road #01-729, Singapore 460210</p>
             <p>Singapore · In Person · Online · WhatsApp +65 8941 8791</p>
           </div>
           <div className="flex flex-col gap-3 md:items-end">
-            <a href={CONSULTATION_WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center bg-[#B9A37A] px-6 py-3 text-sm font-bold uppercase tracking-[0.1em] text-[#202124] hover:bg-[#DAD6CE]">
+            <a href={CONSULTATION_WHATSAPP} data-conversion="footer_consultation_whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex justify-center bg-[#D1B47D] px-6 py-3 text-sm font-bold uppercase tracking-[0.1em] text-[#172D24] hover:bg-[#E5E1D8]">
               {t("预约私密沟通", "Request a Private Conversation")}
-            </a>
-            <a href={CONSULTATION_WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#C6C1B8] transition hover:text-[#B9A37A]">
-              {t("WhatsApp 联系 →", "WhatsApp →")}
             </a>
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-center text-xs leading-5 text-[#C6C1B8] md:flex-row md:text-left">
+        <div className="flex flex-col items-center justify-between gap-4 pt-6 text-center text-xs leading-5 text-[#D3C9B7] md:flex-row md:text-left">
           <p>© {new Date().getFullYear()} Qiming Dunjia · 启明遁甲 · Qiming Feng Shui Wisdom Pte. Ltd.</p>
           <p className="max-w-2xl md:text-right">
             {t(

@@ -6,39 +6,36 @@ import Link from "next/link";
 import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
 
-const CONSULTATION_WHATSAPP =
-  "https://wa.me/6589418791?text=Hi%20Qiming%20Dunjia%2C%20I%27d%20like%20to%20arrange%20a%20private%20consultation.%20My%20current%20situation%20is%3A";
-
 export default function FinalCTA() {
   const { t } = useLanguage();
   const localizeHref = useLocalizedHref();
+  const consultationWhatsApp = "https://wa.me/6589418791?text=" + encodeURIComponent(t("黄老师您好，我想预约私密咨询。我的情况是：","Hello Master Qiming, I would like to arrange a private consultation. My situation is:"));
 
   return (
-    <section className="relative overflow-hidden bg-[#202124] py-20 md:py-28">
-      <div className="absolute inset-0 opacity-30" style={{ background: "radial-gradient(ellipse at center, oklch(0.72 0.12 70 / 0.12) 0%, transparent 70%)" }} />
+    <section id="final-consultation" className="relative overflow-hidden border-t border-[#B9A37A]/45 bg-[#4D252A] py-14 md:py-20">
       <div className="container relative">
         <div className="mx-auto max-w-6xl text-center">
-          <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-[#C9B58D]">
+          <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-[#E2C792]">
             {t("奇门决策 · 风水空间规划 · 私密沟通", "Decision Advisory · Feng Shui Planning · Private Conversation")}
           </motion.p>
-          <motion.h2 initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl font-bold leading-tight text-[#F5F2EC] sm:text-4xl md:text-6xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
+          <motion.h2 initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl font-bold leading-tight text-[#FFF4E5] sm:text-4xl md:text-5xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
             {t("重要决定之前，先把真正的问题看清。", "Before the Major Decision, See the Real Problem Clearly.")}
           </motion.h2>
-          <motion.p initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mx-auto mt-6 max-w-4xl text-base leading-8 text-[#DAD6CE] md:text-lg">
+          <motion.p initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mx-auto mt-6 max-w-4xl text-base leading-8 text-[#EADDCF] md:text-lg">
             {t("通过 WhatsApp 简要说明你的情况：个人或商业决策、住宅或企业风水布局。我们先了解需求，再确认适合的咨询方式、范围与费用。", "Share a brief outline on WhatsApp: a personal or business decision, or residential or corporate Feng Shui planning. We will clarify your needs before agreeing the consultation scope and fee.")}
           </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-10 grid gap-4 md:grid-cols-[1.3fr_1fr_1fr]">
-            <a href={CONSULTATION_WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 border-2 border-[#B9A37A] bg-[#B9A37A] px-7 py-5 text-sm font-semibold tracking-[0.03em] text-[#202124] transition hover:bg-[#DAD6CE]">
-              <MessageCircle size={20} />{t("WhatsApp 预约黄启明老师", "Book with Huang Qiming via WhatsApp")}<ArrowRight size={18} />
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mx-auto mt-8 grid max-w-5xl gap-3 md:grid-cols-[1.35fr_1fr_1fr]">
+            <a href={consultationWhatsApp} data-conversion="final_consultation_whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 min-h-14 border border-[#D1B47D] bg-[#D1B47D] px-5 py-4 text-base font-semibold text-[#322025] transition hover:bg-[#E2C792] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF4E5]">
+              <MessageCircle size={20} />{t("WhatsApp 预约黄老师", "Book with Huang Qiming via WhatsApp")}<ArrowRight size={18} />
             </a>
-            <Link href={localizeHref("/feng-shui-planning")} className="inline-flex items-center justify-center gap-3 border-2 border-[#B9A37A] px-7 py-5 text-sm font-bold uppercase tracking-[0.11em] text-[#C9B58D] transition hover:bg-[#B9A37A] hover:text-[#202124]">
+            <Link href={localizeHref("/feng-shui-planning")} className="inline-flex items-center justify-center gap-3 min-h-14 border border-[#D1B47D]/70 px-5 py-4 text-base font-semibold text-[#FFF4E5] transition hover:bg-[#603138] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF4E5]">
               <BriefcaseBusiness size={20} />{t("风水空间规划", "Feng Shui Planning")}
             </Link>
-            <Link href={localizeHref("/courses")} className="inline-flex items-center justify-center gap-3 border-2 border-[#B9A37A] px-7 py-5 text-sm font-bold uppercase tracking-[0.11em] text-[#C9B58D] transition hover:bg-[#B9A37A] hover:text-[#202124]">
+            <Link href={localizeHref("/courses")} className="inline-flex items-center justify-center gap-3 min-h-14 border border-[#D1B47D]/70 px-5 py-4 text-base font-semibold text-[#FFF4E5] transition hover:bg-[#603138] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF4E5]">
               <UserRound size={20} />{t("奇门课程报名", "Explore Qimen Courses")}
             </Link>
           </motion.div>
-          <p className="mt-7 text-sm font-semibold text-[#C9B58D]">WhatsApp: +65 8941 8791 · Singapore</p>
+          <p className="mt-7 text-sm font-semibold text-[#E2C792]">WhatsApp: +65 8941 8791 · Singapore</p>
         </div>
       </div>
     </section>
