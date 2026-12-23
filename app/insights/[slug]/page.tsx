@@ -138,9 +138,9 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
 
 function renderParagraph(content: string, index: number, category: string) {
   if (content.startsWith("PHOTO:")) {
-    const [src, caption] = content.slice(6).split("|");
+    const [src, caption, width = "1280", height = "720"] = content.slice(6).split("|");
     if (!src?.startsWith("/") || !caption) return null;
-    return <figure key={index} className="my-8"><Image src={src} alt={caption} width={1280} height={720} className="h-auto w-full" /><figcaption className="mt-2 text-sm text-[#55534F]">{caption}</figcaption></figure>;
+    return <figure key={index} className="my-8"><Image src={src} alt={caption} width={Number(width) || 1280} height={Number(height) || 720} className="h-auto w-full" /><figcaption className="mt-2 text-sm text-[#55534F]">{caption}</figcaption></figure>;
   }
   if (content.startsWith("## ")) {
     return (
