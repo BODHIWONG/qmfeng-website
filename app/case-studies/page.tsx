@@ -59,7 +59,7 @@ function CaseStudiesContent() {
     <main className="bg-[#F5F2EC] text-[#202124]">
       <section className="bg-[#202124] text-[#F5F2EC] px-6 pb-24 pt-32 md:pb-36 md:pt-44">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs tracking-[0.28em] text-[#C9B58D]">QIMING DUNJIA / SELECTED CASES</p>
+          <p className="text-xs tracking-[0.28em] text-[#C9B58D]">QIMEN STRATEGY FENG SHUI / SELECTED CASES</p>
           <h1 className="mt-8 max-w-4xl text-5xl leading-tight md:text-7xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("奇门遁甲与风水实战案例","Qimen and Feng Shui case studies")}</h1>
           <Link href={t("/insights/singapore-qimen-career-consultation-job-search-2027-zh","/insights/singapore-qimen-career-consultation-job-search-2027")} className="mt-8 block max-w-3xl border-t border-[#B9A37A] pt-6">
             <span className="text-sm text-[#E2C48A]">{t("求职与职业方向 · 2026年12月","JOB SEARCH & CAREER DIRECTION · DECEMBER 2026")}</span>
