@@ -30,7 +30,7 @@ const GENERAL_WHATSAPP_MESSAGE =
 
 const serviceTypes = [
   {
-    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/commercial/office-circulation-and-seating.webp",
     icon: Building2,
     titleZh: "办公室风水",
     titleEn: "Office Feng Shui",
@@ -246,11 +246,11 @@ export default function CommercialFengShuiContent() {
         <section className="relative isolate overflow-hidden border-b border-[#d6ad63]/20 px-4 pb-20 pt-36 md:pb-28 md:pt-44">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(214,173,99,0.20),transparent_36%)]" />
           <div className="absolute inset-y-0 right-0 hidden w-[58%] md:block">
-            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=90" alt="" className="h-full w-full object-cover object-center opacity-75" />
+            <img src="/images/commercial/commercial-reception-lounge.webp" alt="" className="h-full w-full object-cover object-center opacity-75" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#070604] via-[#070604]/75 to-[#070604]/10" />
           </div>
           <div className="absolute inset-0 md:hidden">
-            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="" className="h-full w-full object-cover opacity-20" />
+            <img src="/images/commercial/commercial-reception-lounge.webp" alt="" className="h-full w-full object-cover opacity-20" />
             <div className="absolute inset-0 bg-[#070604]/70" />
           </div>
           <div className="container relative mx-auto max-w-6xl">
@@ -378,6 +378,20 @@ export default function CommercialFengShuiContent() {
                 "Office Feng Shui remains a core part of Commercial Feng Shui. The environment in which leaders work, the way teams collaborate and the experience clients have when entering the company are repeated every business day."
               )}
             </p>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2">
+              {[
+                { src: "/images/commercial/commercial-reception-lounge.webp", zh: "商务接待与洽谈空间", en: "Commercial reception and discussion area", detailZh: "入口、接待与访客体验", detailEn: "Reception, visitor experience" },
+                { src: "/images/commercial/office-circulation-and-seating.webp", zh: "办公室通道与工位布局", en: "Office circulation and workstation layout", detailZh: "人员动线与工位位置", detailEn: "Circulation and seating positions" },
+                { src: "/images/commercial/office-team-workstations.webp", zh: "开放式团队工位", en: "Open-plan team workstations", detailZh: "团队协作与办公环境", detailEn: "Team collaboration and workplace environment" },
+                { src: "/images/commercial/office-workspace-operations.webp", zh: "日常办公与功能分区", en: "Office work areas and functional zones", detailZh: "空间使用与设备位置", detailEn: "Space use and equipment placement" },
+              ].map((photo) => (
+                <figure key={photo.src} className="overflow-hidden border border-[#d8c6ae] bg-white">
+                  <img src={photo.src} alt={t(photo.zh, photo.en)} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" width={1200} height={900} />
+                  <figcaption className="px-5 py-4"><p className="font-semibold">{t(photo.zh, photo.en)}</p><p className="mt-1 text-sm text-[#5f4e3d]">{t(photo.detailZh, photo.detailEn)}</p></figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-[#5f4e3d]">{t("空间场景展示 · 依据原始照片作光线与匿名化处理。","Illustrative interiors based on original photographs, retouched for lighting and anonymisation.")}</p>
             <div className="mt-12 grid gap-5 md:grid-cols-2">
               {importancePoints.map((item) => {
                 const Icon = item.icon;

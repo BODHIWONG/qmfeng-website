@@ -28,7 +28,7 @@ export default function CasesSection(){
         </article>
         <article className="grid gap-8 border-b border-[#DAD6CE] pb-12 md:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <figure className="relative aspect-video overflow-hidden bg-[#DAD6CE]"><Image src="/sme-layout-plants.webp" alt={t("新加坡中小企业现场植物风水布局","Plant arrangement at a Singapore SME Feng Shui project")} fill sizes="(max-width: 767px) 100vw, 45vw" className="object-cover" /></figure>
+            <figure><div className="relative aspect-video overflow-hidden bg-[#DAD6CE]"><Image src="/images/commercial/commercial-reception-lounge.webp" alt={t("商业空间的商务接待与洽谈区实景","Commercial reception and discussion area")} fill sizes="(max-width: 767px) 100vw, 45vw" className="object-cover" /></div><figcaption className="mt-2 text-xs text-[#6B5A40]">{t("商业空间实景 · 场景展示","Commercial interior · Illustrative setting")}</figcaption></figure>
             <p className="mt-6 text-xs tracking-[0.2em] text-[#6B5A40]">02 / COMMERCIAL SPACE · SINGAPORE SME</p>
             <h3 className="mt-4 text-3xl leading-tight md:text-4xl">{t("商业空间与经营环境","Commercial space & business environment")}</h3>
             <Link href={localizeHref("/case-studies#singapore-sme")} className="mt-5 inline-flex items-center gap-3 border-b border-[#B9A37A] pb-2 text-sm font-semibold">{t("查看项目","View project")}<ArrowRight size={16}/></Link>
