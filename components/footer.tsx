@@ -43,14 +43,14 @@ export default function Footer() {
             <div className="mb-5 flex items-center gap-4">
               <BrandSignature className="h-12 w-12 shrink-0 text-[#D1B47D]"/>
               <div>
-                <p className="text-lg font-bold uppercase tracking-[0.12em] text-[#F5F2EC]">Qiming Dunjia</p>
+                <p className="text-lg font-bold uppercase tracking-[0.12em] text-[#F5F2EC]">Qimen Strategy Feng Shui</p>
                 <p className="mt-1 text-xs tracking-[0.12em] text-[#D1B47D]">{t("奇门决策 · 风水布局 · 课程传承", "Decision Advisory · Feng Shui · Education")}</p>
               </div>
             </div>
             <p className="max-w-md text-sm leading-7 text-[#E5E1D8]">
               {t(
                 "启明遁甲立足新加坡，以奇门遁甲决策咨询、住宅与企业风水布局为核心，并传承奇门遁甲专业课程。",
-                "Qiming Dunjia specialises in Qimen decision advisory and residential and commercial Feng Shui in Singapore, with structured courses for continued learning."
+                "Qimen Strategy Feng Shui specialises in Qimen decision advisory and residential and commercial Feng Shui in Singapore, with structured courses for continued learning."
               )}
             </p>
             <p className="mt-5 text-sm font-semibold text-[#D1B47D]">
@@ -107,11 +107,11 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 pt-6 text-center text-xs leading-5 text-[#D3C9B7] md:flex-row md:text-left">
-          <p>© {new Date().getFullYear()} Qiming Dunjia · 启明遁甲 · Qiming Feng Shui Wisdom Pte. Ltd.</p>
+          <p>© {new Date().getFullYear()} Qimen Strategy Feng Shui · 启明遁甲 · Qiming Feng Shui Wisdom Pte. Ltd.</p>
           <p className="max-w-2xl md:text-right">
             {t(
               "启明遁甲提供战略决策视角，不替代法律、财务、税务、投资、医疗或其他受监管的专业意见。最终决定由客户自行作出。",
-              "Qiming Dunjia provides an additional strategic decision-making perspective and does not replace legal, financial, tax, investment, medical or other regulated professional advice. Final decisions remain with the client."
+              "Qimen Strategy Feng Shui provides an additional strategic decision-making perspective and does not replace legal, financial, tax, investment, medical or other regulated professional advice. Final decisions remain with the client."
             )}
           </p>
         </div>

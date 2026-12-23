@@ -26,23 +26,23 @@ const OG_IMAGE =
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.qmfeng.com"),
   title: {
-    default: "Qiming Dunjia Singapore | Qimen Consultation, Feng Shui & Courses",
+    default: "Qimen Strategy Feng Shui Singapore | Qimen Consultation, Feng Shui & Courses",
     template: "%s",
   },
   description:
-    "Qiming Dunjia offers Qimen Dunjia decision consultations, residential and commercial Feng Shui planning, and structured courses in Singapore.",
+    "Qimen Strategy Feng Shui offers Qimen Dunjia decision consultations, residential and commercial Feng Shui planning, and structured courses in Singapore.",
   authors: [{ name: "Huang Qiming" }],
   openGraph: {
-    title: "Qiming Dunjia Singapore | Qimen Consultation, Feng Shui & Courses",
+    title: "Qimen Strategy Feng Shui Singapore | Qimen Consultation, Feng Shui & Courses",
     description:
-      "Qiming Dunjia offers Qimen Dunjia decision consultations, residential and commercial Feng Shui planning, and structured courses in Singapore.",
-    siteName: "Qiming Dunjia｜启明遁甲",
+      "Qimen Strategy Feng Shui offers Qimen Dunjia decision consultations, residential and commercial Feng Shui planning, and structured courses in Singapore.",
+    siteName: "Qimen Strategy Feng Shui｜启明遁甲",
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Qiming Dunjia Singapore",
+        alt: "Qimen Strategy Feng Shui Singapore",
       },
     ],
     locale: "en_SG",
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Qiming Dunjia Singapore | Qimen Consultation, Feng Shui & Courses",
+    title: "Qimen Strategy Feng Shui Singapore | Qimen Consultation, Feng Shui & Courses",
     description:
-      "Qiming Dunjia offers Qimen Dunjia decision consultations, residential and commercial Feng Shui planning, and structured courses in Singapore.",
+      "Qimen Strategy Feng Shui offers Qimen Dunjia decision consultations, residential and commercial Feng Shui planning, and structured courses in Singapore.",
     images: [OG_IMAGE],
   },
   robots: { index: true, follow: true },

@@ -3,7 +3,7 @@ import ContactSuccessContent from "@/components/contact-success-content";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "Enquiry Received｜Qiming Dunjia Singapore",
+  title: "Enquiry Received｜Qimen Strategy Feng Shui Singapore",
   robots: { index: false, follow: false },
 };
 

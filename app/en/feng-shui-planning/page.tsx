@@ -3,7 +3,7 @@ import FengShuiPlanningPage from "@/app/feng-shui-planning/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "Feng Shui Planning Singapore | Residential & Commercial | Qiming Dunjia",
+  title: "Feng Shui Planning Singapore | Residential & Commercial | Qimen Strategy Feng Shui",
   description: "Singapore Feng Shui consultant Huang Qiming combines 18 years of Qimen and Feng Shui practice, classical form and Li Qi, and relevant BaZi considerations. Homes and HDB from S$1,988; commercial projects tailored to scope.",
   alternates: {
     canonical: "https://www.qmfeng.com/en/feng-shui-planning",
@@ -13,16 +13,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Feng Shui Planning Singapore | Residential & Commercial | Qiming Dunjia",
+    title: "Feng Shui Planning Singapore | Residential & Commercial | Qimen Strategy Feng Shui",
     description: "Singapore Feng Shui consultant Huang Qiming combines 18 years of Qimen and Feng Shui practice, classical form and Li Qi, and relevant BaZi considerations. Homes and HDB from S$1,988; commercial projects tailored to scope.",
     url: "https://www.qmfeng.com/en/feng-shui-planning",
-    siteName: "Qiming Dunjia | 启明遁甲",
+    siteName: "Qimen Strategy Feng Shui | 启明遁甲",
     locale: "en_SG",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Feng Shui Planning Singapore | Residential & Commercial | Qiming Dunjia",
+    title: "Feng Shui Planning Singapore | Residential & Commercial | Qimen Strategy Feng Shui",
     description: "Singapore Feng Shui consultant Huang Qiming combines 18 years of Qimen and Feng Shui practice, classical form and Li Qi, and relevant BaZi considerations. Homes and HDB from S$1,988; commercial projects tailored to scope.",
   },
 };

@@ -40,7 +40,7 @@ export default function EnterpriseAdvisoryContent() {
               {t("重大经营决定，不应只看眼前答案。", "High-Stakes Business Decisions Deserve a Wider Field of View.")}
             </h1>
             <p className="mt-7 max-w-4xl text-base leading-8 text-[#DAD6CE] md:text-lg">
-              {t("启明遁甲为企业主、创始人与领导者提供战略决策支持，将现实商业判断与奇门决策分析结合，用于审视方向、合作、人事、投资、时机与重大经营转折。", "Qiming Dunjia supports founders, business owners and leaders by combining practical business judgement with Qimen-based decision analysis across direction, partnerships, people, investment, timing and major business turning points.")}
+              {t("启明遁甲为企业主、创始人与领导者提供战略决策支持，将现实商业判断与奇门决策分析结合，用于审视方向、合作、人事、投资、时机与重大经营转折。", "Qimen Strategy Feng Shui supports founders, business owners and leaders by combining practical business judgement with Qimen-based decision analysis across direction, partnerships, people, investment, timing and major business turning points.")}
             </p>
             <div className="mt-8 max-w-3xl border-l-2 border-[#B9A37A] bg-white/[0.025] px-5 py-4 text-sm leading-7 text-[#DAD6CE]">
               {t("我们的目标不是替管理层多做一个分析，而是先找到真正的决策靶心，再判断组织是否围绕同一战略轴心稳定推进。", "The aim is not to add one more layer of analysis. It is to identify the true decision bullseye, then assess whether the organisation can move around one coherent strategic axis.")}
