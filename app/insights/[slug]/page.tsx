@@ -313,7 +313,9 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
           const feng = /feng-shui|wealth-sector|factory/.test(slug) && !student;
           const label = student ? (isChinese ? "了解奇门遁甲课程" : "Explore Qimen Dunjia courses") : feng ? (isChinese ? "了解奇门风水布局" : "Explore Feng Shui services") : (isChinese ? "了解奇门遁甲咨询 · S$398起" : "Qimen Dunjia consultation · from S$398");
           const service = student ? "/courses" : feng ? "/feng-shui-planning" : "/personal-advisory";
-          const message = isChinese ? "您好，我想咨询。" : "Hello, I’d like to make an enquiry.";
+          const message = referralBase(slug) === "singapore-qimen-career-consultation-job-search-2027"
+            ? (isChinese ? "黄老师您好，我想预约奇门遁甲求职与职业方向咨询。" : "Hello Master Qiming, I would like to enquire about a Qimen Dunjia job search and career direction consultation.")
+            : (isChinese ? "您好，我想咨询。" : "Hello, I’d like to make an enquiry.");
           return <aside aria-label={isChinese ? "预约咨询" : "Book a consultation"} className="mt-12 border border-[#B9975B] bg-[#17372B] p-6 text-[#FFF9EF] sm:p-8">
             <p className="text-xs font-semibold tracking-widest text-[#D9BD83]">QIMING DUNJIA · SINGAPORE</p>
             <h2 className="mt-3 font-serif text-2xl">{isChinese ? "您是否也正在面对类似的问题？" : "Facing a similar challenge?"}</h2>

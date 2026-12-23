@@ -61,6 +61,12 @@ function CaseStudiesContent() {
         <div className="mx-auto max-w-6xl">
           <p className="text-xs tracking-[0.28em] text-[#C9B58D]">QIMING DUNJIA / SELECTED CASES</p>
           <h1 className="mt-8 max-w-4xl text-5xl leading-tight md:text-7xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("奇门遁甲与风水实战案例","Qimen and Feng Shui case studies")}</h1>
+          <Link href={t("/insights/singapore-qimen-career-consultation-job-search-2027-zh","/insights/singapore-qimen-career-consultation-job-search-2027")} className="mt-8 block max-w-3xl border-t border-[#B9A37A] pt-6">
+            <span className="text-sm text-[#E2C48A]">{t("求职与职业方向 · 2026年12月","JOB SEARCH & CAREER DIRECTION · DECEMBER 2026")}</span>
+            <h2 className="my-4 font-serif text-2xl md:text-3xl">{t("失业两个月，下一份工作何时出现？","Unemployed for two months: when might the next job appear?")}</h2>
+            <p className="leading-7">{t("一位女性通过奇门遁甲了解2027年求职机会、传媒与IT管理方向，以及未来岗位可能带来的压力。","A client sought a Qimen Dunjia perspective on 2027 job opportunities, media and IT management roles, and the pressures a new job might bring.")}</p>
+            <span className="mt-4 inline-block text-[#E2C48A]">{t("阅读实战案例","Read the case")} →</span>
+          </Link>
           <Link href={localizeHref("/case-studies/stay-or-change-jobs")} className="mt-8 block max-w-3xl border-t border-[#B9A37A] pt-6">
             <span className="text-sm text-[#E2C48A]">{t("职业选择 · 新加坡","CAREER DECISIONS · SINGAPORE")}</span>
             <h2 className="my-4 font-serif text-2xl md:text-3xl">{t("在一家公司工作了十多年，该走还是该留？","After a decade with one employer, should I stay or move on?")}</h2>
