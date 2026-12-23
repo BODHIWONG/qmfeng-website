@@ -54,7 +54,7 @@ export default function FounderProfileContent() {
           </div>
 
           <div className="relative mx-auto w-full max-w-md overflow-hidden border border-[#B9A37A]/30 bg-[#202124]">
-            <img src={FOUNDER_IMAGE} alt={t("黄启明｜Qiming Dunjia创始人", "Huang Qiming, Founder of Qiming Dunjia")} className="aspect-[4/5] w-full object-cover object-center" />
+            <img src={FOUNDER_IMAGE} alt={t("黄启明｜Qimen Strategy Feng Shui创始人", "Huang Qiming, Founder of Qimen Strategy Feng Shui")} className="aspect-[4/5] w-full object-cover object-center" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-6 md:p-7">
               <p className="text-3xl font-semibold text-[#F5F2EC]" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>{t("黄启明", "Huang Qiming")}</p>
               <p className="mt-2 text-sm font-semibold leading-6 text-[#B9A37A]">{t("启明遁甲创始人","Founder of Qimen Strategy")}</p>
