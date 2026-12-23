@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Compass, House, BookOpen, CalendarDays, ChevronDown } from "lucide-react";
 import BrandSignature from "@/components/brand-signature";
+import { springFestival2027 } from "@/lib/seasonal-theme";
 
 import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
@@ -19,6 +20,15 @@ export default function HeroSimple(){
   ];
   const recommendation = options.find(option => option.id === selected);
   return <section aria-labelledby="hero-heading" className="bg-[#0D1511] pt-[72px] text-[#FFF9EF] sm:pt-20">
+    {springFestival2027 && <aside aria-label={t("新春祝愿","Lunar New Year greeting")} className="spring-festival-ribbon mx-auto max-w-[1600px]">
+      <div className="relative z-10 flex max-w-[1600px] flex-col items-start gap-2 px-4 py-5 sm:px-10 md:flex-row md:items-center md:gap-6 md:py-6 xl:px-16">
+        <div className="min-w-0 md:max-w-[70%]">
+          <p className="text-[10px] font-semibold tracking-[.18em] text-[#F0D39D] sm:text-xs">{t("2027 丁未羊年 · 新春迎福","2027 · YEAR OF THE FIRE GOAT")}</p>
+          <p className="mt-1 font-serif text-[clamp(1.25rem,2.4vw,2rem)] font-semibold leading-snug text-[#FFF2DE]">{t("正心启新岁 · 智慧谋新局","A new year, a clearer path.")}</p>
+        </div>
+        <Link href={localizeHref("/zodiac-2027")} className="inline-flex min-h-11 shrink-0 items-center gap-2 border-b border-[#E5C68E]/70 text-sm font-semibold text-[#FFF0D3] hover:border-[#FFF0D3] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0D39D]">{t("探索十二生肖专题","Explore the 2027 zodiac")}<ArrowUpRight size={15} aria-hidden="true"/></Link>
+      </div>
+    </aside>}
     <div className="mx-auto grid max-w-[1600px] lg:min-h-[min(760px,calc(100svh-80px))] lg:grid-cols-[1.05fr_1fr]">
       <div className="relative isolate flex flex-col border-t border-[#C8A66B]/35 justify-center overflow-hidden px-4 py-8 sm:px-10 sm:py-14 lg:px-10 xl:px-16">
         <BrandSignature className="pointer-events-none absolute -right-16 -top-16 -z-10 h-[340px] w-[340px] text-[#C8A66B]/[.16]"/>
@@ -45,7 +55,7 @@ export default function HeroSimple(){
           <a href={"https://wa.me/6589418791?text="+encodeURIComponent(t("黄老师您好，我想预约奇门遁甲或风水咨询。","Hello Master Qiming, I would like to book a Qimen or Feng Shui consultation."))} data-conversion="enquiry_whatsapp" target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center bg-[#D9AF63] px-3 py-3 text-center text-sm font-semibold text-[#171B18] hover:bg-[#E6DED0]">{t("WhatsApp 预约黄老师","Book with Master Qiming")}</a>
           <Link href={localizeHref("/case-studies")} className="flex min-h-12 items-center justify-center border border-[#C8A66B]/65 px-3 py-3 text-center text-sm font-semibold text-[#FFF9EF] hover:bg-[#294032]">{t("查看真实实战案例","Explore real cases")}</Link>
         </div>
-        <a href="#annual-bazi" className="mt-5 flex min-h-14 items-center gap-2 border-y border-[#C8A66B]/35 py-3 text-sm text-[#E2C48A] hover:text-white sm:text-base">
+        <a href="#annual-bazi" className={`mt-5 flex min-h-14 items-center gap-2 border-y border-[#C8A66B]/35 py-3 text-sm text-[#E2C48A] hover:text-white sm:text-base ${springFestival2027 ? "spring-festival-hero-link" : ""}`}>
           <CalendarDays size={18} className="shrink-0" aria-hidden/>
           <span>{t("2027 丁未年 · 八字命理流年咨询","2027 Annual BaZi Consultation")}</span>
           <strong className="ml-auto whitespace-nowrap">{t("S$168 起","From S$168")}</strong><ArrowUpRight size={16} aria-hidden className="shrink-0"/>

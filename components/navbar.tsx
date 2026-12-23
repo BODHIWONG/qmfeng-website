@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { foundationEnquiryHref } from "@/components/foundation-overview";
 import { useLanguage } from "@/contexts/language-context";
+import { springFestival2027 } from "@/lib/seasonal-theme";
 
 const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/case-studies/stay-or-change-jobs","/insights","/zodiac-2027","/zodiac-2027/rabbit","/founder","/courses","/courses/foundation","/academy","/academy/eight-gates","/academy/nine-stars","/academy/eight-deities","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
 const links = [
@@ -100,7 +101,7 @@ export default function Navbar(){
   const contactTracking = isCoursePage
     ? { "data-conversion": "course_enquiry", "data-course-level-id": "foundation", "data-course-placement": "navigation" }
     : { "data-conversion": "navigation_consultation" };
-  return <header ref={header} className={`fixed inset-x-0 top-0 z-50 border-b bg-[#F8EFDF]/[.98] text-[#202124] backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${scrolled?"border-[#C9C3B8] shadow-[0_4px_20px_rgba(32,33,36,0.06)]":"border-[#B9975B]"}`}>
+  return <header ref={header} className={`fixed inset-x-0 top-0 z-50 border-b bg-[#F8EFDF]/[.98] text-[#202124] backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${scrolled?"border-[#C9C3B8] shadow-[0_4px_20px_rgba(32,33,36,0.06)]":"border-[#B9975B]"} ${springFestival2027 && (current === "/" || current === "/zodiac-2027" || current.startsWith("/zodiac-2027/")) ? "spring-festival-nav" : ""}`}>
     <nav aria-label={t("主导航","Main navigation")} className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 xl:gap-4 xl:px-8">
       <Link href={href("/")} onClick={()=>setOpen(false)} aria-label={t("启明遁甲首页","Qiming Dunjia home")} className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
         <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" data-nav-seal className="h-10 w-10 shrink-0 sm:h-14 sm:w-14">

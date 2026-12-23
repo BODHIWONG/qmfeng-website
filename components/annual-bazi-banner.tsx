@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
+import { springFestival2027 } from "@/lib/seasonal-theme";
 
 export default function AnnualBaziBanner() {
   const { lang, t } = useLanguage();
@@ -11,7 +12,7 @@ export default function AnnualBaziBanner() {
   return (
     <section aria-label={t("一对一咨询服务","One-to-one consultations")} className="bg-[#F5F2EC] px-6 py-10 sm:px-8 md:py-14">
       <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2 md:gap-6">
-        <article id="annual-bazi" aria-labelledby="annual-bazi-heading" className="flex scroll-mt-28 flex-col border border-[#B9975B] bg-[#202124] p-6 text-[#FFF9EF] sm:p-8">
+        <article id="annual-bazi" aria-labelledby="annual-bazi-heading" className={`flex scroll-mt-28 flex-col border border-[#B9975B] bg-[#202124] p-6 text-[#FFF9EF] sm:p-8 ${springFestival2027 ? "spring-festival-consultation" : ""}`}>
           <p className="text-xs font-semibold tracking-[.13em] text-[#D9BD83]">{t("2027 丁未年 · 年度专题","2027 · ANNUAL CONSULTATION")}</p>
           <h2 id="annual-bazi-heading" className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">{t("八字命理流年咨询","Annual BaZi Consultation")}</h2>
           <p className="mt-3 text-base leading-7 text-[#E6DED0]">{t("事业 · 财运 · 感情 · 健康 · 人际","Career · Wealth · Relationships · Well-being · Personal connections")}</p>
