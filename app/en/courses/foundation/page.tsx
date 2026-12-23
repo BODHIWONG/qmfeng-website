@@ -6,7 +6,7 @@ import FoundationOverview from "@/components/foundation-overview";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "Qi Men Dun Jia Foundation Course Singapore | Qiming Dunjia",
+  title: "Qi Men Dun Jia Foundation Course Singapore | Qimen Strategy Feng Shui",
   description: "14-hour beginner Qi Men Dun Jia course with Huang Qiming in Singapore. Standard S$990 or Premium small group S$1,988; materials, completion certificate and follow-up guidance included.",
   alternates: { canonical: "https://www.qmfeng.com/en/courses/foundation", languages: { "zh-SG": "https://www.qmfeng.com/zh/courses/foundation", "en-SG": "https://www.qmfeng.com/en/courses/foundation" } },
 };
@@ -18,7 +18,7 @@ export default function FoundationPage() {
       <main id="main-content">
         <section className="bg-[#202124] px-6 pb-12 pt-28 text-[#F5F2EC] sm:px-12">
           <div className="mx-auto max-w-5xl">
-            <p className="text-sm tracking-widest text-[#E0C89C]">QIMING DUNJIA · SINGAPORE</p>
+            <p className="text-sm tracking-widest text-[#E0C89C]">QIMEN STRATEGY FENG SHUI · SINGAPORE</p>
             <h1 className="mt-5 font-serif text-4xl leading-tight md:text-6xl">Qi Men Dun Jia Foundation Course in Singapore</h1>
             <p className="mt-5 max-w-2xl leading-7">14-hour beginner Qi Men Dun Jia course with Huang Qiming in Singapore. Standard S$990 or Premium small group S$1,988; materials, completion certificate and follow-up guidance included.</p>
             <a href="#foundation-overview" className="mt-6 inline-flex min-h-12 items-center bg-[#B9A37A] px-5 font-semibold text-[#202124]">Course details and enquiries</a>
