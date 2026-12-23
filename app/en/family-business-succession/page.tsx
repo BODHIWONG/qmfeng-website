@@ -3,7 +3,7 @@ import FamilyBusinessContent from "@/components/family-business-content";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "Family Business & Succession Advisory | Qiming Dunjia Singapore",
+  title: "Family Business & Succession Advisory | Qimen Strategy Feng Shui Singapore",
   description:
     "Private strategic advisory for founders and next-generation successors on succession readiness, alignment, leadership transition and timing.",
   alternates: {
