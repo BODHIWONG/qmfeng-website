@@ -608,76 +608,167 @@ const scenarios: Scenario[] = [
     ]
   }
 ];
+
 const labels: [Copy, Copy][] = [
-  [["识局","Read the situation"],["当下状况","Present situation"]],
-  [["察势","Explore the trend"],["发展趋势","Possible developments"]],
-  [["破局","Plan the move"],["破局思路","Ways forward"]]
+  [["识局", "Read the situation"], ["现实条件", "Real-world conditions"]],
+  [["察势", "Explore the trend"], ["奇门四维", "Four Qimen lenses"]],
+  [["破局", "Plan the move"], ["行动方向", "Practical next steps"]],
 ];
+
+// Questions for reflection, not an automatically generated chart or a prediction.
+// Each row follows the order of the four traditional layers above.
+const prompts: Record<string, { reality: Copy[]; qimen: Copy[] }> = {
+  career: {
+    reality: [["比较新旧岗位的职责与待遇", "Compare duties and compensation"], ["核实团队、主管与发展空间", "Verify team, manager and growth prospects"], ["评估转换成本与准备程度", "Assess transition costs and readiness"]],
+    qimen: [["当下是准备期，还是适合转换的阶段？", "Is this a time to prepare or to consider a move?"], ["现有平台与新机会，哪一方条件更值得核实？", "Which workplace conditions merit closer examination?"], ["自身与主管、团队之间，有哪些关系需要看清？", "What needs clarity in your relationships with leaders and colleagues?"], ["哪些助力或潜在限制尚未被察觉？", "What overlooked support or constraints deserve attention?"]],
+  },
+  business: {
+    reality: [["梳理获客、成交与复购", "Review acquisition, conversion and repeat business"], ["核对利润、成本与现金流", "Review margins, costs and cash flow"], ["找出团队执行与运营卡点", "Identify operational and execution bottlenecks"]],
+    qimen: [["当前经营节奏与市场变化是否需要重新审视？", "Does the pace of business need reconsidering as markets change?"], ["现有渠道、空间与资源是否适合经营目标？", "Do channels, premises and resources fit the business goals?"], ["决策者、团队与客户之间，哪里存在制约？", "Where might friction arise between leadership, teams and customers?"], ["哪些潜在助力或阻力值得验证？", "What overlooked sources of support or friction merit verification?"]],
+  },
+  partnership: {
+    reality: [["独立核实资金与履约能力", "Independently verify funding and delivery capacity"], ["厘清权责、收益分配与合同条款", "Clarify responsibilities, distributions and contract terms"], ["确认风险承担与退出机制", "Confirm risk allocation and exit provisions"]],
+    qimen: [["合作条件与推进节奏是否成熟？", "Are the conditions and pace of the partnership ready?"], ["项目资源与市场条件有哪些限制？", "What constraints exist in the project's resources and market?"], ["双方目标、利益与责任是否协调？", "Are the parties' goals, interests and responsibilities aligned?"], ["哪些尚未核实的承诺或变数需要关注？", "What unverified promises or uncertainties need attention?"]],
+  },
+  lease: {
+    reality: [["核算租金、装修、人手与盈亏平衡", "Calculate rent, fit-out, staffing and break-even costs"], ["验证有效客流、客群与转化", "Verify buying traffic, customer fit and conversion"], ["确认免租期、附加费用与退出条款", "Confirm rent-free periods, fees and exit clauses"]],
+    qimen: [["签约、装修与开业的节奏是否衔接？", "Are signing, fit-out and opening timelines aligned?"], ["铺位方位、空间条件与经营需求是否相宜？", "Do the site's orientation and layout fit operating needs?"], ["业主、合伙人与经营团队的条件是否协调？", "Are the landlord, partners and operating team aligned?"], ["有哪些潜在助力或阻力需要进一步核实？", "What less obvious support or friction needs verification?"]],
+  },
+  cash: {
+    reality: [["核对合同、账目与回款记录", "Check contracts, accounts and repayment records"], ["核实偿付能力与资金用途", "Verify solvency and use of funds"], ["厘清风险敞口与专业协助渠道", "Clarify exposure and routes to qualified assistance"]],
+    qimen: [["回款节奏与承诺节点有哪些变化？", "What is changing in the timing and promises of repayment?"], ["资金、合同与可用资源有什么现实约束？", "What constraints arise from funds, contracts and resources?"], ["责任方之间是否存在沟通或履约障碍？", "Are there communication or delivery obstacles between parties?"], ["还有哪些潜在风险或支持值得核验？", "What overlooked risks or support need checking?"]],
+  },
+  relationship: {
+    reality: [["梳理反复出现的沟通问题", "Identify recurring communication issues"], ["观察双方真实意愿与行为", "Observe willingness and actual behaviour"], ["明确安全、尊重与个人边界", "Consider safety, respect and personal boundaries"]],
+    qimen: [["现在适合沟通，还是先留出冷静空间？", "Is this a time for conversation or space to reflect?"], ["生活环境与日常压力如何影响关系？", "How do living conditions and daily pressures affect the relationship?"], ["双方的需求与配合程度有哪些差异？", "Where do needs and willingness to cooperate differ?"], ["还有哪些未被表达的顾虑值得了解？", "What unspoken concerns deserve understanding?"]],
+  },
+  study: {
+    reality: [["了解孩子的兴趣、优势与目标", "Understand interests, strengths and goals"], ["评估学习方法、休息与环境", "Review study methods, rest and environment"], ["核对升学要求与实际能力", "Compare school requirements with current abilities"]],
+    qimen: [["备考、选校与准备的节奏如何安排？", "How should preparation and school choices be paced?"], ["学习环境与可用资源是否合适？", "Do the learning environment and resources fit?"], ["家长、孩子与老师如何更好配合？", "How might parents, child and teachers work together?"], ["哪些潜在压力或支持值得关注？", "What overlooked pressures or support deserve attention?"]],
+  },
+  life: {
+    reality: [["明确长期目标与当前困难", "Clarify long-term goals and present difficulties"], ["比较选择、资源与转换成本", "Compare options, resources and transition costs"], ["确认可尝试且可调整的下一步", "Find a testable, reversible next step"]],
+    qimen: [["什么条件成熟后，才适合展开行动？", "What conditions need to be in place before acting?"], ["哪些外部环境与资源更适合目标？", "Which circumstances and resources align with your goals?"], ["个人能力、家人与支持网络如何配合？", "How do personal abilities, family and support networks align?"], ["有哪些未察觉的顾虑或助力？", "What concerns or sources of support may have been overlooked?"]],
+  },
+  "home-fengshui": {
+    reality: [["查看采光、通风、噪音与动线", "Review light, ventilation, noise and circulation"], ["了解家人作息及空间使用需求", "Understand household routines and space needs"], ["确认户型与可行调整范围", "Establish layout and practical scope for changes"]],
+    qimen: [["入住、使用与调整的节奏如何安排？", "How should occupancy, use and changes be sequenced?"], ["方位、户型与空间功能如何结合观察？", "How can orientation, layout and function be considered together?"], ["空间是否符合不同家人的生活需求？", "Does the space support the needs of each occupant?"], ["传统象意提示哪些角落值得进一步观察？", "Which areas merit further observation through traditional symbolism?"]],
+  },
+  "commercial-fengshui": {
+    reality: [["审视核心工位、接待与客户动线", "Review key workstations, reception and visitor flow"], ["观察采光、通风与功能分区", "Assess light, ventilation and functional zoning"], ["了解经营需求与改造限制", "Understand operational needs and constraints"]],
+    qimen: [["空间调整与企业发展节奏如何协调？", "How can spatial changes align with business development?"], ["办公、厂房方位与功能布局是否适宜？", "How do premises orientation and functional layout fit operations?"], ["员工、管理者与客户的动线如何配合？", "How do staff, leaders and visitor flows work together?"], ["传统象意提示哪些潜在空间问题值得观察？", "What potential spatial issues deserve observation through traditional symbolism?"]],
+  },
+};
 
 export default function RealityQimenSection() {
   const { t, lang } = useLanguage();
-  const [selected, setSelected] = useState(0);
+  const [selected, setSelected] = useState(3);
   const [active, setActive] = useState(0);
   const scenario = scenarios[selected];
   const stage = scenario.stages[active];
+  const details = prompts[scenario.id];
   const locale = lang === "zh" ? "zh" : "en";
-  const message = t("您好，我想了解奇门遁甲咨询："+scenario.label[0], "Hello, I would like to ask about a Qimen Dunjia consultation: "+scenario.label[1]);
+  const isFengShui = scenario.id.endsWith("fengshui");
+  const message = t("您好黄老师，我想咨询" + scenario.label[0] + "，希望进一步了解我的实际情况。", "Hello Master Qiming, I would like to discuss my situation regarding " + scenario.label[1] + ".");
+  const consultationHref = "https://wa.me/6589418791?text=" + encodeURIComponent(message);
+
   return (
-    <section id="approach" aria-labelledby="approach-heading" className="scroll-mt-24 bg-[var(--brand-stone)] px-5 py-12 text-[var(--brand-ink)] sm:px-8 md:py-20">
+    <section id="approach" aria-labelledby="approach-heading" className="scroll-mt-24 overflow-hidden border-y border-[#D7CDB9] bg-[var(--brand-paper)] px-5 py-12 text-[#202124] sm:px-8 md:py-20">
       <div className="mx-auto max-w-6xl">
-        <p className="text-xs font-semibold tracking-[.16em] text-[#6B5030]">{t("QIMEN STRATEGY · 奇门实战与现代决策","QIMEN STRATEGY · CLASSICAL WISDOM & MODERN DECISIONS")}</p>
-        <h2 id="approach-heading" className="mt-4 font-serif text-3xl leading-tight md:text-5xl">{t("有些困局，不是没有出路，而是尚未看清局势。","Sometimes the way forward begins with seeing the situation differently.")}</h2>
-        <p className="mt-4 max-w-4xl leading-8">{t("黄启明老师以18年奇门遁甲实战经验，从天时、地利、人和、神助四个传统视角出发，结合现实处境，探索问题背后的阻力、变化与行动方向。","Drawing on 18 years of practical Qimen Dunjia experience, Huang Qiming explores timing, setting, people and subtle influences alongside real circumstances, to consider obstacles, change and possible ways forward.")}</p>
-        <ul className="my-8 grid grid-cols-2 gap-5 lg:grid-cols-4">
-          {layers.map(([zh,en,key,meaning,desc,detail])=>(
-            <li key={en} className="border-t-2 border-[#91703F] pt-4">
-              <h3 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-[1.75rem] font-bold leading-tight text-[#09251C] sm:text-[2rem] xl:text-4xl">{t(zh,en)}<span className="text-base font-semibold leading-snug text-[#583A16] sm:text-lg">{t(key,meaning)}</span></h3>
-              <p className="mt-3 text-[0.9375rem] leading-7 text-[#20231F]">{t(desc,detail)}</p>
-            </li>
-          ))}
-        </ul>
-        <h3 className="mb-4 font-serif text-xl font-semibold text-[#14251F]">{t("此刻，你最想看清哪一个问题？","Which decision is on your mind right now?")}</h3>
-        <div role="group" aria-label={t("选择实战场景","Choose a decision scenario")} className="mb-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-5">
-          {scenarios.map((item,i)=>(
-            <button key={item.id} type="button" aria-pressed={selected===i} aria-controls="approach-perspective" onClick={()=>{setSelected(i);setActive(0)}} className="min-h-12 border border-[#776449] bg-[#F5F2EC] px-2 py-2 text-sm font-semibold leading-5 hover:border-[#14251F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:bg-[#14251F] aria-pressed:text-[#FFF9EF] sm:text-base">{t(...item.label)}</button>
+        <header className="grid gap-5 border-b border-[#B9A37A] pb-7 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-12">
+          <div>
+            <p className="font-semibold text-[#80643D]">{t("识局 · 察势 · 破局", "Understand · Explore · Act")}</p>
+            <h2 id="approach-heading" className="mt-3 max-w-3xl font-serif text-3xl font-medium leading-[1.25] tracking-tight sm:text-4xl lg:text-5xl">
+              {t("看清盘面，再决定要不要落子。", "Read the board before you move.")}
+            </h2>
+          </div>
+          <p className="max-w-xl text-base leading-7 text-[#55534F] sm:leading-8">
+            {t("黄启明老师以18年奇门遁甲实战经验，结合现实条件与天时、地利、人和、神助四个传统视角，帮助你理清问题、辨明阻力，探索下一步行动方向。", "Drawing on 18 years of practical Qimen Dunjia experience, Huang Qiming brings together real-world conditions and four traditional lenses—timing, setting, people and subtle influences—to clarify the issue, explore constraints and consider the next step.")}
+          </p>
+        </header>
+
+        <h3 className="mb-3 mt-8 font-serif text-xl font-semibold text-[#14251F]">{t("此刻，你最想看清哪一个问题？", "Which decision is on your mind right now?")}</h3>
+        <div role="group" aria-label={t("选择实战场景", "Choose a decision scenario")} className="grid grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-2.5">
+          {scenarios.map((item, i) => (
+            <button key={item.id} type="button" aria-pressed={selected === i} aria-controls="approach-perspective" onClick={() => { setSelected(i); setActive(0); }}
+              className="min-h-12 min-w-0 border border-[#C7BAA3] bg-[#FFFDF8] px-2.5 py-2.5 text-sm font-semibold leading-5 text-[#263B31] transition-colors hover:border-[#1D372C] hover:bg-[#ECE9E0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80643D] aria-pressed:border-[#1D372C] aria-pressed:bg-[#1D372C] aria-pressed:text-[#FFF9EF] motion-reduce:transition-none">
+              {t(...item.label)}
+            </button>
           ))}
         </div>
-        <div className="grid border border-[#B8B0A3] bg-[var(--brand-paper)] md:grid-cols-[1fr_2.15fr]">
-          <div className="flex flex-col justify-center bg-[#14251F] p-6 text-[#FFF9EF] md:p-8">
-            <p className="text-xs font-semibold tracking-widest text-[#E2C48A]">{t("奇门实战 · 应用思路","QIMEN IN PRACTICE · ILLUSTRATIVE SCENARIO")}</p>
-            <h3 className="mt-4 font-serif text-2xl leading-snug md:text-3xl">{t(...scenario.headline)}</h3>
-            {scenario.casePath && <a className="mt-5 inline-block py-2 text-sm text-[#F1D59D] underline underline-offset-4" href={t(...scenario.casePath)}>{t("阅读相关真实案例","Read a related real case")} →</a>}
-          </div>
-          <div className="min-w-0 p-4 sm:p-8">
-            <div role="group" aria-label={t("切换分析阶段","Explore the decision stages")} className="grid grid-cols-3 gap-1.5 sm:gap-2">
-              {labels.map(([name,detail],index)=>(
-                <button key={index} type="button" aria-controls="approach-perspective" aria-pressed={active===index} onClick={()=>setActive(index)} className="min-h-[76px] border border-[#ADA394] px-1 py-2 text-center text-[#14251F] hover:border-[#6B5A40] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-[#B9A37A] aria-pressed:bg-[#B9A37A]">
-                  <span className="block text-[10px] tracking-widest">0{index+1}</span><span className="mt-1 block text-xs font-semibold leading-4 sm:text-base">{t(...name)}</span><span className="mt-1 block text-[10px] leading-4 sm:text-xs">{t(...detail)}</span>
+
+        <div className="mt-5 grid overflow-hidden border border-[#B9A37A] bg-[#FFFDF8] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.7fr)]">
+          <aside className="flex min-w-0 flex-col justify-between gap-7 bg-[#172D24] p-5 text-[#FFF9EF] sm:p-8 lg:p-10">
+            <div>
+              <p className="text-sm font-semibold text-[#D8BD87]">{t(...scenario.label)}</p>
+              <h3 className="mt-4 break-words font-serif text-2xl font-medium leading-snug text-[#FFF9EF] sm:text-3xl lg:text-[2rem]">{t(...scenario.headline)}</h3>
+              <p className="mt-5 border-l border-[#B9A37A] pl-4 text-sm leading-7 text-[#E5DCCB]">{t(...scenario.question)}</p>
+              {scenario.casePath && <a className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-[#EAD2A1] underline decoration-[#B9A37A] underline-offset-4 focus-visible:outline focus-visible:outline-2" href={t(...scenario.casePath)}>{t("阅读相关真实案例", "Read a related real case")} <span aria-hidden="true" className="ml-2">↗</span></a>}
+            </div>
+            <div className="border-t border-[#B9A37A]/50 pt-5">
+              <a href={consultationHref} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-between gap-2 border border-[#D8BD87] bg-[#D8BD87] px-4 py-3 text-sm font-semibold text-[#172D24] transition-colors hover:bg-[#E8D3AA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF9EF]">
+                {isFengShui ? t("预约一对一风水咨询", "Enquire about Feng Shui") : t("预约一对一奇门咨询", "Book a private Qimen consultation")} <span aria-hidden="true">↗</span>
+              </a>
+              <p className="mt-3 text-xs leading-6 text-[#E0D6C3]">{isFengShui ? t("根据空间类型与实际需求确认服务方案及费用。", "Service scope and fees depend on the space and your needs.") : t("个人决策咨询 S$398 起；具体费用根据实际问题及复杂程度确认。", "Personal decision consultations from S$398; fees depend on your needs and complexity.")}</p>
+            </div>
+          </aside>
+
+          <div className="min-w-0 p-4 sm:p-7 lg:p-9">
+            <div role="group" aria-label={t("切换分析阶段", "Explore the decision stages")} className="grid grid-cols-3 gap-1.5 sm:gap-2">
+              {labels.map(([name, detail], index) => (
+                <button key={index} type="button" aria-controls="approach-perspective" aria-pressed={active === index} onClick={() => setActive(index)}
+                  className="min-h-[76px] min-w-0 border border-[#C7BAA3] px-1.5 py-3 text-center leading-tight text-[#172D24] transition-colors hover:border-[#80643D] hover:bg-[#F1EBDD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80643D] aria-pressed:border-[#A88D57] aria-pressed:bg-[#D8BD87] motion-reduce:transition-none">
+                  <span className="block break-words text-sm font-semibold sm:text-base">{t(...name)}</span>
+                  <span className="mt-1.5 block break-words text-xs leading-5 text-[#4F493C]">{t(...detail)}</span>
                 </button>
               ))}
             </div>
-            <div id="approach-perspective" aria-live="polite" aria-atomic="true" className="mt-6">
-              <h4 className="font-serif text-2xl leading-snug text-[#14251F]">{t(...stage[0])}</h4>
-              <p className="mt-3 leading-7 text-[#30332E]">{t(...stage[1])}</p>
-              {active===2 && <div className="mt-6 border-l-2 border-[#B9A37A] bg-[#EEE9DE] p-4"><p className="text-xs font-semibold tracking-widest text-[#6B5030]">{t("启明一问","A QUESTION FROM QIMING")}</p><p className="mt-2 font-serif text-lg leading-7 text-[#14251F]">{t(...scenario.question)}</p></div>}
+
+            <div id="approach-perspective" aria-live="polite" aria-atomic="true" className="mt-6 sm:mt-7">
+              <h4 className="font-serif text-xl font-semibold leading-snug text-[#172D24] sm:text-2xl">{t(...stage[0])}</h4>
+              <p className="mt-3 text-sm leading-7 text-[#454940] sm:text-base sm:leading-8">{t(...stage[1])}</p>
+              {active === 0 && (
+                <ul className="mt-5 divide-y divide-[#D8CDB9] border-y border-[#D8CDB9]">
+                  {details.reality.map((item, i) => <li key={i} className="flex items-start gap-3 py-3 text-sm leading-6 text-[#263B31]"><span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rotate-45 border border-[#9B7A41] bg-[#D8BD87]" />{t(...item)}</li>)}
+                </ul>
+              )}
+              {active === 1 && (
+                <div className="mt-6 grid grid-cols-1 gap-px border border-[#C7BAA3] bg-[#C7BAA3] min-[480px]:grid-cols-2">
+                  {layers.map(([zh, en, key, meaning, desc, detail], i) => (
+                    <div key={en} className="min-w-0 bg-[#F5F1E8] p-4 sm:p-5">
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                        <span className="font-serif text-xl font-semibold leading-tight text-[#172D24]">{t(key, meaning)}</span>
+                        <span className="text-xs font-semibold text-[#80643D]">{t(zh, en)}</span>
+                      </div>
+                      <p className="mt-2 text-sm font-medium leading-6 text-[#263B31]">{t(...details.qimen[i])}</p>
+                      <p className="mt-2 border-t border-[#D8CDB9] pt-2 text-xs leading-6 text-[#595C52]">{t(desc, detail)}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {active === 2 && (
+                <div className="mt-6 border-l-2 border-[#A88D57] bg-[#F2EBDD] p-4 sm:p-5">
+                  <p className="font-serif text-lg font-semibold text-[#172D24]">{t("谋定而后动", "Decide deliberately")}</p>
+                  <p className="mt-2 text-sm leading-7 text-[#454940]">{t("先辨明关键制约，再核实可行动的条件；把判断落实到具体、可复盘的下一步。", "Identify the key constraint, verify the conditions for action, and define a concrete next step that can be reviewed.")}</p>
+                </div>
+              )}
             </div>
-            {active<2 ? <button type="button" onClick={()=>setActive(active+1)} className="mt-6 min-h-12 w-full border border-[#91703F] px-3 py-3 text-sm font-semibold text-[#14251F] hover:bg-[#EEE9DE] focus-visible:outline focus-visible:outline-2">{t(...scenario.bridge[active])} →</button> : <div className="mt-6 border-t border-[#B9A37A] pt-5">
-              <p className="font-serif text-xl text-[#14251F]">{t("看清盘面，再决定要不要落子。","Read the board before you move.")}</p>
-              <p className="mt-2 text-sm leading-6">{t("想学习奇门遁甲的读盘与实战思路，或针对自己的问题进一步交流？","Want to learn how Qimen charts are read, or discuss your own situation in more detail?")}</p>
-              <div className="mt-4 grid gap-2">
-                <a href={"/"+locale+"/courses"} className="flex min-h-12 items-center justify-center bg-[#14251F] px-3 py-3 text-center text-sm font-semibold text-[#FFF9EF] hover:bg-[#29463A]">{t("探索奇门遁甲课程","Explore Qimen Dunjia courses")} →</a>
-                <a href={"https://wa.me/6589418791?text="+encodeURIComponent(message)} className="flex min-h-12 items-center justify-center border border-[#91703F] px-3 py-3 text-center text-sm font-semibold text-[#14251F] hover:bg-[#EEE9DE]">{t("WhatsApp 预约一对一咨询","Book a private consultation via WhatsApp")} →</a>
+
+            {active < 2 ? (
+              <button type="button" onClick={() => setActive(active + 1)} className="mt-6 flex min-h-12 w-full items-center justify-between gap-3 border border-[#A88D57] px-4 py-3 text-left text-sm font-semibold text-[#172D24] transition-colors hover:bg-[#F2EBDD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80643D]">
+                {t(...scenario.bridge[active])} <span aria-hidden="true" className="shrink-0">→</span>
+              </button>
+            ) : (
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#C7BAA3] pt-4">
+                <a href={"/" + locale + "/courses"} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#172D24] underline underline-offset-4 focus-visible:outline focus-visible:outline-2">{t("探索奇门遁甲课程", "Explore Qimen Dunjia courses")} <span aria-hidden="true" className="ml-2">→</span></a>
+                <button type="button" onClick={() => setActive(0)} className="min-h-11 text-sm font-semibold text-[#80643D] hover:underline focus-visible:outline focus-visible:outline-2">{t("重新识局", "Start again")}</button>
               </div>
-              <p className="mt-3 text-xs leading-5 text-[#55534F]">{t("个人决策咨询 S$398 起；具体服务与费用根据实际问题及复杂程度确认。","Personal decision consultations from S$398; scope and fees depend on your needs and complexity.")}</p>
-            </div>}
+            )}
           </div>
         </div>
-        <p className="mt-4 text-xs leading-6 text-[#55534F]">{t("以上为传统奇门应用思路示例，并非实时起盘、个案预测或结果保证。相关真实案例另行标注。奇门不替代法律、财务、投资、医疗等专业意见。","These scenarios illustrate traditional Qimen approaches, not live readings, individual predictions or guaranteed outcomes. Related real cases are separately identified. Qimen does not replace legal, financial, investment or medical advice.")}</p>
-        <div className="mt-8 border-t border-[#B9A37A] pt-6 text-[#14251F]">
-          <p className="text-xs font-semibold tracking-widest text-[#6B5030]">{t("启明遁甲 · QIMEN STRATEGY","QIMEN STRATEGY · 启明遁甲")}</p>
-          <p className="mt-3 font-serif text-xl leading-8">{t("以命理认识自己，以奇门审时度势，以心理学强大内心，以智慧指导行动。","Understand yourself through Chinese metaphysics. Read changing circumstances through Qimen wisdom. Build inner strength through psychology. Turn wisdom into thoughtful action.")}</p>
-          <p className="mt-3 text-sm font-semibold tracking-wider">{t("识局 · 察势 · 谋局 · 破局","Understand · Observe · Plan · Act")}</p>
-        </div>
+
+        <p className="mt-4 text-xs leading-6 text-[#55534F]">{t("以上为传统奇门应用思路示例，并非实时起盘、个案预测或结果保证。相关真实案例另行标注。奇门不替代法律、财务、投资、医疗等专业意见。", "These scenarios illustrate traditional Qimen approaches, not live readings, individual predictions or guaranteed outcomes. Related real cases are separately identified. Qimen does not replace legal, financial, investment or medical advice.")}</p>
+        <p className="mt-7 border-t border-[#B9A37A] pt-5 font-serif text-base leading-8 text-[#263B31] sm:text-lg">{t("以命理认识自己，以奇门审时度势，以心理学强大内心，以智慧指导行动。", "Understand yourself through Chinese metaphysics. Read changing circumstances through Qimen wisdom. Build inner strength through psychology. Turn wisdom into thoughtful action.")}</p>
       </div>
     </section>
   );
