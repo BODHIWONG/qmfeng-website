@@ -30,7 +30,7 @@ export default function FengShuiPlanningContent() {
         <section className="relative overflow-hidden border-b border-[#B9A37A]/20 px-4 pb-20 pt-36 md:pb-28 md:pt-44">
           <div className="pointer-events-none absolute right-0 top-20 h-80 w-80 rounded-full bg-[#B9A37A]/[0.06] blur-3xl" />
           <div className="container relative mx-auto max-w-6xl">
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#B9A37A]">{t("启明遁甲 · 核心业务", "QIMING DUNJIA · CORE SERVICE")}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#B9A37A]">{t("启明遁甲 · 核心业务", "QIMEN STRATEGY FENG SHUI · CORE SERVICE")}</p>
             <h1 className="mt-6 max-w-5xl text-4xl font-semibold leading-tight text-[#F5F2EC] md:text-6xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
               {t("风水布局，不止看空间，更要理解人在其中如何生活与经营。", "Feng Shui Begins with Understanding How People Live and Work in a Space.")}
             </h1>
