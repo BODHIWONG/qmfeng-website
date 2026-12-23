@@ -69,7 +69,7 @@ export default function FengShuiPlanningContent() {
             </div>
             <article className="mt-8 border-l-4 border-[#B9A37A] bg-[#E9E5DD] p-5 sm:p-7">
               <p className="text-sm font-semibold text-[#6B5A40]">{t("客户案例 · 新加坡办公室","Client case · Singapore office")}</p>
-              <h3 className="mt-2 font-serif text-3xl">{t("17天，两次报喜、八个大单","17 days, two calls, eight major orders")}</h3>
+              <h3 className="mt-2 font-serif text-3xl">{t("办公室调整后客户反馈案例","Client feedback after office layout adjustment")}</h3>
               <p className="mt-3 leading-7 text-[#55534F]">{t("11月30日现场调整办公空间；12月6日和17日，客户先后反馈各接到四个大单。","After an on-site office adjustment on 30 November, the client reported four major orders on 6 December and another four on 17 December.")}</p>
               <Link href={lang==="zh"?"/insights/singapore-office-feng-shui-eight-orders-case-zh":"/insights/singapore-office-feng-shui-eight-orders-case"} className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">{t("阅读完整案例","Read the case")}<ArrowRight size={16}/></Link>
               <Link href={lang==="zh"?"/insights/what-is-qi-feng-shui-sheng-qi-singapore-zh":"/insights/what-is-qi-feng-shui-sheng-qi-singapore"} className="ml-0 mt-2 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 sm:ml-5">{t("了解我们的风水理念","Explore our Feng Shui philosophy")}<ArrowRight size={16}/></Link>
