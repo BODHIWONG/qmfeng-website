@@ -33,8 +33,8 @@ const nextConfig = {
       ["/space-clearing", "/personal-advisory"],
       ["/wealth", "/personal-advisory"],
       ["/products", "/"],
-      ["/appointment", "/contact"],
-      ["/appointment/thank-you", "/contact-success"],
+      ["/zh/about-master-qiming", "/zh/founder"],
+      ["/about-master-qiming", "/zh/founder"],
     ];
 
     // Restore original editorial URLs; keep legacy service redirects.
