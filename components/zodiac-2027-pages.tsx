@@ -45,7 +45,7 @@ export function ZodiacHub({ locale }: { locale: ZodiacLocale }) {
     <main id="main-content" lang={zh ? "zh-SG" : "en-SG"} className="mx-auto max-w-6xl px-5 pb-20 pt-32 sm:px-8 md:pt-40">
       <div className="flex flex-wrap items-center justify-between gap-3"><Link className="text-sm text-[#6B5A40] underline underline-offset-4" href={`/${locale}/insights`}>{zh ? "返回博客文章" : "Back to insights"}</Link><LanguageLink locale={locale}/></div>
       <header className={`mt-6 border-y border-[#B9A37A] py-8 md:py-12 ${springFestival2027 ? "spring-festival-zodiac-header" : ""}`}><p className="font-semibold tracking-wide text-[#6B5A40]">{zh ? "丁未羊年 · 启明遁甲" : "FIRE GOAT YEAR · QIMEN STRATEGY"}</p>
-        <h1 className="mt-4 max-w-4xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">{hubInfo[locale].title}</h1>
+        <h1 className="mt-4 max-w-4xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">{springFestival2027 && zh ? <>2027年<span className="inline-block whitespace-nowrap">十二生肖运势</span><span className="block mt-1">丁未羊年专题</span></> : hubInfo[locale].title}</h1>
         <p className="mt-5 max-w-3xl leading-8 text-[#55534F]">{zh ? "以命理认识自己，以奇门审时度势，以心理学强大内心，以智慧指导行动。十二生肖逐篇复核、发布，中英文同步。" : "Know yourself through classical metaphysics, read circumstances through Qimen, build inner strength through psychology, and act with wisdom. Articles are reviewed and released individually in both languages."}</p>
       </header>
       <section className="mt-8" aria-labelledby="zodiac-list"><h2 id="zodiac-list" className="font-serif text-2xl font-semibold">{zh ? "选择您的生肖" : "Choose your zodiac sign"}</h2>
