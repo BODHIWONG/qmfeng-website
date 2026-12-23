@@ -158,9 +158,9 @@ export default function DecisionModelsSection(){
   return <section id="decision-models" className="overflow-hidden bg-[#172D24] py-14 text-[#F5F2EC] md:py-20">
     <div className="mx-auto max-w-7xl px-5 sm:px-8">
       <header className="border-b border-[#B9A37A]/40 pb-7">
-        <p className="text-xs tracking-[.23em] text-[#E1C68E]">QIMING DUNJIA / DECISION FRAMEWORKS</p>
+        <p className="text-xs tracking-[.23em] text-[#E1C68E]">QIMEN STRATEGY FENG SHUI / DECISION FRAMEWORKS</p>
         <h2 className="mt-4 max-w-4xl text-4xl leading-tight text-[#F5E5C3] md:text-5xl" style={font}>{t("找准靶心，校准轴心。","Find the core. Align the axis.")}</h2>
-        <p className="mt-4 max-w-4xl text-base leading-8 text-[#E5E1D8] md:text-lg">{t("事业、合作或企业经营出现卡点时，先找准真正需要解决的问题，再围绕目标调整行动。通过下方两个互动模型，了解启明遁甲如何梳理复杂问题。","When a career, partnership or business reaches a bottleneck, identify the real issue first, then adjust your actions around a clear objective. Explore how Qiming Dunjia approaches complex decisions through the two interactive models below.")}</p>
+        <p className="mt-4 max-w-4xl text-base leading-8 text-[#E5E1D8] md:text-lg">{t("事业、合作或企业经营出现卡点时，先找准真正需要解决的问题，再围绕目标调整行动。通过下方两个互动模型，了解启明遁甲如何梳理复杂问题。","When a career, partnership or business reaches a bottleneck, identify the real issue first, then adjust your actions around a clear objective. Explore how Qimen Strategy Feng Shui approaches complex decisions through the two interactive models below.")}</p>
       </header>
       <div className="mt-8 grid gap-9 lg:grid-cols-2 lg:gap-8">
         <article><p className="text-xs tracking-[.2em] text-[#E1C68E]">01 / {t("靶心理论","TARGET THEORY")}</p><h3 className="mt-4 text-3xl leading-tight lg:min-h-[84px] md:text-[2rem]" style={font}>{t("不是解决所有问题，而是找到决定全局的那个问题。","Find the question that determines the rest.")}</h3><p className="mt-2 text-sm leading-6 text-[#E1C68E]">{t("点击播放，或选择下方任一阶段。","Press Play or choose any stage below.")}</p><DynamicTarget/></article>

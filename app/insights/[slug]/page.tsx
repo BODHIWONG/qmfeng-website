@@ -103,15 +103,15 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
   const post = findPost(slug);
 
   if (!post) {
-    return { title: "Article Not Found | Qiming Dunjia Singapore" };
+    return { title: "Article Not Found | Qimen Strategy Feng Shui Singapore" };
   }
 
   const url = `https://www.qmfeng.com/insights/${post.slug}`;
   const isChinese = /[\u3400-\u9fff]/.test(post.title);
   const metadataTitle =
     post.slug === businessCaseStudySlug
-      ? "Business Has Sales but No Profit? | Qiming Dunjia Singapore"
-      : `${post.title} | Qiming Dunjia Singapore`;
+      ? "Business Has Sales but No Profit? | Qimen Strategy Feng Shui Singapore"
+      : `${post.title} | Qimen Strategy Feng Shui Singapore`;
 
   return {
     title: metadataTitle,
@@ -123,7 +123,7 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
       description: post.excerpt,
       url,
       type: "article",
-      siteName: "Qiming Dunjia Singapore",
+      siteName: "Qimen Strategy Feng Shui Singapore",
       locale: isChinese ? "zh_SG" : "en_SG",
       publishedTime: post.date,
       tags: post.keywords,
@@ -195,10 +195,10 @@ function renderParagraph(content: string, index: number, category: string) {
     const isRelationshipPost = categoryName.includes("relationship");
     const isBusinessPost = categoryName.includes("business");
     const whatsappText = isRelationshipPost
-      ? "Hello Qiming Dunjia, I would like to book a private relationship consultation."
+      ? "Hello Qimen Strategy Feng Shui, I would like to book a private relationship consultation."
       : isBusinessPost
-        ? "Hello Qiming Dunjia, I would like to enquire about a private Qi Men Dun Jia business decision consultation in Singapore."
-        : "Hello Qiming Dunjia, I would like to book a confidential Qi Men Dun Jia Strategic Decision Advisory consultation.";
+        ? "Hello Qimen Strategy Feng Shui, I would like to enquire about a private Qi Men Dun Jia business decision consultation in Singapore."
+        : "Hello Qimen Strategy Feng Shui, I would like to book a confidential Qi Men Dun Jia Strategic Decision Advisory consultation.";
 
     return (
       <a
@@ -235,13 +235,13 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
       mainEntityOfPage: url,
       author: hasAuthoredBilingualPair(slug) ? { "@type": "Person", name: "Huang Qiming", url: `https://www.qmfeng.com/${isChinese ? "zh" : "en"}/founder` } : {
         "@type": "Organization",
-        name: "Qiming Dunjia Singapore",
+        name: "Qimen Strategy Feng Shui Singapore",
         url: "https://www.qmfeng.com",
       },
       ...(isFactoryCase(slug) ? { image: "https://www.qmfeng.com/sme-layout-plants.webp" } : {}),
       publisher: {
         "@type": "Organization",
-        name: "Qiming Dunjia Singapore",
+        name: "Qimen Strategy Feng Shui Singapore",
         url: "https://www.qmfeng.com",
       },
       ...(isQiPhilosophy(slug) ? {
@@ -317,7 +317,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
             ? (isChinese ? "黄老师您好，我想预约奇门遁甲求职与职业方向咨询。" : "Hello Master Qiming, I would like to enquire about a Qimen Dunjia job search and career direction consultation.")
             : (isChinese ? "您好，我想咨询。" : "Hello, I’d like to make an enquiry.");
           return <aside aria-label={isChinese ? "预约咨询" : "Book a consultation"} className="mt-12 border border-[#B9975B] bg-[#17372B] p-6 text-[#FFF9EF] sm:p-8">
-            <p className="text-xs font-semibold tracking-widest text-[#D9BD83]">QIMING DUNJIA · SINGAPORE</p>
+            <p className="text-xs font-semibold tracking-widest text-[#D9BD83]">QIMEN STRATEGY FENG SHUI · SINGAPORE</p>
             <h2 className="mt-3 font-serif text-2xl">{isChinese ? "您是否也正在面对类似的问题？" : "Facing a similar challenge?"}</h2>
             <p className="mt-3 text-sm leading-7 text-[#E6DED0]">{isChinese ? "黄启明老师 · 18年奇门遁甲实战经验 · 中英文咨询与教学。欢迎沟通您的实际需求。" : "Huang Qiming · 18 years of practical Qimen Dunjia experience · English and Mandarin consultations and teaching."}</p>
             <div className="mt-5 flex flex-wrap items-center gap-4">

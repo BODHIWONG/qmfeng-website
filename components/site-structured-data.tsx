@@ -3,10 +3,11 @@ export default function SiteStructuredData() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": "https://www.qmfeng.com/#organization",
-    name: "Qiming Dunjia｜启明遁甲",
+    name: "Qimen Strategy Feng Shui｜启明遁甲",
     alternateName: [
       "启明遁甲",
-      "Qiming Dunjia Singapore",
+      "Qiming Dunjia",
+      "Qimen Strategy Feng Shui Singapore",
       "Qimen Strategy",
     ],
     legalName: "QIMING FENG SHUI WISDOM PTE. LTD.",
@@ -29,7 +30,7 @@ export default function SiteStructuredData() {
       url: "https://www.qmfeng.com/en/founder",
     },
     description:
-      "Qiming Dunjia (Qimen Strategy), led by Huang Qiming, specialises in Qimen Dunjia decision consultation, residential and commercial Feng Shui in Singapore, and provides structured Qimen courses.",
+      "Qimen Strategy Feng Shui (Qimen Strategy), led by Huang Qiming, specialises in Qimen Dunjia decision consultation, residential and commercial Feng Shui in Singapore, and provides structured Qimen courses.",
     knowsAbout: [
       "Qimen Dunjia Decision Consultation",
       "Singapore Feng Shui Consultant",
@@ -81,8 +82,8 @@ export default function SiteStructuredData() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": "https://www.qmfeng.com/#website",
-    name: "Qiming Dunjia Singapore｜启明遁甲",
-    alternateName: ["启明遁甲", "Qiming Dunjia Singapore", "Qimen Strategy"],
+    name: "Qimen Strategy Feng Shui Singapore｜启明遁甲",
+    alternateName: ["启明遁甲", "Qiming Dunjia", "Qimen Strategy Feng Shui Singapore", "Qimen Strategy"],
     url: "https://www.qmfeng.com",
     publisher: { "@id": "https://www.qmfeng.com/#organization" },
     inLanguage: ["en-SG", "zh-SG"],

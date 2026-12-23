@@ -3,7 +3,7 @@ import PersonalAdvisoryPage from "@/app/personal-advisory/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "Qimen Dunjia Consultation Singapore | Qiming Dunjia",
+  title: "Qimen Dunjia Consultation Singapore | Qimen Strategy Feng Shui",
   description: "Qimen Dunjia consultation for personal matters, business decisions and complex choices in Singapore. Enquire via WhatsApp to discuss the question and relevant context.",
   alternates: {
     canonical: "https://www.qmfeng.com/en/personal-advisory",
@@ -13,16 +13,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Qimen Dunjia Consultation Singapore | Qiming Dunjia",
+    title: "Qimen Dunjia Consultation Singapore | Qimen Strategy Feng Shui",
     description: "Qimen Dunjia consultation for personal matters, business decisions and complex choices in Singapore. Enquire via WhatsApp to discuss the question and relevant context.",
     url: "https://www.qmfeng.com/en/personal-advisory",
-    siteName: "Qiming Dunjia | 启明遁甲",
+    siteName: "Qimen Strategy Feng Shui | 启明遁甲",
     locale: "en_SG",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Qimen Dunjia Consultation Singapore | Qiming Dunjia",
+    title: "Qimen Dunjia Consultation Singapore | Qimen Strategy Feng Shui",
     description: "Qimen Dunjia consultation for personal matters, business decisions and complex choices in Singapore. Enquire via WhatsApp to discuss the question and relevant context.",
   },
 };

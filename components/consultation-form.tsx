@@ -171,7 +171,7 @@ export default function ConsultationForm({ defaultConsultationType, className = 
 
       <label className="mt-5 flex items-start gap-3 text-xs leading-6 text-[#55534F]">
         <input {...fieldProps("consent")} required type="checkbox" checked={form.consent} onChange={(e) => update("consent", e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#6B5A40]" />
-        <span>{t("我同意启明遁甲为处理本次咨询而使用我提交的资料。", "I consent to Qiming Dunjia using the information submitted to respond to this enquiry.")}</span>
+        <span>{t("我同意启明遁甲为处理本次咨询而使用我提交的资料。", "I consent to Qimen Strategy Feng Shui using the information submitted to respond to this enquiry.")}</span>
       </label>
 
       {error("consent")}

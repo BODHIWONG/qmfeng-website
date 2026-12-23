@@ -45,7 +45,7 @@ export default function SpatialExplorer(){
  const goalText=goal===null?"":t(...(goals[goal] as [string,string]));
  const planText=plan===null?"":plan===0?t("已有平面图","Floor plan available"):t("暂时没有平面图","No floor plan yet");
  const message=[
-  t("你好，启明遁甲，我希望咨询风水空间规划。","Hello Qiming Dunjia, I would like to enquire about Feng Shui planning."),
+  t("你好，启明遁甲，我希望咨询风水空间规划。","Hello Qimen Strategy Feng Shui, I would like to enquire about Feng Shui planning."),
   kindText, propertyText?t("物业类型：","Property: ")+propertyText:"",
   zoneText?t("关注区域：","Areas: ")+zoneText:"",
   phaseText?t("项目阶段：","Stage: ")+phaseText:"",
