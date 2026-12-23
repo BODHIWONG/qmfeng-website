@@ -16,7 +16,7 @@ export function GET(request: NextRequest) {
     ? "Hello Master Qiming, I would like to book the 2027 Annual BaZi Consultation (from S$168). Could you confirm the fee for my needs and the available appointments?"
     : "您好黄老师，我想预约2027丁未年八字流年咨询（S$168起），请问具体收费及可预约时间？";
   const destination = new URL("https://wa.me/6589418791");
-  destination.searchParams.set("text", message);
+  destination.searchParams.set("text", label ? message + (english ? "\nSource: " : "\n来源：") + label : message);
   const response = NextResponse.redirect(destination, 307);
   response.headers.set("Cache-Control", "no-store");
   response.headers.set("X-Robots-Tag", "noindex, nofollow");

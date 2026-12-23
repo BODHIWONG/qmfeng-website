@@ -20,6 +20,14 @@
   --brand-jade: #34483F;
   --brand-body: #55534F;
   --brand-night: #191A1C;
+  /* Qiming signature: forest for expertise, burgundy for invitation, gold for action. */
+  --brand-forest: #172C24;
+  --brand-forest-deep: #14271F;
+  --brand-forest-panel: #29463A;
+  --brand-wine: #4D252A;
+  --brand-gold: #D5BC88;
+  --brand-gold-light: #E5D1A4;
+  --brand-warm-white: #F5EBDD;
   
   /* Brand Colors */
   --gold: #6B5A40;
