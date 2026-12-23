@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: "Huang Qiming | Qimen Dunjia Consultation, Feng Shui & Courses in Singapore",
     description: "Qimen Dunjia consultations, residential and commercial Feng Shui, and structured courses in Singapore with Huang Qiming, with 18 years of practical experience.",
     url: "https://www.qmfeng.com/en",
-    siteName: "Qiming Dunjia | 启明遁甲",
+    siteName: "Qimen Strategy Feng Shui | 启明遁甲",
     locale: "en_SG",
     type: "website",
   },
