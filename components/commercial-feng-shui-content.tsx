@@ -28,6 +28,8 @@ function whatsappLink(message: string) {
 const GENERAL_WHATSAPP_MESSAGE =
   "Hello Qimen Strategy, I would like to enquire about Commercial Feng Shui. Property type: Office / Factory / Warehouse / Corporate Building. Approximate size: ____. Location: ____. Industry: ____. My main business concern is: ____.";
 
+const GENERAL_WHATSAPP_MESSAGE_ZH = "黄老师您好，我想咨询企业风水。物业类型：办公室／工厂／仓库／总部；面积或楼层：____；地点：____；行业：____；目前需要改善的问题：____。";
+
 const serviceTypes = [
   {
     image: "/images/commercial/office-circulation-and-seating.webp",
@@ -42,6 +44,7 @@ const serviceTypes = [
       "Reviews the entrance and reception, founder and leadership positions, workstations, departmental relationships, meeting areas, client flow, light, noise and practical use of space.",
     bulletsZh: ["管理者专注与判断环境", "团队沟通与部门协作", "客户接待与第一印象"],
     bulletsEn: ["Leadership focus and decision environment", "Team communication and collaboration", "Client reception and first impression"],
+    messageZh: "黄老师您好，我想咨询办公室风水。面积：____；地点：____；行业及团队人数：____；主要需求：____。",
     message:
       "Hello Qimen Strategy, I would like to enquire about Office Feng Shui. Property type: Office. Approximate size: ____. Location: ____. Industry: ____. Team size: ____. My main concern is: ____. ",
   },
@@ -58,6 +61,7 @@ const serviceTypes = [
       "Reviews the site entrance, raw-material flow, production lines, equipment zones, storage, loading, finished-goods movement, administrative offices and management circulation in relation to actual operations.",
     bulletsZh: ["生产、仓储与物流动线", "生产区与行政管理关系", "扩建、搬迁及设备安装时机"],
     bulletsEn: ["Production, storage and logistics flow", "Relationship between operations and administration", "Expansion, relocation and equipment-installation timing"],
+    messageZh: "黄老师您好，我想咨询工厂或工业空间风水。物业类型及面积：____；地点：____；行业：____；主要生产或物流问题：____。",
     message:
       "Hello Qimen Strategy, I would like to enquire about Factory & Industrial Feng Shui. Property type: Factory / Industrial Facility / Warehouse. Approximate size: ____. Location: ____. Industry: ____. Main production or logistics concern: ____. ",
   },
@@ -74,6 +78,7 @@ const serviceTypes = [
       "Reviews the building orientation and main entrance, lobby and reception, executive offices, boardrooms, departments across floors, lift and stair circulation, client areas and corporate-image spaces.",
     bulletsZh: ["董事长、CEO及高层管理空间", "多楼层部门关系与组织动线", "总部形象、客户信任与接待体验"],
     bulletsEn: ["Chairperson, CEO and executive spaces", "Cross-floor departmental and organisational flow", "Headquarters image, client confidence and reception experience"],
+    messageZh: "黄老师您好，我想咨询企业总部或办公大楼风水。面积或楼层：____；地点：____；行业：____；主要需求：____。",
     message:
       "Hello Qimen Strategy, I would like to enquire about Corporate Building & Headquarters Feng Shui. Property type: Corporate Building / Headquarters / Multi-storey Office. Approximate size or number of floors: ____. Location: ____. Industry: ____. Main concern: ____. ",
   },
@@ -240,34 +245,34 @@ export default function CommercialFengShuiContent() {
   const { lang, t } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-[#070604] text-white">
+    <div className="min-h-screen bg-[var(--brand-wine-deep)] text-white">
       <Navbar />
       <main>
-        <section className="relative isolate overflow-hidden border-b border-[#d6ad63]/20 px-4 pb-20 pt-36 md:pb-28 md:pt-44">
+        <section className="relative isolate overflow-hidden border-b border-[var(--brand-gold)]/20 px-4 pb-20 pt-36 md:pb-28 md:pt-44">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(214,173,99,0.20),transparent_36%)]" />
           <div className="absolute inset-y-0 right-0 hidden w-[58%] md:block">
             <img src="/images/commercial/commercial-reception-lounge.webp" alt="" className="h-full w-full object-cover object-center opacity-75" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#070604] via-[#070604]/75 to-[#070604]/10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[var(--brand-wine-deep)] via-[var(--brand-wine-deep)]/75 to-[var(--brand-wine-deep)]/10" />
           </div>
           <div className="absolute inset-0 md:hidden">
             <img src="/images/commercial/commercial-reception-lounge.webp" alt="" className="h-full w-full object-cover opacity-20" />
-            <div className="absolute inset-0 bg-[#070604]/70" />
+            <div className="absolute inset-0 bg-[var(--brand-wine-deep)]/70" />
           </div>
           <div className="container relative mx-auto max-w-6xl">
             <div className="max-w-5xl">
-              <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#d6ad63]">
+              <p className="text-xs font-bold uppercase tracking-[0.28em] text-[var(--brand-gold)]">
                 {t(
                   "商业风水｜办公室、工厂与企业办公大楼",
                   "Commercial Feng Shui · Office, Factory & Corporate Building"
                 )}
               </p>
               <h1
-                className="mt-6 text-4xl font-semibold leading-[1.04] text-[#f4dfb0] md:text-7xl"
+                className="mt-6 text-4xl font-semibold leading-[1.04] text-[var(--brand-gold-light)] md:text-7xl"
                 style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}
               >
                 {t(
-                  "企业空间，应当支持企业每天如何运作",
-                  "Your Business Space Should Support How the Organisation Operates"
+                  "新加坡企业风水｜办公室、工厂与总部",
+                  "Commercial Feng Shui in Singapore for Offices, Factories and Headquarters"
                 )}
               </h1>
               <p className="mt-7 max-w-4xl text-base leading-8 text-white/72 md:text-lg">
@@ -276,25 +281,25 @@ export default function CommercialFengShuiContent() {
                   "Qimen Strategy provides Commercial Feng Shui for offices, factories and industrial facilities, as well as corporate buildings and headquarters. Our method combines Qimen time-space analysis, classical Feng Shui form and Li Qi with an assessment of orientation, layout, staff and visitor circulation, tailored to actual business needs."
                 )}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-[0.11em] text-[#e2bd6b]">
-                <span className="border border-[#d6ad63]/35 px-4 py-2">{t("办公室", "Office")}</span>
-                <span className="border border-[#d6ad63]/35 px-4 py-2">{t("工厂与工业空间", "Factory & Industrial")}</span>
-                <span className="border border-[#d6ad63]/35 px-4 py-2">{t("企业办公大楼与总部", "Corporate Building & HQ")}</span>
-                <span className="border border-[#d6ad63]/35 px-4 py-2">{t("按物业与范围报价", "Scope-Based Quotation")}</span>
+              <div className="mt-8 flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-[0.11em] text-[var(--brand-gold)]">
+                <span className="border border-[var(--brand-gold)]/35 px-4 py-2">{t("办公室", "Office")}</span>
+                <span className="border border-[var(--brand-gold)]/35 px-4 py-2">{t("工厂与工业空间", "Factory & Industrial")}</span>
+                <span className="border border-[var(--brand-gold)]/35 px-4 py-2">{t("企业办公大楼与总部", "Corporate Building & HQ")}</span>
+                <span className="border border-[var(--brand-gold)]/35 px-4 py-2">{t("按物业与范围报价", "Scope-Based Quotation")}</span>
               </div>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
                 <a
-                  href={whatsappLink(GENERAL_WHATSAPP_MESSAGE)}
+                  href={whatsappLink(t(GENERAL_WHATSAPP_MESSAGE_ZH, GENERAL_WHATSAPP_MESSAGE))} data-conversion="enquiry_whatsapp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 bg-[#d6ad63] px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-black hover:bg-[#f4dfb0]"
+                  className="inline-flex items-center justify-center gap-3 bg-[var(--brand-gold)] px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-black hover:bg-[var(--brand-gold-light)]"
                 >
                   <MessageCircle size={18} />
                   {t("咨询商业风水", "Enquire About Commercial Feng Shui")}
                 </a>
                 <a
                   href="#service-types"
-                  className="inline-flex items-center justify-center gap-3 border border-[#d6ad63]/65 px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-[#f4dfb0] hover:bg-[#d6ad63]/10"
+                  className="inline-flex items-center justify-center gap-3 border border-[var(--brand-gold)]/65 px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-[var(--brand-gold-light)] hover:bg-[var(--brand-gold)]/10"
                 >
                   {t("查看三类企业空间服务", "View Commercial Space Services")}
                   <ArrowRight size={17} />
@@ -306,11 +311,11 @@ export default function CommercialFengShuiContent() {
 
         <section id="service-types" className="px-4 py-20 md:py-28">
           <div className="container mx-auto max-w-6xl">
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#d6ad63]">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--brand-gold)]">
               {t("商业风水服务范围", "Commercial Feng Shui Services")}
             </p>
             <h2
-              className="mt-4 max-w-4xl text-3xl font-semibold leading-tight text-[#f4dfb0] md:text-5xl"
+              className="mt-4 max-w-4xl text-3xl font-semibold leading-tight text-[var(--brand-gold-light)] md:text-5xl"
               style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}
             >
               {t(
@@ -323,29 +328,29 @@ export default function CommercialFengShuiContent() {
                 const Icon = service.icon;
                 const bullets = lang === "zh" ? service.bulletsZh : service.bulletsEn;
                 return (
-                  <article key={service.titleEn} className="flex h-full flex-col overflow-hidden border border-[#d6ad63]/25 bg-white/[0.035]">
+                  <article key={service.titleEn} className="flex h-full flex-col overflow-hidden border border-[var(--brand-gold)]/25 bg-white/[0.035]">
                     <div className="relative h-48 overflow-hidden">
                       <img src={service.image} alt={t(service.titleZh, service.titleEn)} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#070604]/75 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[var(--brand-wine-deep)]/75 via-transparent to-transparent" />
                       <Icon className="absolute bottom-4 left-5 text-[#f0c875]" size={27} />
                     </div>
                     <div className="flex flex-1 flex-col p-7">
-                    <h3 className="mt-5 text-2xl font-semibold text-[#f4dfb0]">{t(service.titleZh, service.titleEn)}</h3>
-                    <p className="mt-3 text-sm font-semibold leading-6 text-[#d6ad63]">{t(service.suitableZh, service.suitableEn)}</p>
+                    <h3 className="mt-5 text-2xl font-semibold text-[var(--brand-gold-light)]">{t(service.titleZh, service.titleEn)}</h3>
+                    <p className="mt-3 text-sm font-semibold leading-6 text-[var(--brand-gold)]">{t(service.suitableZh, service.suitableEn)}</p>
                     <p className="mt-4 text-sm leading-7 text-white/62">{t(service.bodyZh, service.bodyEn)}</p>
                     <div className="mt-6 space-y-3 border-t border-white/10 pt-5">
                       {bullets.map((bullet) => (
                         <p key={bullet} className="flex items-start gap-3 text-sm leading-6 text-white/70">
-                          <Check className="mt-1 shrink-0 text-[#d6ad63]" size={16} />
+                          <Check className="mt-1 shrink-0 text-[var(--brand-gold)]" size={16} />
                           {bullet}
                         </p>
                       ))}
                     </div>
                     <a
-                      href={whatsappLink(service.message)}
+                      href={whatsappLink(t(service.messageZh, service.message))} data-conversion="enquiry_whatsapp"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-auto inline-flex items-center justify-between border border-[#d6ad63]/60 px-5 py-3.5 text-sm font-bold text-[#f4dfb0] transition hover:bg-[#d6ad63] hover:text-black"
+                      className="mt-auto inline-flex items-center justify-between border border-[var(--brand-gold)]/60 px-5 py-3.5 text-sm font-bold text-[var(--brand-gold-light)] transition hover:bg-[var(--brand-gold)] hover:text-black"
                     >
                       {t("咨询此项服务", "Enquire About This Service")}
                       <ArrowRight size={16} />
@@ -358,7 +363,7 @@ export default function CommercialFengShuiContent() {
           </div>
         </section>
 
-        <section id="office-importance" className="bg-[#f6f0e6] px-4 py-20 text-[#241b14] md:py-28">
+        <section id="office-importance" className="bg-[var(--brand-paper)] px-4 py-20 text-[var(--brand-ink)] md:py-28">
           <div className="container mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#a8753f]">
               {t("办公空间风水的重要性", "Why Office Feng Shui Matters")}
@@ -409,11 +414,11 @@ export default function CommercialFengShuiContent() {
 
         <section className="px-4 py-20 md:py-28">
           <div className="container mx-auto max-w-6xl">
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#d6ad63]">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--brand-gold)]">
               {t("不同空间的评估重点", "Review Priorities by Environment")}
             </p>
             <h2
-              className="mt-4 max-w-4xl text-3xl font-semibold leading-tight text-[#f4dfb0] md:text-5xl"
+              className="mt-4 max-w-4xl text-3xl font-semibold leading-tight text-[var(--brand-gold-light)] md:text-5xl"
               style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}
             >
               {t(
@@ -426,13 +431,13 @@ export default function CommercialFengShuiContent() {
                 const Icon = review.icon;
                 const items = lang === "zh" ? review.itemsZh : review.itemsEn;
                 return (
-                  <article key={review.titleEn} className="border border-[#d6ad63]/20 bg-white/[0.035] p-7">
-                    <Icon className="text-[#d6ad63]" size={26} />
-                    <h3 className="mt-5 text-2xl font-semibold text-[#f4dfb0]">{t(review.titleZh, review.titleEn)}</h3>
+                  <article key={review.titleEn} className="border border-[var(--brand-gold)]/20 bg-white/[0.035] p-7">
+                    <Icon className="text-[var(--brand-gold)]" size={26} />
+                    <h3 className="mt-5 text-2xl font-semibold text-[var(--brand-gold-light)]">{t(review.titleZh, review.titleEn)}</h3>
                     <div className="mt-6 space-y-3">
                       {items.map((item) => (
                         <p key={item} className="flex items-start gap-3 text-sm leading-7 text-white/65">
-                          <Check className="mt-1 shrink-0 text-[#d6ad63]" size={16} />
+                          <Check className="mt-1 shrink-0 text-[var(--brand-gold)]" size={16} />
                           {item}
                         </p>
                       ))}
@@ -444,7 +449,7 @@ export default function CommercialFengShuiContent() {
           </div>
         </section>
 
-        <section className="bg-[#f6f0e6] px-4 py-20 text-[#241b14] md:py-28">
+        <section className="bg-[var(--brand-paper)] px-4 py-20 text-[var(--brand-ink)] md:py-28">
           <div className="container mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#a8753f]">
               {t("何时适合评估", "When to Review the Space")}
@@ -468,20 +473,20 @@ export default function CommercialFengShuiContent() {
 
         <section className="px-4 py-20 md:py-28">
           <div className="container mx-auto max-w-6xl">
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#d6ad63]">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--brand-gold)]">
               {t("评估流程", "Assessment Process")}
             </p>
             <h2
-              className="mt-4 max-w-4xl text-3xl font-semibold leading-tight text-[#f4dfb0] md:text-5xl"
+              className="mt-4 max-w-4xl text-3xl font-semibold leading-tight text-[var(--brand-gold-light)] md:text-5xl"
               style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}
             >
               {t("先理解企业运营，再判断空间", "Understand the Operations Before Assessing the Space")}
             </h2>
             <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {process.map((item) => (
-                <article key={item.no} className="border border-[#d6ad63]/20 bg-white/[0.035] p-6">
-                  <p className="text-sm font-bold text-[#d6ad63]">{item.no}</p>
-                  <h3 className="mt-4 text-xl font-semibold text-[#f4dfb0]">{t(item.titleZh, item.titleEn)}</h3>
+                <article key={item.no} className="border border-[var(--brand-gold)]/20 bg-white/[0.035] p-6">
+                  <p className="text-sm font-bold text-[var(--brand-gold)]">{item.no}</p>
+                  <h3 className="mt-4 text-xl font-semibold text-[var(--brand-gold-light)]">{t(item.titleZh, item.titleEn)}</h3>
                   <p className="mt-3 text-sm leading-7 text-white/62">{t(item.bodyZh, item.bodyEn)}</p>
                 </article>
               ))}
@@ -489,12 +494,12 @@ export default function CommercialFengShuiContent() {
           </div>
         </section>
 
-        <section className="border-y border-[#d6ad63]/20 bg-[#0b0907] px-4 py-20 md:py-24">
+        <section className="border-y border-[var(--brand-gold)]/20 bg-[var(--brand-wine)] px-4 py-20 md:py-24">
           <div className="container mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
-              <ShieldCheck className="text-[#d6ad63]" size={27} />
+              <ShieldCheck className="text-[var(--brand-gold)]" size={27} />
               <h2
-                className="mt-5 text-3xl font-semibold leading-tight text-[#f4dfb0] md:text-5xl"
+                className="mt-5 text-3xl font-semibold leading-tight text-[var(--brand-gold-light)] md:text-5xl"
                 style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}
               >
                 {t("专业服务与项目范围", "Professional Service and Project Scope")}
@@ -509,7 +514,7 @@ export default function CommercialFengShuiContent() {
                 t("具体服务范围、是否上门及费用，会在了解物业后确认。", "The exact scope, whether an on-site visit is required and the quotation are confirmed after reviewing the property."),
               ].map((item) => (
                 <p key={item} className="flex items-start gap-3 border-b border-white/10 pb-4 text-sm leading-7 text-white/65">
-                  <Check className="mt-1 shrink-0 text-[#d6ad63]" size={17} />
+                  <Check className="mt-1 shrink-0 text-[var(--brand-gold)]" size={17} />
                   {item}
                 </p>
               ))}
@@ -517,31 +522,31 @@ export default function CommercialFengShuiContent() {
           </div>
         </section>
 
-        <section className="border-y border-[#d6ad63]/20 px-4 py-16">
+        <section className="border-y border-[var(--brand-gold)]/20 px-4 py-16">
           <div className="container mx-auto max-w-6xl">
-            <p className="text-xs font-bold tracking-[0.24em] text-[#d6ad63]">{t("真实案例", "REAL CASE STUDY")}</p>
-            <h2 className="mt-4 text-3xl font-semibold text-[#f4dfb0]">{t("从奇门财位分析到现场风水调整", "From Qimen Wealth Sector Analysis to On-Site Feng Shui")}</h2>
+            <p className="text-xs font-bold tracking-[0.24em] text-[var(--brand-gold)]">{t("真实案例", "REAL CASE STUDY")}</p>
+            <h2 className="mt-4 text-3xl font-semibold text-[var(--brand-gold-light)]">{t("从奇门财位分析到现场风水调整", "From Qimen Wealth Sector Analysis to On-Site Feng Shui")}</h2>
             <p className="mt-4 max-w-3xl text-base leading-8 text-white/70">{t("客户曾咨询三位风水师。黄启明老师结合奇门盘与现场环境进行调整，一周后客户反馈经营有了起色、欠款开始收回。", "After consulting three Feng Shui practitioners, a business owner sought Huang Qiming’s assessment. One week after the site adjustment, the client reported improving business and recovery of outstanding payments.")}</p>
-            <a href={lang === "zh" ? "/insights/singapore-business-feng-shui-wealth-sector-case-zh" : "/insights/singapore-business-feng-shui-wealth-sector-case"} className="mt-6 inline-flex items-center gap-3 border border-[#d6ad63]/60 px-5 py-3 text-sm font-semibold text-[#f4dfb0] hover:bg-[#d6ad63]/10">{t("阅读完整企业风水案例", "Read the full business Feng Shui case study")}<ArrowRight size={16} /></a>
-            <div className="mt-8 border-t border-[#d6ad63]/30 pt-6"><h3 className="text-2xl font-semibold text-[#f4dfb0]">{t("17天，两次报喜、八个大单","17 days, two calls, eight major orders")}</h3><p className="mt-3 max-w-3xl leading-7 text-white/70">{t("11月30日调整办公室动线后，客户在12月6日与17日先后反馈各接到四个大单。","Following the 30 November office layout adjustment, the client reported four major orders on 6 December and another four on 17 December.")}</p><a href={lang==="zh"?"/insights/singapore-office-feng-shui-eight-orders-case-zh":"/insights/singapore-office-feng-shui-eight-orders-case"} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[#f4dfb0] underline underline-offset-4">{t("阅读完整办公室案例","Read the office case")}<ArrowRight size={16}/></a></div>
-            <div className="mt-8 border-t border-[#d6ad63]/30 pt-6">
-              <h3 className="text-2xl font-semibold text-[#f4dfb0]">{t("工厂经营卡点：客户反馈生意好转、应收账款陆续收回", "Factory Feng Shui: improved business and recovery of outstanding payments")}</h3>
+            <a href={lang === "zh" ? "/insights/singapore-business-feng-shui-wealth-sector-case-zh" : "/insights/singapore-business-feng-shui-wealth-sector-case"} className="mt-6 inline-flex items-center gap-3 border border-[var(--brand-gold)]/60 px-5 py-3 text-sm font-semibold text-[var(--brand-gold-light)] hover:bg-[var(--brand-gold)]/10">{t("阅读完整企业风水案例", "Read the full business Feng Shui case study")}<ArrowRight size={16} /></a>
+            <div className="mt-8 border-t border-[var(--brand-gold)]/30 pt-6"><h3 className="text-2xl font-semibold text-[var(--brand-gold-light)]">{t("17天，两次报喜、八个大单","17 days, two calls, eight major orders")}</h3><p className="mt-3 max-w-3xl leading-7 text-white/70">{t("11月30日调整办公室动线后，客户在12月6日与17日先后反馈各接到四个大单。","Following the 30 November office layout adjustment, the client reported four major orders on 6 December and another four on 17 December.")}</p><a href={lang==="zh"?"/insights/singapore-office-feng-shui-eight-orders-case-zh":"/insights/singapore-office-feng-shui-eight-orders-case"} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[var(--brand-gold-light)] underline underline-offset-4">{t("阅读完整办公室案例","Read the office case")}<ArrowRight size={16}/></a></div>
+            <div className="mt-8 border-t border-[var(--brand-gold)]/30 pt-6">
+              <h3 className="text-2xl font-semibold text-[var(--brand-gold-light)]">{t("工厂经营卡点：客户反馈生意好转、应收账款陆续收回", "Factory Feng Shui: improved business and recovery of outstanding payments")}</h3>
               <p className="mt-3 max-w-3xl leading-7 text-white/70">{t("2026年9月，黄启明老师结合奇门遁甲与现场格局，针对工厂财位及大门纳气口进行调整。约一个月后，客户反馈经营已有起色。", "In September 2026, Huang Qiming reviewed a factory’s wealth sector and main entrance through Qimen Dunjia and an on-site assessment. About a month later, the client reported improved business.")}</p>
-              <a href={lang === "zh" ? "/insights/singapore-factory-commercial-feng-shui-case-study-zh" : "/insights/singapore-factory-commercial-feng-shui-case-study"} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[#f4dfb0] underline underline-offset-4">{t("阅读完整工厂风水案例", "Read the factory Feng Shui case")}<ArrowRight size={16}/></a>
+              <a href={lang === "zh" ? "/insights/singapore-factory-commercial-feng-shui-case-study-zh" : "/insights/singapore-factory-commercial-feng-shui-case-study"} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[var(--brand-gold-light)] underline underline-offset-4">{t("阅读完整工厂风水案例", "Read the factory Feng Shui case")}<ArrowRight size={16}/></a>
             </div>
-            <div className="mt-8 border-t border-[#d6ad63]/30 pt-6">
-              <h3 className="text-2xl font-semibold text-[#f4dfb0]">{t("企业风水的核心：识气、察势、调局", "Commercial Feng Shui: understanding qi, reading the situation and refining the layout")}</h3>
+            <div className="mt-8 border-t border-[var(--brand-gold)]/30 pt-6">
+              <h3 className="text-2xl font-semibold text-[var(--brand-gold-light)]">{t("企业风水的核心：识气、察势、调局", "Commercial Feng Shui: understanding qi, reading the situation and refining the layout")}</h3>
               <p className="mt-3 max-w-3xl leading-7 text-white/70">{t("从古典气论到现代办公室、工厂、仓库及企业总部的实际应用，了解启明遁甲如何结合奇门遁甲与传统风水。", "Explore how classical qi theory and Qimen Dunjia inform the assessment of modern offices, factories, warehouses and headquarters.")}</p>
-              <a href={lang === "zh" ? "/insights/what-is-qi-feng-shui-sheng-qi-singapore-zh" : "/insights/what-is-qi-feng-shui-sheng-qi-singapore"} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[#f4dfb0] underline underline-offset-4">{t("阅读企业风水专题", "Explore the commercial Feng Shui guide")}<ArrowRight size={16}/></a>
+              <a href={lang === "zh" ? "/insights/what-is-qi-feng-shui-sheng-qi-singapore-zh" : "/insights/what-is-qi-feng-shui-sheng-qi-singapore"} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[var(--brand-gold-light)] underline underline-offset-4">{t("阅读企业风水专题", "Explore the commercial Feng Shui guide")}<ArrowRight size={16}/></a>
             </div>
           </div>
         </section>
 
-        <section className="px-4 py-20 text-center md:py-24">
+        <section className="bg-[var(--brand-wine)] px-4 py-20 text-center md:py-24">
           <div className="container mx-auto max-w-4xl">
-            <MapPin className="mx-auto text-[#d6ad63]" size={28} />
+            <MapPin className="mx-auto text-[var(--brand-gold)]" size={28} />
             <h2
-              className="mt-6 text-3xl font-semibold text-[#f4dfb0] md:text-5xl"
+              className="mt-6 text-3xl font-semibold text-[var(--brand-gold-light)] md:text-5xl"
               style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}
             >
               {t(
@@ -556,10 +561,10 @@ export default function CommercialFengShuiContent() {
               )}
             </p>
             <a
-              href={whatsappLink(GENERAL_WHATSAPP_MESSAGE)}
+              href={whatsappLink(t(GENERAL_WHATSAPP_MESSAGE_ZH, GENERAL_WHATSAPP_MESSAGE))} data-conversion="enquiry_whatsapp"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center justify-center gap-3 bg-[#d6ad63] px-8 py-4 text-sm font-bold uppercase tracking-[0.12em] text-black hover:bg-[#f4dfb0]"
+              className="mt-8 inline-flex items-center justify-center gap-3 bg-[var(--brand-gold)] px-8 py-4 text-sm font-bold uppercase tracking-[0.12em] text-black hover:bg-[var(--brand-gold-light)]"
             >
               <MessageCircle size={18} />
               {t("WhatsApp咨询商业风水", "WhatsApp Commercial Feng Shui Enquiry")}
