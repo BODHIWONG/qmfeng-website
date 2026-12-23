@@ -36,7 +36,7 @@ export default function CasesSection(){
           <div className="grid content-center gap-6">
             <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("项目背景","CONTEXT")}</h4><p className="mt-2 leading-7">{t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance.")}</p></div>
             <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("专业服务","ADVISORY")}</h4><p className="mt-2 leading-7">{t("提供现场风水评估与空间布局调整建议。","On-site Feng Shui assessment and spatial layout recommendations.")}</p></div>
-            <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("客户反馈","CLIENT FEEDBACK")}</h4><p className="mt-2 leading-7">{t("客户反馈部分应收款项得到回收，经营活动较此前有所改善。","The client reported recovery of outstanding payments and improved business activity.")}</p><p className="mt-3 text-xs leading-5 text-[#55534F]">{t("以上为客户反馈，未经独立核实，不代表因果关系或未来结果保证。","Client-reported outcomes, not independently verified; no causal relationship or future results are guaranteed.")}</p></div>
+            <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("客户反馈","CLIENT FEEDBACK")}</h4><p className="mt-2 leading-7">{t("客户反馈部分应收款项得到回收，经营活动较此前有所改善。","The client reported recovery of outstanding payments and improved business activity.")}</p></div>
           </div>
         </article>
         <Link href={localizeHref("/case-studies")} className="mt-9 inline-flex items-center gap-4 border-b border-[#B9A37A] py-3 text-sm font-semibold">{t("探索更多案例","Explore the archive")}<ArrowRight size={16}/></Link>
