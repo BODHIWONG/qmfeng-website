@@ -77,14 +77,16 @@ export async function POST(request: NextRequest) {
       });
 
       if (!webhookResponse.ok) {
-        console.error("[QimenAppointmentLeadWebhookFailed]", {
-          leadId: lead.leadId,
-          status: webhookResponse.status,
-        });
+        console.error("[QimenAppointmentLeadWebhookFailed]", { leadId: lead.leadId, status: webhookResponse.status });
+        return NextResponse.json({ ok: false, error: "Unable to save appointment. Please contact us on WhatsApp." }, { status: 502 });
       }
     }
 
-    console.info("[QimenAppointmentLead]", JSON.stringify(lead));
+    if (!webhookUrl) {
+      console.error("[QimenAppointmentLeadNoWebhook]", { leadId: lead.leadId });
+      return NextResponse.json({ ok: false, error: "Appointment system unavailable. Please contact us on WhatsApp." }, { status: 503 });
+    }
+    console.info("[QimenAppointmentLead]", JSON.stringify({ leadId: lead.leadId, consultationType: lead.consultationType }));
 
     return NextResponse.json({
       ok: true,
