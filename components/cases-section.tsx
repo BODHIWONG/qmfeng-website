@@ -26,9 +26,9 @@ export default function CasesSection(){
             <div><p className="leading-7 text-[#55534F]">{t("项目重点：从建筑周边环境到内部办公空间，结合现场观察审视空间格局，并提出风水与布局建议。","Project focus: an on-site assessment of the surrounding built environment and workplace layout, informing Feng Shui and spatial recommendations.")}</p><Link href={localizeHref("/case-studies#leoch")} className="mt-5 inline-flex items-center gap-3 border-b border-[#B9A37A] pb-2 text-sm font-semibold">{t("阅读项目详情","Read the project")}<ArrowRight size={16}/></Link></div>
           </div>
         </article>
-        <article className="grid gap-8 border-b border-[#DAD6CE] pb-12 md:grid-cols-[0.85fr_1.15fr]">
+        <article className="grid items-start gap-8 border-b border-[#DAD6CE] pb-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
           <div>
-            <figure><div className="relative aspect-video overflow-hidden bg-[#DAD6CE]"><Image src="/images/commercial/commercial-reception-lounge.webp" alt={t("商业空间的商务接待与洽谈区实景","Commercial reception and discussion area")} fill sizes="(max-width: 767px) 100vw, 45vw" className="object-cover" /></div><figcaption className="mt-2 text-xs text-[#6B5A40]">{t("商业空间实景 · 场景展示","Commercial interior · Illustrative setting")}</figcaption></figure>
+            <figure><Image src="/images/commercial/commercial-reception-lounge.webp" alt={t("商业空间的商务接待与洽谈区实景","Commercial reception and discussion area")} width={1440} height={810} sizes="(max-width: 1023px) calc(100vw - 48px), (max-width: 1152px) 55vw, 610px" className="block h-auto w-full" /><figcaption className="mt-2 text-xs text-[#6B5A40]">{t("商业空间实景 · 场景展示","Commercial interior · Illustrative setting")}</figcaption></figure>
             <p className="mt-6 text-xs tracking-[0.2em] text-[#6B5A40]">02 / COMMERCIAL SPACE · SINGAPORE SME</p>
             <h3 className="mt-4 text-3xl leading-tight md:text-4xl">{t("商业空间与经营环境","Commercial space & business environment")}</h3>
             <Link href={localizeHref("/case-studies#singapore-sme")} className="mt-5 inline-flex items-center gap-3 border-b border-[#B9A37A] pb-2 text-sm font-semibold">{t("查看项目","View project")}<ArrowRight size={16}/></Link>
