@@ -26,17 +26,22 @@ export default function CasesSection(){
             <div><p className="leading-7 text-[#55534F]">{t("项目重点：从建筑周边环境到内部办公空间，结合现场观察审视空间格局，并提出风水与布局建议。","Project focus: an on-site assessment of the surrounding built environment and workplace layout, informing Feng Shui and spatial recommendations.")}</p><Link href={localizeHref("/case-studies#leoch")} className="mt-5 inline-flex items-center gap-3 border-b border-[#B9A37A] pb-2 text-sm font-semibold">{t("阅读项目详情","Read the project")}<ArrowRight size={16}/></Link></div>
           </div>
         </article>
-        <article className="grid items-start gap-8 border-b border-[#DAD6CE] pb-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
-          <div>
-            <figure><Image src="/images/commercial/commercial-reception-lounge.webp" alt={t("商业空间的商务接待与洽谈区实景","Commercial reception and discussion area")} width={1440} height={810} sizes="(max-width: 1023px) calc(100vw - 48px), (max-width: 1152px) 55vw, 610px" className="block h-auto w-full" /><figcaption className="mt-2 text-xs text-[#6B5A40]">{t("商业空间实景 · 场景展示","Commercial interior · Illustrative setting")}</figcaption></figure>
-            <p className="mt-6 text-xs tracking-[0.2em] text-[#6B5A40]">02 / COMMERCIAL SPACE · SINGAPORE SME</p>
-            <h3 className="mt-4 text-3xl leading-tight md:text-4xl">{t("商业空间与经营环境","Commercial space & business environment")}</h3>
-            <Link href={localizeHref("/case-studies#singapore-sme")} className="mt-5 inline-flex items-center gap-3 border-b border-[#B9A37A] pb-2 text-sm font-semibold">{t("查看项目","View project")}<ArrowRight size={16}/></Link>
-          </div>
-          <div className="grid content-center gap-6">
-            <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("项目背景","CONTEXT")}</h4><p className="mt-2 leading-7">{t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance.")}</p></div>
-            <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("专业服务","ADVISORY")}</h4><p className="mt-2 leading-7">{t("提供现场风水评估与空间布局调整建议。","On-site Feng Shui assessment and spatial layout recommendations.")}</p></div>
-            <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("客户反馈","CLIENT FEEDBACK")}</h4><p className="mt-2 leading-7">{t("客户反馈部分应收款项得到回收，经营活动较此前有所改善。","The client reported recovery of outstanding payments and improved business activity.")}</p></div>
+        <article className="border-b border-[#DAD6CE] pb-12">
+          <header className="mb-6 md:mb-8">
+            <p className="text-xs tracking-[0.2em] text-[#6B5A40]">02 / COMMERCIAL SPACE · SINGAPORE SME</p>
+            <h3 className="mt-3 text-3xl leading-tight md:text-4xl">{t("商业空间与经营环境","Commercial space & business environment")}</h3>
+          </header>
+          <div className="grid items-start gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+            <figure>
+              <Image src="/images/commercial/commercial-reception-lounge.webp" alt={t("商业空间的商务接待与洽谈区实景","Commercial reception and discussion area")} width={1440} height={810} sizes="(max-width: 1023px) calc(100vw - 48px), (max-width: 1152px) 55vw, 615px" className="block h-auto w-full" />
+              <figcaption className="mt-2 text-xs text-[#6B5A40]">{t("商业空间实景 · 场景展示","Commercial interior · Illustrative setting")}</figcaption>
+            </figure>
+            <div className="grid gap-5 lg:gap-6">
+              <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("项目背景","CONTEXT")}</h4><p className="mt-2 leading-7">{t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance.")}</p></div>
+              <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("专业服务","ADVISORY")}</h4><p className="mt-2 leading-7">{t("提供现场风水评估与空间布局调整建议。","On-site Feng Shui assessment and spatial layout recommendations.")}</p></div>
+              <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("客户反馈","CLIENT FEEDBACK")}</h4><p className="mt-2 leading-7">{t("客户反馈部分应收款项得到回收，经营活动较此前有所改善。","The client reported recovery of outstanding payments and improved business activity.")}</p></div>
+              <div><Link href={localizeHref("/case-studies#singapore-sme")} className="inline-flex min-h-11 items-center gap-3 border-b border-[#B9A37A] pb-2 text-sm font-semibold">{t("查看实战案例","View case study")}<ArrowRight size={16}/></Link></div>
+            </div>
           </div>
         </article>
         <article className="mt-9 border-l-4 border-[#B9A37A] bg-[#17372B] p-6 text-[#FFF9EF] sm:p-8">
