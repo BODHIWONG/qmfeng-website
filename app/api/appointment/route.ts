@@ -66,6 +66,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
+
+    const hubspotToken = process.env.HUBSPOT_ACCESS_TOKEN;
+    if (hubspotToken) {
+      const hs = await fetch("https://api.hubapi.com/crm/v3/objects/contacts", {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${hubspotToken}` },
+        body: JSON.stringify({ properties: {
+          firstname: lead.name, phone: lead.phone, email: lead.email || undefined,
+          qm_customer_source: lead.utm.utm_source === "google" ? "google_ads" : "organic_website",
+          qm_business_type: lead.consultationType || "other",
+          qm_enquiry_date: lead.receivedAt.slice(0, 10),
+          qm_appointment_status: "not_booked", qm_followup_status: "new",
+          qm_utm_source: JSON.stringify(lead.utm),
+        } }),
+        cache: "no-store",
+      });
+      if (!hs.ok && hs.status !== 409) {
+        console.error("[QimenAppointmentHubSpotFailed]", { leadId: lead.leadId, status: hs.status });
+        return NextResponse.json({ ok: false, error: "Unable to save appointment. Please contact us on WhatsApp." }, { status: 502 });
+      }
+    }
     const webhookUrl = process.env.APPOINTMENT_WEBHOOK_URL;
 
     if (webhookUrl) {
@@ -82,7 +103,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    if (!webhookUrl) {
+    if (!webhookUrl && !hubspotToken) {
       console.error("[QimenAppointmentLeadNoWebhook]", { leadId: lead.leadId });
       return NextResponse.json({ ok: false, error: "Appointment system unavailable. Please contact us on WhatsApp." }, { status: 503 });
     }
