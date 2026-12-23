@@ -5,8 +5,7 @@ import BrandSignature from "@/components/brand-signature";
 import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
 
-const CONSULTATION_WHATSAPP =
-  "https://wa.me/6589418791?text=Hi%20Qiming%20Dunjia%2C%20I%27d%20like%20to%20arrange%20a%20private%20conversation.%20My%20current%20situation%20is%3A";
+ 
 
 const advisoryLinks = [
   { href: "/personal-advisory", zh: "奇门遁甲决策分析", en: "Qimen Decision Analysis" },
@@ -33,6 +32,7 @@ const companyLinks = [
 
 export default function Footer() {
   const { t } = useLanguage();
+  const CONSULTATION_WHATSAPP = "https://wa.me/6589418791?text=" + encodeURIComponent(t("黄老师您好，我想预约咨询。","Hello Master Qiming, I would like to arrange a consultation."));
   const localizeHref = useLocalizedHref();
 
   return (
@@ -44,13 +44,13 @@ export default function Footer() {
               <BrandSignature className="h-12 w-12 shrink-0 text-[#B9A37A]"/>
               <div>
                 <p className="text-lg font-bold uppercase tracking-[0.12em] text-[#F5F2EC]">Qiming Dunjia</p>
-                <p className="mt-1 text-xs tracking-[0.12em] text-[#B9A37A]">{t("奇门课程 · 奇门决策 · 风水布局", "Courses · Decision Advisory · Feng Shui")}</p>
+                <p className="mt-1 text-xs tracking-[0.12em] text-[#B9A37A]">{t("奇门决策 · 风水布局 · 课程传承", "Decision Advisory · Feng Shui · Education")}</p>
               </div>
             </div>
             <p className="max-w-md text-sm leading-7 text-[#DAD6CE]">
               {t(
-                "启明遁甲立足新加坡，提供奇门遁甲课程、奇门决策咨询及住宅与企业风水布局。",
-                "Learn Qi Men Dun Jia in Singapore. Explore decision advisory and residential and commercial Feng Shui services."
+                "启明遁甲立足新加坡，以奇门遁甲决策咨询、住宅与企业风水布局为核心，并传承奇门遁甲专业课程。",
+                "Qiming Dunjia specialises in Qimen decision advisory and residential and commercial Feng Shui in Singapore, with structured courses for continued learning."
               )}
             </p>
             <p className="mt-5 text-sm font-semibold text-[#B9A37A]">

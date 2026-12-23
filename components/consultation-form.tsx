@@ -33,7 +33,7 @@ const DISPLAY_TYPES: ConsultationType[] = [
 ];
 
 const TYPE_LABELS: Partial<Record<ConsultationType, { zh: string; en: string }>> = {
-  "Business Advisory": { zh: "企业长期陪跑", en: "Long-term Business Advisory" },
+  "Business Advisory": { zh: "企业战略与经营咨询", en: "Business Strategy Advisory" },
   "Chairman & Founder Advisory": { zh: "董事长与创始人顾问", en: "Chairman & Founder Advisory" },
   "Family Business & Succession": { zh: "家族企业与传承", en: "Family Business & Succession" },
   "Personal Decision": { zh: "个人与商业决策咨询", en: "Personal & Business Decision Advisory" },

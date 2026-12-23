@@ -35,7 +35,7 @@ export default function EnterpriseAdvisoryContent() {
       <main>
         <section className="px-4 pb-20 pt-36 md:pb-28 md:pt-44">
           <div className="container mx-auto max-w-6xl">
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#B9A37A]">{t("企业长期陪跑 · 战略决策顾问", "LONG-TERM BUSINESS ADVISORY · STRATEGIC DECISIONS")}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#B9A37A]">{t("企业战略与经营顾问 · 奇门决策", "BUSINESS STRATEGY ADVISORY · QIMEN DECISIONS")}</p>
             <h1 className="mt-6 max-w-5xl text-4xl font-semibold leading-tight text-[#F5F2EC] md:text-6xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
               {t("重大经营决定，不应只看眼前答案。", "High-Stakes Business Decisions Deserve a Wider Field of View.")}
             </h1>

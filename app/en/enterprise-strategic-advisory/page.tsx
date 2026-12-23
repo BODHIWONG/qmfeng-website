@@ -3,7 +3,7 @@ import EnterprisePage from "@/app/enterprise-strategic-advisory/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "Long-term Business Advisory Singapore | Qiming Dunjia",
+  title: "Business Strategy Advisory Singapore | Qiming Dunjia",
   description: "Ongoing advisory for Singapore business owners and leadership teams across priorities, major decisions, partnerships, people, organisational change and execution reviews.",
   alternates: {
     canonical: "https://www.qmfeng.com/en/enterprise-strategic-advisory",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Long-term Business Advisory Singapore | Qiming Dunjia",
+    title: "Business Strategy Advisory Singapore | Qiming Dunjia",
     description: "Ongoing advisory for Singapore business owners and leadership teams across priorities, major decisions, partnerships, people, organisational change and execution reviews.",
     url: "https://www.qmfeng.com/en/enterprise-strategic-advisory",
     siteName: "Qiming Dunjia | 启明遁甲",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Long-term Business Advisory Singapore | Qiming Dunjia",
+    title: "Business Strategy Advisory Singapore | Qiming Dunjia",
     description: "Ongoing advisory for Singapore business owners and leadership teams across priorities, major decisions, partnerships, people, organisational change and execution reviews.",
   },
 };

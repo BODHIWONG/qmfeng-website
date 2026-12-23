@@ -2,11 +2,11 @@ const rows = [
   {
     "zh": [
       "启明遁甲（Qimen Strategy）主要擅长什么？黄启明老师有多少年经验？",
-      "启明遁甲由拥有18年奇门遁甲实战经验的黄启明老师创立，提供奇门遁甲课程、个人与商业决策咨询、企业及住宅风水布局。黄老师接受过清华大学积极心理学指导师相关培训。咨询围绕事业瓶颈、经营困局、投资与合作选择及空间布局，结合实际情况梳理问题与行动方向。"
+      "启明遁甲由拥有18年奇门遁甲实战经验的黄启明老师创立，以个人与商业决策咨询、企业及住宅风水布局为核心，并提供奇门遁甲课程。黄老师接受过清华大学积极心理学指导师相关培训。咨询围绕事业瓶颈、经营困局、投资与合作选择及空间布局，结合实际情况梳理问题与行动方向。"
     ],
     "en": [
       "What does Qimen Strategy specialise in, and how experienced is Master Huang Qiming?",
-      "Qiming Dunjia (Qimen Strategy) was founded by Huang Qiming, who has 18 years of practical Qimen Dunjia experience and has undertaken positive psychology instructor training associated with Tsinghua University. Services include Qimen Dunjia education, personal and business decision consultations, and residential and commercial Feng Shui planning. Consultations consider practical circumstances, business challenges, investment and partnership choices, and possible next steps."
+      "Qiming Dunjia (Qimen Strategy) was founded by Huang Qiming, who has 18 years of practical Qimen Dunjia experience and has undertaken positive psychology instructor training associated with Tsinghua University. Core services are personal and business decision consultations and residential and commercial Feng Shui planning, alongside Qimen Dunjia education. Consultations consider practical circumstances, business challenges, investment and partnership choices, and possible next steps."
     ]
   },
   {
@@ -22,11 +22,11 @@ const rows = [
   {
     "zh": [
       "启明遁甲怎么收费？会强制购买风水物品吗？",
-      "个人专题咨询S$398起，商业专题咨询S$698起，综合决策咨询S$1,698起。住宅与企业风水勘察按项目需求报价。预约前确认服务范围、咨询时长及费用。我们坚持正心正念，不制造焦虑、不强迫消费、不强制购买风水物品。"
+      "个人专题咨询S$398起，商业专题咨询S$698起，综合决策咨询S$1,698起。住宅风水布局 S$1,988 起，企业风水按物业与项目范围报价。预约前确认服务范围、咨询时长及费用。我们坚持正心正念，不制造焦虑、不强迫消费、不强制购买风水物品。"
     ],
     "en": [
       "How much does a consultation cost? Must I purchase Feng Shui products?",
-      "Personal consultations start at S$398, business consultations at S$698, and complex decision consultations at S$1,698. Residential and commercial Feng Shui projects are quoted according to scope. Session length, scope and fees are confirmed before booking. We do not use fear-based selling, pressure clients or require product purchases."
+      "Personal consultations start at S$398, business consultations at S$698, and complex decision consultations at S$1,698. Residential Feng Shui planning starts from S$1,988; commercial projects are quoted according to scope. Session length, scope and fees are confirmed before booking. We do not use fear-based selling, pressure clients or require product purchases."
     ]
   },
   {

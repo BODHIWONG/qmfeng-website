@@ -79,15 +79,19 @@ export default function PersonalAdvisoryContent() {
             <div>
               <p className="text-xs font-semibold tracking-[.22em] text-[#B9A37A]">QIMING DUNJIA / CONSULTATION</p>
               <h1 className="mt-5 max-w-4xl font-serif text-4xl leading-[1.18] md:text-5xl lg:text-6xl">{t("奇门遁甲咨询","Qimen Dunjia Consultation")}</h1>
-              <p className="mt-5 max-w-3xl text-base leading-8 text-[#DAD6CE]">{t("个人、商业与综合决策咨询。针对您当下的具体问题，结合奇门遁甲与现实情况分析局势、时机与可行方向。","Personal, business and complex decision consultations in Singapore. Explore timing, circumstances and possible next steps through Qimen Dunjia and real-world context.")}</p>
+              <p className="mt-5 max-w-3xl text-base leading-8 text-[#DAD6CE]">{t("黄启明老师以18年奇门遁甲实战经验，为个人、商业与综合决策提供一对一咨询。结合实际处境，分析当下局势、关键阻力、时机与行动方向。","Personal, business and complex decision consultations in Singapore. Master Huang Qiming brings 18 years of practical experience to interpreting your specific question, clarifying timing, circumstances, obstacles and possible next steps.")}</p>
             </div>
             <div className="border-l border-[#B9A37A]/40 pl-5 text-sm leading-7 text-[#DAD6CE]">
               <p className="text-xs tracking-[.17em] text-[#B9A37A]">YOUR DECISION / YOUR PACE</p>
               <p className="mt-3">{t("先选择，再沟通。个人专题咨询 S$398 起，商业专题 S$698 起，综合决策 S$1,698 起；具体范围与费用预约前确认。","Personal consultation from S$398, business from S$698 and complex decisions from S$1,698. Scope and fees are confirmed before booking.")}</p>
             </div>
           </div>
+          <div className="mx-auto mt-6 flex max-w-6xl flex-wrap gap-3">
+            <a href={"https://wa.me/6589418791?text="+encodeURIComponent(t("黄老师您好，我想预约奇门遁甲决策咨询。","Hello Master Qiming, I would like to book a Qimen decision consultation."))} target="_blank" rel="noopener noreferrer" data-conversion="enquiry_whatsapp" className="inline-flex min-h-12 items-center gap-2 bg-[#B9A37A] px-5 text-sm font-semibold text-[#202124]"><MessageCircle size={18}/>{t("直接预约黄老师","Book with Master Qiming")}</a>
+            <a href="#consultation-options" className="inline-flex min-h-12 items-center border border-[#B9A37A] px-5 text-sm font-semibold text-[#F5F2EC]">{t("选择咨询类型","Compare consultation options")}</a>
+          </div>
         </section>
-        <section className="px-5 py-12 sm:px-8 md:py-20">
+        <section id="consultation-options" className="scroll-mt-24 px-5 py-12 sm:px-8 md:py-20">
           <div className="mx-auto max-w-6xl">
             <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-[#C9C3B8] pb-5">
               <div><p className="text-xs font-semibold tracking-[.2em] text-[#6B5A40]">01 / {t("选择咨询方向","CHOOSE AN AREA")}</p><h2 className="mt-3 font-serif text-3xl md:text-4xl">{t("你正在面对什么样的选择？","What kind of decision are you facing?")}</h2></div>

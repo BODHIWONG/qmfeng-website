@@ -7,7 +7,7 @@ import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
   title: "Qi Men Dun Jia Foundation Course Singapore | Qiming Dunjia",
-  description: "Two-day beginner Qi Men Dun Jia course with Huang Qiming in Singapore. Learn the Nine Palaces, Eight Doors, Nine Stars and Eight Deities with 21 days of follow-up practice.",
+  description: "14-hour beginner Qi Men Dun Jia course with Huang Qiming in Singapore. Standard S$990 or Premium small group S$1,988; materials, completion certificate and follow-up guidance included.",
   alternates: { canonical: "https://www.qmfeng.com/en/courses/foundation", languages: { "zh-SG": "https://www.qmfeng.com/zh/courses/foundation", "en-SG": "https://www.qmfeng.com/en/courses/foundation" } },
 };
 
@@ -20,7 +20,7 @@ export default function FoundationPage() {
           <div className="mx-auto max-w-5xl">
             <p className="text-sm tracking-widest text-[#E0C89C]">QIMING DUNJIA · SINGAPORE</p>
             <h1 className="mt-5 font-serif text-4xl leading-tight md:text-6xl">Qi Men Dun Jia Foundation Course in Singapore</h1>
-            <p className="mt-5 max-w-2xl leading-7">Two-day beginner Qi Men Dun Jia course with Huang Qiming in Singapore. Learn the Nine Palaces, Eight Doors, Nine Stars and Eight Deities with 21 days of follow-up practice.</p>
+            <p className="mt-5 max-w-2xl leading-7">14-hour beginner Qi Men Dun Jia course with Huang Qiming in Singapore. Standard S$990 or Premium small group S$1,988; materials, completion certificate and follow-up guidance included.</p>
             <a href="#foundation-overview" className="mt-6 inline-flex min-h-12 items-center bg-[#B9A37A] px-5 font-semibold text-[#202124]">Course details and enquiries</a>
           </div>
         </section>
@@ -31,7 +31,7 @@ export default function FoundationPage() {
             <article className="border-t border-[#B9A37A] pt-4"><h3 className="text-lg font-semibold">Yin-Yang, Five Elements and Nine Palaces</h3><p className="mt-2 leading-7">Understand the basic relationships of stems, branches and trigrams.</p></article>
 <article className="border-t border-[#B9A37A] pt-4"><h3 className="text-lg font-semibold">Eight Doors, Nine Stars and Eight Deities</h3><p className="mt-2 leading-7">Explore traditional symbolic meanings and combinations.</p></article>
 <article className="border-t border-[#B9A37A] pt-4"><h3 className="text-lg font-semibold">Chart construction and reading</h3><p className="mt-2 leading-7">Introduction to time-based chart construction and single-palace interpretation.</p></article>
-<article className="border-t border-[#B9A37A] pt-4"><h3 className="text-lg font-semibold">Case practice</h3><p className="mt-2 leading-7">Practise interpreting work and partnership cases; predictive outcomes are not guaranteed.</p></article>
+<article className="border-t border-[#B9A37A] pt-4"><h3 className="text-lg font-semibold">Case practice</h3><p className="mt-2 leading-7">Practise selecting reference symbols and explaining chart interpretations through work and partnership cases.</p></article>
           </div>
           <Link href="/en/courses" className="mt-8 inline-flex border-b border-[#B9A37A] py-3 font-semibold">Explore the four-level course pathway</Link>
         </section>

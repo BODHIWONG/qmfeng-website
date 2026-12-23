@@ -272,8 +272,8 @@ export default function CommercialFengShuiContent() {
               </h1>
               <p className="mt-7 max-w-4xl text-base leading-8 text-white/72 md:text-lg">
                 {t(
-                  "启明遁甲的商业风水服务覆盖办公室、工厂与工业空间，以及企业办公大楼与总部。重点不是简单摆放物品，而是结合企业管理、团队、生产、物流、客户接待与发展阶段，判断空间是否支持现实经营。",
-                  "Qimen Strategy provides Commercial Feng Shui for offices, factories and industrial facilities, as well as corporate buildings and headquarters. The focus is not simply on placing objects, but on whether the space supports real management, teams, production, logistics, client experience and the organisation’s stage of growth."
+                  "启明遁甲的商业风水服务覆盖办公室、工厂与工业空间，以及企业办公大楼与总部。以奇门遁甲时空分析为核心，融合传统风水形势与理气，检查朝向、空间格局、团队及客户动线，结合企业实际经营需求提出针对性方案。",
+                  "Qimen Strategy provides Commercial Feng Shui for offices, factories and industrial facilities, as well as corporate buildings and headquarters. Our method combines Qimen time-space analysis, classical Feng Shui form and Li Qi with an assessment of orientation, layout, staff and visitor circulation, tailored to actual business needs."
                 )}
               </p>
               <div className="mt-8 flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-[0.11em] text-[#e2bd6b]">
@@ -483,12 +483,12 @@ export default function CommercialFengShuiContent() {
                 className="mt-5 text-3xl font-semibold leading-tight text-[#f4dfb0] md:text-5xl"
                 style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}
               >
-                {t("商业风水服务的专业边界", "Professional Boundaries of Commercial Feng Shui")}
+                {t("专业服务与项目范围", "Professional Service and Project Scope")}
               </h2>
             </div>
             <div className="space-y-4">
               {[
-                t("不保证营业额、利润、产量、融资、客户数量或其他特定经营结果。", "No revenue, profit, production-output, financing, customer-volume or other specific business outcome is guaranteed."),
+                t("结合企业现实处境与空间条件，明确布局调整的优先事项；经营成果也受市场与管理等因素影响。", "We clarify layout priorities in the context of each business; commercial outcomes also depend on market and management factors."),
                 t("不会强迫客户购买任何摆件、物品或额外产品。", "Clients are not pressured to purchase objects, products or additional items."),
                 t("工厂风水不替代工业工程、生产管理、机械、电气、消防、职业安全与法定合规意见。", "Factory Feng Shui does not replace industrial engineering, production management, mechanical, electrical, fire-safety, occupational-safety or statutory compliance advice."),
                 t("办公大楼风水不替代建筑、室内设计、结构、消防、工程、安全或其他受监管专业意见。", "Corporate-building Feng Shui does not replace architectural, interior-design, structural, fire-safety, engineering, safety or other regulated professional advice."),
@@ -507,8 +507,9 @@ export default function CommercialFengShuiContent() {
           <div className="container mx-auto max-w-6xl">
             <p className="text-xs font-bold tracking-[0.24em] text-[#d6ad63]">{t("真实案例", "REAL CASE STUDY")}</p>
             <h2 className="mt-4 text-3xl font-semibold text-[#f4dfb0]">{t("从奇门财位分析到现场风水调整", "From Qimen Wealth Sector Analysis to On-Site Feng Shui")}</h2>
-            <p className="mt-4 max-w-3xl text-base leading-8 text-white/70">{t("客户曾咨询三位风水师。黄启明老师结合奇门盘与现场环境进行调整，一周后客户反馈经营有了起色、欠款开始收回。此为个案反馈，不代表保证经营结果。", "After consulting three Feng Shui practitioners, a business owner sought Huang Qiming’s assessment. One week after the site adjustment, the client reported improving business and recovery of outstanding payments. Individual feedback does not guarantee business outcomes.")}</p>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-white/70">{t("客户曾咨询三位风水师。黄启明老师结合奇门盘与现场环境进行调整，一周后客户反馈经营有了起色、欠款开始收回。", "After consulting three Feng Shui practitioners, a business owner sought Huang Qiming’s assessment. One week after the site adjustment, the client reported improving business and recovery of outstanding payments.")}</p>
             <a href={lang === "zh" ? "/insights/singapore-business-feng-shui-wealth-sector-case-zh" : "/insights/singapore-business-feng-shui-wealth-sector-case"} className="mt-6 inline-flex items-center gap-3 border border-[#d6ad63]/60 px-5 py-3 text-sm font-semibold text-[#f4dfb0] hover:bg-[#d6ad63]/10">{t("阅读完整企业风水案例", "Read the full business Feng Shui case study")}<ArrowRight size={16} /></a>
+            <div className="mt-8 border-t border-[#d6ad63]/30 pt-6"><h3 className="text-2xl font-semibold text-[#f4dfb0]">{t("17天，两次报喜、八个大单","17 days, two calls, eight major orders")}</h3><p className="mt-3 max-w-3xl leading-7 text-white/70">{t("11月30日调整办公室动线后，客户在12月6日与17日先后反馈各接到四个大单。","Following the 30 November office layout adjustment, the client reported four major orders on 6 December and another four on 17 December.")}</p><a href={lang==="zh"?"/insights/singapore-office-feng-shui-eight-orders-case-zh":"/insights/singapore-office-feng-shui-eight-orders-case"} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[#f4dfb0] underline underline-offset-4">{t("阅读完整办公室案例","Read the office case")}<ArrowRight size={16}/></a></div>
           </div>
         </section>
 

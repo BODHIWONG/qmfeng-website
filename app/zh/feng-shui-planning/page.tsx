@@ -4,7 +4,7 @@ import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
   title: "新加坡风水布局｜住宅、HDB、办公室与企业空间｜启明遁甲",
-  description: "启明遁甲立足新加坡，为住宅、HDB、公寓、办公室、店铺及企业经营场所提供风水评估与布局建议。服务范围根据空间用途、实际条件与客户需求确认。",
+  description: "黄启明老师18年奇门遁甲与风水实战经验，结合奇门时空分析、传统风水形势与理气及八字五行，为新加坡住宅、HDB、办公室与企业提供针对性布局建议。住宅S$1,988起。",
   alternates: {
     canonical: "https://www.qmfeng.com/zh/feng-shui-planning",
     languages: {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "新加坡风水布局｜住宅、HDB、办公室与企业空间｜启明遁甲",
-    description: "启明遁甲立足新加坡，为住宅、HDB、公寓、办公室、店铺及企业经营场所提供风水评估与布局建议。服务范围根据空间用途、实际条件与客户需求确认。",
+    description: "黄启明老师18年奇门遁甲与风水实战经验，结合奇门时空分析、传统风水形势与理气及八字五行，为新加坡住宅、HDB、办公室与企业提供针对性布局建议。住宅S$1,988起。",
     url: "https://www.qmfeng.com/zh/feng-shui-planning",
     siteName: "启明遁甲 Qiming Dunjia",
     locale: "zh_SG",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "新加坡风水布局｜住宅、HDB、办公室与企业空间｜启明遁甲",
-    description: "启明遁甲立足新加坡，为住宅、HDB、公寓、办公室、店铺及企业经营场所提供风水评估与布局建议。服务范围根据空间用途、实际条件与客户需求确认。",
+    description: "黄启明老师18年奇门遁甲与风水实战经验，结合奇门时空分析、传统风水形势与理气及八字五行，为新加坡住宅、HDB、办公室与企业提供针对性布局建议。住宅S$1,988起。",
   },
 };
 

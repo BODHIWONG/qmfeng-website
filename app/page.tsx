@@ -65,16 +65,16 @@ export default function Home() {
         <Navbar />
         <main id="main-content">
         <HeroSimple />
-        <AnnualBaziBanner />
         <ServiceCards />
         <ProfessionalValues />
-        <FoundationOverview />
-        <div className="bg-[#0D1511] px-6 py-8"><div className="mx-auto max-w-4xl"><QimenIntroduction /></div></div>
-        <RealityQimenSection />
-        <DecisionModelsSection />
         <CasesSection />
         <FounderIntro />
+        <AnnualBaziBanner />
+        <RealityQimenSection />
+        <DecisionModelsSection />
         <LeadCaptureForm />
+        <FoundationOverview />
+        <div className="bg-[#0D1511] px-6 py-8"><div className="mx-auto max-w-4xl"><QimenIntroduction /></div></div>
         <FinalCTA />
         </main>
         <Footer />

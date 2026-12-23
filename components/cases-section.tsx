@@ -39,6 +39,12 @@ export default function CasesSection(){
             <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("客户反馈","CLIENT FEEDBACK")}</h4><p className="mt-2 leading-7">{t("客户反馈部分应收款项得到回收，经营活动较此前有所改善。","The client reported recovery of outstanding payments and improved business activity.")}</p></div>
           </div>
         </article>
+        <article className="mt-9 border-l-4 border-[#B9A37A] bg-[#17372B] p-6 text-[#FFF9EF] sm:p-8">
+          <p className="text-sm font-semibold text-[#E6C58D]">{t("新加坡办公室风水实战 · 客户反馈","Singapore office Feng Shui · Client feedback")}</p>
+          <h3 className="mt-3 font-serif text-3xl md:text-5xl">{t("17天，两次报喜、八个大单","17 days, two calls, eight major orders")}</h3>
+          <p className="mt-4 max-w-3xl leading-7 text-[#E6DED0]">{t("11月30日，黄启明老师结合奇门遁甲进行办公室风水动线调整。12月6日、17日，老客户先后反馈各接到四个大单。","On 30 November, Huang Qiming adjusted the layout and circulation of a client's office using Qimen Feng Shui. On 6 and 17 December, the client reported four major orders on each occasion.")}</p>
+          <Link href={t("/insights/singapore-office-feng-shui-eight-orders-case-zh","/insights/singapore-office-feng-shui-eight-orders-case")} className="mt-5 inline-flex min-h-11 items-center gap-2 bg-[#D9AF63] px-5 text-sm font-semibold text-[#14251C]">{t("阅读完整实战案例","Read the full case")}<ArrowRight size={16}/></Link>
+        </article>
         <Link href={localizeHref("/case-studies")} className="mt-9 inline-flex items-center gap-4 border-b border-[#B9A37A] py-3 text-sm font-semibold">{t("探索更多案例","Explore the archive")}<ArrowRight size={16}/></Link>
       </div>
     </section>

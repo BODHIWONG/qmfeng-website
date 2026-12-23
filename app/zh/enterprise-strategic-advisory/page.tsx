@@ -3,7 +3,7 @@ import EnterprisePage from "@/app/enterprise-strategic-advisory/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "新加坡企业长期陪跑顾问｜启明遁甲",
+  title: "新加坡企业战略与经营顾问｜启明遁甲",
   description: "面向新加坡创业者、企业主与管理团队的长期顾问服务，围绕经营目标、重大决策、团队合作、组织变化与阶段性复盘提供持续支持。",
   alternates: {
     canonical: "https://www.qmfeng.com/zh/enterprise-strategic-advisory",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "新加坡企业长期陪跑顾问｜启明遁甲",
+    title: "新加坡企业战略与经营顾问｜启明遁甲",
     description: "面向新加坡创业者、企业主与管理团队的长期顾问服务，围绕经营目标、重大决策、团队合作、组织变化与阶段性复盘提供持续支持。",
     url: "https://www.qmfeng.com/zh/enterprise-strategic-advisory",
     siteName: "启明遁甲 Qiming Dunjia",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "新加坡企业长期陪跑顾问｜启明遁甲",
+    title: "新加坡企业战略与经营顾问｜启明遁甲",
     description: "面向新加坡创业者、企业主与管理团队的长期顾问服务，围绕经营目标、重大决策、团队合作、组织变化与阶段性复盘提供持续支持。",
   },
 };

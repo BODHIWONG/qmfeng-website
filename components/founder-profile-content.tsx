@@ -32,7 +32,7 @@ export default function FounderProfileContent() {
               {t("黄启明", "Huang Qiming")}
             </h1>
             <p className="mt-5 text-xl font-semibold leading-tight text-[#C9B58D] md:text-2xl">
-              {t("奇门遁甲实战派导师、风水与决策顾问", "Qimen Dunjia Instructor, Feng Shui & Decision Consultant")}
+              {t("奇门遁甲实战派 · 风水与决策顾问", "Qimen Dunjia Practitioner · Feng Shui & Decision Consultant")}
             </p>
             <p className="mt-8 max-w-3xl text-base leading-8 text-[#DAD6CE] md:text-lg">
               {t(

@@ -26,8 +26,8 @@ export default function HeroSimple(){
         <h1 id="hero-heading" className="mt-6 font-serif text-[clamp(2.65rem,5.2vw,5.25rem)] font-semibold leading-tight">
           {t("黄启明","Huang Qiming")}
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#E2C48A] sm:text-xl xl:text-2xl">{t("奇门遁甲实战派导师、风水与决策顾问","Qimen Dunjia Instructor, Feng Shui & Decision Consultant")}</p>
-        <p className="mt-5 max-w-xl text-sm leading-7 text-[#E7E1D5] sm:text-base sm:leading-8">{t("18年奇门遁甲实战经验。黄启明老师在新加坡为个人与企业分析时机与选择，实地勘察住宅和商业空间，也将真实案例带进课堂，亲授排盘与读盘。","With 18 years of Qimen Dunjia practice, Huang Qiming advises individuals and businesses in Singapore, visits homes and workplaces for Feng Shui assessments, and teaches chart reading through real cases.")}</p>
+        <p className="mt-3 text-base leading-relaxed text-[#E2C48A] sm:text-xl xl:text-2xl">{t("奇门遁甲实战派 · 风水与决策顾问","Qimen Dunjia Practitioner · Feng Shui & Decision Consultant")}</p>
+        <p className="mt-5 max-w-xl text-sm leading-7 text-[#E7E1D5] sm:text-base sm:leading-8">{t("18年奇门遁甲与风水实战经验。面对事业选择、商业困局或家居与企业风水布局，黄启明老师亲自分析局势、勘察空间，提出针对性的调整与行动方向。","With 18 years of practical Qimen Dunjia and Feng Shui experience, Huang Qiming works personally with individuals and businesses in Singapore to explore difficult decisions, assess spaces and recommend tailored next steps.")}</p>
         <nav aria-label={t("三项专业服务","Services and courses")} className="mt-7 grid grid-cols-3 gap-2 sm:gap-3">
           {[
             {path:"/personal-advisory",label:t("奇门遁甲咨询","Qimen Dunjia Consultation"),Icon:Compass},
@@ -41,6 +41,10 @@ export default function HeroSimple(){
             </Link>
           ))}
         </nav>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          <a href={"https://wa.me/6589418791?text="+encodeURIComponent(t("黄老师您好，我想预约奇门遁甲或风水咨询。","Hello Master Qiming, I would like to book a Qimen or Feng Shui consultation."))} data-conversion="enquiry_whatsapp" target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center bg-[#D9AF63] px-3 py-3 text-center text-sm font-semibold text-[#171B18] hover:bg-[#E6DED0]">{t("WhatsApp 预约黄老师","Book with Master Qiming")}</a>
+          <Link href={localizeHref("/case-studies")} className="flex min-h-12 items-center justify-center border border-[#C8A66B]/65 px-3 py-3 text-center text-sm font-semibold text-[#FFF9EF] hover:bg-[#294032]">{t("查看真实实战案例","Explore real cases")}</Link>
+        </div>
         <a href="#annual-bazi" className="mt-5 flex min-h-14 items-center gap-2 border-y border-[#C8A66B]/35 py-3 text-sm text-[#E2C48A] hover:text-white sm:text-base">
           <CalendarDays size={18} className="shrink-0" aria-hidden/>
           <span>{t("2027 丁未年 · 八字命理流年咨询","2027 Annual BaZi Consultation")}</span>
@@ -72,7 +76,7 @@ export default function HeroSimple(){
             </div>
           </div>
         </details>
-        <Link href={localizeHref("/founder")} className="mt-4 inline-flex min-h-10 items-center gap-2 self-start text-sm text-[#E7E1D5] hover:underline">{t("了解黄老师的教学与实践","Meet Huang Qiming")}<ArrowUpRight size={15}/></Link>
+        <Link href={localizeHref("/founder")} className="mt-4 inline-flex min-h-10 items-center gap-2 self-start text-sm text-[#E7E1D5] hover:underline">{t("了解黄老师的专业经历","Meet Huang Qiming")}<ArrowUpRight size={15}/></Link>
       </div>
       <figure className="relative min-h-[340px] overflow-hidden border-t border-[#C8A66B]/35 lg:border-l bg-[#141815] sm:min-h-[480px] lg:min-h-full">
         <Image src="/master-home-hero.png" alt={t("启明遁甲创始人黄启明","Huang Qiming, founder of Qiming Dunjia")} fill priority sizes="(max-width: 1023px) 100vw, 49vw" className="object-cover object-[30%_center]"/>
