@@ -245,18 +245,18 @@ export default function CommercialFengShuiContent() {
   const { lang, t } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-[var(--brand-forest-deep)] text-white">
+    <div className="min-h-screen bg-[var(--brand-wine-deep)] text-white">
       <Navbar />
       <main>
         <section className="relative isolate overflow-hidden border-b border-[var(--brand-gold)]/20 px-4 pb-20 pt-36 md:pb-28 md:pt-44">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(214,173,99,0.20),transparent_36%)]" />
           <div className="absolute inset-y-0 right-0 hidden w-[58%] md:block">
             <img src="/images/commercial/commercial-reception-lounge.webp" alt="" className="h-full w-full object-cover object-center opacity-75" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[var(--brand-forest-deep)] via-[var(--brand-forest-deep)]/75 to-[var(--brand-forest-deep)]/10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[var(--brand-wine-deep)] via-[var(--brand-wine-deep)]/75 to-[var(--brand-wine-deep)]/10" />
           </div>
           <div className="absolute inset-0 md:hidden">
             <img src="/images/commercial/commercial-reception-lounge.webp" alt="" className="h-full w-full object-cover opacity-20" />
-            <div className="absolute inset-0 bg-[var(--brand-forest-deep)]/70" />
+            <div className="absolute inset-0 bg-[var(--brand-wine-deep)]/70" />
           </div>
           <div className="container relative mx-auto max-w-6xl">
             <div className="max-w-5xl">
@@ -331,7 +331,7 @@ export default function CommercialFengShuiContent() {
                   <article key={service.titleEn} className="flex h-full flex-col overflow-hidden border border-[var(--brand-gold)]/25 bg-white/[0.035]">
                     <div className="relative h-48 overflow-hidden">
                       <img src={service.image} alt={t(service.titleZh, service.titleEn)} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[var(--brand-forest-deep)]/75 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[var(--brand-wine-deep)]/75 via-transparent to-transparent" />
                       <Icon className="absolute bottom-4 left-5 text-[#f0c875]" size={27} />
                     </div>
                     <div className="flex flex-1 flex-col p-7">
@@ -494,7 +494,7 @@ export default function CommercialFengShuiContent() {
           </div>
         </section>
 
-        <section className="border-y border-[var(--brand-gold)]/20 bg-[var(--brand-forest)] px-4 py-20 md:py-24">
+        <section className="border-y border-[var(--brand-gold)]/20 bg-[var(--brand-wine)] px-4 py-20 md:py-24">
           <div className="container mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <ShieldCheck className="text-[var(--brand-gold)]" size={27} />
