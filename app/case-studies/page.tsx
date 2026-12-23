@@ -13,7 +13,6 @@ function CaseStudiesContent() {
   const localizeHref = useLocalizedHref();
 
   const studies = [
-    { category: "Commercial Space · Singapore", title: "Commercial Space & Business Environment", zhTitle: "新加坡中小企业商业空间规划", situation: t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance."), observation: t("从实际经营环境出发进行现场风水评估。","The advisory included an on-site Feng Shui assessment of the business environment."), adjustment: t("提供空间布局调整建议。","Spatial layout recommendations were provided."), result: t("客户反馈应收款项得到回收，经营活动有所改善。","The client reported recovery of outstanding payments and improved business activity.") },
     {
       category: "Timing Alignment",
       title: "When Expansion Created More Friction Than Growth",
@@ -57,7 +56,7 @@ function CaseStudiesContent() {
 
   return (
     <main className="bg-[#F5F2EC] text-[#202124]">
-      <section className="bg-[#202124] text-[#F5F2EC] px-6 pb-24 pt-32 md:pb-36 md:pt-44">
+      <section className="bg-[var(--brand-forest)] text-[var(--brand-paper)] px-6 pb-24 pt-32 md:pb-36 md:pt-44">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs tracking-[0.28em] text-[#C9B58D]">QIMING DUNJIA / SELECTED CASES</p>
           <h1 className="mt-8 max-w-4xl text-5xl leading-tight md:text-7xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("奇门遁甲与风水实战案例","Qimen and Feng Shui case studies")}</h1>
@@ -99,15 +98,36 @@ function CaseStudiesContent() {
           <p className="mt-4 max-w-3xl leading-7 text-[#454440]">{t("11月30日，黄启明老师结合奇门遁甲调整老客户的办公室动线。12月6日与17日，客户先后反馈各接到四个大单。本文记录现场分析与客户反馈。","On 30 November, Huang Qiming adjusted a returning client's office layout using the traditional Qimen Feng Shui framework. The client reported four major orders on 6 December and four more on 17 December. Read the account of the site assessment and client feedback.")}</p>
           <Link href={t("/insights/singapore-office-feng-shui-eight-orders-case-zh","/insights/singapore-office-feng-shui-eight-orders-case")} className="mt-5 inline-flex border-b border-[#6B5A40] pb-1 font-semibold text-[#6B5A40]">{t("阅读完整案例","Read the full case study")} →</Link>
         </article>
-        <article className="grid gap-6 border-t border-[#B9A37A] py-12 md:grid-cols-2"><figure><Image src="/sme-layout-plants.webp" alt={t("新加坡企业风水现场植物布局","Singapore commercial Feng Shui project plant arrangement")} width={1280} height={720} className="h-auto w-full" /></figure><div><p className="text-xs tracking-widest text-[#6B5A40]">COMMERCIAL FENG SHUI · SINGAPORE</p><h2 className="mt-4 text-3xl font-bold">{t("工厂风水实战：生意好转与回款反馈","Factory Feng Shui: Client Feedback After One Month")}</h2><p className="mt-4 leading-7">{t("2026年9月，结合奇门遁甲与现场风水调整，客户约一个月后反馈经营好转、账款陆续收回。","Following a September 2026 Qimen Dunjia and Feng Shui consultation, the owner reported improved business and incoming payments about a month later.")}</p><Link href={t("/insights/singapore-factory-commercial-feng-shui-case-study-zh","/insights/singapore-factory-commercial-feng-shui-case-study")} className="mt-5 inline-flex border-b border-[#6B5A40] pb-1 font-semibold">{t("阅读完整案例","Read the full case study")} →</Link></div></article>
+        <article id="singapore-sme" className="scroll-mt-28 border-t border-[var(--brand-champagne)] py-12 md:py-16">
+          <div className="grid min-w-0 gap-8 md:grid-cols-2 md:items-start md:gap-12">
+            <figure className="min-w-0">
+              <div className="relative aspect-video overflow-hidden bg-[var(--brand-stone)]">
+                <Image src="/sme-layout-plants.webp" alt={t("新加坡工厂风水项目现场的植物布局","Plant arrangement at a Singapore factory Feng Shui project")} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" />
+              </div>
+              <figcaption className="mt-3 text-xs leading-5 text-[var(--brand-bronze)]">{t("项目现场 · 植物布局","Project photography · Plant arrangement")}</figcaption>
+            </figure>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold tracking-widest text-[var(--brand-bronze)]">{t("企业风水 · 新加坡 · 2026年9月","COMMERCIAL FENG SHUI · SINGAPORE · SEPTEMBER 2026")}</p>
+              <h2 className="mt-4 font-serif text-3xl leading-tight md:text-4xl">{t("工厂经营遇到卡点：风水布局与回款反馈","Factory Feng Shui: Business Challenges and Client Feedback")}</h2>
+              <dl className="mt-6 space-y-4 border-y border-[var(--brand-stone)] py-5">
+                <div><dt className="text-sm font-semibold text-[var(--brand-bronze)]">{t("客户背景","Business challenge")}</dt><dd className="mt-1 leading-7 text-[var(--brand-body)]">{t("经营遇到瓶颈，应收账款回收面临压力。","The business faced operational challenges and outstanding receivables.")}</dd></div>
+                <div><dt className="text-sm font-semibold text-[var(--brand-bronze)]">{t("专业服务","Advisory")}</dt><dd className="mt-1 leading-7 text-[var(--brand-body)]">{t("结合奇门遁甲与现场风水评估，提出空间布局调整建议。","An on-site Feng Shui assessment informed spatial recommendations using the traditional Qimen Dunjia framework.")}</dd></div>
+                <div><dt className="text-sm font-semibold text-[var(--brand-bronze)]">{t("客户反馈","Client feedback")}</dt><dd className="mt-1 leading-7 text-[var(--brand-body)]">{t("约一个月后，客户反馈经营状况有所改善，账款陆续收回。","About a month later, the client reported improved business activity and recovery of outstanding payments.")}</dd></div>
+              </dl>
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <Link href={t("/insights/singapore-factory-commercial-feng-shui-case-study-zh","/insights/singapore-factory-commercial-feng-shui-case-study")} className="inline-flex min-h-11 items-center break-words bg-[var(--brand-forest)] px-5 py-3 text-sm font-semibold text-[var(--brand-warm-white)] hover:bg-[var(--brand-forest-panel)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("阅读完整案例","Read the full case study")} →</Link>
+                <Link href={localizeHref("/commercial-feng-shui")} className="inline-flex min-h-11 items-center border-b border-[var(--brand-bronze)] text-sm font-semibold text-[var(--brand-bronze)]">{t("了解企业风水服务","Explore commercial Feng Shui")} →</Link>
+              </div>
+            </div>
+          </div>
+        </article>
         {studies.map((study,index)=>(
-          <article id={index===0?"singapore-sme":undefined} key={study.title} className="scroll-mt-28 grid gap-8 border-t border-[#B9A37A] py-12 md:grid-cols-[1fr_1.5fr] md:gap-16 md:py-20">
+          <article key={study.title} className="scroll-mt-28 grid gap-8 border-t border-[#B9A37A] py-12 md:grid-cols-[1fr_1.5fr] md:items-start md:gap-12 md:py-14">
             <header>
-              <p className="text-xs tracking-[0.22em] text-[#6B5A40]">{String(index+2).padStart(2,"0")} / {study.category}</p>
+              <p className="text-xs tracking-[0.22em] text-[#6B5A40]">{String(index+3).padStart(2,"0")} / {study.category}</p>
               <h3 className="mt-6 text-3xl leading-tight md:text-4xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t(study.zhTitle,study.title)}</h3>
-              {index===0 && <figure className="mt-6"><div className="relative aspect-video overflow-hidden bg-[#DAD6CE]"><Image src="/sme-layout-plants.webp" alt={t("新加坡中小企业植物风水布局","Plant arrangement at a Singapore SME Feng Shui project")} fill sizes="(max-width: 767px) 100vw, 40vw" className="object-cover" /></div><figcaption className="mt-3 text-xs text-[#6B5A40]">{t("真实项目现场 · 植物布局","Project photography · Plant arrangement")}</figcaption></figure>}
             </header>
-            <div className="grid gap-8 sm:grid-cols-2">
+            <div className="grid content-start gap-x-8 gap-y-6 sm:grid-cols-2">
               {[[t("情境","Situation"),study.situation],[t("战略观察","Strategic observation"),study.observation],[t("调整方向","Adjustment"),study.adjustment],[t("案例叙述中的结果","Reported outcome"),study.result]].map(([label,value])=>(
                 <div key={label}><h4 className="text-xs font-semibold uppercase tracking-wider text-[#6B5A40]">{label}</h4><p className="mt-3 text-base leading-7 text-[#454440]">{value}</p></div>
               ))}
@@ -115,7 +135,7 @@ function CaseStudiesContent() {
           </article>
         ))}
       </section>
-      <section className="bg-[#202124] px-6 py-20 text-[#F5F2EC]">
+      <section className="bg-[var(--brand-wine)] px-6 py-20 text-[var(--brand-paper)]">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs tracking-[0.24em] text-[#C9B58D]">REALITY × QIMEN</p>
           <h2 className="mt-5 max-w-3xl text-3xl leading-tight md:text-5xl">{t("从另一个角度审视重要决策。","Consider important decisions from another perspective.")}</h2>
