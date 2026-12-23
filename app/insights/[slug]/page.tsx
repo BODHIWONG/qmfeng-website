@@ -63,6 +63,13 @@ const allDynamicPosts = [
   ...insightPosts,
 ].map((post) => applyInsightPostOverrides(post));
 
+const isQiPhilosophy = (slug: string) => referralBase(slug) === "what-is-qi-feng-shui-sheng-qi-singapore";
+
+function hasAuthoredBilingualPair(slug: string) {
+  return (isRecentCase(slug) || isQiPhilosophy(slug)) &&
+    allDynamicPosts.some(p => p.slug === (slug.endsWith("-zh") ? referralBase(slug) : slug + "-zh"));
+}
+
 function findPost(slug: string) {
   const post =
     getQimenLifeCrossroadsDecisionAdvisoryPost(slug) ??
@@ -110,7 +117,7 @@ export async function generateMetadata({ params }: InsightDetailProps): Promise<
     title: metadataTitle,
     description: post.excerpt,
     keywords: post.keywords,
-    alternates: { canonical: url, ...((isRecentCase(slug) && allDynamicPosts.some(p => p.slug === (slug.endsWith("-zh") ? referralBase(slug) : slug + "-zh"))) ? { languages: { "en-SG": `https://www.qmfeng.com/insights/${referralBase(slug)}`, "zh-SG": `https://www.qmfeng.com/insights/${referralBase(slug)}-zh` } } : {}) },
+    alternates: { canonical: url, ...(hasAuthoredBilingualPair(slug) ? { languages: { "en-SG": `https://www.qmfeng.com/insights/${referralBase(slug)}`, "zh-SG": `https://www.qmfeng.com/insights/${referralBase(slug)}-zh` } } : {}) },
     openGraph: {
       title: post.title,
       description: post.excerpt,
@@ -226,7 +233,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
       datePublished: post.date,
       dateModified: isRecentCase(slug) && post.date < "2026-12-20" ? "2026-12-20" : post.date,
       mainEntityOfPage: url,
-      author: (isRecentCase(slug) && allDynamicPosts.some(p => p.slug === (slug.endsWith("-zh") ? referralBase(slug) : slug + "-zh"))) ? { "@type": "Person", name: "Huang Qiming", url: `https://www.qmfeng.com/${isChinese ? "zh" : "en"}/founder` } : {
+      author: hasAuthoredBilingualPair(slug) ? { "@type": "Person", name: "Huang Qiming", url: `https://www.qmfeng.com/${isChinese ? "zh" : "en"}/founder` } : {
         "@type": "Organization",
         name: "Qiming Dunjia Singapore",
         url: "https://www.qmfeng.com",
@@ -237,6 +244,11 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
         name: "Qiming Dunjia Singapore",
         url: "https://www.qmfeng.com",
       },
+      ...(isQiPhilosophy(slug) ? {
+        citation: post.paragraphs
+          .filter(p => p.startsWith("LINK:") && /\|https:\/\/(zh\.wikisource\.org|ctext\.org|www\.shidianguji\.com)\//.test(p))
+          .map(p => p.slice(p.lastIndexOf("|") + 1)),
+      } : {}),
       keywords: post.keywords.join(", "),
       articleSection: post.category,
       inLanguage: isChinese ? "zh-SG" : "en-SG",
@@ -282,7 +294,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
           {post.category}
         </div>
         <h1 className="mb-4 text-3xl font-bold leading-tight md:text-4xl">{post.title}</h1>
-        <div className="mb-8 text-sm text-[#55534F]">{post.date} · {post.readTime}{(isRecentCase(slug) && allDynamicPosts.some(p => p.slug === (slug.endsWith("-zh") ? referralBase(slug) : slug + "-zh"))) ? ` · ${isChinese ? "黄启明" : "Huang Qiming"}` : ""}</div>
+        <div className="mb-8 text-sm text-[#55534F]">{post.date} · {post.readTime}{hasAuthoredBilingualPair(slug) ? ` · ${isChinese ? "黄启明" : "Huang Qiming"}` : ""}</div>
         <div className="mb-10 flex flex-wrap gap-2">
           {post.keywords.map((keyword) => (
             <span key={keyword} className="border border-[#DAD6CE] px-2 py-1 text-xs uppercase tracking-[0.08em] text-[#55534F]">
