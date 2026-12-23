@@ -280,7 +280,7 @@ export default function CommercialFengShuiContent() {
                 <span className="border border-[#d6ad63]/35 px-4 py-2">{t("办公室", "Office")}</span>
                 <span className="border border-[#d6ad63]/35 px-4 py-2">{t("工厂与工业空间", "Factory & Industrial")}</span>
                 <span className="border border-[#d6ad63]/35 px-4 py-2">{t("企业办公大楼与总部", "Corporate Building & HQ")}</span>
-                <span className="border border-[#d6ad63]/35 px-4 py-2">{t("按物业与范围报价", "Scope-Based Quotation")}</span>
+                <span className="border border-[#d6ad63]/35 px-4 py-2">{t("企业风水 S$2,888 起", "Commercial Feng Shui from S$2,888")}</span>
               </div>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
                 <a
