@@ -224,7 +224,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
       headline: post.title,
       description: post.excerpt,
       datePublished: post.date,
-      dateModified: isRecentCase(slug) ? "2026-12-20" : post.date,
+      dateModified: isRecentCase(slug) && post.date < "2026-12-20" ? "2026-12-20" : post.date,
       mainEntityOfPage: url,
       author: (isRecentCase(slug) && allDynamicPosts.some(p => p.slug === (slug.endsWith("-zh") ? referralBase(slug) : slug + "-zh"))) ? { "@type": "Person", name: "Huang Qiming", url: `https://www.qmfeng.com/${isChinese ? "zh" : "en"}/founder` } : {
         "@type": "Organization",
