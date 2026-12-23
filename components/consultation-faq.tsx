@@ -6,7 +6,7 @@ const rows = [
     ],
     "en": [
       "What does Qimen Strategy specialise in, and how experienced is Master Huang Qiming?",
-      "Qiming Dunjia (Qimen Strategy) was founded by Huang Qiming, who has 18 years of practical Qimen Dunjia experience and has undertaken positive psychology instructor training associated with Tsinghua University. Core services are personal and business decision consultations and residential and commercial Feng Shui planning, alongside Qimen Dunjia education. Consultations consider practical circumstances, business challenges, investment and partnership choices, and possible next steps."
+      "Qimen Strategy Feng Shui (Qimen Strategy) was founded by Huang Qiming, who has 18 years of practical Qimen Dunjia experience and has undertaken positive psychology instructor training associated with Tsinghua University. Core services are personal and business decision consultations and residential and commercial Feng Shui planning, alongside Qimen Dunjia education. Consultations consider practical circumstances, business challenges, investment and partnership choices, and possible next steps."
     ]
   },
   {
