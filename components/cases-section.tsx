@@ -44,13 +44,29 @@ export default function CasesSection(){
             </div>
           </div>
         </article>
-        <article className="mt-9 border-l-4 border-[#B9A37A] bg-[#17372B] p-6 text-[#FFF9EF] sm:p-8">
-          <p className="text-sm font-semibold text-[#E6C58D]">{t("新加坡办公室风水实战 · 客户反馈","Singapore office Feng Shui · Client feedback")}</p>
-          <h3 className="mt-3 font-serif text-3xl md:text-5xl">{t("17天，两次报喜、八个大单","17 days, two calls, eight major orders")}</h3>
-          <p className="mt-4 max-w-3xl leading-7 text-[#E6DED0]">{t("11月30日，黄启明老师结合奇门遁甲进行办公室风水动线调整。12月6日、17日，老客户先后反馈各接到四个大单。","On 30 November, Huang Qiming adjusted the layout and circulation of a client's office using Qimen Feng Shui. On 6 and 17 December, the client reported four major orders on each occasion.")}</p>
-          <Link href={t("/insights/singapore-office-feng-shui-eight-orders-case-zh","/insights/singapore-office-feng-shui-eight-orders-case")} className="mt-5 inline-flex min-h-11 items-center gap-2 bg-[#D9AF63] px-5 text-sm font-semibold text-[#14251C]">{t("阅读完整实战案例","Read the full case")}<ArrowRight size={16}/></Link>
+        <article className="mt-9 overflow-hidden border border-[#B9A37A]/40 border-l-4 border-l-[#B9A37A] bg-[#17372B] text-[#FFF9EF]">
+          <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-10 lg:p-10">
+            <div>
+              <p className="text-sm font-semibold text-[#E6C58D]">{t("新加坡办公室风水实战 · 客户反馈","Singapore office Feng Shui · Client feedback")}</p>
+              <h3 className="mt-4 font-serif text-3xl leading-tight text-balance sm:text-4xl lg:text-[2.75rem]">{t("17天，两次报喜、八个大单","17 days, two calls, eight major orders")}</h3>
+              <p className="mt-4 max-w-lg leading-7 text-[#E6DED0]">{t("黄启明老师结合奇门遁甲进行办公室风水动线调整。以下是老客户随后两次反馈的记录。","Huang Qiming assessed and adjusted an office layout using Qimen Feng Shui. Here are the client's two subsequent updates.")}</p>
+              <Link href={t("/insights/singapore-office-feng-shui-eight-orders-case-zh","/insights/singapore-office-feng-shui-eight-orders-case")} className="mt-6 inline-flex min-h-11 items-center gap-2 bg-[#D9AF63] px-5 text-sm font-semibold text-[#14251C] transition-colors hover:bg-[#E6C58D]">{t("阅读完整实战案例","Read the full case")}<ArrowRight size={16}/></Link>
+            </div>
+            <ol className="grid gap-0 border-t border-[#B9A37A]/35 pt-2 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-0" aria-label={t("项目与客户反馈时间轴","Project and client feedback timeline")}>
+              {[
+                {date:"2026-11-30",label:t("11月30日","30 Nov"),detail:t("现场风水动线调整","On-site Feng Shui layout adjustment")},
+                {date:"2026-12-06",label:t("12月6日","6 Dec"),detail:t("客户首次报喜：4个大单","First client update: four major orders")},
+                {date:"2026-12-17",label:t("12月17日","17 Dec"),detail:t("客户再次报喜：4个大单","Second client update: four major orders")}
+              ].map((item,index)=>(
+                <li key={item.date} className={"grid grid-cols-[5rem_1fr] items-start gap-4 py-4 sm:grid-cols-[6rem_1fr]"+(index>0?" border-t border-[#B9A37A]/25":"")}>
+                  <time dateTime={item.date} className="font-serif text-lg font-medium leading-7 text-[#E6C58D] sm:text-xl">{item.label}</time>
+                  <p className="leading-7 text-[#FFF9EF]">{item.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </article>
-        <Link href={localizeHref("/case-studies")} className="mt-9 inline-flex items-center gap-4 border-b border-[#B9A37A] py-3 text-sm font-semibold">{t("探索更多案例","Explore the archive")}<ArrowRight size={16}/></Link>
+        <Link href={localizeHref("/case-studies")} className="mt-6 inline-flex items-center gap-4 border-b border-[#B9A37A] py-3 text-sm font-semibold">{t("探索更多案例","Explore the archive")}<ArrowRight size={16}/></Link>
       </div>
     </section>
   );
