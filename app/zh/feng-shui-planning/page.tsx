@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "新加坡风水布局｜住宅、HDB、办公室与企业空间｜启明遁甲",
     description: "黄启明老师18年奇门遁甲与风水实战经验，结合奇门时空分析、传统风水形势与理气及八字五行，为新加坡住宅、HDB、办公室与企业提供针对性布局建议。住宅S$1,988起。",
     url: "https://www.qmfeng.com/zh/feng-shui-planning",
-    siteName: "启明遁甲 Qiming Dunjia",
+    siteName: "启明遁甲 Qimen Strategy Feng Shui",
     locale: "zh_SG",
     type: "website",
   },
