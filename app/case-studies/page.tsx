@@ -59,7 +59,7 @@ function CaseStudiesContent() {
     <main className="bg-[#F5F2EC] text-[#202124]">
       <section className="bg-[#202124] text-[#F5F2EC] px-6 pb-24 pt-32 md:pb-36 md:pt-44">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs tracking-[0.28em] text-[#C9B58D]">QIMING DUNJIA / SELECTED CASES</p>
+          <p className="text-xs tracking-[0.28em] text-[#C9B58D]">QIMEN STRATEGY FENG SHUI / SELECTED CASES</p>
           <h1 className="mt-8 max-w-4xl text-5xl leading-tight md:text-7xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("奇门遁甲与风水实战案例","Qimen and Feng Shui case studies")}</h1>
           <Link href={t("/insights/singapore-qimen-career-consultation-job-search-2027-zh","/insights/singapore-qimen-career-consultation-job-search-2027")} className="mt-8 block max-w-3xl border-t border-[#B9A37A] pt-6">
             <span className="text-sm text-[#E2C48A]">{t("求职与职业方向 · 2026年12月","JOB SEARCH & CAREER DIRECTION · DECEMBER 2026")}</span>
@@ -95,7 +95,7 @@ function CaseStudiesContent() {
         <div className="mb-10 border border-[#B9A37A] bg-[#FDFBF7] p-6"><h2 className="text-2xl font-bold">{t("奇门遁甲实战案例与深度分析","Qimen Dunjia Cases & In-depth Analysis")}</h2><p className="mt-3 leading-7">{t("阅读完整案例库，了解商业决策、事业选择、合作关系及风水实践。","Explore the complete library of business decisions, career choices, partnerships and Feng Shui cases.")}</p><Link href={localizeHref("/insights")} className="mt-4 inline-flex border-b border-[#6B5A40] pb-1 font-semibold text-[#6B5A40]">{t("查看全部案例与博客","Browse all cases and articles")}</Link></div>
         <article className="border-t border-[#B9A37A] py-12">
           <p className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("办公室风水实战 · 2026年12月","OFFICE FENG SHUI · DECEMBER 2026")}</p>
-          <h2 className="mt-4 max-w-4xl font-serif text-3xl font-semibold md:text-4xl">{t("17天，两次报喜、八个大单","Eight major orders reported in 17 days")}</h2>
+          <h2 className="mt-4 max-w-4xl font-serif text-3xl font-semibold md:text-4xl">{t("办公室调整后客户反馈案例","Client feedback after office layout adjustment")}</h2>
           <p className="mt-4 max-w-3xl leading-7 text-[#454440]">{t("11月30日，黄启明老师结合奇门遁甲调整老客户的办公室动线。12月6日与17日，客户先后反馈各接到四个大单。本文记录现场分析与客户反馈。","On 30 November, Huang Qiming adjusted a returning client's office layout using the traditional Qimen Feng Shui framework. The client reported four major orders on 6 December and four more on 17 December. Read the account of the site assessment and client feedback.")}</p>
           <Link href={t("/insights/singapore-office-feng-shui-eight-orders-case-zh","/insights/singapore-office-feng-shui-eight-orders-case")} className="mt-5 inline-flex border-b border-[#6B5A40] pb-1 font-semibold text-[#6B5A40]">{t("阅读完整案例","Read the full case study")} →</Link>
         </article>

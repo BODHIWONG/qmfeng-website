@@ -5,8 +5,8 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
-  title: "Terms of Service｜Qiming Dunjia Singapore",
-  description: "Terms of service and advisory disclaimer for Qiming Dunjia Singapore.",
+  title: "Terms of Service｜Qimen Strategy Feng Shui Singapore",
+  description: "Terms of service and advisory disclaimer for Qimen Strategy Feng Shui Singapore.",
   alternates: { canonical: "https://www.qmfeng.com/terms" },
 };
 

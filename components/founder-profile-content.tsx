@@ -54,7 +54,7 @@ export default function FounderProfileContent() {
           </div>
 
           <div className="relative mx-auto w-full max-w-md overflow-hidden border border-[#B9A37A]/30 bg-[#202124]">
-            <img src={FOUNDER_IMAGE} alt={t("黄启明｜Qiming Dunjia创始人", "Huang Qiming, Founder of Qiming Dunjia")} className="aspect-[4/5] w-full object-cover object-center" />
+            <img src={FOUNDER_IMAGE} alt={t("黄启明｜Qimen Strategy Feng Shui创始人", "Huang Qiming, Founder of Qimen Strategy Feng Shui")} className="aspect-[4/5] w-full object-cover object-center" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-6 md:p-7">
               <p className="text-3xl font-semibold text-[#F5F2EC]" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>{t("黄启明", "Huang Qiming")}</p>
               <p className="mt-2 text-sm font-semibold leading-6 text-[#B9A37A]">{t("启明遁甲创始人","Founder of Qimen Strategy")}</p>
@@ -69,7 +69,7 @@ export default function FounderProfileContent() {
 
       <section className="bg-[#17372B] px-5 py-14 text-[#F5F2EC] md:py-20">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-serif text-3xl font-semibold text-[#E6C58D] sm:text-4xl">{t("正心正念 · 精准破局", "Integrity in purpose. Precision in practice.")}</h2>
+          <h2 className="font-serif text-3xl font-semibold text-[#E6C58D] sm:text-4xl">{t("正心正念 · 系统分析，辅助决策", "Integrity in purpose. Systematic analysis for decisions.")}</h2>
           <p className="mt-5 max-w-3xl leading-8">{t("正心正念并非少数人才有的能力，而是每个人都可以实践的选择：以真诚面对他人，以清醒面对问题，以善意和责任落实行动。启明遁甲重视实战分析、现实核验与可行方案，不以焦虑促成消费，不依赖法器销售，不替客户承诺无法保证的结果。","Integrity is a choice available to everyone: sincerity towards others, clarity about problems, and responsible action. Qimen Strategy emphasises practical analysis, real-world verification and feasible solutions. We do not sell through fear, rely on talisman sales, or promise outcomes beyond our control.")}</p>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2">
             {[

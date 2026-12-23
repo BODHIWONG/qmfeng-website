@@ -18,7 +18,7 @@ export default function FoundationPage() {
       <main id="main-content">
         <section className="bg-[#202124] px-6 pb-12 pt-28 text-[#F5F2EC] sm:px-12">
           <div className="mx-auto max-w-5xl">
-            <p className="text-sm tracking-widest text-[#E0C89C]">QIMING DUNJIA · SINGAPORE</p>
+            <p className="text-sm tracking-widest text-[#E0C89C]">QIMEN STRATEGY FENG SHUI · SINGAPORE</p>
             <h1 className="mt-5 font-serif text-4xl leading-tight md:text-6xl">新加坡奇门遁甲基础班</h1>
             <p className="mt-5 max-w-2xl leading-7">黄启明老师亲授14小时零基础课程，涵盖排盘、读盘与案例练习。标准班S$990，精品小班S$1,988，包含讲义、结业证书及相应课后指导。</p>
             <a href="#foundation-overview" className="mt-6 inline-flex min-h-12 items-center bg-[#B9A37A] px-5 font-semibold text-[#202124]">课程详情与报名咨询</a>

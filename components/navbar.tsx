@@ -103,7 +103,7 @@ export default function Navbar(){
     : { "data-conversion": "navigation_consultation" };
   return <header ref={header} className={`fixed inset-x-0 top-0 z-50 border-b bg-[#F8EFDF]/[.98] text-[#202124] backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${scrolled?"border-[#C9C3B8] shadow-[0_4px_20px_rgba(32,33,36,0.06)]":"border-[#B9975B]"} ${springFestival2027 && (current === "/" || current === "/zodiac-2027" || current.startsWith("/zodiac-2027/")) ? "spring-festival-nav" : ""}`}>
     <nav aria-label={t("主导航","Main navigation")} className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 xl:gap-4 xl:px-8">
-      <Link href={href("/")} onClick={()=>setOpen(false)} aria-label={t("启明遁甲首页","Qiming Dunjia home")} className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
+      <Link href={href("/")} onClick={()=>setOpen(false)} aria-label={t("启明遁甲首页","Qimen Strategy Feng Shui home")} className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
         <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" data-nav-seal className="h-10 w-10 shrink-0 sm:h-14 sm:w-14">
           <rect width="64" height="64" rx="3" fill="#20211E"/>
           <g fill="none" stroke="#C7A76A" strokeWidth="1.8" strokeLinejoin="miter">
@@ -120,7 +120,7 @@ export default function Navbar(){
         </svg>
         <span className="min-w-0">
           <span className="block whitespace-nowrap font-serif text-lg font-bold leading-tight tracking-[.08em] sm:text-xl">启明遁甲</span>
-          <span className="mt-1 block whitespace-nowrap text-[9px] font-semibold leading-none tracking-[.13em] text-[#6B5A40] sm:text-[10px] sm:tracking-[.18em]">QIMING DUNJIA</span>
+          <span className="mt-1 block whitespace-nowrap text-[9px] font-semibold leading-none tracking-[.13em] text-[#6B5A40] sm:text-[10px] sm:tracking-[.18em]">QIMEN STRATEGY FENG SHUI</span>
         </span>
       </Link>
       <div className="hidden min-w-0 flex-1 items-center justify-center gap-2 xl:flex 2xl:gap-4">
@@ -141,7 +141,7 @@ export default function Navbar(){
       </div>
     </nav>
     {open&&<div id="mobile-navigation" className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-[#DAD6CE] bg-[#F8EFDF] px-6 pb-7 pt-4 sm:max-h-[calc(100dvh-80px)] xl:hidden">
-      <p className="mb-3 text-xs font-semibold tracking-[.2em] text-[#6B5A40]">{t("探索启明遁甲","EXPLORE QIMING DUNJIA")}</p>
+      <p className="mb-3 text-xs font-semibold tracking-[.2em] text-[#6B5A40]">{t("探索启明遁甲","EXPLORE QIMEN STRATEGY FENG SHUI")}</p>
       {[{href:"/",zh:"首页",en:"Home"},...links].map((item,i)=>item.href==="/courses"?courseMenu(true):<Link key={item.href} href={href(item.href)} onClick={()=>{setOpen(false);setHash(item.href.includes("#")?"#approach":"")}} aria-current={isCurrent(item.href)?(item.href.includes("#")?"location":"page"):undefined} className={`flex min-h-14 items-center justify-between gap-4 border-b border-[#DAD6CE] py-3 ${isCurrent(item.href)?"font-semibold text-[#6B5A40]":"text-[#202124]"}`}><span className="flex items-center gap-4"><span className="text-xs tabular-nums text-[#6B5A40]">0{i+1}</span><span className="text-base">{t(item.zh,item.en)}</span></span><ArrowUpRight size={16}/></Link>)}
       <a href={contactHref} {...contactTracking} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)} className="mt-6 flex min-h-12 items-center justify-center gap-3 bg-[#202124] px-5 py-3 text-sm font-semibold text-[#F5F2EC] hover:bg-[#34483F]"><MessageCircle size={18}/>{isCoursePage ? t("WhatsApp 咨询课程","Course enquiry on WhatsApp") : t("WhatsApp 预约私人咨询","Private consultation on WhatsApp")}</a>
     </div>}

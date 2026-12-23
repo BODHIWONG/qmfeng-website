@@ -14,7 +14,7 @@ const tiers = [
     bodyZh: "聚焦个人生活、关系与发展中的具体问题。", bodyEn: "Focused guidance for personal, relationship and development questions.",
     topicsZh: ["感情与关系", "工作与职业发展", "个人发展方向", "学业与人生选择"],
     topicsEn: ["Relationships", "Work & career development", "Personal direction", "Education & life choices"],
-    messageZh: "你好，启明遁甲，我想咨询个人专题问题。我的情况是：", messageEn: "Hello Qiming Dunjia, I would like to enquire about a personal matter. My situation is:",
+    messageZh: "你好，启明遁甲，我想咨询个人专题问题。我的情况是：", messageEn: "Hello Qimen Strategy Feng Shui, I would like to enquire about a personal matter. My situation is:",
   },
   {
     nameZh: "商业专题咨询", nameEn: "Business Consultation",
@@ -22,7 +22,7 @@ const tiers = [
     bodyZh: "聚焦经营决策与商业发展中的关键问题。", bodyEn: "Focused guidance for key business and commercial decisions.",
     topicsZh: ["生意经营方向", "合作伙伴评估", "项目选择与投资", "业务发展与推进"],
     topicsEn: ["Business direction", "Partner assessment", "Project selection & investment", "Business growth & execution"],
-    messageZh: "你好，启明遁甲，我想咨询商业专题问题。我的情况是：", messageEn: "Hello Qiming Dunjia, I would like to enquire about a business matter. My situation is:",
+    messageZh: "你好，启明遁甲，我想咨询商业专题问题。我的情况是：", messageEn: "Hello Qimen Strategy Feng Shui, I would like to enquire about a business matter. My situation is:",
     featured: true,
   },
   {
@@ -31,7 +31,7 @@ const tiers = [
     bodyZh: "适用于多个因素彼此影响、需要统筹分析的复杂决策。", bodyEn: "For complex decisions where multiple factors interact and require an integrated assessment.",
     topicsZh: ["多个方案的比较", "跨领域综合评估", "重大项目与人生转折", "关键选择与风险权衡"],
     topicsEn: ["Comparing multiple options", "Cross-domain assessment", "Major projects & life transitions", "Key choices & risk trade-offs"],
-    messageZh: "你好，启明遁甲，我想咨询复杂或综合决策问题。我的情况是：", messageEn: "Hello Qiming Dunjia, I would like to enquire about a complex decision. My situation is:",
+    messageZh: "你好，启明遁甲，我想咨询复杂或综合决策问题。我的情况是：", messageEn: "Hello Qimen Strategy Feng Shui, I would like to enquire about a complex decision. My situation is:",
   },
 ];
 
@@ -62,7 +62,7 @@ export default function PersonalAdvisoryContent() {
   const topicText = tier&&topic!==null?t(tier.topicsZh[topic],tier.topicsEn[topic]):"";
   const goalText = goal!==null?t(goals[goal][0],goals[goal][1]):"";
   const msg = [
-    t("你好，启明遁甲，我希望预约决策咨询。","Hello Qiming Dunjia, I would like to enquire about decision advisory."),
+    t("你好，启明遁甲，我希望预约决策咨询。","Hello Qimen Strategy Feng Shui, I would like to enquire about decision advisory."),
     typeText?t("咨询类型：","Consultation: ")+typeText:"",
     topicText?t("咨询主题：","Topic: ")+topicText:"",
     goalText?t("希望获得的帮助：","Objective: ")+goalText:"",
@@ -77,7 +77,7 @@ export default function PersonalAdvisoryContent() {
         <section className="bg-[#202124] px-6 pb-12 pt-28 text-[#F5F2EC] md:pb-16 md:pt-36">
           <div className="mx-auto grid max-w-6xl gap-7 md:grid-cols-[1.5fr_.5fr] md:items-end">
             <div>
-              <p className="text-xs font-semibold tracking-[.22em] text-[#B9A37A]">QIMING DUNJIA / CONSULTATION</p>
+              <p className="text-xs font-semibold tracking-[.22em] text-[#B9A37A]">QIMEN STRATEGY FENG SHUI / CONSULTATION</p>
               <h1 className="mt-5 max-w-4xl font-serif text-4xl leading-[1.18] md:text-5xl lg:text-6xl">{t("奇门遁甲咨询","Qimen Dunjia Consultation")}</h1>
               <p className="mt-5 max-w-3xl text-base leading-8 text-[#DAD6CE]">{t("黄启明老师以18年奇门遁甲实战经验，为个人、商业与综合决策提供一对一咨询。结合实际处境，分析当下局势、关键阻力、时机与行动方向。","Personal, business and complex decision consultations in Singapore. Master Huang Qiming brings 18 years of practical experience to interpreting your specific question, clarifying timing, circumstances, obstacles and possible next steps.")}</p>
             </div>
