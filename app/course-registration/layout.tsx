@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Course Enquiry｜启明遁甲课程咨询",
   description:
-    "Explore the Qiming Dunjia learning pathway and enquire about course arrangements.",
+    "Explore the Qimen Strategy Feng Shui learning pathway and enquire about course arrangements.",
   robots: {
     index: false,
     follow: false,
