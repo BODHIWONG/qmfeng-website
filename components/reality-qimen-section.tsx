@@ -679,7 +679,7 @@ export default function RealityQimenSection() {
           <div>
             <p className="font-semibold text-[#80643D]">{t("识局 · 察势 · 破局", "Understand · Explore · Act")}</p>
             <h2 id="approach-heading" className="mt-3 max-w-3xl font-serif text-3xl font-medium leading-[1.25] tracking-tight sm:text-4xl lg:text-5xl">
-              {t("看清盘面，再决定要不要落子。", "Read the board before you move.")}
+              {lang === "zh" ? <><span className="inline-block">看清盘面，</span><span className="inline-block">再决定要不要落子。</span></> : <span className="block text-balance">Read the board before you move.</span>}
             </h2>
           </div>
           <p className="max-w-xl text-base leading-7 text-[#55534F] sm:leading-8">
@@ -698,10 +698,10 @@ export default function RealityQimenSection() {
         </div>
 
         <div className="mt-5 grid overflow-hidden border border-[#B9A37A] bg-[#FFFDF8] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.7fr)]">
-          <aside className="flex min-w-0 flex-col justify-between gap-7 bg-[#172D24] p-5 text-[#FFF9EF] sm:p-8 lg:p-10">
+          <aside className="flex min-w-0 flex-col justify-start gap-7 bg-[#172D24] p-5 text-[#FFF9EF] sm:p-8 lg:p-10">
             <div>
               <p className="text-sm font-semibold text-[#D8BD87]">{t(...scenario.label)}</p>
-              <h3 className="mt-4 break-words font-serif text-2xl font-medium leading-snug text-[#FFF9EF] sm:text-3xl lg:text-[2rem]">{t(...scenario.headline)}</h3>
+              <h3 className="mt-4 break-words text-balance font-serif text-2xl font-medium leading-snug text-[#FFF9EF] sm:text-3xl lg:text-[2rem]">{t(...scenario.headline)}</h3>
               <p className="mt-5 border-l border-[#B9A37A] pl-4 text-sm leading-7 text-[#E5DCCB]">{t(...scenario.question)}</p>
               {scenario.casePath && <a className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-[#EAD2A1] underline decoration-[#B9A37A] underline-offset-4 focus-visible:outline focus-visible:outline-2" href={t(...scenario.casePath)}>{t("阅读相关真实案例", "Read a related real case")} <span aria-hidden="true" className="ml-2">↗</span></a>}
             </div>
