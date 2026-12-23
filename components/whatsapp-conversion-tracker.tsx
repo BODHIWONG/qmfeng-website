@@ -61,7 +61,11 @@ export default function WhatsAppConversionTracker() {
       if (!["wa.me", "api.whatsapp.com", "send"].includes(url.hostname) ||
           phone?.replace(/\D/g, "") !== "6589418791") return;
       const message = enquiryMessage(document.documentElement.lang.startsWith("en"));
-      if (url.searchParams.get("text") === message) return;
+      const existing = url.searchParams.get("text");
+      // Preserve each service's localized draft and any enquiry details chosen by the visitor.
+      // Only fill an empty draft or re-localize the generic default on a language switch.
+      if (existing === message) return;
+      if (existing?.trim() && existing !== enquiryMessage(true) && existing !== enquiryMessage(false)) return;
       if (!originals.has(link)) originals.set(link, inferServiceType(link));
       url.searchParams.set("text", message);
       link.href = url.href;
@@ -92,7 +96,7 @@ export default function WhatsAppConversionTracker() {
       const placement = link.dataset.coursePlacement;
       const courseDimensions = serviceType === "course_enquiry" ? {
         ...(level && ["foundation", "intermediate", "advanced", "disciple"].includes(level) ? { course_level: level } : {}),
-        ...(placement && ["hero", "learning_brief", "foundation_overview", "navigation"].includes(placement) ? { course_placement: placement } : {}),
+        ...(placement && ["hero", "learning_brief", "foundation_overview", "foundation_standard", "foundation_premium", "navigation"].includes(placement) ? { course_placement: placement } : {}),
         page_language: /^\/zh(?:\/|$)/.test(window.location.pathname) ? "zh" : "en",
       } : {};
 
