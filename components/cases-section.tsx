@@ -48,7 +48,7 @@ export default function CasesSection(){
           <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-10 lg:p-10">
             <div>
               <p className="text-sm font-semibold text-[#E6C58D]">{t("新加坡办公室风水实战 · 客户反馈","Singapore office Feng Shui · Client feedback")}</p>
-              <h3 className="mt-4 font-serif text-3xl leading-tight text-balance sm:text-4xl lg:text-[2.75rem]">{t("17天，两次报喜、八个大单","17 days, two calls, eight major orders")}</h3>
+              <h3 className="mt-4 font-serif text-3xl leading-tight text-balance sm:text-4xl lg:text-[2.75rem]">{t("办公室调整后客户反馈案例","Client feedback after office layout adjustment")}</h3>
               <p className="mt-4 max-w-lg leading-7 text-[#E6DED0]">{t("黄启明老师结合奇门遁甲进行办公室风水动线调整。以下是老客户随后两次反馈的记录。","Huang Qiming assessed and adjusted an office layout using Qimen Feng Shui. Here are the client's two subsequent updates.")}</p>
               <Link href={t("/insights/singapore-office-feng-shui-eight-orders-case-zh","/insights/singapore-office-feng-shui-eight-orders-case")} className="mt-6 inline-flex min-h-11 items-center gap-2 bg-[#D9AF63] px-5 text-sm font-semibold text-[#14251C] transition-colors hover:bg-[#E6C58D]">{t("阅读完整实战案例","Read the full case")}<ArrowRight size={16}/></Link>
             </div>
