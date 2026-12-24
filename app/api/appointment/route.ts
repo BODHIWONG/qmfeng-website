@@ -66,6 +66,52 @@ export async function POST(request: NextRequest) {
       );
     }
 
+
+    const hubspotToken = process.env.HUBSPOT_ACCESS_TOKEN;
+    if (hubspotToken) {
+      const hs = await fetch("https://api.hubapi.com/crm/v3/objects/contacts", {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${hubspotToken}` },
+        body: JSON.stringify({ properties: {
+          firstname: lead.name, phone: lead.phone, email: lead.email || undefined,
+          qm_customer_source: (lead.utm.gclid || ["cpc","ppc","paid"].includes((lead.utm.utm_medium||"").toLowerCase())) ? "google_ads" : "organic_website",
+          qm_business_type: lead.consultationType || "other",
+          qm_enquiry_date: lead.receivedAt.slice(0, 10),
+          qm_appointment_status: "not_booked", qm_followup_status: "new",
+          qm_utm_source: JSON.stringify(lead.utm),
+        } }),
+        cache: "no-store",
+      });
+      if (hs.status === 409) {
+        // Existing customer: record this new enquiry as a note so repeat business is not lost.
+        const search = await fetch("https://api.hubapi.com/crm/v3/objects/contacts/search", {
+          method: "POST",
+          headers: { "content-type": "application/json", authorization: `Bearer ${hubspotToken}` },
+          body: JSON.stringify({ filterGroups: [{ filters: [{ propertyName: lead.email ? "email" : "phone", operator: "EQ", value: lead.email || lead.phone }] }], limit: 1 }),
+          cache: "no-store",
+        });
+        const found = search.ok ? await search.json() : null;
+        const contactId = found?.results?.[0]?.id;
+        if (contactId) {
+          await fetch("https://api.hubapi.com/crm/v3/objects/notes", {
+            method: "POST",
+            headers: { "content-type": "application/json", authorization: `Bearer ${hubspotToken}` },
+            body: JSON.stringify({ properties: { hs_note_body: `Repeat enquiry ${lead.leadId}: ${lead.consultationType} / ${lead.decisionArea} / ${lead.timeframe}. Background: ${lead.background}. UTM: ${JSON.stringify(lead.utm)}` }, associations: [{ to: { id: contactId }, types: [{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: 202 }] }] }),
+            cache: "no-store",
+          });
+          await fetch(`https://api.hubapi.com/crm/v3/objects/contacts/${contactId}`, {
+            method: "PATCH",
+            headers: { "content-type": "application/json", authorization: `Bearer ${hubspotToken}` },
+            body: JSON.stringify({ properties: { qm_enquiry_date: lead.receivedAt.slice(0, 10), qm_followup_status: "new", qm_appointment_status: "not_booked" } }),
+            cache: "no-store",
+          });
+        }
+      }
+      if (!hs.ok && hs.status !== 409) {
+        console.error("[QimenAppointmentHubSpotFailed]", { leadId: lead.leadId, status: hs.status });
+        return NextResponse.json({ ok: false, error: "Unable to save appointment. Please contact us on WhatsApp." }, { status: 502 });
+      }
+    }
     const webhookUrl = process.env.APPOINTMENT_WEBHOOK_URL;
 
     if (webhookUrl) {
@@ -77,14 +123,16 @@ export async function POST(request: NextRequest) {
       });
 
       if (!webhookResponse.ok) {
-        console.error("[QimenAppointmentLeadWebhookFailed]", {
-          leadId: lead.leadId,
-          status: webhookResponse.status,
-        });
+        console.error("[QimenAppointmentLeadWebhookFailed]", { leadId: lead.leadId, status: webhookResponse.status });
+        return NextResponse.json({ ok: false, error: "Unable to save appointment. Please contact us on WhatsApp." }, { status: 502 });
       }
     }
 
-    console.info("[QimenAppointmentLead]", JSON.stringify(lead));
+    if (!webhookUrl && !hubspotToken) {
+      console.error("[QimenAppointmentLeadNoWebhook]", { leadId: lead.leadId });
+      return NextResponse.json({ ok: false, error: "Appointment system unavailable. Please contact us on WhatsApp." }, { status: 503 });
+    }
+    console.info("[QimenAppointmentLead]", JSON.stringify({ leadId: lead.leadId, consultationType: lead.consultationType }));
 
     return NextResponse.json({
       ok: true,
