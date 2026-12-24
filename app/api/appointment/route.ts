@@ -37,6 +37,26 @@ function createLeadId() {
   return `QMS-${datePart}-${randomPart}`;
 }
 
+
+// HubSpot qm_business_type is an enumeration; the appointment form sends
+// display labels, so map them before saving or HubSpot rejects the lead.
+const BUSINESS_TYPES = new Set([
+  "commercial_fengshui", "residential_fengshui", "qimen_decision",
+  "course", "date_selection", "annual_consultation", "other",
+]);
+
+function businessType(consultationType: string) {
+  if (BUSINESS_TYPES.has(consultationType)) return consultationType;
+  const value = consultationType.toLowerCase();
+  if (/commercial|office|shop|factory|企业|商业|办公室|店铺|工厂/.test(value)) return "commercial_fengshui";
+  if (/residential|home|house|住宅|家居|阳宅/.test(value)) return "residential_fengshui";
+  if (/course|training|课程|培训/.test(value)) return "course";
+  if (/date selection|择日/.test(value)) return "date_selection";
+  if (/annual|bazi|流年|八字/.test(value)) return "annual_consultation";
+  if (/qimen|decision|career|partnership|investment|奇门|决策/.test(value)) return "qimen_decision";
+  return "other";
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as AppointmentPayload;
@@ -67,6 +87,7 @@ export async function POST(request: NextRequest) {
     }
 
 
+    const enquirySummary = `[${lead.leadId}] ${lead.consultationType || "-"} / ${lead.decisionArea || "-"} / ${lead.timeframe || "-"} / ${lead.language || "-"}. Background: ${lead.background} UTM: ${JSON.stringify(lead.utm)}`;
     const hubspotToken = process.env.HUBSPOT_ACCESS_TOKEN;
     if (hubspotToken) {
       const hs = await fetch("https://api.hubapi.com/crm/v3/objects/contacts", {
@@ -75,7 +96,8 @@ export async function POST(request: NextRequest) {
         body: JSON.stringify({ properties: {
           firstname: lead.name, phone: lead.phone, email: lead.email || undefined,
           qm_customer_source: (lead.utm.gclid || ["cpc","ppc","paid"].includes((lead.utm.utm_medium||"").toLowerCase())) ? "google_ads" : "organic_website",
-          qm_business_type: lead.consultationType || "other",
+          qm_business_type: businessType(lead.consultationType),
+          message: enquirySummary,
           qm_enquiry_date: lead.receivedAt.slice(0, 10),
           qm_appointment_status: "not_booked", qm_followup_status: "new",
           qm_utm_source: JSON.stringify(lead.utm),
@@ -87,30 +109,51 @@ export async function POST(request: NextRequest) {
         const search = await fetch("https://api.hubapi.com/crm/v3/objects/contacts/search", {
           method: "POST",
           headers: { "content-type": "application/json", authorization: `Bearer ${hubspotToken}` },
-          body: JSON.stringify({ filterGroups: [{ filters: [{ propertyName: lead.email ? "email" : "phone", operator: "EQ", value: lead.email || lead.phone }] }], limit: 1 }),
+          body: JSON.stringify({ filterGroups: [{ filters: [{ propertyName: lead.email ? "email" : "phone", operator: "EQ", value: lead.email || lead.phone }] }], properties: ["message"], limit: 1 }),
           cache: "no-store",
         });
         const found = search.ok ? await search.json() : null;
         const contactId = found?.results?.[0]?.id;
-        if (contactId) {
-          await fetch("https://api.hubapi.com/crm/v3/objects/notes", {
-            method: "POST",
-            headers: { "content-type": "application/json", authorization: `Bearer ${hubspotToken}` },
-            body: JSON.stringify({ properties: { hs_note_body: `Repeat enquiry ${lead.leadId}: ${lead.consultationType} / ${lead.decisionArea} / ${lead.timeframe}. Background: ${lead.background}. UTM: ${JSON.stringify(lead.utm)}` }, associations: [{ to: { id: contactId }, types: [{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: 202 }] }] }),
-            cache: "no-store",
-          });
-          await fetch(`https://api.hubapi.com/crm/v3/objects/contacts/${contactId}`, {
-            method: "PATCH",
-            headers: { "content-type": "application/json", authorization: `Bearer ${hubspotToken}` },
-            body: JSON.stringify({ properties: { qm_enquiry_date: lead.receivedAt.slice(0, 10), qm_followup_status: "new", qm_appointment_status: "not_booked" } }),
-            cache: "no-store",
-          });
+        if (!contactId) {
+          console.error("[QimenAppointmentHubSpotRepeatLookupFailed]", { leadId: lead.leadId, status: search.status });
+          return NextResponse.json({ ok: false, error: "Unable to save appointment. Please contact us on WhatsApp." }, { status: 502 });
+        }
+        // The production Service Key has contacts read/write only; notes /
+        // engagements scopes are not selectable, so a Note write may fail.
+        // The contact PATCH below is the record of truth for a repeat
+        // enquiry: it appends this enquiry to the contact message instead
+        // of silently losing the background when the Note is rejected.
+        const note = await fetch("https://api.hubapi.com/crm/v3/objects/notes", {
+          method: "POST",
+          headers: { "content-type": "application/json", authorization: `Bearer ${hubspotToken}` },
+          body: JSON.stringify({ properties: { hs_note_body: `Repeat enquiry ${enquirySummary}` }, associations: [{ to: { id: contactId }, types: [{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: 202 }] }] }),
+          cache: "no-store",
+        });
+        if (!note.ok) {
+          console.error("[QimenAppointmentHubSpotNoteFailed]", { leadId: lead.leadId, status: note.status });
+        }
+        const previousMessage = found?.results?.[0]?.properties?.message || "";
+        const message = (previousMessage ? `${previousMessage}\n\n---\n${enquirySummary}` : enquirySummary).slice(-6000);
+        const patch = await fetch(`https://api.hubapi.com/crm/v3/objects/contacts/${contactId}`, {
+          method: "PATCH",
+          headers: { "content-type": "application/json", authorization: `Bearer ${hubspotToken}` },
+          body: JSON.stringify({ properties: { phone: lead.phone, message, qm_business_type: businessType(lead.consultationType), qm_enquiry_date: lead.receivedAt.slice(0, 10), qm_followup_status: "new", qm_appointment_status: "not_booked" } }),
+          cache: "no-store",
+        });
+        if (!patch.ok) {
+          console.error("[QimenAppointmentHubSpotRepeatSaveFailed]", { leadId: lead.leadId, status: patch.status });
+          return NextResponse.json({ ok: false, error: "Unable to save appointment. Please contact us on WhatsApp." }, { status: 502 });
         }
       }
       if (!hs.ok && hs.status !== 409) {
         console.error("[QimenAppointmentHubSpotFailed]", { leadId: lead.leadId, status: hs.status });
         return NextResponse.json({ ok: false, error: "Unable to save appointment. Please contact us on WhatsApp." }, { status: 502 });
       }
+    }
+    if (!hubspotToken) {
+      // A webhook-only success must not look like a HubSpot save in logs:
+      // the 2026-12-24 end-to-end test returned ok with no HubSpot contact.
+      console.error("[QimenAppointmentHubSpotNotConfigured]", { leadId: lead.leadId });
     }
     const webhookUrl = process.env.APPOINTMENT_WEBHOOK_URL;
 
@@ -139,6 +182,7 @@ export async function POST(request: NextRequest) {
       leadId: lead.leadId,
       receivedAt: lead.receivedAt,
       webhookConfigured: Boolean(webhookUrl),
+      hubspotConfigured: Boolean(hubspotToken),
     });
   } catch (error) {
     console.error("[QimenAppointmentLeadError]", error);
