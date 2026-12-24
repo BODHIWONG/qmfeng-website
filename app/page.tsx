@@ -51,6 +51,7 @@ function ProfessionalValues() {
             <a href={"https://wa.me/6589418791?text=" + encodeURIComponent(enquiry)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center bg-[#D5BC88] px-4 py-3 text-center text-sm font-semibold text-[#172C24] hover:bg-[#E5D1A4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5D1A4]">{t("预约决策或风水咨询", "Enquire about a consultation")} <span aria-hidden="true" className="ml-2">→</span></a>
             <a href={t("/insights/singapore-qimen-feng-shui-hidden-water-leak-case-zh", "/insights/singapore-qimen-feng-shui-hidden-water-leak-case")} className="inline-flex min-h-12 items-center justify-center border border-[#B9A37A] px-4 py-3 text-center text-sm font-semibold text-[#E5D1A4] hover:bg-[#29463A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5D1A4]">{t("阅读奇门风水真实案例", "Read a real Feng Shui case")} <span aria-hidden="true" className="ml-2">→</span></a>
           </div>
+          <a href={t("/zh/feng-shui-lab","/en/feng-shui-lab")} className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded border border-[#D5BC88] px-5 py-3 text-sm font-semibold text-[#F5EBDD] hover:bg-[#29463A]">{t("免费体验风水空间探索","Try the free Feng Shui Space Explorer")} <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
