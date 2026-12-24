@@ -17,7 +17,7 @@ import Footer from "@/components/footer";
 function ProfessionalValues() {
   const { t } = useLanguage();
   const values = [
-    { number: "01", title: t("精准识局", "Identify the real issue"), description: t("发现问题，找准关键。", "Identify the problem and focus on what matters.") },
+    { number: "01", title: t("系统识局", "Identify the real issue"), description: t("发现问题，找准关键。", "Identify the problem and focus on what matters.") },
     { number: "02", title: t("深入察势", "Understand the situation"), description: t("洞察根源，审时度势。", "Examine underlying factors, timing and circumstances.") },
     { number: "03", title: t("针对谋局", "Develop a tailored plan"), description: t("因人、因事、因地制定方案。", "Shape recommendations around the person, situation and place.") },
     { number: "04", title: t("实战破局", "Find a practical way forward"), description: t("不止于预测，更着眼于解决问题。", "Go beyond prediction and focus on practical solutions.") },
@@ -29,7 +29,7 @@ function ProfessionalValues() {
       <div className="mx-auto max-w-6xl">
         <header className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold tracking-[.18em] text-[#D5BC88]">QIMEN STRATEGY · 启明遁甲</p>
-          <h2 id="professional-values-heading" className="mt-4 font-serif text-3xl font-semibold leading-tight text-[#E5D1A4] sm:text-4xl lg:text-5xl">{t("正心正念 · 精准破局", "Integrity in purpose. Precision in practice.")}</h2>
+          <h2 id="professional-values-heading" className="mt-4 font-serif text-3xl font-semibold leading-tight text-[#E5D1A4] sm:text-4xl lg:text-5xl">{t("正心正念 · 系统分析，辅助决策", "Integrity in purpose. Systematic analysis for decisions.")}</h2>
           <p className="mt-3 text-base font-medium leading-7 text-[#F5EBDD] sm:text-lg">{t("启明遁甲四大专业价值", "The four professional values of Qimen Strategy")}</p>
         </header>
         <ol className="mt-9 grid list-none grid-cols-1 gap-x-8 gap-y-6 border-y border-[#75684B] py-7 sm:grid-cols-2 lg:grid-cols-4">
