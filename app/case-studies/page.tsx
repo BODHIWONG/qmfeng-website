@@ -28,6 +28,19 @@ function CaseStudiesContent() {
     },
 
     {
+      category: "Residential Feng Shui \u00b7 Anonymous Case",
+      title: "Home Feng Shui: The Chart Saw a Major Upheaval From Over a Decade Ago",
+      zhTitle: "家宅风水：盘面看出十多年前一场重大变故",
+      situation:
+        t("一位客户来咨询自己家的风水。整个过程里，他没有提过家里的往事，只是想请黄启明老师看看这房子。","A client came to consult on the Feng Shui of his home. Throughout, he never mentioned the family's past \u2014 he simply wanted Master Huang Qiming to look at the house."),
+      observation:
+        t("黄老师以奇门遁甲起盘，盘面却先说出一件客户从未提过的事：这个家在十多年前发生过一场重大变故，而且与官方有关。一句话落下，客户当场证实：属实。","Master Huang cast a Qimen Dunjia chart, and the chart spoke first of something the client had never mentioned: over a decade ago, this home had gone through a major upheaval, one connected with official matters. The client confirmed on the spot: it was true."),
+      adjustment:
+        t("细节涉及家人隐私，我们不追问、也不公开。看风水不是翻旧账，而是看清一个家经历过什么、气场结在哪里，再把重点放回当下——让房子从过去的阴影里走出来，重新安顿现在住在里面的人。","The details involve family privacy; we do not press, and we do not publish them. Feng Shui is not about digging up the past \u2014 it is about seeing clearly what a home has been through and where its energy is knotted, then bringing the focus back to the present: letting the house step out of an old shadow and settle the people who live in it now."),
+      result:
+        t("房子记得的事，盘面先说了出来。这也是为什么黄老师看家宅，先起盘、再上门：有些问题不在家具摆设，而在房子经历过的岁月里。真实案例（匿名整理，客户反馈）；结果因人而异，不作效果保证。","What the house remembered, the chart said first. That is why Master Huang reads a home by chart before visiting: some problems are not in the furniture, but in the years the house has lived through. Real case (anonymised, client feedback); results vary by person and no outcome is guaranteed."),
+    },
+    {
       category: "Career \u00b7 Qimen Decision",
       title: "Career Turning Point: Her Boss Became Her Benefactor",
       zhTitle: "\u804c\u573a\u8f6c\u673a\uff1a\u8001\u677f\u6210\u8d35\u4eba\uff0c\u4e13\u5f00Party\u5f15\u5ba2",
