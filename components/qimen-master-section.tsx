@@ -15,7 +15,7 @@ import {
 import Link from "next/link";
 
 const gold = "oklch(0.72 0.12 70)";
-const FOUNDER_IMAGE = "/master-qiming-about.jpg";
+const FOUNDER_IMAGE = "/images/master-study-luopan.jpg";
 const WA_LINK =
   "https://wa.me/6589418791?text=Hello%20Qimen%20Strategy%2C%20I%20would%20like%20to%20arrange%20a%20private%20consultation.%20My%20current%20situation%20is%3A";
 
