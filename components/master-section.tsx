@@ -36,7 +36,7 @@ export default function MasterSection() {
       ];
 
   const disciplines = lang === "zh"
-    ? ["神机妙算", "远程布局", "精准判断", "高效决策"]
+    ? ["系统分析", "远程布局", "系统判断", "高效决策"]
     : ["Strategic Insight", "Tailored Solutions", "Evidence-Based Approach", "Lasting Impact"];
 
   return (
