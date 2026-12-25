@@ -27,14 +27,14 @@ const OG_IMAGE =
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.qmfeng.com"),
   title: {
-    default: "Commercial Feng Shui Singapore | Qimen Strategy Feng Shui",
+    default: "Commercial Feng Shui Singapore | Qimen Strategy Feng Shui — Feng Shui + Qimen + BaZi",
     template: "%s",
   },
   description:
     "Qimen Strategy Feng Shui offers commercial, office and residential Feng Shui in Singapore, combining traditional Feng Shui, Qimen Dunjia and BaZi.",
   authors: [{ name: "Huang Qiming" }],
   openGraph: {
-    title: "Commercial Feng Shui Singapore | Qimen Strategy Feng Shui",
+    title: "Commercial Feng Shui Singapore | Qimen Strategy Feng Shui — Feng Shui + Qimen + BaZi",
     description:
       "Qimen Strategy Feng Shui offers commercial, office and residential Feng Shui in Singapore, combining traditional Feng Shui, Qimen Dunjia and BaZi.",
     siteName: "Qimen Strategy Feng Shui｜启明遁甲",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Commercial Feng Shui Singapore | Qimen Strategy Feng Shui",
+    title: "Commercial Feng Shui Singapore | Qimen Strategy Feng Shui — Feng Shui + Qimen + BaZi",
     description:
       "Qimen Strategy Feng Shui offers commercial, office and residential Feng Shui in Singapore, combining traditional Feng Shui, Qimen Dunjia and BaZi.",
     images: [OG_IMAGE],
