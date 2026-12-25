@@ -97,7 +97,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
 },
 {
   "slug": "singapore-office-feng-shui-eight-orders-case-zh",
-  "title": "新加坡办公室风水调整后客户反馈案例",
+  "title": "17天两次反馈、共八个大单：新加坡办公室风水实战案例（客户反馈）",
   "excerpt": "11月30日，黄启明老师为一位经营遇到瓶颈、合作出现问题的老客户调整办公室风水动线。12月6日、12月17日，客户先后反馈各接到四个大单。一次从识气、察势到调局的真实案例。",
   "date": "2026-12-23",
   "readTime": "5 min",
