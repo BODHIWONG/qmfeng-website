@@ -27,16 +27,16 @@ const OG_IMAGE =
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.qmfeng.com"),
   title: {
-    default: "Qimen Strategy Feng Shui Singapore | Qimen Consultation, Feng Shui & Courses",
+    default: "Commercial Feng Shui Singapore | Qimen Strategy Feng Shui",
     template: "%s",
   },
   description:
-    "Qimen Strategy Feng Shui offers Qimen Dunjia decision consultations, residential and commercial Feng Shui planning, and structured courses in Singapore.",
+    "Qimen Strategy Feng Shui offers commercial, office and residential Feng Shui in Singapore, combining traditional Feng Shui, Qimen Dunjia and BaZi.",
   authors: [{ name: "Huang Qiming" }],
   openGraph: {
-    title: "Qimen Strategy Feng Shui Singapore | Qimen Consultation, Feng Shui & Courses",
+    title: "Commercial Feng Shui Singapore | Qimen Strategy Feng Shui",
     description:
-      "Qimen Strategy Feng Shui offers Qimen Dunjia decision consultations, residential and commercial Feng Shui planning, and structured courses in Singapore.",
+      "Qimen Strategy Feng Shui offers commercial, office and residential Feng Shui in Singapore, combining traditional Feng Shui, Qimen Dunjia and BaZi.",
     siteName: "Qimen Strategy Feng Shui｜启明遁甲",
     images: [
       {
@@ -51,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Qimen Strategy Feng Shui Singapore | Qimen Consultation, Feng Shui & Courses",
+    title: "Commercial Feng Shui Singapore | Qimen Strategy Feng Shui",
     description:
-      "Qimen Strategy Feng Shui offers Qimen Dunjia decision consultations, residential and commercial Feng Shui planning, and structured courses in Singapore.",
+      "Qimen Strategy Feng Shui offers commercial, office and residential Feng Shui in Singapore, combining traditional Feng Shui, Qimen Dunjia and BaZi.",
     images: [OG_IMAGE],
   },
   robots: { index: true, follow: true },

@@ -1,11 +1,8 @@
 const main=[
- {src:"/images/master-office-luopan.jpg",alt:"黄启明老师在新加坡办公室持罗盘",cap:"黄启明老师 · 企业与居家风水咨询"},
  {src:"/images/client-shop-visit.jpg",alt:"黄启明老师在店内与客户合影",cap:"客户到店咨询 · 案例信任"},
  {src:"/images/bni-singapore.jpg",alt:"黄启明老师参加BNI新加坡商业活动",cap:"BNI 商业网络活动"},
- {src:"/images/master-study-luopan.jpg",alt:"黄启明老师在书房研读罗盘",cap:"关于启明 · 研习与传承"},
  {src:"/images/sian-chay-charity.jpg",alt:"黄启明老师参与善济慈善中心活动",cap:"善济慈善 · 社区公益"},
  {src:"/images/sian-chay-award.jpg",alt:"黄启明老师在善济活动现场",cap:"善济慈善活动现场"},
- {src:"/images/office-panorama.jpg",alt:"启明遁甲办公室全景",cap:"办公室空间 · 企业风水实地"},
  {src:"/images/villa-exterior.jpg",alt:"新加坡别墅外观风水勘察",cap:"别墅外观 · 居家风水勘察"},
  {src:"/images/shop-door-client.jpg",alt:"黄启明老师在店门口与客户合影",cap:"客户合影 · 到店咨询"},
  {src:"/images/shop-client-red.jpg",alt:"黄启明老师在店内与客户合影",cap:"客户合影 · 店内咨询"},

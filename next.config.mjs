@@ -34,6 +34,9 @@ const nextConfig = {
       ["/wealth", "/personal-advisory"],
       ["/products", "/"],
       ["/zh/about-master-qiming", "/zh/founder"],
+      ["/zh/residential-feng-shui", "/zh/feng-shui-planning"],
+      ["/en/residential-feng-shui", "/en/feng-shui-planning"],
+      ["/residential-feng-shui", "/zh/feng-shui-planning"],
       ["/about-master-qiming", "/zh/founder"],
     ];
 
