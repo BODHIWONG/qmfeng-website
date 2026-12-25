@@ -65,13 +65,13 @@ export default function Home() {
         <main id="main-content">
         <HeroSimple />
         <ServiceCards />
-        <ProfessionalValues />
         <CasesSection />
+        <LeadCaptureForm />
+        <ProfessionalValues />
         <FounderIntro />
         <AnnualBaziBanner />
         <RealityQimenSection />
         <DecisionModelsSection />
-        <LeadCaptureForm />
         <FoundationOverview />
         <FinalCTA />
         </main>
