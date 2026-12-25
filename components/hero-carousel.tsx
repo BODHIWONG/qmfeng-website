@@ -24,7 +24,7 @@ const slides = [
     // Solution line
     subtitleZh: "提升财运 · 规避风险 · 把握关键时机",
     subtitleEn: "Enhance prosperity, mitigate risks, and seize the right moments",
-    descZh: "16年专业经验，服务5,000+客户。精准把握投资时机，评估合伙人，做出关键决策，从「凭感觉」升级到「有把握」。",
+    descZh: "18年专业经验，服务5,000+客户。把握投资时机，评估合伙人，做出关键决策，从「凭感觉」升级到「有把握」。",
     descEn: "Over 16 years of expertise serving 5,000+ clients across Singapore and beyond. Precise investment timing, strategic partnership evaluation, and confident decision-making — backed by ancient wisdom.",
     ctaZh: "立即WhatsApp咨询",
     ctaEn: "Consult via WhatsApp",
@@ -62,7 +62,7 @@ const slides = [
     titleEn: "Optimise your space energy and amplify life results",
     subtitleZh: "清除负能量 · 重置气场 · 打造财富磁场",
     subtitleEn: "Cleanse negative energy, reset the field, and create a prosperity environment",
-    descZh: "评估家宅与办公室气场，精准布局，无需到场亦可远程分析。让环境成为您成功的加速器，而非阻力。",
+    descZh: "评估家宅与办公室气场，系统布局，无需到场亦可远程分析。让环境成为您成功的加速器，而非阻力。",
     descEn: "Assess your home or office energy field, optimise spatial layouts, and create prosperity zones. Remote analysis available for international clients — no on-site visit required.",
     ctaZh: "立即WhatsApp咨询",
     ctaEn: "Consult via WhatsApp",
