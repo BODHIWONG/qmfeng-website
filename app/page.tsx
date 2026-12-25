@@ -1,3 +1,4 @@
+import CaseTrust from '@/components/case-trust';
 import GoogleMapSection from '@/components/google-map-section';
 "use client";
 
@@ -75,7 +76,7 @@ export default function Home() {
         <DecisionModelsSection />
         <FoundationOverview />
         <FinalCTA />
-        <GoogleMapSection /></main>
+        <CaseTrust /><GoogleMapSection /></main>
         <Footer />
       </div>
     </LanguageProvider>
