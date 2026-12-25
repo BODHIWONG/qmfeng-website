@@ -31,6 +31,7 @@ const localizedRoutes = [
   "/family-business-succession",
   "/personal-advisory",
   "/feng-shui-planning",
+  "/feng-shui-lab",
   "/case-studies","/case-studies/stay-or-change-jobs",
   "/insights",
   "/zodiac-2027",

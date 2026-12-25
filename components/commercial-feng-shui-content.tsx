@@ -300,6 +300,7 @@ export default function CommercialFengShuiContent() {
                   <ArrowRight size={17} />
                 </a>
               </div>
+              <a href={lang==="zh"?"/zh/feng-shui-lab":"/en/feng-shui-lab"} className="mt-5 inline-flex min-h-11 items-center gap-2 text-[#f4dfb0] underline underline-offset-4"><Compass size={18}/>{t("免费互动探索办公室与工厂风水","Explore office and factory Feng Shui for free")}<ArrowRight size={16}/></a>
             </div>
           </div>
         </section>
