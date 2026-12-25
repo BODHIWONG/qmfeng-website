@@ -1,3 +1,4 @@
+import GoogleMapSection from '@/components/google-map-section';
 "use client";
 
 import { LanguageProvider, useLanguage } from "@/contexts/language-context";
@@ -74,7 +75,7 @@ export default function Home() {
         <DecisionModelsSection />
         <FoundationOverview />
         <FinalCTA />
-        </main>
+        <GoogleMapSection /></main>
         <Footer />
       </div>
     </LanguageProvider>
