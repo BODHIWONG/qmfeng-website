@@ -5,7 +5,7 @@ import { useLanguage } from "@/contexts/language-context";
 import { Brain, Compass, MapPinned, ShieldCheck, Sparkles, Building2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-const MASTER_IMAGE = "/master-qiming-about.jpg";
+const MASTER_IMAGE = "/images/master-study-luopan.jpg";
 
 const authorityPoints = [
   {
