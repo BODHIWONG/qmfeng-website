@@ -3,8 +3,8 @@ import HomePage from "@/app/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "黄启明｜启明遁甲 · 新加坡奇门遁甲预测破局、风水布局与课程教学",
-  description: "黄启明老师18年奇门遁甲实战经验。启明遁甲在新加坡提供个人与商业决策咨询、住宅及企业风水布局、中英文奇门遁甲课程。",
+  title: "新加坡企业风水｜启明遁甲 Qimen Strategy Feng Shui · 办公室与居家风水",
+  description: "启明遁甲 Qimen Strategy Feng Shui：新加坡企业、办公室、工厂、店铺与居家风水咨询，黄启明老师18年实战经验，传统风水、奇门遁甲与八字合参。企业风水S$888起，居家风水S$698起。",
   alternates: {
     canonical: "https://www.qmfeng.com/zh",
     languages: {
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "黄启明｜启明遁甲 · 新加坡奇门遁甲预测破局、风水布局与课程教学",
-    description: "黄启明老师18年奇门遁甲实战经验。启明遁甲在新加坡提供个人与商业决策咨询、住宅及企业风水布局、中英文奇门遁甲课程。",
+    title: "新加坡企业风水｜启明遁甲 Qimen Strategy Feng Shui · 办公室与居家风水",
+    description: "启明遁甲 Qimen Strategy Feng Shui：新加坡企业、办公室、工厂、店铺与居家风水咨询，黄启明老师18年实战经验，传统风水、奇门遁甲与八字合参。企业风水S$888起，居家风水S$698起。",
     url: "https://www.qmfeng.com/zh",
     siteName: "启明遁甲 Qimen Strategy Feng Shui",
     locale: "zh_SG",
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "黄启明｜启明遁甲 · 新加坡奇门遁甲预测破局、风水布局与课程教学",
-    description: "黄启明老师18年奇门遁甲实战经验。启明遁甲在新加坡提供个人与商业决策咨询、住宅及企业风水布局、中英文奇门遁甲课程。",
+    title: "新加坡企业风水｜启明遁甲 Qimen Strategy Feng Shui · 办公室与居家风水",
+    description: "启明遁甲 Qimen Strategy Feng Shui：新加坡企业、办公室、工厂、店铺与居家风水咨询，黄启明老师18年实战经验，传统风水、奇门遁甲与八字合参。企业风水S$888起，居家风水S$698起。",
   },
 };
 
