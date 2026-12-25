@@ -20,13 +20,13 @@ export default function FAQSection() {
     {
       qZh: "奇门遁甲咨询和普通风水有什么区别？",
       qEn: "What's the difference between Qimen Dunjia and traditional Feng Shui?",
-      aZh: "奇门遁甲是帝王之术，源自诸葛亮、刘伯温等战略家的决策智慧。它不仅分析空间能量，更能精准预测时机、方向和策略，帮助您在商业投资、事业转型等关键决策中把握先机。普通风水主要关注环境布局，而奇门遁甲是时间与空间的综合运筹学。",
+      aZh: "奇门遁甲是帝王之术，源自诸葛亮、刘伯温等战略家的决策智慧。它不仅分析空间能量，更能系统分析时机、方向和策略，帮助您在商业投资、事业转型等关键决策中把握先机。普通风水主要关注环境布局，而奇门遁甲是时间与空间的综合运筹学。",
       aEn: "Qimen Dunjia is the 'Emperor's Art' — a strategic decision-making system used by legendary strategists like Zhuge Liang. Unlike traditional Feng Shui which focuses on spatial arrangement, Qimen analyzes timing, direction, and strategy to help you make critical business, investment, and career decisions with precision.",
     },
     {
       qZh: "远程咨询和现场咨询效果一样吗？",
       qEn: "Is remote consultation as effective as on-site visits?",
-      aZh: "是的。奇门遁甲的核心是时间盘与方位计算，只需您提供准确的出生时间和地址，即可进行精准分析。对于空间净化服务，我们可以通过照片和视频进行初步评估，必要时再安排现场勘察。16年来，我们的远程咨询客户遍布全球，效果与现场咨询同样显著。",
+      aZh: "是的。奇门遁甲的核心是时间盘与方位计算，只需您提供准确的出生时间和地址，即可进行系统分析。对于空间净化服务，我们可以通过照片和视频进行初步评估，必要时再安排现场勘察。18年来，我们的远程咨询客户遍布全球，效果与现场咨询同样显著。",
       aEn: "Yes. Qimen Dunjia's core analysis is based on time charts and directional calculations. With your accurate birth time and address, we can provide precise analysis remotely. For space clearing, we can do initial assessment via photos and video, with on-site visits when necessary. Our remote clients worldwide have experienced equally significant results over 16 years.",
     },
     {
