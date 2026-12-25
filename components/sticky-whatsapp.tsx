@@ -1,0 +1,1 @@
+export default function StickyWhatsApp(){return(<a href="https://www.qmfeng.com/liunian" target="_blank" rel="noopener noreferrer" className="fixed bottom-4 left-4 right-4 z-50 flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-base font-semibold text-white shadow-lg md:hidden">WhatsApp 预约咨询 +65 8941 8791</a>)}
