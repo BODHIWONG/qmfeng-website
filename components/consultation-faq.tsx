@@ -26,7 +26,7 @@ const rows = [
     ],
     "en": [
       "How much does a consultation cost? Must I purchase Feng Shui products?",
-      "Personal consultations start at S$398, business consultations at S$698, and complex decision consultations at S$1,698. Residential Feng Shui planning starts from S$698; commercial Feng Shui starts from S$698, quoted according to property and scope. Session length, scope and fees are confirmed before booking. We do not use fear-based selling, pressure clients or require product purchases."
+      "Personal consultations start at S$398, business consultations at S$698, and complex decision consultations at S$1,698. Residential Feng Shui planning starts from S$698; commercial Feng Shui starts from S$888, quoted according to property and scope. Session length, scope and fees are confirmed before booking. We do not use fear-based selling, pressure clients or require product purchases."
     ]
   },
   {

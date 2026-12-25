@@ -79,7 +79,7 @@ export default function ServiceCards(){
                 <div className="relative isolate flex aspect-[16/10] flex-col justify-between overflow-hidden bg-[#202124]">
                   {service.image ? (
                     <>
-                      <Image src={service.image} alt={service.alt || ""} fill sizes="(max-width: 1023px) 100vw, 33vw" className={`object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035] ${service.key === "courses" ? "object-[center_32%]" : "object-center"}`}/>
+                      <Image src={service.image} alt={service.alt || ""} fill sizes="(max-width: 1023px) 100vw, 33vw" className={`brand-photo object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035] ${service.key === "courses" ? "object-[center_32%]" : "object-center"}`}/>
                       <span className="absolute bottom-0 left-0 max-w-[calc(100%-3rem)] bg-[#F5F2EC] px-3 py-2 text-xs font-medium text-[#202124]">{service.caption}</span>
                     </>
                   ) : (
