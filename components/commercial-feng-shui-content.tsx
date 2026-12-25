@@ -246,11 +246,11 @@ export default function CommercialFengShuiContent() {
         <section className="relative isolate overflow-hidden border-b border-[#d6ad63]/20 px-4 pb-20 pt-36 md:pb-28 md:pt-44">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(214,173,99,0.20),transparent_36%)]" />
           <div className="absolute inset-y-0 right-0 hidden w-[58%] md:block">
-            <img src="/images/commercial/commercial-reception-lounge.webp" alt="" className="h-full w-full object-cover object-center opacity-75" />
+            <img src="/images/office-panorama.jpg" alt="" className="h-full w-full object-cover object-center opacity-75" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#070604] via-[#070604]/75 to-[#070604]/10" />
           </div>
           <div className="absolute inset-0 md:hidden">
-            <img src="/images/commercial/commercial-reception-lounge.webp" alt="" className="h-full w-full object-cover opacity-20" />
+            <img src="/images/office-panorama.jpg" alt="" className="h-full w-full object-cover opacity-20" />
             <div className="absolute inset-0 bg-[#070604]/70" />
           </div>
           <div className="container relative mx-auto max-w-6xl">
@@ -381,7 +381,7 @@ export default function CommercialFengShuiContent() {
             </p>
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
               {[
-                { src: "/images/commercial/commercial-reception-lounge.webp", zh: "商务接待与洽谈空间", en: "Commercial reception and discussion area", detailZh: "入口、接待与访客体验", detailEn: "Reception, visitor experience" },
+                { src: "/images/office-panorama.jpg", zh: "商务接待与洽谈空间", en: "Commercial reception and discussion area", detailZh: "入口、接待与访客体验", detailEn: "Reception, visitor experience" },
                 { src: "/images/commercial/office-circulation-and-seating.webp", zh: "办公室通道与工位布局", en: "Office circulation and workstation layout", detailZh: "人员动线与工位位置", detailEn: "Circulation and seating positions" },
                 { src: "/images/commercial/office-team-workstations.webp", zh: "开放式团队工位", en: "Open-plan team workstations", detailZh: "团队协作与办公环境", detailEn: "Team collaboration and workplace environment" },
                 { src: "/images/commercial/office-workspace-operations.webp", zh: "日常办公与功能分区", en: "Office work areas and functional zones", detailZh: "空间使用与设备位置", detailEn: "Space use and equipment placement" },
