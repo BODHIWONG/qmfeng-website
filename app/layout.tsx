@@ -1,3 +1,4 @@
+import StickyWhatsApp from '@/components/sticky-whatsapp';
 import { DocumentLanguage } from "@/components/document-language";
 import type { Metadata } from "next";
 import Script from "next/script";
@@ -77,7 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <WhatsAppConversionTracker />
         {children}
         {process.env.NODE_ENV === "production" && <Analytics />}
-      <script dangerouslySetInnerHTML={{__html:`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0K05C1M5NH');`}} /></body>
+      <script dangerouslySetInnerHTML={{__html:`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0K05C1M5NH');`}} /><StickyWhatsApp /></body>
     </DocumentLanguage>
   );
 }
