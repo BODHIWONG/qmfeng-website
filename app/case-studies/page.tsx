@@ -13,6 +13,19 @@ function CaseStudiesContent() {
   const localizeHref = useLocalizedHref();
 
   const studies = [
+    {
+      category: "Education · Wen Chang",
+      title: "Twins' PSLE: From 16/15 in Prelims to 10/13",
+      zhTitle: "双胞胎小六会考：预考16/15分，会考10/13分",
+      situation:
+        t("9月初，一位双胞胎妈妈求助：孩子小六会考预考成绩不理想，一个16分、一个15分（AL分越低越好），时间紧迫。","In early September, a mother of twins sought help: her children's PSLE prelim scores were 16 and 15 (lower AL is better), with little time left."),
+      observation:
+        t("黄启明老师以奇门局择时，选定9月9日吉时上门，结合孩子情况察看居家布局与文昌位。","Master Huang used a Qimen chart to select an auspicious time on 9 September, then assessed the home layout and the children's Wen Chang (study) positions."),
+      adjustment:
+        t("按择定吉时调整风水布局与文昌位，为孩子营造更安定、专注的学习环境。","At the selected time, the home Feng Shui layout and Wen Chang positions were adjusted to support a calmer, more focused study environment."),
+      result:
+        t("客户反馈：小六会考成绩公布，一个10分、一个13分。真实案例，结果因人而异，不作效果保证。","Client feedback: PSLE results came in at 10 and 13. A real case; results vary by individual and are not guaranteed."),
+    },
     { category: "Commercial Space · Singapore", title: "Commercial Space & Business Environment", zhTitle: "新加坡中小企业商业空间规划", situation: t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance."), observation: t("从实际经营环境出发进行现场风水评估。","The advisory included an on-site Feng Shui assessment of the business environment."), adjustment: t("提供空间布局调整建议。","Spatial layout recommendations were provided."), result: t("客户反馈应收款项得到回收，经营活动有所改善。","The client reported recovery of outstanding payments and improved business activity.") },
     {
       category: "Timing Alignment",
