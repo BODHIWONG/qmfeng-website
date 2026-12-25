@@ -35,21 +35,21 @@ export default function ServiceCards(){
   const localizeHref=useLocalizedHref();
   const services = [
     {
+      key:"feng-shui", path:"/commercial-feng-shui", category:"FENG SHUI",
+      title:t("企业与居家风水","Commercial & Residential Feng Shui"),
+      description:t("核心业务：办公室、工厂、店铺与企业空间实地勘察，传统风水、奇门遁甲、八字合参。企业风水 S$888起，居家风水 S$698起。","Our core practice: on-site assessment for offices, factories, shops and corporate spaces, combining traditional Feng Shui, Qimen Dunjia and BaZi. Commercial from S$888; residential from S$698."),
+      topics:t("企业 · 办公室 · 工厂 · 店铺 · 住宅","Corporate · Offices · Factories · Shops · Homes"),
+      action:t("了解企业风水","Explore commercial Feng Shui"),
+      image:"/enterprise-4619.webp",
+      alt:t("理士电池企业空间规划项目现场实景","Actual interior of the Leoch corporate spatial planning project"),
+      caption:t("项目实景 · 理士电池","Project photograph · Leoch"),
+    },
+    {
       key:"decision", path:"/personal-advisory", category:"QIMEN STRATEGY",
       title:t("奇门遁甲咨询","Qimen Dunjia Consultation"),
       description:t("事业转折、商业合作、人生选择。黄启明老师以奇门遁甲结合现实背景，分析局势、时机与行动方向。个人咨询 S$398 起。","Discuss career changes, business partnerships and important life choices with Huang Qiming, combining Qimen Dunjia with real-world context. Personal consultations from S$398."),
       topics:t("个人决策 · 商业决策 · 合作洽谈","Personal decisions · Business · Partnerships"),
       action:t("了解奇门遁甲咨询","Explore Qimen consultation"),
-    },
-    {
-      key:"feng-shui", path:"/feng-shui-planning", category:"FENG SHUI",
-      title:t("奇门风水布局","Qimen Feng Shui"),
-      description:t("从罗盘测向到实地勘察，结合传统风水、奇门遁甲与空间实际需求，为住宅及企业提供针对性布局建议。","From compass readings to on-site assessment, we combine traditional Feng Shui and Qimen Dunjia with practical spatial needs to develop tailored recommendations."),
-      topics:t("住宅 · 办公室 · 商业空间","Homes · Offices · Commercial spaces"),
-      action:t("了解风水布局","Explore Feng Shui"),
-      image:"/enterprise-4619.webp",
-      alt:t("理士电池企业空间规划项目现场实景","Actual interior of the Leoch corporate spatial planning project"),
-      caption:t("项目实景 · 理士电池","Project photograph · Leoch"),
     },
     {
       key:"courses", path:"/courses", category:"QIMEN EDUCATION",
@@ -61,6 +61,7 @@ export default function ServiceCards(){
       alt:t("启明遁甲导师黄启明","Huang Qiming, Qimen Dunjia instructor"),
       caption:t("黄启明老师亲授","Taught by Huang Qiming"),
     },
+
   ];
   return (
     <section id="services" aria-labelledby="services-heading" className="scroll-mt-24 bg-[#F5F2EC] px-5 py-12 text-[#202124] sm:px-8 md:py-16">
