@@ -98,7 +98,7 @@ export default function ContactSection() {
             {/* Authentic Practice Module */}
             <motion.div custom={1.5} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn} className="p-6 border border-[oklch(0.25_0.02_60)] bg-[oklch(0.12_0.02_60)]">
               <p className="text-[0.6rem] tracking-[0.2em] uppercase mb-3 font-semibold" style={{ fontFamily: "var(--font-lato), sans-serif", color: "oklch(0.60 0.08 65)" }}>
-                {t("信心保证", "Authentic Presence")}
+                {t("真实呈现", "Authentic Presence")}
               </p>
               <h4 className="text-lg font-bold mb-2" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif", color: "oklch(0.90 0.01 75)" }}>
                 {t("实体经营，真实可信", "Physical Studio — Real Presence, Real Trust")}
