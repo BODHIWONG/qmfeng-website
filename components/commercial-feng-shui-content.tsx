@@ -381,7 +381,7 @@ export default function CommercialFengShuiContent() {
             </p>
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
               {[
-                { src: "/images/office-panorama.jpg", zh: "商务接待与洽谈空间", en: "Commercial reception and discussion area", detailZh: "入口、接待与访客体验", detailEn: "Reception, visitor experience" },
+                { src: "/images/commercial/commercial-reception-lounge.webp", zh: "商务接待与洽谈空间", en: "Commercial reception and discussion area", detailZh: "入口、接待与访客体验", detailEn: "Reception, visitor experience" },
                 { src: "/images/commercial/office-circulation-and-seating.webp", zh: "办公室通道与工位布局", en: "Office circulation and workstation layout", detailZh: "人员动线与工位位置", detailEn: "Circulation and seating positions" },
                 { src: "/images/commercial/office-team-workstations.webp", zh: "开放式团队工位", en: "Open-plan team workstations", detailZh: "团队协作与办公环境", detailEn: "Team collaboration and workplace environment" },
                 { src: "/images/commercial/office-workspace-operations.webp", zh: "日常办公与功能分区", en: "Office work areas and functional zones", detailZh: "空间使用与设备位置", detailEn: "Space use and equipment placement" },
