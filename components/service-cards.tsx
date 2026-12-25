@@ -57,7 +57,7 @@ export default function ServiceCards(){
       description:t("黄启明老师亲授，从基础知识、手工排盘与读盘入门，结合实战案例，循序渐进地学习奇门遁甲。","Learn with Huang Qiming, from core principles and manual charting to interpretation and practical case studies, through a structured course pathway."),
       topics:t("零基础入门 · 系统学习 · 实战案例","Beginners · Structured learning · Case studies"),
       action:t("探索课程体系","Explore courses"),
-      image:"/master-qiming-about.jpg",
+      image:"/images/master-study-luopan.jpg",
       alt:t("启明遁甲导师黄启明","Huang Qiming, Qimen Dunjia instructor"),
       caption:t("黄启明老师亲授","Taught by Huang Qiming"),
     },
