@@ -29,8 +29,8 @@ function CaseStudiesContent() {
 
     {
       category: "Residential Feng Shui \u00b7 Anonymous Case",
-      title: "Home Feng Shui: The Chart Saw a Major Upheaval From Over a Decade Ago",
-      zhTitle: "家宅风水：盘面看出十多年前一场重大变故",
+      title: "The Chart Spoke First: Something Big Happened in This House Over a Decade Ago",
+      zhTitle: "盘面开口：这房子十多年前出过大事",
       situation:
         t("一位客户来咨询自己家的风水。整个过程里，他没有提过家里的往事，只是想请黄启明老师看看这房子。","A client came to consult on the Feng Shui of his home. Throughout, he never mentioned the family's past \u2014 he simply wanted Master Huang Qiming to look at the house."),
       observation:
