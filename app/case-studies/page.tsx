@@ -14,6 +14,20 @@ function CaseStudiesContent() {
 
   const studies = [
     {
+      category: "Residential Feng Shui \u00b7 Resale Home",
+      title: "Resale Home: The Chart Named the Kitchen Leak and Ceiling Mould Before We Arrived",
+      zhTitle: "\u4e8c\u624b\u623f\u98ce\u6c34\uff1a\u76d8\u9762\u5148\u8bf4\u51fa\u53a8\u623f\u6f0f\u6c34\u3001\u5c4b\u9876\u9709\u70b9",
+      situation:
+        t("\u4e00\u4f4d\u5973\u58eb\u4e70\u4e0b\u4e8c\u624b\u623f\u540e\uff0c\u5fc3\u91cc\u59cb\u7ec8\u4e0d\u592a\u5b89\u7a33\u2014\u2014\u522b\u4eba\u4f4f\u8fc7\u7684\u623f\u5b50\uff0c\u5230\u5e95\u9002\u4e0d\u9002\u5408\u81ea\u5df1\u4e00\u5bb6\u4eba\uff1f\u5979\u627e\u5230\u9ec4\u542f\u660e\u8001\u5e08\uff0c\u8bf7\u4ed6\u4ee5\u5947\u95e8\u9059\u7532\u8d77\u76d8\uff0c\u5148\u770b\u8fd9\u623f\u5b50\u7684\u98ce\u6c34\u3002","After buying a resale home, a woman still felt uneasy: a house someone else had lived in \u2014 was it truly right for her family? She asked Master Huang to cast a Qimen chart and read the home's Feng Shui first."),
+      observation:
+        t("\u8fd8\u6ca1\u4e0a\u95e8\uff0c\u76d8\u9762\u5df2\u7ecf\u628a\u8bdd\u8bf4\u5728\u524d\u9762\uff1a\u53a8\u623f\u6f0f\u6c34\u3001\u5c4b\u9876\u6709\u9709\u70b9\u3001\u5bb6\u91cc\u8fd8\u7559\u7740\u524d\u5c4b\u4e3b\u7684\u65e7\u5bb6\u5177\u3002\u5979\u5f53\u573a\u544a\u8bc9\u9ec4\u8001\u5e08\uff1a\u5168\u90e8\u4e0e\u5b9e\u9645\u60c5\u51b5\u5b8c\u5168\u543b\u5408\uff0c\u4e0d\u53ef\u601d\u8bae\u3002\u76d8\u9762\u540c\u65f6\u770b\u5230\uff1a\u8fd9\u623f\u5b50\u6c14\u573a\u95ed\u585e\u3001\u52a8\u7ebf\u4e0d\u901a\uff0c\u5317\u8fb9\u7a7a\u4ea1\u2014\u2014\u95ee\u9898\u4e0d\u53ea\u5728\u8868\u9762\u7684\u6f0f\u6c34\u548c\u9709\u70b9\uff0c\u6574\u4e2a\u7a7a\u95f4\u7684\u6c14\u662f\u5805\u4f4f\u7684\u3002","Before anyone set foot inside, the chart spoke first: a leaking kitchen, mould spots on the ceiling, and the previous owner's old furniture still in the home. She told Master Huang on the spot: every detail matched reality exactly \u2014 she found it unbelievable. The chart also showed a blocked energy field, poor internal flow, and emptiness (Kong Wang) in the north: the issue was not only the leak and mould on the surface, but a home whose energy was stuck."),
+      adjustment:
+        t("\u5230\u8fbe\u73b0\u573a\u540e\uff0c\u9ec4\u8001\u5e08\u5bf9\u7167\u76d8\u9762\u4e00\u5904\u4e00\u5904\u6838\u5b9e\uff0c\u518d\u9010\u4e00\u505a\u51fa\u8c03\u6574\uff1a\u5904\u7406\u95ed\u585e\u4e4b\u5904\u3001\u6253\u901a\u52a8\u7ebf\u3001\u8865\u5317\u8fb9\u7a7a\u4ea1\u7684\u4f4d\u7f6e\uff0c\u8ba9\u623f\u5b50\u4ece\u524d\u5c4b\u4e3b\u7684\u6c14\u606f\u91cc\u9000\u51fa\u6765\uff0c\u771f\u6b63\u56de\u5230\u4e3b\u4eba\u8eab\u4e0a\u3002","On site, Master Huang verified the chart point by point, then adjusted each issue in turn: clearing the blocked areas, opening up the flow, and addressing the emptiness in the north \u2014 so the home could step out of the previous owner's energy and truly return to its new owner."),
+      result:
+        t("\u5ba2\u6237\u53cd\u9988\uff1a\u8c03\u6574\u540e\u5f88\u5feb\u5c31\u611f\u53d7\u5230\u6c14\u573a\u53d8\u5316\u5e26\u6765\u7684\u597d\u5904\u3002\u4e8c\u624b\u623f\u6700\u6015\u4e70\u7684\u662f\u522b\u4eba\u7684\u95ee\u9898\u2014\u2014\u5148\u770b\u6e05\u3001\u518d\u8c03\u6574\uff0c\u623f\u5b50\u624d\u771f\u6b63\u6210\u4e3a\u81ea\u5bb6\u7684\u5b89\u5b85\u3002\u771f\u5b9e\u6848\u4f8b\uff08\u5ba2\u6237\u53cd\u9988\u6574\u7406\uff09\uff1b\u7ed3\u679c\u56e0\u4eba\u800c\u5f02\uff0c\u4e0d\u4f5c\u6548\u679c\u4fdd\u8bc1\u3002","Client feedback: soon after the adjustment, she could feel the benefits of the shift in the home's energy. The fear with a resale home is buying someone else's problems \u2014 see clearly first, then adjust, and the house truly becomes your own home. A real case (client feedback, edited); results vary by individual and are not guaranteed."),
+    },
+
+    {
       category: "Career \u00b7 Qimen Decision",
       title: "Career Turning Point: Her Boss Became Her Benefactor",
       zhTitle: "\u804c\u573a\u8f6c\u673a\uff1a\u8001\u677f\u6210\u8d35\u4eba\uff0c\u4e13\u5f00Party\u5f15\u5ba2",
