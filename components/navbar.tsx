@@ -14,7 +14,7 @@ const links = [
   { href:"/feng-shui-planning", zh:"居家风水", en:"Residential Feng Shui" },
   { href:"/personal-advisory", zh:"奇门遁甲咨询", en:"Qimen Consultation" },
   { href:"/courses", zh:"课程教学", en:"Courses" },
-  { href:"/#approach", zh:"方法论", en:"Approach" },
+  { href:"/#approach", zh:"客户案例", en:"Approach" },
   { href:"/case-studies", zh:"实战案例", en:"Case Studies" },
   { href:"/insights", zh:"博客文章", en:"Blog" },
   { href:"/founder", zh:"关于启明", en:"About" },
