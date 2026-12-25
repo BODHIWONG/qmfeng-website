@@ -26,7 +26,7 @@ export default function CourseLearningStudio(){
  return <>
  <section id="course-mentor" className="border-y border-[#C9C3B8] bg-[#FDFBF7] px-5 py-14 sm:px-8 md:py-20">
   <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[.75fr_1.25fr] md:gap-14">
-   <div className="relative aspect-[4/5] max-h-[460px] overflow-hidden bg-[#E9E5DD]"><Image src="/master-qiming-about.jpg" alt={t("黄启明老师","Master Huang Qiming")} fill sizes="(max-width: 767px) 90vw, 35vw" className="object-cover object-center" /></div>
+   <div className="relative aspect-[4/5] max-h-[460px] overflow-hidden bg-[#E9E5DD]"><Image src="/images/master-study-luopan.jpg" alt={t("黄启明老师","Master Huang Qiming")} fill sizes="(max-width: 767px) 90vw, 35vw" className="object-cover object-center" /></div>
    <div><p className="text-xs font-semibold tracking-[.18em] text-[#6B5A40]">THE MENTOR / SINGAPORE</p><h2 className="mt-4 font-serif text-3xl leading-tight md:text-5xl">{t("黄启明老师","Master Huang Qiming")}</h2><p className="mt-4 font-serif text-xl text-[#6B5A40]">{t("内修其心，外谋其事。","Cultivate within. Act with clarity.")}</p><p className="mt-5 text-base leading-8 text-[#55534F]">{t("启明遁甲创办人，以传统文化为基础，结合个人与商业情境，带领学员循序渐进地理解奇门遁甲的源流、盘面和应用思路。","Founder of Qimen Strategy Feng Shui. Explore the origins, structure and applications of Qimen through a progressive approach grounded in traditional culture and personal and business contexts.")}</p><Link href={localize("/founder")} className="mt-5 inline-flex min-h-12 items-center gap-2 border-b border-[#6B5A40] text-sm font-semibold text-[#6B5A40]">{t("了解导师","Meet your mentor")}<ArrowUpRight size={16}/></Link></div>
   </div>
  </section>

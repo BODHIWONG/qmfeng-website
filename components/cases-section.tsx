@@ -33,7 +33,7 @@ export default function CasesSection(){
           </header>
           <div className="grid items-start gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
             <figure>
-              <Image src="/images/commercial/commercial-reception-lounge.webp" alt={t("商业空间的商务接待与洽谈区实景","Commercial reception and discussion area")} width={1440} height={810} sizes="(max-width: 1023px) calc(100vw - 48px), (max-width: 1152px) 55vw, 615px" className="block h-auto w-full" />
+              <Image src="/images/office-panorama.jpg" alt={t("商业空间的商务接待与洽谈区实景","Commercial reception and discussion area")} width={1440} height={810} sizes="(max-width: 1023px) calc(100vw - 48px), (max-width: 1152px) 55vw, 615px" className="block h-auto w-full" />
               <figcaption className="mt-2 text-xs text-[#6B5A40]">{t("商业空间实景 · 场景展示","Commercial interior · Illustrative setting")}</figcaption>
             </figure>
             <div className="grid gap-5 lg:gap-6">

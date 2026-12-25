@@ -6,7 +6,7 @@ import FounderCredentials from "@/components/founder-credentials";
 import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
 
-const FOUNDER_IMAGE = "/master-qiming-about.jpg";
+const FOUNDER_IMAGE = "/images/master-study-luopan.jpg";
 
 const strengths = [
   {icon: BriefcaseBusiness, titleZh:"先把问题问清楚", titleEn:"Define the question",
