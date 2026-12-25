@@ -1,7 +1,8 @@
+"use client";
+
 import MasterPhotos from '@/components/master-photos';
 import CaseTrust from '@/components/case-trust';
 import GoogleMapSection from '@/components/google-map-section';
-"use client";
 
 import { LanguageProvider, useLanguage } from "@/contexts/language-context";
 import Navbar from "@/components/navbar";
