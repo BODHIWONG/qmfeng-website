@@ -26,6 +26,7 @@ const companyLinks = [
   { href: "/study.html", zh: "免费奇门学堂", en: "Free Qimen Study" },
   { href: "/founder", zh: "关于黄启明", en: "About Huang Qiming" },
   { href: "/#decision-models", zh: "我们的方法", en: "Our Approach" },
+  { href: "/feng-shui-lab", zh: "Architecture Studio · 风水空间探索", en: "Architecture Studio · Feng Shui Lab" },
   { href: "/case-studies", zh: "案例研究", en: "Case Studies" },
 
 ];

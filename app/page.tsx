@@ -1,3 +1,4 @@
+import MasterPhotos from '@/components/master-photos';
 import CaseTrust from '@/components/case-trust';
 import GoogleMapSection from '@/components/google-map-section';
 "use client";
@@ -77,7 +78,7 @@ export default function Home() {
         <DecisionModelsSection />
         <FoundationOverview />
         <FinalCTA />
-        <CaseTrust /><GoogleMapSection /></main>
+        <MasterPhotos /><CaseTrust /><GoogleMapSection /></main>
         <Footer />
       </div>
     </LanguageProvider>

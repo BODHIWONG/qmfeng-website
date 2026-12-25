@@ -4,7 +4,7 @@ import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
   title: "Feng Shui Planning Singapore | Residential & Commercial | Qimen Strategy Feng Shui",
-  description: "Singapore Feng Shui consultant Huang Qiming combines 18 years of Qimen and Feng Shui practice, classical form and Li Qi, and relevant BaZi considerations. Homes and HDB from S$1,988; commercial projects tailored to scope.",
+  description: "Singapore Feng Shui consultant Huang Qiming combines 18 years of Qimen and Feng Shui practice, classical form and Li Qi, and relevant BaZi considerations. Homes and HDB from S$698; commercial projects tailored to scope.",
   alternates: {
     canonical: "https://www.qmfeng.com/en/feng-shui-planning",
     languages: {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Feng Shui Planning Singapore | Residential & Commercial | Qimen Strategy Feng Shui",
-    description: "Singapore Feng Shui consultant Huang Qiming combines 18 years of Qimen and Feng Shui practice, classical form and Li Qi, and relevant BaZi considerations. Homes and HDB from S$1,988; commercial projects tailored to scope.",
+    description: "Singapore Feng Shui consultant Huang Qiming combines 18 years of Qimen and Feng Shui practice, classical form and Li Qi, and relevant BaZi considerations. Homes and HDB from S$698; commercial projects tailored to scope.",
     url: "https://www.qmfeng.com/en/feng-shui-planning",
     siteName: "Qimen Strategy Feng Shui | 启明遁甲",
     locale: "en_SG",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Feng Shui Planning Singapore | Residential & Commercial | Qimen Strategy Feng Shui",
-    description: "Singapore Feng Shui consultant Huang Qiming combines 18 years of Qimen and Feng Shui practice, classical form and Li Qi, and relevant BaZi considerations. Homes and HDB from S$1,988; commercial projects tailored to scope.",
+    description: "Singapore Feng Shui consultant Huang Qiming combines 18 years of Qimen and Feng Shui practice, classical form and Li Qi, and relevant BaZi considerations. Homes and HDB from S$698; commercial projects tailored to scope.",
   },
 };
 
