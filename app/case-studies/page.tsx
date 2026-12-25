@@ -14,6 +14,20 @@ function CaseStudiesContent() {
 
   const studies = [
     {
+      category: "Career \u00b7 Qimen Decision",
+      title: "Career Turning Point: Her Boss Became Her Benefactor",
+      zhTitle: "\u804c\u573a\u8f6c\u673a\uff1a\u8001\u677f\u6210\u8d35\u4eba\uff0c\u4e13\u5f00Party\u5f15\u5ba2",
+      situation:
+        t("8\u6708\u5e95\uff0c\u4e00\u4f4d\u5973\u58eb\u5de5\u4f5c\u538b\u529b\u5927\u3001\u7126\u8651\u4e0d\u5b89\uff0c\u4e0d\u786e\u5b9a\u662f\u7559\u5728\u73b0\u6709\u516c\u53f8\uff0c\u8fd8\u662f\u5e94\u8be5\u53e6\u5bfb\u65b0\u5de5\u4f5c\u3002","In late August, a woman under heavy work pressure and anxiety could not decide whether to stay at her company or look for a new job."),
+      observation:
+        t("\u9ec4\u542f\u660e\u8001\u5e08\u4ee5\u5947\u95e8\u76d8\u9762\u5bdf\u770b\uff1a\u5979\u7684\u5de5\u4f5c\u5927\u6982\u57289\u67087\u65e5\u540e\u8fce\u6765\u8f6c\u673a\uff0c\u800c\u5979\u7684\u8001\u677f\u6b63\u662f\u5979\u7684\u8d35\u4eba\u3002","Reading the Qimen chart, Master Huang saw her work turning around after 7 September — and her boss was her benefactor."),
+      adjustment:
+        t("\u5efa\u8bae\u5979\u5148\u5b89\u5fc3\u7559\u4e0b\u3001\u7a33\u4f4f\u5c40\u9762\uff0c\u7b49\u8f6c\u673a\u5230\u6765\u518d\u987a\u52bf\u53d1\u529b\uff0c\u800c\u4e0d\u662f\u5728\u7126\u8651\u4e2d\u8f9e\u804c\u3002","She was advised to stay, steady the situation, and act when the turning point arrived, rather than resigning in anxiety."),
+      result:
+        t("\u5ba2\u6237\u53cd\u9988\uff1a9\u670817\u65e5\uff0c\u8001\u677f\u4e13\u4e3a\u5979\u5f00\u4e86\u4e00\u4e2a\u6d3e\u5bf9\uff0c\u9080\u8bf7\u4e86\u5f88\u591a\u6f5c\u5728\u987e\u5ba2\uff0c\u4e3a\u5979\u7684\u5de5\u4f5c\u6253\u5f00\u65b0\u5c40\u9762\u3002\u771f\u5b9e\u6848\u4f8b\uff0c\u7ed3\u679c\u56e0\u4eba\u800c\u5f02\uff0c\u4e0d\u4f5c\u6548\u679c\u4fdd\u8bc1\u3002","Client feedback: on 17 September her boss held a party specially for her, inviting many potential customers and opening a new chapter in her work. A real case; results vary by individual and are not guaranteed."),
+    },
+
+    {
       category: "Education · Wen Chang",
       title: "Twins' PSLE: From 16/15 in Prelims to 10/13",
       zhTitle: "双胞胎小六会考：预考16/15分，会考10/13分",
