@@ -187,7 +187,7 @@ export default function CorePillars() {
             style={{ fontFamily: "var(--font-lato), sans-serif", color: "oklch(0.50 0.02 65)" }}
           >
             {t(
-              "16年专业经验 · 5000+满意客户 · Bedok实体工作室",
+              "18年专业经验 · 5000+满意客户 · Bedok实体工作室",
               "16+ Years Experience · 5000+ Happy Clients · Bedok Physical Studio"
             )}
           </p>
