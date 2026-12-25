@@ -31,7 +31,7 @@ const personSchema = {
     worksFor: {
       "@id": "https://www.qmfeng.com/#organization",
     },
-    image: "https://www.qmfeng.com/master-qiming-about.jpg",
+    image: "https://www.qmfeng.com/images/master-study-luopan.jpg",
     url: "https://www.qmfeng.com/founder",
   },
 };
