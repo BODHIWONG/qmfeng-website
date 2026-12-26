@@ -48,6 +48,9 @@ export default function Footer() {
                 <p className="mt-1 text-xs tracking-[0.12em] text-[#D1B47D]">{t("奇门决策 · 风水布局 · 课程传承", "Decision Advisory · Feng Shui · Education")}</p>
               </div>
             </div>
+            <p className="mb-4 text-base font-semibold leading-relaxed text-[#F5F2EC]">
+              {t("您身边的奇门遁甲决策与风水专家。", "Your Trusted Specialist in Qimen Decision-Making & Feng Shui")}
+            </p>
             <p className="max-w-md text-sm leading-7 text-[#E5E1D8]">
               {t(
                 "启明遁甲立足新加坡，以奇门遁甲决策咨询、住宅与企业风水布局为核心，并传承奇门遁甲专业课程。",
@@ -55,7 +58,7 @@ export default function Footer() {
               )}
             </p>
             <p className="mt-5 text-sm font-semibold text-[#D1B47D]">
-              {t("内修其心，外谋其事。", "Eastern wisdom. Strategic clarity. Spatial harmony.")}
+              {t("正心正念 · 智慧破局 · 真诚利他", "Integrity in purpose · Wisdom in action · Service to others")}
             </p>
             <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#D3C9B7]">Reality × Qimen · Target Theory · Gyroscope Theory</p>
           </div>
