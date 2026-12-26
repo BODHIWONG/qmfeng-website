@@ -20,7 +20,7 @@ function CaseStudiesContent() {
       situation: t("\u4e00\u7b14\u8d85\u8fc710\u4ebf\u65b0\u5e01\u7684\u5e76\u8d2d\u6446\u5728\u9762\u524d\uff0c\u8868\u9762\u770b\u662f\u673a\u4f1a\uff0c\u5ba2\u6237\u8bf7\u9ec4\u542f\u660e\u8001\u5e08\u4ee5\u5947\u95e8\u76d8\u9762\u770b\u6e05\u5185\u90e8\u771f\u76f8\u518d\u51b3\u5b9a\u3002","An acquisition of over S$1 billion sat on the table, looking like an opportunity. The client asked Master Huang to read the Qimen chart and see the inside truth before deciding."),
       observation: t("\u76d8\u9762\u770b\u5230\u6807\u7684\u5185\u90e8\u6709\u5f88\u591a\u7ea0\u7f20\u4e0d\u6e05\u7684\u95ee\u9898\uff1a\u4e00\u65e6\u5e76\u8d2d\uff0c\u4e0d\u4ec5\u672c\u91d1\u53d7\u635f\uff0c\u8fd8\u4f1a\u62d6\u4f4f\u6838\u5fc3\u7cbe\u529b\u3002","The chart showed many tangled internal problems in the target: once acquired, not only would principal be damaged, it would also drain core energy."),
       adjustment: t("\u9ec4\u8001\u5e08\u660e\u786e\u5efa\u8bae\u6b62\u6b65\u653e\u5f03\uff1a\u770b\u6e05\u518d\u843d\u5b50\uff0c\u6709\u65f6\u653e\u5f03\u624d\u662f\u4fdd\u4f4f\u672c\u91d1\u3002","Master Huang clearly advised walking away: see clearly before placing the stone; sometimes giving up protects the principal."),
-      result: t("\u5ba2\u6237\u53cd\u9988\u6574\u7406\uff1b\u7ed3\u679c\u56e0\u4eba\u800c\u5f02\uff0c\u4e0d\u4f5c\u6548\u679c\u4fdd\u8bc1\u3002","Client feedback, edited; results vary and are not guaranteed."),
+      result: t("客户反馈整理：客户最终选择放弃这项收购。奇门咨询提供决策参考，不代替商业尽职调查。","According to the client account, the client ultimately decided not to pursue the acquisition. Qimen consultation offers a decision-making perspective, not a substitute for commercial due diligence."),
     },
     {
       category: "Corporate Feng Shui \u00b7 Immigration Consultancy",
@@ -29,7 +29,7 @@ function CaseStudiesContent() {
       situation: t("\u4e0a\u6708\u4e00\u5bb6\u79fb\u6c11\u7559\u5b66\u987e\u95ee\u516c\u53f8\u8bf7\u9ec4\u542f\u660e\u8001\u5e08\u8c03\u6574\u529e\u516c\u5ba4\u98ce\u6c34\u3002","Last month an immigration and study consultancy invited Master Huang to adjust its office Feng Shui."),
       observation: t("\u4ee5\u4f20\u7edf\u98ce\u6c34\u5bdf\u5730\u5229\u3001\u5947\u95e8\u5bdf\u5929\u65f6\u3001\u516b\u5b57\u5bdf\u4eba\u548c\u4e09\u672f\u5408\u53c2\uff0c\u770b\u529e\u516c\u5ba4\u5c40\u9762\u4e0e\u65f6\u673a\u3002","Traditional Feng Shui, Qimen timing and BaZi were read together to assess the office layout and timing."),
       adjustment: t("\u73b0\u573a\u9010\u4e00\u8c03\u6574\u529e\u516c\u5ba4\u98ce\u6c34\u5e03\u5c40\u3002","The office Feng Shui layout was adjusted on site, item by item."),
-      result: t("\u8c03\u6574\u540e\u5ba2\u6237\u53cd\u9988\u8fde\u7eed\u5f00\u5927\u5355\uff0c\u5e76\u540c\u610f\u516c\u5f00\u5206\u4eab\uff1b\u7ed3\u679c\u56e0\u4eba\u800c\u5f02\u3002","After the adjustment the client reported consecutive big deals and consented to share; results vary."),
+      result: t("调整后客户反馈连续开大单，并同意公开分享。经营成果受多种因素影响，个案并非未来业绩承诺。","Following the adjustment, the client reported consecutive major orders and consented to share. Business results depend on many factors; this is not a promise of future performance."),
     },
     {
       category: "Residential Feng Shui \u00b7 Resale Home",
@@ -42,7 +42,7 @@ function CaseStudiesContent() {
       adjustment:
         t("\u5230\u8fbe\u73b0\u573a\u540e\uff0c\u9ec4\u8001\u5e08\u5bf9\u7167\u76d8\u9762\u4e00\u5904\u4e00\u5904\u6838\u5b9e\uff0c\u518d\u9010\u4e00\u505a\u51fa\u8c03\u6574\uff1a\u5904\u7406\u95ed\u585e\u4e4b\u5904\u3001\u6253\u901a\u52a8\u7ebf\u3001\u8865\u5317\u8fb9\u7a7a\u4ea1\u7684\u4f4d\u7f6e\uff0c\u8ba9\u623f\u5b50\u4ece\u524d\u5c4b\u4e3b\u7684\u6c14\u606f\u91cc\u9000\u51fa\u6765\uff0c\u771f\u6b63\u56de\u5230\u4e3b\u4eba\u8eab\u4e0a\u3002","On site, Master Huang verified the chart point by point, then adjusted each issue in turn: clearing the blocked areas, opening up the flow, and addressing the emptiness in the north \u2014 so the home could step out of the previous owner's energy and truly return to its new owner."),
       result:
-        t("\u5ba2\u6237\u53cd\u9988\uff1a\u8c03\u6574\u540e\u5f88\u5feb\u5c31\u611f\u53d7\u5230\u6c14\u573a\u53d8\u5316\u5e26\u6765\u7684\u597d\u5904\u3002\u4e8c\u624b\u623f\u6700\u6015\u4e70\u7684\u662f\u522b\u4eba\u7684\u95ee\u9898\u2014\u2014\u5148\u770b\u6e05\u3001\u518d\u8c03\u6574\uff0c\u623f\u5b50\u624d\u771f\u6b63\u6210\u4e3a\u81ea\u5bb6\u7684\u5b89\u5b85\u3002\u771f\u5b9e\u6848\u4f8b\uff08\u5ba2\u6237\u53cd\u9988\u6574\u7406\uff09\uff1b\u7ed3\u679c\u56e0\u4eba\u800c\u5f02\uff0c\u4e0d\u4f5c\u6548\u679c\u4fdd\u8bc1\u3002","Client feedback: soon after the adjustment, she could feel the benefits of the shift in the home's energy. The fear with a resale home is buying someone else's problems \u2014 see clearly first, then adjust, and the house truly becomes your own home. A real case (client feedback, edited); results vary by individual and are not guaranteed."),
+        t("客户反馈：调整后很快感受到空间气场的变化。二手房风水，先看清、再调整，让居住空间更贴合自己的生活需求。","The client reported feeling a change in the atmosphere of the home soon after the adjustment. For resale homes, understanding the space first can guide adjustments suited to the residents’ needs."),
     },
 
     {
@@ -56,7 +56,7 @@ function CaseStudiesContent() {
       adjustment:
         t("细节涉及家人隐私，我们不追问、也不公开。看风水不是翻旧账，而是看清一个家经历过什么、气场结在哪里，再把重点放回当下——让房子从过去的阴影里走出来，重新安顿现在住在里面的人。","The details involve family privacy; we do not press, and we do not publish them. Feng Shui is not about digging up the past \u2014 it is about seeing clearly what a home has been through and where its energy is knotted, then bringing the focus back to the present: letting the house step out of an old shadow and settle the people who live in it now."),
       result:
-        t("房子记得的事，盘面先说了出来。这也是为什么黄老师看家宅，先起盘、再上门：有些问题不在家具摆设，而在房子经历过的岁月里。真实案例（匿名整理，客户反馈）；结果因人而异，不作效果保证。","What the house remembered, the chart said first. That is why Master Huang reads a home by chart before visiting: some problems are not in the furniture, but in the years the house has lived through. Real case (anonymised, client feedback); results vary by person and no outcome is guaranteed."),
+        t("客户确认了盘面提及的往事。出于对家人隐私的尊重，具体细节匿名整理，不公开。","The client confirmed the past event raised during the chart reading. Details are anonymised and withheld to respect the family’s privacy."),
     },
     {
       category: "Career \u00b7 Qimen Decision",
@@ -69,7 +69,7 @@ function CaseStudiesContent() {
       adjustment:
         t("\u5efa\u8bae\u5979\u5148\u5b89\u5fc3\u7559\u4e0b\u3001\u7a33\u4f4f\u5c40\u9762\uff0c\u7b49\u8f6c\u673a\u5230\u6765\u518d\u987a\u52bf\u53d1\u529b\uff0c\u800c\u4e0d\u662f\u5728\u7126\u8651\u4e2d\u8f9e\u804c\u3002","She was advised to stay, steady the situation, and act when the turning point arrived, rather than resigning in anxiety."),
       result:
-        t("\u5ba2\u6237\u53cd\u9988\uff1a9\u670817\u65e5\uff0c\u8001\u677f\u4e13\u4e3a\u5979\u5f00\u4e86\u4e00\u4e2a\u6d3e\u5bf9\uff0c\u9080\u8bf7\u4e86\u5f88\u591a\u6f5c\u5728\u987e\u5ba2\uff0c\u4e3a\u5979\u7684\u5de5\u4f5c\u6253\u5f00\u65b0\u5c40\u9762\u3002\u771f\u5b9e\u6848\u4f8b\uff0c\u7ed3\u679c\u56e0\u4eba\u800c\u5f02\uff0c\u4e0d\u4f5c\u6548\u679c\u4fdd\u8bc1\u3002","Client feedback: on 17 September her boss held a party specially for her, inviting many potential customers and opening a new chapter in her work. A real case; results vary by individual and are not guaranteed."),
+        t("客户反馈：9月17日，老板专为她举办派对，邀请了许多潜在顾客，为工作打开新局面。","The client reported that on 17 September her boss hosted a party for her, inviting many potential customers and opening a new chapter in her work."),
     },
 
     {
@@ -83,7 +83,7 @@ function CaseStudiesContent() {
       adjustment:
         t("按择定吉时调整风水布局与文昌位，为孩子营造更安定、专注的学习环境。","At the selected time, the home Feng Shui layout and Wen Chang positions were adjusted to support a calmer, more focused study environment."),
       result:
-        t("客户反馈：小六会考成绩公布，一个10分、一个13分。真实案例，结果因人而异，不作效果保证。","Client feedback: PSLE results came in at 10 and 13. A real case; results vary by individual and are not guaranteed."),
+        t("客户反馈：小六会考成绩公布，一个10分、一个13分。成绩受学习投入等多种因素影响，不作提分承诺。","The client reported PSLE scores of 10 and 13. Academic outcomes depend on study and many other factors; no score improvement is promised."),
     },
     {
       category: "Family \u00b7 From Client to Student",
@@ -96,7 +96,7 @@ function CaseStudiesContent() {
       adjustment:
         t("\u8fd9\u6b21\u54a8\u8be2\u771f\u6b63\u6539\u53d8\u7684\uff0c\u662f\u5979\u770b\u95ee\u9898\u7684\u65b9\u5f0f\u3002\u539f\u672c\u5979\u53ea\u60f3\u627e\u4e00\u4e2a\u7b54\u6848\uff0c\u542c\u5b8c\u4e4b\u540e\u5979\u610f\u8bc6\u5230\uff1a\u4e0e\u5176\u6bcf\u6b21\u7126\u8651\u65f6\u5230\u5904\u6c42\u52a9\uff0c\u4e0d\u5982\u81ea\u5df1\u5b66\u4f1a\u770b\u5c40\u3001\u61c2\u65f6\u673a\u3001\u505a\u5224\u65ad\u3002\u4e8e\u662f\u5979\u505a\u4e86\u4e00\u4e2a\u51b3\u5b9a\u2014\u2014\u7279\u610f\u6765\u8ddf\u9ec4\u542f\u660e\u8001\u5e08\u5b66\u4e60\u5947\u95e8\u9041\u7532\u3002","What this consultation truly changed was how she saw the problem. She had come looking for one answer; she left realising that instead of seeking help everywhere each time anxiety struck, she could learn to read the situation, understand timing, and judge for herself. So she made a decision \u2014 to learn Qimen Dunjia from Master Huang."),
       result:
-        t("\u4ece\u5ba2\u6237\u5230\u5b66\u5458\uff0c\u5979\u7684\u8f6c\u53d8\u4e0d\u662f\u56e0\u4e3a\u4e00\u53e5\u627f\u8bfa\uff0c\u800c\u662f\u56e0\u4e3a\u4e00\u6b21\u54a8\u8be2\u8ba9\u5979\u770b\u89c1\u4e86\u65b0\u7684\u65b9\u5411\u3002\u771f\u5b9e\u6848\u4f8b\uff08\u533f\u540d\u6574\u7406\uff09\uff1b\u5947\u95e8\u54a8\u8be2\u4e0d\u66ff\u4ee3\u533b\u7597\u4e13\u4e1a\u610f\u89c1\uff0c\u5065\u5eb7\u95ee\u9898\u8bf7\u9075\u5faa\u533b\u751f\u6307\u5bfc\uff0c\u7ed3\u679c\u56e0\u4eba\u800c\u5f02\u3002","From client to student, her turning point came not from a promise, but from a consultation that showed her a new direction. A real case, anonymised. Qimen consultation does not replace professional medical advice; for health matters, please follow your doctor's guidance. Results vary by individual."),
+        t("从客户到学员，她的转变不是因为一句承诺，而是一次咨询让她看见新的方向。奇门咨询不替代医疗专业意见，健康问题请遵循医生指导。","From client to student, her turning point came from a consultation that offered a new perspective, rather than a promise. Qimen consultation does not replace professional medical advice; for health matters, follow your doctor’s guidance."),
     },
     { category: "Commercial Space · Singapore", title: "Commercial Space & Business Environment", zhTitle: "新加坡中小企业商业空间规划", situation: t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance."), observation: t("从实际经营环境出发进行现场风水评估。","The advisory included an on-site Feng Shui assessment of the business environment."), adjustment: t("提供空间布局调整建议。","Spatial layout recommendations were provided."), result: t("客户反馈应收款项得到回收，经营活动有所改善。","The client reported recovery of outstanding payments and improved business activity.") },
     {
@@ -161,7 +161,7 @@ function CaseStudiesContent() {
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-28">
-        <p className="mb-10 max-w-3xl text-sm leading-7 text-[#55534F]">{t("以下为项目现场记录及案例叙述，部分客户名称匿名处理。相关结果不构成未来表现的保证。","Project photography and case narratives, with selected client identities anonymised. Outcomes do not guarantee future performance.")}</p>
+        <p className="mb-10 max-w-3xl text-sm leading-7 text-[#55534F]">{t("以下为项目现场记录、服务经历及客户反馈，部分客户名称匿名处理。个案成果受多种因素影响，不代表对未来结果的承诺。","Project photography, service experiences and client feedback, with selected client identities anonymised. Individual outcomes depend on many factors and do not promise future results.")}</p>
         <article id="leoch" className="scroll-mt-28 border-t border-[#B9A37A] pb-16 pt-12 md:pt-16">
           <header className="mb-8 grid gap-6 md:grid-cols-2 md:items-end">
             <div><p className="text-xs tracking-[0.22em] text-[#6B5A40]">01 / LEOCH · CORPORATE SPACE</p><h3 className="mt-5 text-4xl leading-tight md:text-5xl">{t("理士电池 · 企业风水与空间规划","Leoch · Corporate Feng Shui & Spatial Planning")}</h3></div>
@@ -181,10 +181,10 @@ function CaseStudiesContent() {
         <article className="border-t border-[#B9A37A] py-12">
           <p className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("办公室风水实战 · 2026年12月","OFFICE FENG SHUI · DECEMBER 2026")}</p>
           <h2 className="mt-4 max-w-4xl font-serif text-3xl font-semibold md:text-4xl">{t("办公室调整后客户反馈案例","Client feedback after office layout adjustment")}</h2>
-          <p className="mt-4 max-w-3xl leading-7 text-[#454440]">{t("11月30日，黄启明老师结合奇门遁甲调整老客户的办公室动线。12月6日与17日，客户先后反馈各接到四个大单。本文记录现场分析与客户反馈。","On 30 November, Huang Qiming adjusted a returning client's office layout using the traditional Qimen Feng Shui framework. The client reported four major orders on 6 December and four more on 17 December. Read the account of the site assessment and client feedback.")}</p>
+          <p className="mt-4 max-w-3xl leading-7 text-[#454440]">{t("11月30日，黄启明老师结合奇门遁甲调整老客户的办公室动线。12月6日与17日，客户先后反馈各接到四个大单。本文记录现场分析与客户反馈。经营成果受多种因素影响，不作未来业绩承诺。","On 30 November, Huang Qiming adjusted a returning client's office layout using the traditional Qimen Feng Shui framework. The client reported four major orders on 6 December and four more on 17 December. Read the account of the site assessment and client feedback. Business outcomes depend on many factors; future performance is not guaranteed.")}</p>
           <Link href={t("/insights/singapore-office-feng-shui-eight-orders-case-zh","/insights/singapore-office-feng-shui-eight-orders-case")} className="mt-5 inline-flex border-b border-[#6B5A40] pb-1 font-semibold text-[#6B5A40]">{t("阅读完整案例","Read the full case study")} →</Link>
         </article>
-        <article className="grid gap-6 border-t border-[#B9A37A] py-12 md:grid-cols-2"><figure><Image src="/sme-layout-plants.webp" alt={t("新加坡企业风水现场植物布局","Singapore commercial Feng Shui project plant arrangement")} width={1280} height={720} className="h-auto w-full" /></figure><div><p className="text-xs tracking-widest text-[#6B5A40]">COMMERCIAL FENG SHUI · SINGAPORE</p><h2 className="mt-4 text-3xl font-bold">{t("工厂风水实战：生意好转与回款反馈","Factory Feng Shui: Client Feedback After One Month")}</h2><p className="mt-4 leading-7">{t("2026年9月，结合奇门遁甲与现场风水调整，客户约一个月后反馈经营好转、账款陆续收回。","Following a September 2026 Qimen Dunjia and Feng Shui consultation, the owner reported improved business and incoming payments about a month later.")}</p><Link href={t("/insights/singapore-factory-commercial-feng-shui-case-study-zh","/insights/singapore-factory-commercial-feng-shui-case-study")} className="mt-5 inline-flex border-b border-[#6B5A40] pb-1 font-semibold">{t("阅读完整案例","Read the full case study")} →</Link></div></article>
+        <article className="grid gap-6 border-t border-[#B9A37A] py-12 md:grid-cols-2"><figure><Image src="/sme-layout-plants.webp" alt={t("新加坡企业风水现场植物布局","Singapore commercial Feng Shui project plant arrangement")} width={1280} height={720} className="h-auto w-full" /></figure><div><p className="text-xs tracking-widest text-[#6B5A40]">COMMERCIAL FENG SHUI · SINGAPORE</p><h2 className="mt-4 text-3xl font-bold">{t("工厂风水实战：生意好转与回款反馈","Factory Feng Shui: Client Feedback After One Month")}</h2><p className="mt-4 leading-7">{t("2026年9月，结合奇门遁甲与现场风水调整，客户约一个月后反馈经营好转、账款陆续收回。经营与回款取决于多种因素，不作业绩承诺。","Following a September 2026 Qimen Dunjia and Feng Shui consultation, the owner reported improved business and incoming payments about a month later. Business and payment outcomes depend on many factors and are not guaranteed.")}</p><Link href={t("/insights/singapore-factory-commercial-feng-shui-case-study-zh","/insights/singapore-factory-commercial-feng-shui-case-study")} className="mt-5 inline-flex border-b border-[#6B5A40] pb-1 font-semibold">{t("阅读完整案例","Read the full case study")} →</Link></div></article>
         {studies.map((study,index)=>(
           <article id={index===0?"singapore-sme":undefined} key={study.title} className="scroll-mt-28 grid gap-8 border-t border-[#B9A37A] py-12 md:grid-cols-[1fr_1.5fr] md:gap-16 md:py-20">
             <header>
