@@ -98,7 +98,7 @@ function CaseStudiesContent() {
       result:
         t("从客户到学员，她的转变不是因为一句承诺，而是一次咨询让她看见新的方向。奇门咨询不替代医疗专业意见，健康问题请遵循医生指导。","From client to student, her turning point came from a consultation that offered a new perspective, rather than a promise. Qimen consultation does not replace professional medical advice; for health matters, follow your doctor’s guidance."),
     },
-    { category: "Commercial Space · Singapore", title: "Commercial Space & Business Environment", zhTitle: "新加坡中小企业商业空间规划", situation: t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance."), observation: t("从实际经营环境出发进行现场风水评估。","The advisory included an on-site Feng Shui assessment of the business environment."), adjustment: t("提供空间布局调整建议。","Spatial layout recommendations were provided."), result: t("客户反馈应收款项得到回收，经营活动有所改善。","The client reported recovery of outstanding payments and improved business activity.") },
+    { category: "Commercial Space · Singapore", title: "Commercial Space & Business Environment", zhTitle: "新加坡中小企业商业空间规划", situation: t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance."), observation: t("从实际经营环境出发进行现场风水评估。","The advisory included an on-site Feng Shui assessment of the business environment."), adjustment: t("提供空间布局调整建议。","Spatial layout recommendations were provided."), result: t("据客户反馈，风水布局调整后，部分应收账款陆续收回，企业经营状况较此前明显好转。","The client reported that, following the Feng Shui layout adjustments, some outstanding receivables were collected and business conditions improved noticeably.") },
     {
       category: "Timing Alignment",
       title: "When Expansion Created More Friction Than Growth",
