@@ -49,7 +49,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="mb-4 text-base font-semibold leading-relaxed text-[#F5F2EC]">
-              {t("您身边的奇门遁甲与风水专家", "Your Trusted Qimen & Feng Shui Specialist")}
+              {t("您身边的奇门遁甲决策与风水专家。", "Your Trusted Specialist in Qimen Decision-Making & Feng Shui")}
             </p>
             <p className="max-w-md text-sm leading-7 text-[#E5E1D8]">
               {t(
