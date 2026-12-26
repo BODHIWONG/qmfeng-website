@@ -13,8 +13,8 @@ export default function CasesSection(){
       <div className="mx-auto max-w-6xl px-6">
         <header className="mb-12 border-b border-[#B9A37A] pb-8">
           <p className="text-xs tracking-[0.24em] text-[#6B5A40]">SELECTED CASES / SINGAPORE</p>
-          <h2 className="mt-5 text-4xl leading-tight md:text-6xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("真实项目，真实情境。","Real projects. Real decisions.")}</h2>
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#55534F]">{t("从企业实际需求出发，呈现现场评估、空间规划与客户反馈；每个项目都有不同的现实条件。","Explore actual business needs, on-site assessments, spatial recommendations and client-reported outcomes. Every project has its own context.")}</p>
+          <h2 className="mt-5 text-4xl leading-tight md:text-6xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("真实案例，实战见证。","Real cases. Experience in practice.")}</h2>
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#55534F]">{t("从大型企业到本地中小企业，每一个项目都承载着客户的信任。通过现场勘察、专业分析、风水布局与客户反馈，了解启明遁甲的实战方法。","From large corporations to local SMEs, every project begins with a client's trust. Explore Qimen Strategy's practical approach through site assessments, analysis, Feng Shui recommendations and client feedback.")}</p>
         </header>
         <article className="mb-16 border-b border-[#B9A37A] pb-12">
           <div className="grid gap-2 md:grid-cols-[1.4fr_1fr]">
@@ -48,7 +48,7 @@ export default function CasesSection(){
           <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-10 lg:p-10">
             <div>
               <p className="text-sm font-semibold text-[#E6C58D]">{t("新加坡办公室风水实战 · 客户反馈","Singapore office Feng Shui · Client feedback")}</p>
-              <h3 className="mt-4 font-serif text-3xl leading-tight text-balance sm:text-4xl lg:text-[2.75rem]">{t("办公室调整后客户反馈案例","Client feedback after office layout adjustment")}</h3>
+              <h3 className="mt-4 font-serif text-3xl leading-tight text-balance sm:text-4xl lg:text-[2.75rem]">{t("办公室风水调整后，客户两次报喜","Office Feng Shui: two positive client updates")}</h3>
               <p className="mt-4 max-w-lg leading-7 text-[#E6DED0]">{t("黄启明老师结合奇门遁甲进行办公室风水动线调整。以下是老客户随后两次反馈的记录。","Huang Qiming assessed and adjusted an office layout using Qimen Feng Shui. Here are the client's two subsequent updates.")}</p>
               <Link href={t("/insights/singapore-office-feng-shui-eight-orders-case-zh","/insights/singapore-office-feng-shui-eight-orders-case")} className="mt-6 inline-flex min-h-11 items-center gap-2 bg-[#D9AF63] px-5 text-sm font-semibold text-[#14251C] transition-colors hover:bg-[#E6C58D]">{t("阅读完整实战案例","Read the full case")}<ArrowRight size={16}/></Link>
             </div>
