@@ -14,6 +14,24 @@ function CaseStudiesContent() {
 
   const studies = [
     {
+      category: "Corporate Decision \u00b7 Acquisition",
+      title: "Over S$1 Billion Acquisition \u2014 I Advised the Client to Walk Away",
+      zhTitle: "\u8d85\u8fc710\u4ebf\u65b0\u5e01\u5e76\u8d2d\u00b7\u6211\u529d\u5ba2\u6237\u653e\u5f03",
+      situation: t("\u4e00\u7b14\u8d85\u8fc710\u4ebf\u65b0\u5e01\u7684\u5e76\u8d2d\u6446\u5728\u9762\u524d\uff0c\u8868\u9762\u770b\u662f\u673a\u4f1a\uff0c\u5ba2\u6237\u8bf7\u9ec4\u542f\u660e\u8001\u5e08\u4ee5\u5947\u95e8\u76d8\u9762\u770b\u6e05\u5185\u90e8\u771f\u76f8\u518d\u51b3\u5b9a\u3002","An acquisition of over S$1 billion sat on the table, looking like an opportunity. The client asked Master Huang to read the Qimen chart and see the inside truth before deciding."),
+      observation: t("\u76d8\u9762\u770b\u5230\u6807\u7684\u5185\u90e8\u6709\u5f88\u591a\u7ea0\u7f20\u4e0d\u6e05\u7684\u95ee\u9898\uff1a\u4e00\u65e6\u5e76\u8d2d\uff0c\u4e0d\u4ec5\u672c\u91d1\u53d7\u635f\uff0c\u8fd8\u4f1a\u62d6\u4f4f\u6838\u5fc3\u7cbe\u529b\u3002","The chart showed many tangled internal problems in the target: once acquired, not only would principal be damaged, it would also drain core energy."),
+      adjustment: t("\u9ec4\u8001\u5e08\u660e\u786e\u5efa\u8bae\u6b62\u6b65\u653e\u5f03\uff1a\u770b\u6e05\u518d\u843d\u5b50\uff0c\u6709\u65f6\u653e\u5f03\u624d\u662f\u4fdd\u4f4f\u672c\u91d1\u3002","Master Huang clearly advised walking away: see clearly before placing the stone; sometimes giving up protects the principal."),
+      result: t("\u5ba2\u6237\u53cd\u9988\u6574\u7406\uff1b\u7ed3\u679c\u56e0\u4eba\u800c\u5f02\uff0c\u4e0d\u4f5c\u6548\u679c\u4fdd\u8bc1\u3002","Client feedback, edited; results vary and are not guaranteed."),
+    },
+    {
+      category: "Corporate Feng Shui \u00b7 Immigration Consultancy",
+      title: "Immigration & Study Consultancy: Consecutive Big Deals After Office Adjustment",
+      zhTitle: "\u79fb\u6c11\u7559\u5b66\u987e\u95ee\u00b7\u529e\u516c\u5ba4\u8c03\u6574\u540e\u8fde\u7eed\u5f00\u5927\u5355",
+      situation: t("\u4e0a\u6708\u4e00\u5bb6\u79fb\u6c11\u7559\u5b66\u987e\u95ee\u516c\u53f8\u8bf7\u9ec4\u542f\u660e\u8001\u5e08\u8c03\u6574\u529e\u516c\u5ba4\u98ce\u6c34\u3002","Last month an immigration and study consultancy invited Master Huang to adjust its office Feng Shui."),
+      observation: t("\u4ee5\u4f20\u7edf\u98ce\u6c34\u5bdf\u5730\u5229\u3001\u5947\u95e8\u5bdf\u5929\u65f6\u3001\u516b\u5b57\u5bdf\u4eba\u548c\u4e09\u672f\u5408\u53c2\uff0c\u770b\u529e\u516c\u5ba4\u5c40\u9762\u4e0e\u65f6\u673a\u3002","Traditional Feng Shui, Qimen timing and BaZi were read together to assess the office layout and timing."),
+      adjustment: t("\u73b0\u573a\u9010\u4e00\u8c03\u6574\u529e\u516c\u5ba4\u98ce\u6c34\u5e03\u5c40\u3002","The office Feng Shui layout was adjusted on site, item by item."),
+      result: t("\u8c03\u6574\u540e\u5ba2\u6237\u53cd\u9988\u8fde\u7eed\u5f00\u5927\u5355\uff0c\u5e76\u540c\u610f\u516c\u5f00\u5206\u4eab\uff1b\u7ed3\u679c\u56e0\u4eba\u800c\u5f02\u3002","After the adjustment the client reported consecutive big deals and consented to share; results vary."),
+    },
+    {
       category: "Residential Feng Shui \u00b7 Resale Home",
       title: "Resale Home: The Chart Named the Kitchen Leak and Ceiling Mould Before We Arrived",
       zhTitle: "\u4e8c\u624b\u623f\u98ce\u6c34\uff1a\u76d8\u9762\u5148\u8bf4\u51fa\u53a8\u623f\u6f0f\u6c34\u3001\u5c4b\u9876\u9709\u70b9",
