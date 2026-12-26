@@ -13,6 +13,13 @@ export default function SiteStructuredData() {
     legalName: "QIMING FENG SHUI WISDOM PTE. LTD.",
     url: "https://www.qmfeng.com",
     telephone: "+65 8941 8791",
+    sameAs: [
+      "https://www.instagram.com/qimenstrategysg/",
+      "https://www.facebook.com/QimenStrategy",
+      "https://www.threads.com/@qimen.strategy",
+      "https://www.youtube.com/@QimenStrategysg",
+      "https://www.tiktok.com/@qimenstrategy",
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: "Blk 210 New Upper Changi Road #01-729",
