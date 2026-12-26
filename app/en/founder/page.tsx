@@ -4,7 +4,7 @@ import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
   title: "Huang Qiming | Qimen Dunjia Instructor, Feng Shui & Decision Consultant",
-  description: "Huang Qiming, founder of Qimen Strategy, brings 18 years of Qimen Dunjia practice to decision consultations, Feng Shui and courses in Singapore, with positive psychology instructor training at Tsinghua University.",
+  description: "Huang Qiming, founder of Qimen Strategy Feng Shui, brings 18 years of Qimen Dunjia practice to decision consultations, Feng Shui and courses in Singapore, with positive psychology instructor training at Tsinghua University.",
   alternates: {
     canonical: "https://www.qmfeng.com/en/founder",
     languages: {
