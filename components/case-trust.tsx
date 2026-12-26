@@ -17,8 +17,8 @@ export default function CaseTrust() {
   ];
   return (
     <section className="mx-auto max-w-6xl px-4 py-8">
-      <h2 className="mb-2 text-center text-2xl font-semibold">{t("真实案例 · 专业分析 · 实战破局", "Real cases · Professional insight · Practical ways forward")}</h2>
-      <p className="mb-8 text-center text-sm opacity-80">{t("案例源于服务经历及客户反馈，部分内容匿名整理。个案成果受多种因素影响，不代表对未来结果的承诺。", "Cases draw on service experiences and client feedback, with some details anonymised. Individual outcomes depend on many factors and do not promise future results.")}</p>
+      <h2 className="mb-2 text-center text-2xl font-semibold">{t("真实案例 · 专业智慧 · 实战破局", "Real cases · Professional insight · Practical ways forward")}</h2>
+      <p className="mb-8 text-center text-sm opacity-80">{t("十八年实战，每一份信任都值得珍惜。以下案例记录真实服务经历与客户反馈，部分内容匿名整理。个案结果受多种因素影响，不代表未来结果的承诺。", "Eighteen years of practice, built on client trust. These cases record real service experiences and client feedback, with some details anonymised. Individual outcomes depend on many factors and are not guarantees of future results.")}</p>
       <div className="grid gap-4 md:grid-cols-2">
         {cases.map(c => (
           <a key={c.t} href={c.href} className="rounded-xl border p-6 hover:shadow-md">
