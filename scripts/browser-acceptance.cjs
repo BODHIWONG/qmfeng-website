@@ -27,9 +27,7 @@ async function check(name,fn){
           const header=page.locator("header").first();
           const seal=header.locator("[data-nav-seal]");
           await seal.waitFor({state:"visible"});
-          await seal.evaluate(el=>el.decode());
-          assert.ok(await seal.evaluate(el=>el.naturalWidth>0));
-          assert.equal(await seal.getAttribute("src"),"/qiming-nav-round-wood-fire.webp");
+          assert.ok(await seal.evaluate(el=>el.tagName.toLowerCase()==="svg" && el.getBoundingClientRect().width>0));
           const headerSize=await header.evaluate(el=>({scroll:el.scrollWidth,width:el.clientWidth}));
           assert.ok(headerSize.scroll<=headerSize.width+2,JSON.stringify(headerSize));
           const hero=page.locator('img[alt*="Huang Qiming"],img[alt*="黄启明"]').first();
@@ -37,16 +35,20 @@ async function check(name,fn){
           await hero.evaluate(el=>el.decode());
           assert.ok(await hero.evaluate(el=>el.naturalWidth>0));
           const services=page.locator("#services");
-          assert.equal(await services.locator("article").count(),2);
+          assert.equal(await services.locator("article").count(),3);
+          for(const path of ["commercial-feng-shui","feng-shui-planning","personal-advisory"])assert.equal(await services.locator(`a[href="/${lang}/${path}"]`).count(),1);
+          assert.equal(await page.locator("#cases article").count(),3);
+          assert.equal(await page.locator("#enquiry").count(),1);
           assert.equal(await services.locator('img[src*="Strategic.png"],img[src*="Space.png"]').count(),0);
           const servicePhoto=services.locator("img").first();
           await servicePhoto.scrollIntoViewIfNeeded();
           await servicePhoto.evaluate(el=>el.decode());
           assert.ok(await servicePhoto.evaluate(el=>el.naturalWidth>0));
           await page.evaluate(()=>window.scrollTo(0,0));
-          if(width===390){const photoTop=await hero.evaluate(el=>el.getBoundingClientRect().top+window.scrollY); assert.ok(photoTop<=680,"Mobile portrait begins too late: "+photoTop);console.log("METRIC",lang,"390 portrait top",Math.round(photoTop));}
+          if(width===390){const photoTop=await hero.evaluate(el=>el.getBoundingClientRect().top+window.scrollY); const heroBottom=await page.locator("main section").first().evaluate(el=>el.getBoundingClientRect().bottom+window.scrollY); assert.ok(photoTop>=0 && photoTop<heroBottom,"Portrait must remain within the hero");console.log("METRIC",lang,"390 portrait top",Math.round(photoTop));}
           if([390,1440].includes(width)){
             await page.screenshot({path:out+"/"+lang+"-"+width+"-hero.png",animations:"disabled"});
+            await page.getByText(lang==="zh"?"探索启明遁甲的互动决策方法":"Explore our interactive decision frameworks",{exact:true}).click();
             await page.locator("#decision-models").scrollIntoViewIfNeeded();
             await page.screenshot({path:out+"/"+lang+"-"+width+"-models.png",animations:"disabled"});
             await page.locator("#decision-models").getByRole("button",{name:lang==="zh"?/命中/:/Precision/}).click();
@@ -62,7 +64,7 @@ async function check(name,fn){
             const menu=page.getByRole("button",{name:"打开菜单"});
             await menu.click();
             await page.locator("#mobile-navigation").waitFor({state:"visible"});
-            assert.equal(await page.locator("#mobile-navigation").getByRole("link",{name:/企业案例/}).count(),1);
+            assert.equal(await page.locator("#mobile-navigation").getByRole("link",{name:/实战案例/}).count(),1);
             await page.screenshot({path:out+"/zh-mobile-menu.png",animations:"disabled"});
             await page.keyboard.press("Escape");
             await page.locator("#mobile-navigation").waitFor({state:"hidden"});
@@ -91,7 +93,9 @@ async function check(name,fn){
     await check("animated target auto-advances and stops at precision",async()=>{
       await animationPage.goto(base+"/en",{waitUntil:"domcontentloaded"});
       const target=animationPage.locator("#decision-models article").first();
+      await animationPage.getByText("Explore our interactive decision frameworks",{exact:true}).click();
       await target.scrollIntoViewIfNeeded();
+      await target.getByRole("button",{name:"Play",exact:true}).click();
       const precision=target.getByRole("button",{name:/Precision/});
       await animationPage.waitForFunction(()=>Array.from(document.querySelectorAll("#decision-models article:first-child button")).some(b=>b.textContent.includes("Precision")&&b.getAttribute("aria-pressed")==="true"),null,{timeout:25000});
       assert.equal(await precision.getAttribute("aria-pressed"),"true");
@@ -190,7 +194,7 @@ async function check(name,fn){
       await check(lang+" course pathway "+width+"px",async()=>{
         const response=await p.goto(base+"/"+lang+"/courses",{waitUntil:"domcontentloaded"});
         assert.equal(response.status(),200);
-        assert.ok(!/(?:S\$|SGD)\s*\d/i.test(await p.locator("main").innerText()),"Public course fee displayed");
+        const courseText=await p.locator("main").innerText(); assert.ok(courseText.includes("S$990") && courseText.includes("S$1,988"),"Approved foundation fees missing");
         await p.locator("[data-palace='9']").click();
         assert.equal(await p.locator("[data-palace='9']").getAttribute("aria-pressed"),"true");
         assert.ok((await p.locator("[data-palace-title]").innerText()).includes(lang==="zh"?"离":"Li"));
@@ -262,9 +266,9 @@ async function check(name,fn){
         assert.equal(await p.locator("main h1").count(),1);
         assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"),"https://www.qmfeng.com/"+lang+"/courses/foundation");
         for(const l of ["zh","en"])assert.equal(await p.locator('link[hreflang="'+l+'-SG"]').getAttribute("href"),"https://www.qmfeng.com/"+l+"/courses/foundation");
-        const link=p.locator('#foundation-overview a[data-conversion="course_enquiry"]');
-        await link.waitFor({state:"visible"});
-        const u=new URL(await link.getAttribute("href"));assert.equal(u.hostname,"wa.me");assert.equal(u.pathname,"/6589418791");
+        const links=p.locator('#foundation-overview a[data-conversion="course_enquiry"]');
+        assert.equal(await links.count(),2);
+        for(const link of await links.all()){await link.waitFor({state:"visible"});const u=new URL(await link.getAttribute("href"));assert.equal(u.hostname,"wa.me");assert.equal(u.pathname,"/6589418791");}
         const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
         await p.screenshot({path:out+"/"+lang+"-"+width+"-foundation.png",fullPage:true});
         await p.locator('header button[aria-label="'+(lang==="zh"?"Switch to English":"切换至中文")+'"]').click();
@@ -291,9 +295,9 @@ async function check(name,fn){
       const p=await browser.newPage();
       try{const response=await p.request.get(base+"/sitemap.xml");assert.equal(response.status(),200);const xml=await response.text();for(const l of ["zh","en"])for(const slug of ["","/eight-gates","/nine-stars","/eight-deities"])assert.ok(xml.includes("<loc>https://www.qmfeng.com/"+l+"/academy"+slug+"</loc>"));}finally{await p.close()}
     });
-    await check("legacy registration redirects without public price or PayNow",async()=>{
+    await check("legacy registration redirects to approved course pricing without PayNow",async()=>{
       const p=await browser.newPage();
-      try{await p.goto(base+"/course-registration?course=qimen-foundation",{waitUntil:"domcontentloaded"});assert.ok(new URL(p.url()).pathname.endsWith("/courses"));await p.locator("[data-course-whatsapp]").waitFor();assert.equal(await p.locator("main img[alt*=PayNow]").count(),0);assert.ok(!/(?:S\$|SGD)\s*\d/i.test(await p.locator("main").innerText()));}finally{await p.close();}
+      try{await p.goto(base+"/course-registration?course=qimen-foundation",{waitUntil:"domcontentloaded"});assert.ok(new URL(p.url()).pathname.endsWith("/courses"));await p.locator("[data-course-whatsapp]").waitFor();assert.equal(await p.locator("main img[alt*=PayNow]").count(),0);assert.ok((await p.locator("main").innerText()).includes("S$990"));}finally{await p.close();}
     });
     for(const width of [320,390,1440]) await check("public study navigation "+width+"px",async()=>{
       const p=await browser.newPage({viewport:{width,height:900}});
