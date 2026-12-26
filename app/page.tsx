@@ -33,8 +33,8 @@ function ProfessionalValues() {
       <div className="mx-auto max-w-6xl">
         <header className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold tracking-[.18em] text-[#D5BC88]">QIMEN STRATEGY · 启明遁甲</p>
-          <h2 id="professional-values-heading" className="mt-4 font-serif text-3xl font-semibold leading-tight text-[#E5D1A4] sm:text-4xl lg:text-5xl">{t("正心正念 · 系统分析，辅助决策", "Integrity in purpose. Systematic analysis for decisions.")}</h2>
-          <p className="mt-3 text-base font-medium leading-7 text-[#F5EBDD] sm:text-lg">{t("启明遁甲四大专业价值", "The four professional values of Qimen Strategy")}</p>
+          <h2 id="professional-values-heading" className="mt-4 font-serif text-3xl font-semibold leading-tight text-[#E5D1A4] sm:text-4xl lg:text-5xl">{t("正心正念 · 智慧破局 · 真诚利他", "Integrity in purpose. Wisdom in action. Service to others.")}</h2>
+          <p className="mt-3 text-base font-medium leading-7 text-[#F5EBDD] sm:text-lg">{t("以东方智慧助力人生与商业决策", "Eastern wisdom for life and business decisions")}</p>
         </header>
         <ol className="mt-9 grid list-none grid-cols-1 gap-x-8 gap-y-6 border-y border-[#75684B] py-7 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((value) => (
@@ -48,8 +48,8 @@ function ProfessionalValues() {
           ))}
         </ol>
         <div className="mx-auto mt-8 max-w-3xl text-center">
-          <p className="text-base leading-8 text-[#E5D1A4] sm:text-lg">{t("不贩卖焦虑，不依赖法器销售。", "No fear-based selling. No reliance on selling talismans or auspicious objects.")}</p>
-          <p className="mt-1 text-base leading-8 text-[#F5EBDD] sm:text-lg">{t("用真实案例说话，用专业服务赢得信任。", "Let real cases speak, and earn trust through professional service.")}</p>
+          <p className="text-base leading-8 text-[#E5D1A4] sm:text-lg">{t("术数是工具，智慧是根本，利他是初心。", "Classical metaphysics is our tool; wisdom is our foundation; serving others is our purpose.")}</p>
+          <p className="mt-1 text-base leading-8 text-[#F5EBDD] sm:text-lg">{t("以专业找准问题，以实战探索破局之道，以真实案例赢得信任。", "Identify the real issues, explore practical solutions and earn trust through real cases.")}</p>
           <p className="mt-5 font-serif text-xl font-semibold leading-8 text-[#D5BC88] sm:text-2xl">{t("正心正念，用心服务，诚信待人。", "Act with integrity, serve with care, and treat people sincerely.")}</p>
           <div className="mx-auto mt-7 grid max-w-xl gap-3 sm:grid-cols-2">
             <a href={"https://wa.me/6589418791?text=" + encodeURIComponent(enquiry)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center bg-[#D5BC88] px-4 py-3 text-center text-sm font-semibold text-[#172C24] hover:bg-[#E5D1A4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5D1A4]">{t("预约决策或风水咨询", "Enquire about a consultation")} <span aria-hidden="true" className="ml-2">→</span></a>
