@@ -20,6 +20,7 @@ const LOCALIZED_PATHS = new Set([
   "/founder",
   "/contact",
   "/contact-success",
+  "/feng-shui-lab",
 ]);
 
 export function useLocalizedHref() {
