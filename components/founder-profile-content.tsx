@@ -2,6 +2,7 @@
 
 import { ArrowRight, BriefcaseBusiness, Compass, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import MasterPhotos from "@/components/master-photos";
 import FounderCredentials from "@/components/founder-credentials";
 import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
@@ -27,7 +28,7 @@ export default function FounderProfileContent() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(214,173,99,0.18),transparent_34%)]" />
         <div className="container relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#B9A37A]">{t("启明遁甲（Qimen Strategy）创始人","Founder of Qimen Strategy · Singapore")}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#B9A37A]">{t("启明遁甲（Qimen Strategy Feng Shui）创始人","Founder of Qimen Strategy Feng Shui · Singapore")}</p>
             <h1 className="mt-6 text-5xl font-semibold leading-[0.98] text-[#F5F2EC] md:text-7xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
               {t("黄启明", "Huang Qiming")}
             </h1>
@@ -57,7 +58,7 @@ export default function FounderProfileContent() {
             <img src={FOUNDER_IMAGE} alt={t("黄启明｜Qimen Strategy Feng Shui创始人", "Huang Qiming, Founder of Qimen Strategy Feng Shui")} className="aspect-[4/5] w-full object-cover object-center" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-6 md:p-7">
               <p className="text-3xl font-semibold text-[#F5F2EC]" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>{t("黄启明", "Huang Qiming")}</p>
-              <p className="mt-2 text-sm font-semibold leading-6 text-[#B9A37A]">{t("启明遁甲创始人","Founder of Qimen Strategy")}</p>
+              <p className="mt-2 text-sm font-semibold leading-6 text-[#B9A37A]">{t("启明遁甲创始人","Founder of Qimen Strategy Feng Shui")}</p>
             </div>
           </div>
         </div>
@@ -109,7 +110,7 @@ export default function FounderProfileContent() {
       <section className="bg-[#17372B] px-5 py-14 text-[#F5F2EC] md:py-20">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-serif text-3xl font-semibold text-[#E6C58D] sm:text-4xl">{t("以智慧助力破局，以利他之心践行东方智慧", "Eastern wisdom in action, with service to others at heart")}</h2>
-          <p className="mt-5 max-w-3xl leading-8">{t("十八年来，黄启明老师秉持正心正念，将传统东方智慧运用于人生选择、企业经营与风水实践。一个个真实案例与客户的反馈，记录着专业实践的积累，也见证了真诚待人、用心服务的初心。启明遁甲以实战分析和因人、因事、因地的方案为核心，不贩卖焦虑，不以吉祥物销售为核心。","For 18 years, Huang Qiming has brought traditional Eastern wisdom to life decisions, business challenges and Feng Shui practice. Real cases and client feedback reflect both his practical experience and his commitment to serving others with sincerity and care. Qimen Strategy focuses on practical analysis and tailored recommendations, not fear-based selling or the sale of auspicious objects.")}</p>
+          <p className="mt-5 max-w-3xl leading-8">{t("十八年来，黄启明老师秉持正心正念，将传统东方智慧运用于人生选择、企业经营与风水实践。一个个真实案例与客户的反馈，记录着专业实践的积累，也见证了真诚待人、用心服务的初心。启明遁甲以实战分析和因人、因事、因地的方案为核心，不贩卖焦虑，不以吉祥物销售为核心。","For 18 years, Huang Qiming has brought traditional Eastern wisdom to life decisions, business challenges and Feng Shui practice. Real cases and client feedback reflect both his practical experience and his commitment to serving others with sincerity and care. Qimen Strategy Feng Shui focuses on practical analysis and tailored recommendations, not fear-based selling or the sale of auspicious objects.")}</p>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2">
             {[
               [t("以命理认识自己","Know yourself through classical metaphysics"),t("以传统命理为认识自身与反思选择的文化视角。","Use traditional metaphysics as a cultural lens for self-reflection.")],
@@ -189,6 +190,7 @@ export default function FounderProfileContent() {
           </Link>
         </div>
       </section>
+      <MasterPhotos />
     </main>
   );
 }
