@@ -99,7 +99,7 @@ export default function FounderProfileContent() {
           <p className="mt-7 text-right text-lg font-medium text-[#35322E]">{t("—— 黄启明", "— Huang Qiming")}</p>
           <div className="mt-12 border-t border-[#D5C5AF] pt-8 text-center md:mt-16 md:pt-10">
             <p className="font-serif text-lg font-semibold text-[#701C2B]">{t("启明遁甲", "Qimen Strategy Feng Shui")}</p>
-            <p className="mt-2 text-xs font-medium tracking-[0.16em] text-[#6B5A40]">QIMEN STRATEGY FENG SHUI</p>
+            <p className="mt-2 text-xs font-medium tracking-[0.16em] text-[#6B5A40]">{t("QIMEN STRATEGY FENG SHUI", "启明遁甲")}</p>
             <p className="mt-4 text-sm font-medium text-[#701C2B]">{t("正心正念 · 智慧破局 · 真诚利他", "Integrity in purpose · Wisdom in action · Service to others")}</p>
             <p className="mt-2 text-sm text-[#55534F]">{t("您身边的奇门遁甲决策与风水专家。", "Your Trusted Specialist in Qimen Decision-Making & Feng Shui")}</p>
           </div>
