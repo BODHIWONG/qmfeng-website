@@ -83,7 +83,7 @@ export default function PersonalAdvisoryContent() {
             </div>
             <div className="border-l border-[#B9A37A]/40 pl-5 text-sm leading-7 text-[#DAD6CE]">
               <p className="text-xs tracking-[.17em] text-[#B9A37A]">YOUR DECISION / YOUR PACE</p>
-              <p className="mt-3">{t("先选择，再沟通。个人专题咨询 S$398 起，商业专题 S$698 起，综合决策 S$1,698 起；具体范围与费用预约前确认。","Personal consultation from S$398, business from S$698 and complex decisions from S$1,698. Scope and fees are confirmed before booking.")}</p>
+              <p className="mt-3">{t("个人专题咨询 S$398 起，商业专题 S$698 起，综合决策 S$1,698 起；具体范围与费用预约前确认。","Personal consultation from S$398, business from S$698 and complex decisions from S$1,698. Scope and fees are confirmed before booking.")}</p>
             </div>
           </div>
           <div className="mx-auto mt-6 flex max-w-6xl flex-wrap gap-3">
@@ -95,7 +95,7 @@ export default function PersonalAdvisoryContent() {
           <div className="mx-auto max-w-6xl">
             <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-[#C9C3B8] pb-5">
               <div><p className="text-xs font-semibold tracking-[.2em] text-[#6B5A40]">01 / {t("选择咨询方向","CHOOSE AN AREA")}</p><h2 className="mt-3 font-serif text-3xl md:text-4xl">{t("你正在面对什么样的选择？","What kind of decision are you facing?")}</h2></div>
-              <p className="text-sm text-[#55534F]">{t("点击卡片或主题，开始定制咨询。","Choose a card or topic to personalise your enquiry.")}</p>
+              <p className="text-sm text-[#55534F]">{t("选择适合您的咨询方向与主题。","Choose the consultation type and topic that best fit your needs.")}</p>
             </div>
             <div className="grid items-stretch gap-4 lg:grid-cols-3">
               {tiers.map((item,i)=>{
@@ -119,7 +119,7 @@ export default function PersonalAdvisoryContent() {
             </div>
             <section id="consultation-builder" ref={builder} tabIndex={-1} aria-labelledby="builder-heading" className="mt-12 scroll-mt-28 border border-[#C9C3B8] bg-[#E9E5DD] p-5 sm:p-8 md:mt-16 md:p-10">
               <div className="flex flex-wrap justify-between gap-4 border-b border-[#C9C3B8] pb-6">
-                <div><p className="text-xs font-semibold tracking-[.2em] text-[#6B5A40]">02 / {t("定制你的咨询","PERSONALISE YOUR ENQUIRY")}</p><h2 id="builder-heading" className="mt-3 font-serif text-3xl md:text-4xl">{t("从你的实际情况开始。","Start with your situation.")}</h2></div>
+                <div><p className="text-xs font-semibold tracking-[.2em] text-[#6B5A40]">02 / {t("明确咨询需求","CLARIFY YOUR ENQUIRY")}</p><h2 id="builder-heading" className="mt-3 font-serif text-3xl md:text-4xl">{t("告诉我们您正在面对的具体问题。","Tell us about the decision you are facing.")}</h2></div>
                 <button type="button" onClick={reset} className="flex min-h-11 items-center gap-2 self-start text-sm text-[#6B5A40] hover:text-[#202124]"><RotateCcw size={15}/>{t("重新选择","Reset")}</button>
               </div>
               <div className="mt-7 grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
