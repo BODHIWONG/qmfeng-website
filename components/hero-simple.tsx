@@ -53,7 +53,7 @@ export default function HeroSimple(){
         </nav>
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           <a href={"https://wa.me/6589418791?text="+encodeURIComponent(t("黄老师您好，我想预约奇门遁甲或风水咨询。","Hello Master Qiming, I would like to book a Qimen or Feng Shui consultation."))} data-conversion="enquiry_whatsapp" target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center bg-[#D9AF63] px-3 py-3 text-center text-sm font-semibold text-[#171B18] hover:bg-[#E6DED0]">{t("WhatsApp 预约黄老师","Book with Master Qiming")}</a>
-          <Link href="/appointment" className="flex min-h-12 items-center justify-center border border-[#C8A66B]/65 px-3 py-3 text-center text-sm font-semibold text-[#FFF9EF] hover:bg-[#294032]">{t("在线预约表单","Book via appointment form")}</Link>
+          <Link href="/appointment" className="flex min-h-12 items-center justify-center border border-[#C8A66B]/65 px-3 py-3 text-center text-sm font-semibold text-[#FFF9EF] hover:bg-[#294032]">{t("在线预约咨询","Request an appointment online")}</Link>
         </div>
         <a href="#annual-bazi" className={`mt-5 flex min-h-14 items-center gap-2 border-y border-[#C8A66B]/35 py-3 text-sm text-[#E2C48A] hover:text-white sm:text-base ${springFestival2027 ? "spring-festival-hero-link" : ""}`}>
           <CalendarDays size={18} className="shrink-0" aria-hidden/>
@@ -86,7 +86,7 @@ export default function HeroSimple(){
             </div>
           </div>
         </details>
-        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1"><Link href={localizeHref("/case-studies")} className="inline-flex min-h-10 items-center gap-2 text-sm text-[#E7E1D5] hover:underline">{t("查看真实实战案例","Explore real cases")}<ArrowUpRight size={15}/></Link><Link href={localizeHref("/founder")} className="inline-flex min-h-10 items-center gap-2 text-sm text-[#E7E1D5] hover:underline">{t("了解黄老师的专业经历","Meet Huang Qiming")}<ArrowUpRight size={15}/></Link></div>
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1"><Link href={localizeHref("/case-studies")} className="inline-flex min-h-10 items-center gap-2 text-sm text-[#E7E1D5] hover:underline">{t("查看真实案例","Explore real cases")}<ArrowUpRight size={15}/></Link><Link href={localizeHref("/founder")} className="inline-flex min-h-10 items-center gap-2 text-sm text-[#E7E1D5] hover:underline">{t("了解黄老师的专业经历","Meet Huang Qiming")}<ArrowUpRight size={15}/></Link></div>
       </div>
       <figure className="relative min-h-[340px] overflow-hidden border-t border-[#C8A66B]/35 lg:border-l bg-[#141815] sm:min-h-[480px] lg:min-h-full">
         <Image src="/images/master-office-luopan.jpg" alt={t("启明遁甲创始人黄启明","Huang Qiming, founder of Qimen Strategy Feng Shui")} fill priority sizes="(max-width: 1023px) 100vw, 49vw" className="brand-photo object-cover object-[30%_center]"/>
