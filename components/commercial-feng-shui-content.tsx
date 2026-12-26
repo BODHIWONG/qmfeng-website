@@ -26,7 +26,7 @@ function whatsappLink(message: string) {
 }
 
 const GENERAL_WHATSAPP_MESSAGE =
-  "Hello Qimen Strategy, I would like to enquire about Commercial Feng Shui. Property type: Office / Factory / Warehouse / Corporate Building. Approximate size: ____. Location: ____. Industry: ____. My main business concern is: ____.";
+  "Hello Qimen Strategy Feng Shui, I would like to enquire about Commercial Feng Shui. Property type: Office / Factory / Warehouse / Corporate Building. Approximate size: ____. Location: ____. Industry: ____. My main business concern is: ____.";
 
 const serviceTypes = [
   {
@@ -43,7 +43,7 @@ const serviceTypes = [
     bulletsZh: ["管理者专注与判断环境", "团队沟通与部门协作", "客户接待与第一印象"],
     bulletsEn: ["Leadership focus and decision environment", "Team communication and collaboration", "Client reception and first impression"],
     message:
-      "Hello Qimen Strategy, I would like to enquire about Office Feng Shui. Property type: Office. Approximate size: ____. Location: ____. Industry: ____. Team size: ____. My main concern is: ____. ",
+      "Hello Qimen Strategy Feng Shui, I would like to enquire about Office Feng Shui. Property type: Office. Approximate size: ____. Location: ____. Industry: ____. Team size: ____. My main concern is: ____. ",
   },
   {
     image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85",
@@ -59,7 +59,7 @@ const serviceTypes = [
     bulletsZh: ["生产、仓储与物流动线", "生产区与行政管理关系", "扩建、搬迁及设备安装时机"],
     bulletsEn: ["Production, storage and logistics flow", "Relationship between operations and administration", "Expansion, relocation and equipment-installation timing"],
     message:
-      "Hello Qimen Strategy, I would like to enquire about Factory & Industrial Feng Shui. Property type: Factory / Industrial Facility / Warehouse. Approximate size: ____. Location: ____. Industry: ____. Main production or logistics concern: ____. ",
+      "Hello Qimen Strategy Feng Shui, I would like to enquire about Factory & Industrial Feng Shui. Property type: Factory / Industrial Facility / Warehouse. Approximate size: ____. Location: ____. Industry: ____. Main production or logistics concern: ____. ",
   },
   {
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85",
@@ -75,7 +75,7 @@ const serviceTypes = [
     bulletsZh: ["董事长、CEO及高层管理空间", "多楼层部门关系与组织动线", "总部形象、客户信任与接待体验"],
     bulletsEn: ["Chairperson, CEO and executive spaces", "Cross-floor departmental and organisational flow", "Headquarters image, client confidence and reception experience"],
     message:
-      "Hello Qimen Strategy, I would like to enquire about Corporate Building & Headquarters Feng Shui. Property type: Corporate Building / Headquarters / Multi-storey Office. Approximate size or number of floors: ____. Location: ____. Industry: ____. Main concern: ____. ",
+      "Hello Qimen Strategy Feng Shui, I would like to enquire about Corporate Building & Headquarters Feng Shui. Property type: Corporate Building / Headquarters / Multi-storey Office. Approximate size or number of floors: ____. Location: ____. Industry: ____. Main concern: ____. ",
   },
 ];
 
@@ -272,8 +272,8 @@ export default function CommercialFengShuiContent() {
               </h1>
               <p className="mt-7 max-w-4xl text-base leading-8 text-white/72 md:text-lg">
                 {t(
-                  "启明遁甲的商业风水服务覆盖办公室、工厂与工业空间，以及企业办公大楼与总部。以奇门遁甲时空分析为核心，融合传统风水形势与理气，检查朝向、空间格局、团队及客户动线，结合企业实际经营需求提出针对性方案。",
-                  "Qimen Strategy provides Commercial Feng Shui for offices, factories and industrial facilities, as well as corporate buildings and headquarters. Our method combines Qimen time-space analysis, classical Feng Shui form and Li Qi with an assessment of orientation, layout, staff and visitor circulation, tailored to actual business needs."
+                  "启明遁甲的商业风水服务覆盖办公室、工厂与工业空间，以及企业办公大楼与总部。以奇门遁甲时空分析为核心，运用启明遁甲决策风水实战方法，结合风水形势与理气，检查朝向、空间格局、团队及客户动线，结合企业实际经营需求提出针对性方案。",
+                  "Qimen Strategy Feng Shui provides Commercial Feng Shui for offices, factories and industrial facilities, as well as corporate buildings and headquarters. The Qimen Strategy Feng Shui approach combines Qimen time-space analysis, Feng Shui form and Li Qi with an assessment of orientation, layout, staff and visitor circulation, tailored to actual business needs."
                 )}
               </p>
               <div className="mt-8 flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-[0.11em] text-[#e2bd6b]">
@@ -532,7 +532,7 @@ export default function CommercialFengShuiContent() {
             </div>
             <div className="mt-8 border-t border-[#d6ad63]/30 pt-6">
               <h3 className="text-2xl font-semibold text-[#f4dfb0]">{t("企业风水的核心：识气、察势、调局", "Commercial Feng Shui: understanding qi, reading the situation and refining the layout")}</h3>
-              <p className="mt-3 max-w-3xl leading-7 text-white/70">{t("从古典气论到现代办公室、工厂、仓库及企业总部的实际应用，了解启明遁甲如何结合奇门遁甲与传统风水。", "Explore how classical qi theory and Qimen Dunjia inform the assessment of modern offices, factories, warehouses and headquarters.")}</p>
+              <p className="mt-3 max-w-3xl leading-7 text-white/70">{t("从古典气论到现代办公室、工厂、仓库及企业总部的实际应用，了解启明遁甲如何运用启明遁甲决策风水实战方法。", "Explore how classical qi theory and Qimen Dunjia inform the assessment of modern offices, factories, warehouses and headquarters.")}</p>
               <a href={lang === "zh" ? "/insights/what-is-qi-feng-shui-sheng-qi-singapore-zh" : "/insights/what-is-qi-feng-shui-sheng-qi-singapore"} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[#f4dfb0] underline underline-offset-4">{t("阅读企业风水专题", "Explore the commercial Feng Shui guide")}<ArrowRight size={16}/></a>
             </div>
           </div>

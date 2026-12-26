@@ -181,7 +181,7 @@ function CaseStudiesContent() {
         <article className="border-t border-[#B9A37A] py-12">
           <p className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("办公室风水实战 · 2026年12月","OFFICE FENG SHUI · DECEMBER 2026")}</p>
           <h2 className="mt-4 max-w-4xl font-serif text-3xl font-semibold md:text-4xl">{t("办公室风水调整后，客户两次报喜","Office Feng Shui: two positive client updates")}</h2>
-          <p className="mt-4 max-w-3xl leading-7 text-[#454440]">{t("11月30日，黄启明老师结合奇门遁甲调整老客户的办公室动线。12月6日与17日，客户先后反馈各接到四个大单。本文记录现场分析与客户反馈。经营成果受多种因素影响，不作未来业绩承诺。","On 30 November, Huang Qiming adjusted a returning client's office layout using the traditional Qimen Feng Shui framework. The client reported four major orders on 6 December and four more on 17 December. Read the account of the site assessment and client feedback. Business outcomes depend on many factors; future performance is not guaranteed.")}</p>
+          <p className="mt-4 max-w-3xl leading-7 text-[#454440]">{t("11月30日，黄启明老师结合奇门遁甲调整老客户的办公室动线。12月6日与17日，客户先后反馈各接到四个大单。本文记录现场分析与客户反馈。经营成果受多种因素影响，不作未来业绩承诺。","On 30 November, Huang Qiming adjusted a returning client's office layout using the Qimen Strategy Feng Shui approach. The client reported four major orders on 6 December and four more on 17 December. Read the account of the site assessment and client feedback. Business outcomes depend on many factors; future performance is not guaranteed.")}</p>
           <Link href={t("/insights/singapore-office-feng-shui-eight-orders-case-zh","/insights/singapore-office-feng-shui-eight-orders-case")} className="mt-5 inline-flex border-b border-[#6B5A40] pb-1 font-semibold text-[#6B5A40]">{t("阅读完整案例","Read the full case study")} →</Link>
         </article>
         <article className="grid gap-6 border-t border-[#B9A37A] py-12 md:grid-cols-2"><figure><Image src="/sme-layout-plants.webp" alt={t("新加坡企业风水现场植物布局","Singapore commercial Feng Shui project plant arrangement")} width={1280} height={720} className="h-auto w-full" /></figure><div><p className="text-xs tracking-widest text-[#6B5A40]">COMMERCIAL FENG SHUI · SINGAPORE</p><h2 className="mt-4 text-3xl font-bold">{t("工厂风水实战：生意好转与回款反馈","Factory Feng Shui: Client Feedback After One Month")}</h2><p className="mt-4 leading-7">{t("2026年9月，结合奇门遁甲与现场风水调整，客户约一个月后反馈经营好转、账款陆续收回。经营与回款取决于多种因素，不作业绩承诺。","Following a September 2026 Qimen Dunjia and Feng Shui consultation, the owner reported improved business and incoming payments about a month later. Business and payment outcomes depend on many factors and are not guaranteed.")}</p><Link href={t("/insights/singapore-factory-commercial-feng-shui-case-study-zh","/insights/singapore-factory-commercial-feng-shui-case-study")} className="mt-5 inline-flex border-b border-[#6B5A40] pb-1 font-semibold">{t("阅读完整案例","Read the full case study")} →</Link></div></article>
@@ -199,6 +199,14 @@ function CaseStudiesContent() {
             </div>
           </article>
         ))}
+      </section>
+      <section className="mx-auto max-w-6xl border-t border-[#B9A37A] px-6 py-12">
+        <h2 className="font-serif text-3xl">{t("更多客户经历","More client experiences")}</h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <article className="border border-[#B9A37A]/50 p-6"><h3 className="font-semibold">{t("客户咨询与居家风水调整","Client consultation and residential Feng Shui")}</h3><p className="mt-3 leading-7">{t("客户在咨询生意卡点后，邀请黄老师上门调整风水，随后主动反馈，并同意公开分享。","After discussing business concerns, a client invited Master Huang to assess and adjust their home layout, later volunteered feedback and agreed to share their experience.")}</p></article>
+          <article className="border border-[#B9A37A]/50 p-6"><h3 className="font-semibold">{t("养生馆空间净化 · 客户感受","Wellness centre space cleansing · Client impressions")}</h3><p className="mt-3 leading-7">{t("客户反馈空间感觉通透轻盈，并对服务表示满意。","The client described the space as feeling lighter and more open and expressed satisfaction with the service.")}</p><Link href={localizeHref("/insights")} className="mt-4 inline-flex border-b border-[#6B5A40] pb-1 text-sm font-semibold">{t("阅读更多文章","Read more articles")} →</Link></article>
+        </div>
+        <p className="mt-5 text-sm leading-6 text-[#55534F]">{t("以上为客户个人经历与反馈，不代表未来结果承诺。","These are individual client experiences and feedback, not guarantees of future results.")}</p>
       </section>
       <section className="bg-[#202124] px-6 py-20 text-[#F5F2EC]">
         <div className="mx-auto max-w-6xl">
