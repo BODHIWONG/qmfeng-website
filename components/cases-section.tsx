@@ -39,7 +39,7 @@ export default function CasesSection(){
             <div className="grid gap-5 lg:gap-6">
               <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("项目背景","CONTEXT")}</h4><p className="mt-2 leading-7">{t("一家新加坡中小企业面临应收账款回收及经营表现方面的挑战。","A Singapore SME faced challenges with outstanding receivables and business performance.")}</p></div>
               <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("专业服务","ADVISORY")}</h4><p className="mt-2 leading-7">{t("提供现场风水评估与空间布局调整建议。","On-site Feng Shui assessment and spatial layout recommendations.")}</p></div>
-              <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("客户反馈","CLIENT FEEDBACK")}</h4><p className="mt-2 leading-7">{t("客户反馈部分应收款项得到回收，经营活动较此前有所改善。","The client reported recovery of outstanding payments and improved business activity.")}</p></div>
+              <div><h4 className="text-xs tracking-widest text-[#6B5A40]">{t("客户反馈","CLIENT FEEDBACK")}</h4><p className="mt-2 leading-7">{t("据客户反馈，风水布局调整后，部分应收账款陆续收回，企业经营状况较此前明显好转。","The client reported that, following the Feng Shui layout adjustments, some outstanding receivables were collected and business conditions improved noticeably.")}</p></div>
               <div><Link href={localizeHref("/case-studies#singapore-sme")} className="inline-flex min-h-11 items-center gap-3 border-b border-[#B9A37A] pb-2 text-sm font-semibold">{t("查看实战案例","View case study")}<ArrowRight size={16}/></Link></div>
             </div>
           </div>
