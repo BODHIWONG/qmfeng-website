@@ -161,7 +161,7 @@ function CaseStudiesContent() {
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-28">
-        <p className="mb-10 max-w-3xl text-sm leading-7 text-[#55534F]">{t("以下为项目现场记录、服务经历及客户反馈，部分客户名称匿名处理。个案成果受多种因素影响，不代表对未来结果的承诺。","Project photography, service experiences and client feedback, with selected client identities anonymised. Individual outcomes depend on many factors and do not promise future results.")}</p>
+        <p className="mb-10 max-w-3xl text-sm leading-7 text-[#55534F]">{t("每一个真实案例，都承载一份信任。这里记录黄启明老师的现场实践、分析思路与客户反馈，部分客户信息作匿名处理。个案结果受多种因素影响，不代表未来结果的承诺。","Every real case begins with trust. Explore Huang Qiming's on-site practice, approach to analysis and client feedback. Some client identities are anonymised. Individual outcomes depend on many factors and are not guarantees of future results.")}</p>
         <article id="leoch" className="scroll-mt-28 border-t border-[#B9A37A] pb-16 pt-12 md:pt-16">
           <header className="mb-8 grid gap-6 md:grid-cols-2 md:items-end">
             <div><p className="text-xs tracking-[0.22em] text-[#6B5A40]">01 / LEOCH · CORPORATE SPACE</p><h3 className="mt-5 text-4xl leading-tight md:text-5xl">{t("理士电池 · 企业风水与空间规划","Leoch · Corporate Feng Shui & Spatial Planning")}</h3></div>
@@ -180,7 +180,7 @@ function CaseStudiesContent() {
         <div className="mb-10 border border-[#B9A37A] bg-[#FDFBF7] p-6"><h2 className="text-2xl font-bold">{t("奇门遁甲实战案例与深度分析","Qimen Dunjia Cases & In-depth Analysis")}</h2><p className="mt-3 leading-7">{t("阅读完整案例库，了解商业决策、事业选择、合作关系及风水实践。","Explore the complete library of business decisions, career choices, partnerships and Feng Shui cases.")}</p><Link href={localizeHref("/insights")} className="mt-4 inline-flex border-b border-[#6B5A40] pb-1 font-semibold text-[#6B5A40]">{t("查看全部案例与博客","Browse all cases and articles")}</Link></div>
         <article className="border-t border-[#B9A37A] py-12">
           <p className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("办公室风水实战 · 2026年12月","OFFICE FENG SHUI · DECEMBER 2026")}</p>
-          <h2 className="mt-4 max-w-4xl font-serif text-3xl font-semibold md:text-4xl">{t("办公室调整后客户反馈案例","Client feedback after office layout adjustment")}</h2>
+          <h2 className="mt-4 max-w-4xl font-serif text-3xl font-semibold md:text-4xl">{t("办公室风水调整后，客户两次报喜","Office Feng Shui: two positive client updates")}</h2>
           <p className="mt-4 max-w-3xl leading-7 text-[#454440]">{t("11月30日，黄启明老师结合奇门遁甲调整老客户的办公室动线。12月6日与17日，客户先后反馈各接到四个大单。本文记录现场分析与客户反馈。经营成果受多种因素影响，不作未来业绩承诺。","On 30 November, Huang Qiming adjusted a returning client's office layout using the traditional Qimen Feng Shui framework. The client reported four major orders on 6 December and four more on 17 December. Read the account of the site assessment and client feedback. Business outcomes depend on many factors; future performance is not guaranteed.")}</p>
           <Link href={t("/insights/singapore-office-feng-shui-eight-orders-case-zh","/insights/singapore-office-feng-shui-eight-orders-case")} className="mt-5 inline-flex border-b border-[#6B5A40] pb-1 font-semibold text-[#6B5A40]">{t("阅读完整案例","Read the full case study")} →</Link>
         </article>
@@ -193,7 +193,7 @@ function CaseStudiesContent() {
               {index===0 && <figure className="mt-6"><div className="relative aspect-video overflow-hidden bg-[#DAD6CE]"><Image src="/sme-layout-plants.webp" alt={t("新加坡中小企业植物风水布局","Plant arrangement at a Singapore SME Feng Shui project")} fill sizes="(max-width: 767px) 100vw, 40vw" className="object-cover" /></div><figcaption className="mt-3 text-xs text-[#6B5A40]">{t("真实项目现场 · 植物布局","Project photography · Plant arrangement")}</figcaption></figure>}
             </header>
             <div className="grid gap-8 sm:grid-cols-2">
-              {[[t("情境","Situation"),study.situation],[t("战略观察","Strategic observation"),study.observation],[t("调整方向","Adjustment"),study.adjustment],[t("案例叙述中的结果","Reported outcome"),study.result]].map(([label,value])=>(
+              {[[t("情境","Situation"),study.situation],[t("战略观察","Strategic observation"),study.observation],[t("调整方向","Adjustment"),study.adjustment],[t("案例结果","Reported outcome"),study.result]].map(([label,value])=>(
                 <div key={label}><h4 className="text-xs font-semibold uppercase tracking-wider text-[#6B5A40]">{label}</h4><p className="mt-3 text-base leading-7 text-[#454440]">{value}</p></div>
               ))}
             </div>
