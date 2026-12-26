@@ -69,8 +69,8 @@ export default function FounderProfileContent() {
 
       <section className="bg-[#17372B] px-5 py-14 text-[#F5F2EC] md:py-20">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-serif text-3xl font-semibold text-[#E6C58D] sm:text-4xl">{t("正心正念 · 系统分析，辅助决策", "Integrity in purpose. Systematic analysis for decisions.")}</h2>
-          <p className="mt-5 max-w-3xl leading-8">{t("正心正念并非少数人才有的能力，而是每个人都可以实践的选择：以真诚面对他人，以清醒面对问题，以善意和责任落实行动。启明遁甲重视实战分析、现实核验与可行方案，不以焦虑促成消费，不依赖法器销售，不替客户承诺无法保证的结果。","Integrity is a choice available to everyone: sincerity towards others, clarity about problems, and responsible action. Qimen Strategy emphasises practical analysis, real-world verification and feasible solutions. We do not sell through fear, rely on talisman sales, or promise outcomes beyond our control.")}</p>
+          <h2 className="font-serif text-3xl font-semibold text-[#E6C58D] sm:text-4xl">{t("以智慧助力破局，以利他之心践行东方智慧", "Eastern wisdom in action, with service to others at heart")}</h2>
+          <p className="mt-5 max-w-3xl leading-8">{t("十八年来，黄启明老师秉持正心正念，将传统东方智慧运用于人生选择、企业经营与风水实践。一个个真实案例与客户的反馈，记录着专业实践的积累，也见证了真诚待人、用心服务的初心。启明遁甲以实战分析和因人、因事、因地的方案为核心，不贩卖焦虑，不以吉祥物销售为核心。","For 18 years, Huang Qiming has brought traditional Eastern wisdom to life decisions, business challenges and Feng Shui practice. Real cases and client feedback reflect both his practical experience and his commitment to serving others with sincerity and care. Qimen Strategy focuses on practical analysis and tailored recommendations, not fear-based selling or the sale of auspicious objects.")}</p>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2">
             {[
               [t("以命理认识自己","Know yourself through classical metaphysics"),t("以传统命理为认识自身与反思选择的文化视角。","Use traditional metaphysics as a cultural lens for self-reflection.")],
