@@ -9,6 +9,7 @@ export default function StickyWhatsApp() {
   const pathname = usePathname();
   const english = /^\/en(?:\/|$)/.test(pathname || "");
   const [enquiryVisible, setEnquiryVisible] = useState(false);
+  const [floorplanVisible, setFloorplanVisible] = useState(false);
 
   useEffect(() => {
     const enquiry = document.getElementById("enquiry");
@@ -25,11 +26,25 @@ export default function StickyWhatsApp() {
     observer.observe(enquiry);
     return () => observer.disconnect();
   }, [pathname]);
+  useEffect(() => {
+    const floorplan = document.querySelector("[data-space-floorplan]");
+    if (!floorplan) {
+      setFloorplanVisible(false);
+      return;
+    }
+    const rect = floorplan.getBoundingClientRect();
+    setFloorplanVisible(rect.top < window.innerHeight && rect.bottom > 0);
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setFloorplanVisible(entry.isIntersecting), { threshold: 0 });
+    observer.observe(floorplan);
+    return () => observer.disconnect();
+  }, [pathname]);
   const label = english ? "Book a consultation on WhatsApp" : "WhatsApp 预约咨询";
   return (
     <a
       data-sticky-whatsapp=""
       data-enquiry-visible={enquiryVisible ? "true" : undefined}
+      data-floorplan-visible={floorplanVisible ? "true" : undefined}
       data-conversion="general_whatsapp_enquiry"
       href={"https://wa.me/6589418791?text=" + encodeURIComponent(enquiryMessage(english))}
       aria-label={label}

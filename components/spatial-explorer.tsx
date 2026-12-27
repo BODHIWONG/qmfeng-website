@@ -26,7 +26,7 @@ const phases=[["选址 / 购置前","Before selection"],["装修 / 搬迁前","B
 const goals=[["评估整体格局","Assess overall layout"],["优化家具与动线","Review furniture & circulation"],["确定调整优先级","Prioritise adjustments"],["规划新空间","Plan a new space"]];
 export default function SpatialExplorer(){
  const {t}=useLanguage();
- const [kind,setKind]=useState(0);
+ const [kind,setKind]=useState(1);
  const [property,setProperty]=useState<number|null>(null);
  const [zones,setZones]=useState<number[]>([]);
  const [focused,setFocused]=useState<number|null>(null);
@@ -37,7 +37,7 @@ export default function SpatialExplorer(){
  const current=spaces[kind];
  const change=(i:number)=>{if(kind!==i){setKind(i);setProperty(null);setZones([]);setFocused(null);}};
  const toggle=(i:number)=>{setFocused(i);setZones(old=>old.includes(i)?old.filter(x=>x!==i):[...old,i]);};
- const reset=()=>{setKind(0);setProperty(null);setZones([]);setFocused(null);setPhase(null);setGoal(null);setPlan(null);setContext("");};
+ const reset=()=>{setKind(1);setProperty(null);setZones([]);setFocused(null);setPhase(null);setGoal(null);setPlan(null);setContext("");};
  const kindText=kind===0?t("个人住宅风水布局","Residential Feng Shui Planning"):t("企业与商业空间风水布局","Business & Commercial Feng Shui");
  const propertyText=property===null?"":t(...(current.types[property] as [string,string]));
  const zoneText=zones.map(i=>t(current.zones[i].zh,current.zones[i].en)).join(t("、",", "));
@@ -54,22 +54,22 @@ export default function SpatialExplorer(){
   context.trim()?t("情况简述：","Context: ")+context.trim():"",
  ].filter(Boolean).join("\n");
  const ready=property!==null&&zones.length>0;
- const choiceClass=(on:boolean)=>`min-h-11 border px-3 py-2 text-sm leading-6 transition-colors ${on?"border-[#6B5A40] bg-[#DAD6CE] font-semibold":"border-[#B8B0A3] bg-[#FDFBF7] hover:border-[#6B5A40]"}`;
- return <section id="space-explorer" aria-labelledby="space-explorer-heading" className="scroll-mt-24 bg-[#F5F2EC] px-5 py-14 text-[#202124] sm:px-8 md:py-24">
+ const choiceClass=(on:boolean)=>`min-h-11 border px-3 py-2 text-sm leading-6 transition-colors ${on?"border-[#571C24] bg-[#571C24] font-semibold text-[#F4EFE5]":"border-[#B8B0A3] bg-[#FDFBF7] hover:border-[#6B5A40]"}`;
+ return <section id="space-explorer" aria-labelledby="space-explorer-heading" className="scroll-mt-24 bg-[#F5F2EC] px-5 py-9 text-[#211D1B] sm:px-8 md:py-20">
   <div className="mx-auto max-w-6xl">
-   <header className="mb-8 grid gap-5 border-b border-[#C9C3B8] pb-8 md:grid-cols-[1.2fr_.8fr] md:items-end"><div><p className="text-xs font-semibold tracking-[.2em] text-[#6B5A40]">THE SPACE EXPLORER / 01—03</p><h2 id="space-explorer-heading" className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{t("每个空间，都有自己的故事。","Every space has a story.")}</h2></div><p className="text-sm leading-7 text-[#55534F] md:text-base">{t("选择空间类型，点击平面图中你关心的区域，建立自己的空间规划需求。","Choose a space, explore the areas that matter and build your own planning brief.")}</p></header>
+   <header className="mb-5 grid gap-3 border-b border-[#C9C3B8] pb-5 md:mb-8 md:grid-cols-[1.2fr_.8fr] md:items-end md:pb-8"><div><p className="text-xs font-semibold tracking-[.2em] text-[#6B5A40]">{t("空间探索器","THE SPACE EXPLORER")}</p><h2 id="space-explorer-heading" className="mt-2 font-serif text-[26px] leading-tight text-balance sm:text-4xl md:text-5xl">{t("每个空间，都有故事","Every space has a story.")}</h2></div><p className="text-[15px] text-[#55534F] md:text-base" style={{lineHeight:1.7}}>{t("选择空间类型，点击关注区域，整理你的空间规划需求。","Choose a space, explore the areas that matter and build your planning brief.")}</p></header>
    <div className="grid grid-cols-2 gap-2 border-b border-[#C9C3B8] pb-5">
-   {[["住宅空间","Residential"],["企业与商业空间","Business & commercial"]].map((item,i)=>{const Icon=i===0?Home:Building2;return <button key={i} type="button" data-space-kind={i} aria-pressed={kind===i} onClick={()=>change(i)} className={`flex min-h-16 items-center justify-between gap-2 border px-3 py-3 text-left text-sm font-semibold sm:px-5 sm:text-base ${kind===i?"border-[#34483F] bg-[#34483F] text-[#F5F2EC]":"border-[#C9C3B8] bg-[#FDFBF7] text-[#202124] hover:border-[#6B5A40]"}`}><span className="flex items-center gap-2"><Icon size={21} className="shrink-0"/>{t(item[0],item[1])}</span>{kind===i&&<Check size={17} className="shrink-0"/>}</button>})}
+   {[1,0].map(i=>{const item=i===1?["企业与商业空间","Business & commercial"]:["住宅空间","Residential"];const Icon=i===0?Home:Building2;return <button key={i} type="button" data-space-kind={i} aria-pressed={kind===i} onClick={()=>change(i)} className={`flex min-h-14 min-w-0 items-center justify-between gap-1 border px-2 py-2.5 text-left text-[13px] font-semibold leading-snug sm:min-h-16 sm:gap-2 sm:px-5 sm:text-base ${kind===i?"border-[#571C24] bg-[#571C24] text-[#F5F2EC]":"border-[#C9C3B8] bg-[#FDFBF7] text-[#202124] hover:border-[#6B5A40]"}`}><span className="flex min-w-0 items-center gap-1.5 sm:gap-2"><Icon size={18} className="shrink-0 sm:h-[21px] sm:w-[21px]"/><span className="min-w-0 break-words text-balance">{t(item[0],item[1])}</span></span>{kind===i&&<Check size={17} className="hidden shrink-0 sm:block" aria-hidden="true"/>}</button>})}
    </div>
    <div className="mt-7 grid gap-7 lg:grid-cols-[1.1fr_.9fr]">
-    <div className="min-w-0 border border-[#C9C3B8] bg-[#E9E5DD] p-4 sm:p-6">
+    <div className="min-w-0 border border-[#C9C3B8] bg-[#E9E5DD] p-3 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C9C3B8] pb-4"><span className="text-xs font-semibold tracking-[.16em] text-[#6B5A40]">01 / {t("探索空间","EXPLORE THE SPACE")}</span><span className="text-xs text-[#55534F]">{t("已选择","Selected")} {zones.length}/5</span></div>
       <p className="mt-4 text-sm text-[#55534F]">{t("点击任意区域，可多选或再次点击取消。","Select any area. Choose multiple or click again to deselect.")}</p>
-      <div className="mt-4 grid grid-cols-3 grid-rows-3 gap-1 border-[3px] border-[#34483F] bg-[#34483F] p-1 sm:gap-2 sm:p-2" role="group" aria-label={t("可交互的空间示意图","Interactive illustrative floor plan")}>
-       {current.zones.map((z,i)=>{const Icon=z.icon;const active=zones.includes(i);return <button type="button" key={kind+"-"+i} data-space-zone={i} aria-pressed={active} onClick={()=>toggle(i)} className={`relative flex min-h-[88px] min-w-0 flex-col items-center justify-center gap-2 border p-2 text-center transition-colors sm:min-h-[116px] ${z.grid} ${active?"border-[#B9A37A] bg-[#34483F] text-[#F5F2EC]":"border-[#B8B0A3] bg-[#FDFBF7] text-[#34483F] hover:bg-[#DAD6CE]"}`}><Icon size={26} strokeWidth={1.4}/><span className="break-words text-xs font-semibold leading-tight sm:text-sm">{t(z.zh,z.en)}</span>{active&&<Check size={14} className="absolute right-1 top-1 text-[#D8C399]"/>}</button>})}
+      <div data-space-floorplan="" className="mt-4 grid grid-cols-3 grid-rows-3 gap-1 border-[3px] border-[#211D1B] bg-[#211D1B] p-1 sm:gap-2 sm:p-2" role="group" aria-label={t("可交互的空间示意图","Interactive illustrative floor plan")}>
+       {current.zones.map((z,i)=>{const Icon=z.icon;const active=zones.includes(i);return <button type="button" key={kind+"-"+i} data-space-zone={i} aria-pressed={active} onClick={()=>toggle(i)} className={`relative flex min-h-[88px] min-w-0 flex-col items-center justify-center gap-2 border p-1.5 text-center sm:p-2 transition-colors sm:min-h-[116px] ${z.grid} ${active?"border-[#C5A36A] bg-[#571C24] text-[#F5F2EC]":"border-[#B8B0A3] bg-[#FDFBF7] text-[#211D1B] hover:bg-[#E9E5DD]"}`}><Icon size={26} strokeWidth={1.4}/><span className="break-words text-[13px] font-semibold leading-tight text-balance sm:text-sm">{t(z.zh,z.en)}</span>{active&&<Check size={14} className="absolute right-1 top-1 text-[#D8C399]"/>}</button>})}
       </div>
       <div className="mt-3 flex justify-between gap-2 text-[11px] text-[#55534F]"><span>{t("概念示意 · 非实际户型","Illustrative plan · not an actual property")}</span><span>{t("非比例绘制","Not to scale")}</span></div>
-      <div className="mt-5 min-h-[92px] border-l-2 border-[#6B5A40] bg-[#F5F2EC] p-4" aria-live="polite"><p className="text-sm font-semibold">{focused!==null?t(current.zones[focused].zh,current.zones[focused].en):t("从一个区域开始","Start with an area")}</p><p className="mt-2 text-sm leading-6 text-[#55534F]">{focused!==null?t(current.zones[focused].descZh,current.zones[focused].descEn):t("空间的用途、布局与实际条件，都是进一步咨询的出发点。","Use, layout and practical conditions are starting points for a focused consultation.")}</p></div>
+      <div className="mt-5 min-h-[92px] border-l-2 border-[#571C24] bg-[#F5F2EC] p-4" aria-live="polite"><p className="text-sm font-semibold">{focused!==null?t(current.zones[focused].zh,current.zones[focused].en):t("从一个区域开始","Start with an area")}</p><p className="mt-2 text-sm leading-6 text-[#55534F]">{focused!==null?t(current.zones[focused].descZh,current.zones[focused].descEn):t("空间的用途、布局与实际条件，都是进一步咨询的出发点。","Use, layout and practical conditions are starting points for a focused consultation.")}</p></div>
     </div>
     <div className="min-w-0 space-y-6 border border-[#C9C3B8] bg-[#FDFBF7] p-5 sm:p-7">
       <p className="text-xs font-semibold tracking-[.16em] text-[#6B5A40]">02 / {t("完善项目需求","BUILD YOUR BRIEF")}</p>
@@ -79,7 +79,7 @@ export default function SpatialExplorer(){
       <fieldset><legend className="mb-3 text-sm font-semibold">{t("是否已有平面图？（选填）","Do you have a floor plan? (optional)")}</legend><div className="grid grid-cols-2 gap-2">{[["已有","Available"],["暂时没有","Not yet"]].map((p,i)=><button key={i} type="button" data-space-plan={i} aria-pressed={plan===i} onClick={()=>setPlan(plan===i?null:i)} className={choiceClass(plan===i)}>{t(p[0],p[1])}</button>)}</div></fieldset>
     </div>
    </div>
-   <div className="mt-7 grid gap-6 bg-[#202124] p-5 text-[#F5F2EC] sm:p-8 lg:grid-cols-[1fr_1fr] lg:gap-10">
+   <div className="mt-7 grid gap-6 bg-[#211D1B] p-5 text-[#F5F2EC] sm:p-8 lg:grid-cols-[1fr_1fr] lg:gap-10">
     <div className="min-w-0"><p className="text-xs tracking-[.18em] text-[#D8C399]">03 / {t("你的空间需求摘要","YOUR SPACE BRIEF")}</p><h3 className="mt-4 font-serif text-2xl md:text-3xl">{kindText}</h3>
      <dl className="mt-5 space-y-3 border-y border-[#B9A37A]/30 py-5 text-sm leading-6" aria-live="polite">
       {[[t("物业类型","Property"),propertyText],[t("关注区域","Areas"),zoneText],[t("项目阶段","Stage"),phaseText],[t("主要需求","Priority"),goalText],[t("平面图","Floor plan"),planText]].map(([label,value],i)=><div key={i} className="grid grid-cols-[.75fr_1.25fr] gap-3"><dt className="text-[#D8C399]">{label}</dt><dd data-space-summary={i} className="min-w-0 break-words">{value||t("待沟通","To be discussed")}</dd></div>)}
