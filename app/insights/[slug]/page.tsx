@@ -290,6 +290,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
       />
       <Navbar />
       <div className="mx-auto max-w-3xl px-6 pb-20 pt-32 md:pt-40">
+        <Link href={isChinese ? "/zh/insights" : "/en/insights"} className="mb-6 block text-sm font-semibold text-[#571C24] underline underline-offset-4">{isChinese ? "← 返回中文文章库" : "← Back to English insights"}</Link>
         <div className="mb-4 inline-block bg-[#DAD6CE] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#202124]">
           {post.category}
         </div>
@@ -310,16 +311,40 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
         {(() => {
           const locale = isChinese ? "zh" : "en";
           const student = isStudentStory(slug) || /course|学员|课程/.test(post.category.toLowerCase());
-          const feng = /feng-shui|wealth-sector|factory/.test(slug) && !student;
-          const label = student ? (isChinese ? "了解奇门遁甲课程" : "Explore Qimen Dunjia courses") : feng ? (isChinese ? "了解奇门风水布局" : "Explore Feng Shui services") : (isChinese ? "了解奇门遁甲咨询 · S$398起" : "Qimen Dunjia consultation · from S$398");
-          const service = student ? "/courses" : feng ? "/feng-shui-planning" : "/personal-advisory";
-          const message = referralBase(slug) === "singapore-qimen-career-consultation-job-search-2027"
-            ? (isChinese ? "黄老师您好，我想预约奇门遁甲求职与职业方向咨询。" : "Hello Master Qiming, I would like to enquire about a Qimen Dunjia job search and career direction consultation.")
-            : (isChinese ? "您好，我想咨询。" : "Hello, I’d like to make an enquiry.");
+          const commercial = !student && (/office-feng-shui|factory|commercial-feng-shui|business-feng-shui|business-bottleneck-site-survey/.test(slug) || /commercial feng shui|企业风水|商业风水|工厂风水|办公室风水/i.test(post.category));
+          const feng = !student && /feng-shui|wealth-sector|factory/.test(slug);
+          const business = !student && !commercial && !feng && /business|acquisition|enterprise|商业|并购|企业决策/i.test(slug + " " + post.category);
+          const relationship = !student && !commercial && !feng && !business && /relationship|marriage|感情|婚姻/i.test(slug + " " + post.category);
+          const label = student ? (isChinese ? "了解奇门遁甲课程" : "Explore Qimen Dunjia courses")
+            : commercial ? (isChinese ? "了解企业风水现场勘察" : "Explore on-site commercial Feng Shui")
+            : feng ? (isChinese ? "了解居家与空间风水布局" : "Explore residential & space Feng Shui")
+            : business ? (isChinese ? "了解企业商业决策咨询" : "Explore business decision advisory")
+            : relationship ? (isChinese ? "了解私密感情决策咨询" : "Explore private relationship advisory")
+            : (isChinese ? "了解奇门遁甲咨询 · S$398起" : "Qimen Dunjia consultation · from S$398");
+          const service = student ? "/courses" : commercial ? "/commercial-feng-shui" : feng ? "/feng-shui-planning" : business ? "/enterprise-strategic-advisory" : relationship ? "/relationship-clarity-reading-singapore" : "/personal-advisory";
+          const message = commercial
+            ? (isChinese ? "黄老师您好，我想了解企业风水现场勘察及布局建议。" : "Hello Master Qiming, I would like to enquire about an on-site commercial Feng Shui assessment.")
+            : feng ? (isChinese ? "黄老师您好，我想咨询风水布局。" : "Hello Master Qiming, I would like to enquire about Feng Shui planning.")
+            : business ? (isChinese ? "黄老师您好，我想预约商业决策咨询。" : "Hello Master Qiming, I would like to enquire about business decision advisory.")
+            : relationship ? (isChinese ? "黄老师您好，我想预约私密感情决策咨询。" : "Hello Master Qiming, I would like to enquire about a private relationship consultation.")
+            : student ? (isChinese ? "您好，我想了解奇门遁甲课程。" : "Hello, I would like to enquire about Qimen Dunjia courses.")
+            : referralBase(slug) === "singapore-qimen-career-consultation-job-search-2027"
+              ? (isChinese ? "黄老师您好，我想预约奇门遁甲求职与职业方向咨询。" : "Hello Master Qiming, I would like to enquire about a Qimen Dunjia job search and career direction consultation.")
+              : (isChinese ? "您好，我想咨询。" : "Hello, I’d like to make an enquiry.");
+          const checklist = isChinese
+            ? ["出入口与主要通道是否顺畅、清晰？", "管理层工位与团队工作区是否符合实际需要？", "日常接待、办公、仓储或物流动线有无冲突？", "采光、通风与工作区整洁度是否适合日常运营？", "近期开店、搬迁或装修有哪些尚未解决的空间问题？"]
+            : ["Are entrances and major walkways clear and easy to navigate?", "Do leadership workstations and team zones suit daily operations?", "Do visitor, work, storage or logistics routes conflict?", "Are lighting, ventilation and workspace organisation suitable for daily operations?", "What space issues remain before opening, relocation or renovation?"];
           return <aside aria-label={isChinese ? "预约咨询" : "Book a consultation"} className="mt-12 border border-[#B9975B] bg-[#17372B] p-6 text-[#FFF9EF] sm:p-8">
             <p className="text-xs font-semibold tracking-widest text-[#D9BD83]">QIMEN STRATEGY FENG SHUI · SINGAPORE</p>
-            <h2 className="mt-3 font-serif text-2xl">{isChinese ? "您是否也正在面对类似的问题？" : "Facing a similar challenge?"}</h2>
+            <h2 className="mt-3 font-serif text-2xl">{commercial ? (isChinese ? "您的企业是否也面临类似的经营或空间问题？" : "Is your business facing similar workplace or operational challenges?") : (isChinese ? "您是否也正在面对类似的问题？" : "Facing a similar challenge?")}</h2>
             <p className="mt-3 text-sm leading-7 text-[#E6DED0]">{isChinese ? "黄启明老师 · 18年奇门遁甲实战经验 · 中英文咨询与教学。欢迎沟通您的实际需求。" : "Huang Qiming · 18 years of practical Qimen Dunjia experience · English and Mandarin consultations and teaching."}</p>
+            {commercial && <details className="mt-5 border border-[#B9975B] p-4">
+              <summary className="cursor-pointer font-semibold text-[#F4D9A2]">{isChinese ? "免费查看企业空间五项自查清单" : "Free five-point workplace self-check"}</summary>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-[#E6DED0]">
+                {checklist.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <p className="mt-3 text-sm leading-6 text-[#E6DED0]">{isChinese ? "可将平面图及上述问题整理后，通过 WhatsApp 与我们沟通现场勘察需求。" : "Prepare your floor plan and key concerns before enquiring about an on-site assessment via WhatsApp."}</p>
+            </details>}
             <div className="mt-5 flex flex-wrap items-center gap-4">
               <Link href={"/"+locale+service} className="inline-flex min-h-12 items-center border border-[#D9BD83] px-4 text-sm font-semibold text-[#FFF9EF]">{label} ↗</Link>
               <a href={"https://wa.me/6589418791?text="+encodeURIComponent(message)} data-conversion="article_enquiry" data-article-slug={slug} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center bg-[#D9AF63] px-4 text-sm font-semibold text-[#171B18]">{isChinese ? "WhatsApp 预约黄老师" : "Enquire on WhatsApp"} ↗</a>

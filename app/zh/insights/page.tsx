@@ -3,8 +3,8 @@ import InsightsPage from "@/app/insights/page";
 import { FixedLanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "启明遁甲案例与洞察｜个人、企业与奇门实战",
-  description: "精选中文案例与实战观点，涵盖个人决策、企业顾问、感情关系与奇门遁甲在新加坡的实际应用。",
+  title: "新加坡企业与居家风水案例、奇门决策洞察｜启明遁甲",
+  description: "黄启明老师分享新加坡企业与办公室风水、工厂及居家风水真实案例、奇门遁甲决策分析与实用知识。浏览中文文章及专业服务。",
   alternates: {
     canonical: "https://www.qmfeng.com/zh/insights",
     languages: {

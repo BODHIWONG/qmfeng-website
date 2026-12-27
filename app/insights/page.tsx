@@ -27,6 +27,11 @@ import { applyInsightPostOverrides } from "@/lib/insights-overrides";
 import { isRedirectedInsightSlug } from "@/lib/redirected-insight-slugs";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
 
+const fengShuiHubs = [
+  { titleEn: "Commercial Feng Shui Singapore", titleZh: "新加坡企业与商业风水", descriptionEn: "Offices, factories, warehouses and shops: on-site assessment, layout planning and real business cases.", descriptionZh: "办公室、工厂、仓库与商铺：现场勘察、空间布局与企业实战案例。", href: "/commercial-feng-shui" },
+  { titleEn: "Residential Feng Shui Singapore", titleZh: "新加坡居家风水", descriptionEn: "HDB, condominiums and landed homes: selection, renovation and practical layout guidance.", descriptionZh: "HDB、公寓及有地住宅：选房、装修与居家空间布局建议。", href: "/feng-shui-planning" },
+];
+
 const contentHubs = [
   { titleEn: "Qi Men Dun Jia Consultation Singapore", titleZh: "新加坡奇门遁甲咨询", descriptionEn: "Consultation pathway, suitability and what to do before booking.", descriptionZh: "了解咨询入口、适合情况与预约前准备。", href: "/decision" },
   { titleEn: "Relationship Decision & Emotional Clarity", titleZh: "感情决策与关系清晰", descriptionEn: "Private advisory for relationship, marriage and next-step decisions.", descriptionZh: "感情、婚姻与下一步选择的私密咨询。", href: "/relationship-clarity-reading-singapore" },
@@ -63,7 +68,12 @@ const allPosts = [
 function InsightsContent() {
   const { lang, t } = useLanguage();
   const localizeHref = useLocalizedHref();
-  const visiblePosts = [...allPosts].sort((a, b) => b.date.localeCompare(a.date));
+  // Match the language used on the existing article detail page. Legacy
+  // bilingual articles remain accessible in the Chinese list and by their original URL.
+  const visiblePosts = allPosts
+    .filter((post) => (/[\u3400-\u9fff]/.test(post.title) ? "zh" : "en") === lang)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const otherLanguageHref = lang === "zh" ? "/en/insights" : "/zh/insights";
 
   return (
     <div className="min-h-screen bg-[#F5F2EC] text-[#202124]">
@@ -71,13 +81,26 @@ function InsightsContent() {
       <main className="container pb-24 pt-32 md:pb-32 md:pt-40">
         <div className="mb-12 max-w-4xl">
           <div className="mb-6 flex items-center gap-3"><div className="h-px w-8 bg-[#DAD6CE]" /><span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#6B5A40]">{t("启明遁甲案例与洞察", "Qimen Strategy Feng Shui Insights")}</span></div>
-          <h1 className="mb-5 text-4xl font-bold leading-tight md:text-6xl">{t("真实案例、决策洞察与奇门实战观点", "Cases, Decision Insights and Practical Qi Men Perspectives")}</h1>
-          <p className="text-base leading-relaxed text-[#55534F] md:text-lg">{t("浏览完整中英文文章库，涵盖奇门遁甲实战案例、决策分析、课程知识与风水。", "Explore the complete Chinese and English article library, including practical cases, decision analysis, Qimen education and Feng Shui.")}</p>
+          <h1 className="mb-5 text-4xl font-bold leading-tight md:text-6xl">{t("企业与居家风水、奇门决策及真实案例", "Feng Shui Insights, Qimen Decision Advisory & Real Cases")}</h1>
+          <p className="text-base leading-relaxed text-[#55534F] md:text-lg">{t("了解新加坡企业与居家风水实战、奇门遁甲决策方法，以及黄启明老师的真实案例与专业洞察。", "Explore Singapore commercial and residential Feng Shui, Qimen Dunjia decision methods and real cases from Huang Qiming.")}</p>
         </div>
 
-        <Link href={localizeHref("/zodiac-2027")} className="mb-8 flex min-h-24 flex-wrap items-center justify-between gap-4 border border-[#B9A37A] bg-[#17372B] p-5 text-[#FFF9EF] hover:bg-[#29463A]"><span><span className="block font-serif text-2xl">{t("2027年十二生肖运势专题", "2027 Chinese Zodiac Horoscope")}</span><span className="mt-1 block text-sm text-[#E6DED0]">{t("传统命理 · 决策智慧 · 积极心理学", "Traditional astrology · decision wisdom · positive psychology")}</span></span><span className="font-semibold text-[#E6C58D]">{t("查看专题", "Explore the guide")} →</span></Link>
+        <section aria-labelledby="feng-shui-hubs" className="mb-10">
+          <h2 id="feng-shui-hubs" className="mb-4 text-2xl font-bold">{t("风水服务与实战", "Feng Shui Services & Cases")}</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {fengShuiHubs.map((hub) => (
+              <Link key={hub.href} href={localizeHref(hub.href)} className="group flex min-h-40 flex-col justify-between border border-[#B9975B] bg-[#571C24] p-6 text-[#FFF9EF] transition-colors hover:bg-[#741E32] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#571C24]">
+                <div>
+                  <h3 className="text-2xl font-bold leading-snug">{t(hub.titleZh, hub.titleEn)}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#F1E5D7]">{t(hub.descriptionZh, hub.descriptionEn)}</p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#F4D9A2]">{t("了解服务", "Explore services")}<ArrowRight size={15} /></span>
+              </Link>
+            ))}
+          </div>
+        </section>
         <section aria-labelledby="content-hubs" className="mb-16">
-          <h2 id="content-hubs" className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-[#6B5A40]">{t("五大内容中心", "Core Topics")}</h2>
+          <h2 id="content-hubs" className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-[#6B5A40]">{t("奇门决策与课程", "Qimen Advisory & Learning")}</h2>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
             {contentHubs.map((hub) => (
               <Link key={hub.href} href={localizeHref(hub.href)} className="group flex min-h-48 flex-col border border-[#DAD6CE] bg-[#FDFBF7] p-5 transition hover:border-[#6B5A40]">
@@ -89,9 +112,14 @@ function InsightsContent() {
           </div>
         </section>
 
+        <Link href={localizeHref("/zodiac-2027")} className="mb-8 flex min-h-24 flex-wrap items-center justify-between gap-4 border border-[#B9A37A] bg-[#17372B] p-5 text-[#FFF9EF] hover:bg-[#29463A]"><span><span className="block font-serif text-2xl">{t("2027年十二生肖运势专题", "2027 Chinese Zodiac Horoscope")}</span><span className="mt-1 block text-sm text-[#E6DED0]">{t("传统命理 · 决策智慧 · 积极心理学", "Traditional astrology · decision wisdom · positive psychology")}</span></span><span className="font-semibold text-[#E6C58D]">{t("查看专题", "Explore the guide")} →</span></Link>
+
         <section aria-labelledby="latest-insights">
-          <div className="mb-8"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#6B5A40]">{t("完整文章库", "Full Article Library")}</p><h2 id="latest-insights" className="mt-3 text-3xl font-bold text-[#202124] md:text-4xl">{t("案例分析与博客", "Case Studies & Blog")}</h2></div>
-          <p className="mb-5 text-sm text-[#55534F]">{t(`共 ${visiblePosts.length} 篇文章（含中英文版本）`, `${visiblePosts.length} articles (including Chinese and English editions)`)}</p>
+          <div className="mb-8"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#6B5A40]">{t("中文文章库", "English Article Library")}</p><h2 id="latest-insights" className="mt-3 text-3xl font-bold text-[#202124] md:text-4xl">{t("案例分析与博客", "Case Studies & Blog")}</h2></div>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-sm text-[#55534F]">
+            <p>{t(`共 ${visiblePosts.length} 篇中文及历史双语文章`, `${visiblePosts.length} English articles`)}</p>
+            <Link href={otherLanguageHref} lang={lang === "zh" ? "en" : "zh"} className="font-semibold text-[#571C24] underline underline-offset-4">{t("English articles", "中文文章")}</Link>
+          </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visiblePosts.map((post) => (
               <article key={post.slug} className="flex flex-col border border-[#DAD6CE] bg-[#FDFBF7] p-6 transition-colors hover:border-[#6B5A40]">
@@ -103,7 +131,7 @@ function InsightsContent() {
               </article>
             ))}
           </div>
-          {visiblePosts.length === 0 && <p className="border border-[#DAD6CE] bg-[#FDFBF7] p-6 text-sm leading-7 text-[#55534F]">{t("该语言的精选内容正在整理中。你仍可从上方五个主题入口了解服务。", "Selected articles in this language are being consolidated. Use the five topic hubs above to explore the main services.")}</p>}
+          {visiblePosts.length === 0 && <p className="border border-[#DAD6CE] bg-[#FDFBF7] p-6 text-sm leading-7 text-[#55534F]">{t("该语言的精选内容正在整理中。你仍可从上方主题入口了解服务。", "Selected articles in this language are being consolidated. Explore the services above.")}</p>}
         </section>
       </main>
       <Footer />
