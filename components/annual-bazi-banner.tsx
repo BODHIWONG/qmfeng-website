@@ -17,6 +17,7 @@ export default function AnnualBaziBanner() {
           <h2 id="annual-bazi-heading" className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">{t("八字命理流年咨询","Annual BaZi Consultation")}</h2>
           <p className="mt-3 text-base leading-7 text-[#E6DED0]">{t("事业 · 财运 · 感情 · 健康 · 人际","Career · Wealth · Relationships · Well-being · Personal connections")}</p>
           <p className="mt-2 flex-1 text-sm leading-6 text-[#E6DED0]">{t("黄启明老师亲自咨询，中英文服务。传统八字命理参考，不替代医疗或专业财务意见。","Personal Four Pillars (BaZi) consultation with Huang Qiming in English or Mandarin. Traditional guidance is not a substitute for medical or professional financial advice.")}</p>
+          <Link href={localizeHref("/bazi-consultation")} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#E6C58D] underline underline-offset-4">{t("比较三档八字咨询服务", "Compare the three BaZi consultations")} →</Link>
           <Link href={localizeHref("/zodiac-2027")} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#E6C58D] underline underline-offset-4">{t("阅读2027十二生肖专题", "Explore the 2027 Chinese zodiac")} →</Link>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#B9975B]/40 pt-4">
             <div><p className="text-xs text-[#D9BD83]">{t("年度专题咨询","ANNUAL CONSULTATION")}</p><p className="mt-1 font-serif text-4xl font-semibold text-[#E6C58D]">S$288</p></div>

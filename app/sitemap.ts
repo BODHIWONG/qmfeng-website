@@ -30,6 +30,7 @@ const localizedRoutes = [
   "/chairman-founder-advisory",
   "/family-business-succession",
   "/personal-advisory",
+  "/bazi-consultation",
   "/feng-shui-planning",
   "/feng-shui-lab",
   "/case-studies","/case-studies/stay-or-change-jobs",
@@ -90,6 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           "en-SG": `${baseUrl}/en${pairedPath}`,
           "zh-SG": `${baseUrl}/zh${pairedPath}`,
+          ...(["/personal-advisory", "/bazi-consultation"].includes(pairedPath) ? { "x-default": `${baseUrl}/zh${pairedPath}` } : {}),
         },
       };
     }
