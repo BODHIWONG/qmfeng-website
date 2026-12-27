@@ -673,6 +673,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   toggle.href=target.href;
   toggle.textContent=english?"中文":"English";
   toggle.lang=english?"zh-Hans":"en";
+  const academyLabel=document.querySelector("[data-study-academy-label]");
+  if(academyLabel)academyLabel.textContent=english?"Student Academy":"学员研修";
   if(!english)return;
   document.title=academyText(document.title);
   function translate(node){
