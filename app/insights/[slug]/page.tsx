@@ -290,7 +290,7 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
       />
       <Navbar />
       <div className="mx-auto max-w-3xl px-6 pb-20 pt-32 md:pt-40">
-        <Link href={isChinese ? "/zh/insights" : "/en/insights"} className="mb-6 block text-sm font-semibold text-[#741E32] underline underline-offset-4">{isChinese ? "← 返回中文文章库" : "← Back to English insights"}</Link>
+        <Link href={isChinese ? "/zh/insights" : "/en/insights"} className="mb-6 block text-sm font-semibold text-[#571C24] underline underline-offset-4">{isChinese ? "← 返回中文文章库" : "← Back to English insights"}</Link>
         <div className="mb-4 inline-block bg-[#DAD6CE] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#202124]">
           {post.category}
         </div>
