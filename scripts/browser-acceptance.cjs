@@ -105,6 +105,23 @@ async function check(name,fn){
           assert.equal(await contactCentre.locator('iframe[loading="lazy"]').count(),1);
           assert.ok(await page.locator("#method-summary-heading").evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("#cases"))&Node.DOCUMENT_POSITION_FOLLOWING)));
           assert.equal(await page.locator("#founder").count(),1);
+          const featureVideo=page.locator("#featured-video");
+          assert.equal(await featureVideo.count(),1);
+          assert.ok(await featureVideo.evaluate(el=>Boolean(document.querySelector("#founder").compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)));
+          assert.equal(await featureVideo.locator("iframe").count(),0,"Do not load YouTube iframe before user interaction");
+          assert.equal(await featureVideo.locator('a[href="https://www.youtube.com/shorts/CQ6MlCq1Fdo"]').count(),1);
+          if(width===390){
+            await featureVideo.scrollIntoViewIfNeeded();
+            await featureVideo.screenshot({path:out+"/"+lang+"-390-video.png",animations:"disabled"});
+            await page.route("https://www.youtube-nocookie.com/**",route=>route.fulfill({status:200,contentType:"text/html",body:"<!doctype html><html><body>Mock player for embed layout test</body></html>"}));
+            await featureVideo.locator("[data-featured-video-open]").click();
+            const player=featureVideo.locator("[data-featured-player]");
+            assert.equal(await player.count(),1);
+            assert.equal(new URL(await player.getAttribute("src")).pathname,"/embed/CQ6MlCq1Fdo");
+            const size=await player.boundingBox();
+            assert.ok(size.width>=200 && size.height>=200);
+            assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+          }
           assert.equal(await page.locator("#activities").count(),0);
           assert.ok(await page.locator("#trust-summary").innerText().then(s=>s.includes("Google 5.0") && s.includes(lang==="zh"?"不贩卖焦虑":"No fear-based selling")));
           assert.ok(!(await page.locator("#trust-summary").innerText()).match(/37\s*(条评价|reviews)/i),"Fixed review count must not be displayed");
