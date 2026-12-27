@@ -428,7 +428,7 @@ async function check(name,fn){
           const clicks=await p.evaluate(()=>window.__baziQaEvents.filter(e=>e[1]==="whatsapp_click"));
           assert.deepEqual(clicks.map(e=>e[2].service_type),tags);
           assert.ok(clicks.every(e=>e[2].page_path==="/"+lang+"/bazi-consultation"));
-          await p.getByRole("button",{name:lang==="zh"?"Switch to English":"切换至中文"}).click();
+          await p.getByRole("button",{name:lang==="zh"?"Switch to English":"Switch to Chinese"}).click();
           await p.waitForURL("**/"+(lang==="zh"?"en":"zh")+"/bazi-consultation");
           await p.waitForFunction(l=>document.documentElement.lang===(l==="zh"?"en-SG":"zh-SG"),lang);
         }finally{await p.close()}
