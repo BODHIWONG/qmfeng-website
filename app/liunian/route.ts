@@ -12,9 +12,18 @@ export function GET(request: NextRequest) {
   const label = Object.prototype.hasOwnProperty.call(sources, source) ? sources[source] : "";
   const english = params.get("lang") === "en";
   if (label) console.info("WhatsApp referral", label, english ? "en" : "zh");
-  const message = english
-    ? "Hello Master Qiming, I would like to book the 2027 Annual BaZi Consultation (from S$168). Could you confirm the fee for my needs and the available appointments?"
-    : "您好黄老师，我想预约2027丁未年八字流年咨询（S$168起），请问具体收费及可预约时间？";
+  const service = params.get("service");
+  const message = service === "detailed"
+    ? (english
+      ? "Hello Master Qiming, I would like to book the Detailed BaZi Consultation (S$488). Could you confirm the scope and available appointments?"
+      : "您好黄老师，我想预约八字命理详批（S$488），请问服务范围及可预约时间？")
+    : service === "combined"
+      ? (english
+        ? "Hello Master Qiming, I would like to book the Combined BaZi and Qimen Consultation (S$698). Could you confirm the scope and available appointments?"
+        : "您好黄老师，我想预约八字与奇门合参咨询（S$698），请问服务范围及可预约时间？")
+      : (english
+        ? "Hello Master Qiming, I would like to book the 2027 Annual BaZi Consultation (S$288). Could you confirm the scope and available appointments?"
+        : "您好黄老师，我想预约2027丁未年八字流年咨询（S$288），请问服务范围及可预约时间？");
   const destination = new URL("https://wa.me/6589418791");
   destination.searchParams.set("text", message);
   const response = NextResponse.redirect(destination, 307);
