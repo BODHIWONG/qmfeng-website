@@ -1,15 +1,35 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { enquiryMessage } from "@/lib/whatsapp-enquiry";
 
 export default function StickyWhatsApp() {
-  const english = /^\/en(?:\/|$)/.test(usePathname() || "");
+  const pathname = usePathname();
+  const english = /^\/en(?:\/|$)/.test(pathname || "");
+  const [enquiryVisible, setEnquiryVisible] = useState(false);
+
+  useEffect(() => {
+    const enquiry = document.getElementById("enquiry");
+    if (!enquiry) {
+      setEnquiryVisible(false);
+      return;
+    }
+    const rect = enquiry.getBoundingClientRect();
+    setEnquiryVisible(rect.top < window.innerHeight && rect.bottom > 0);
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setEnquiryVisible(entry.isIntersecting);
+    }, { threshold: 0 });
+    observer.observe(enquiry);
+    return () => observer.disconnect();
+  }, [pathname]);
   const label = english ? "Book a consultation on WhatsApp" : "WhatsApp 预约咨询";
   return (
     <a
       data-sticky-whatsapp=""
+      data-enquiry-visible={enquiryVisible ? "true" : undefined}
       data-conversion="general_whatsapp_enquiry"
       href={"https://wa.me/6589418791?text=" + encodeURIComponent(enquiryMessage(english))}
       aria-label={label}

@@ -95,7 +95,18 @@ async function check(name,fn){
             assert.ok(await featuredPhoto.evaluate(el=>el.naturalWidth>0));
             await featured.screenshot({path:out+"/"+lang+"-390-featured-case.png",animations:"disabled"});
           }
-          assert.equal(await page.locator("#enquiry").count(),1);
+          const enquiry=page.locator("#enquiry");
+          assert.equal(await enquiry.count(),1);
+          if(width<768){
+            await enquiry.evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
+            await page.waitForFunction(()=>document.querySelector("[data-sticky-whatsapp]")?.getAttribute("data-enquiry-visible")==="true");
+            await sticky.waitFor({state:"hidden"});
+            assert.equal(await sticky.evaluate(el=>getComputedStyle(el).pointerEvents),"none");
+            if(width===390)await page.screenshot({path:out+"/"+lang+"-390-enquiry-no-float.png",animations:"disabled"});
+            await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+            await page.waitForFunction(()=>!document.querySelector("[data-sticky-whatsapp]")?.hasAttribute("data-enquiry-visible"));
+            await sticky.waitFor({state:"visible"});
+          }
           const contactCentre=page.locator("#consultation-centre");
           assert.equal(await contactCentre.count(),1);
           assert.equal(await contactCentre.locator("h2").innerText(),lang==="zh"?"咨询中心与联系方式":"Consultation Centre & Contact");
