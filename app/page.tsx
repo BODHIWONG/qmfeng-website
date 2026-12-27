@@ -25,7 +25,7 @@ function TrustSummary() {
       <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-[0.8fr_1.6fr] md:items-center">
         <div className="min-w-0">
           <a href="https://www.google.com/maps/search/?api=1&query=Qimen+Strategy+Feng+Shui+210+New+Upper+Changi+Road+Singapore" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 font-semibold text-[#571C24] underline-offset-4 hover:underline">
-            <span className="text-2xl leading-tight">Google 5.0 ★</span><span className="text-sm">{t("37 条评价","37 reviews")} ↗</span>
+            <span className="text-2xl leading-tight">Google 5.0 <span aria-hidden="true" className="whitespace-nowrap text-lg text-[#9A7638]">★★★★★</span></span><span className="text-sm">{t("查看 Google 客户评价","Read Google reviews")} ↗</span>
           </a>
           <p className="mt-1 text-xs leading-5 text-[#55534F]">{t("此前核实记录；最新评分与评价以 Google 为准。","Previously recorded; see Google for the current rating and reviews.")}</p>
         </div>
