@@ -2,33 +2,68 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
 
-/* Original, restrained editorial graphic: a question is considered from
-   multiple perspectives. No AI artwork, glow, or rasterised typography. */
+/* Original, compact nine-palace visualisation. This is a conceptual
+   decision framework, not a divination chart or a calculated prediction. */
 function DecisionGraphic(){
-  return <svg viewBox="0 0 520 260" className="h-full w-full" fill="none" aria-hidden="true">
-    <g stroke="#B9A37A" strokeOpacity=".15" strokeWidth=".7">
-      {Array.from({length:8},(_,i)=><path key={"v"+i} d={`M${50+i*60} 24V236`}/>)}
-      {Array.from({length:5},(_,i)=><path key={"h"+i} d={`M26 ${34+i*48}H494`}/>)}
-    </g>
-    <g stroke="#B9A37A" strokeWidth="1.1" strokeLinecap="square">
-      <path d="M44 50H126L200 130H286" opacity=".45"/>
-      <path d="M44 130H286" opacity=".8"/>
-      <path d="M44 210H126L200 130" opacity=".45"/>
-      <path d="M286 130L360 70H465" opacity=".42" strokeDasharray="4 5"/>
-      <path d="M286 130H465" strokeWidth="1.8"/>
-      <path d="M286 130L360 190H465" opacity=".42" strokeDasharray="4 5"/>
-      <path d="M457 124L465 130L457 136"/>
-      <circle cx="286" cy="130" r="32" strokeOpacity=".38"/>
-      <circle cx="286" cy="130" r="18" strokeOpacity=".8"/>
-      <circle cx="286" cy="130" r="5" fill="#B9A37A"/>
-      {[[44,50],[44,130],[44,210],[126,50],[126,210],[200,130]].map(([x,y],i)=><rect key={i} x={x-2.5} y={y-2.5} width="5" height="5" fill="#202124"/>)}
-      <circle cx="465" cy="70" r="3" opacity=".65"/><circle cx="465" cy="190" r="3" opacity=".65"/>
-    </g>
-  </svg>;
+  const {t}=useLanguage();
+  const [stage,setStage]=useState(0);
+  const phases=[
+    {label:t("观势","Observe"),description:t("观察多维条件，理解当下局势。","Understand the situation from multiple perspectives.")},
+    {label:t("明局","Discern"),description:t("从复杂信息中识别核心问题。","Identify the pivotal issue within complex information.")},
+    {label:t("谋定","Decide"),description:t("围绕关键目标，明确行动方向。","Define the next step around a clear objective.")},
+  ];
+  const isActive=(i:number)=>stage===0?[0,2,4,6,8].includes(i):stage===1?i===4:i===2;
+  return <figure data-decision-stage={stage} className="m-0 bg-[#211D1B] text-[#E5D1A4]">
+    <div className="relative isolate aspect-[16/10] overflow-hidden">
+      <svg viewBox="0 0 520 300" className="h-full w-full" fill="none" aria-hidden="true">
+        <g stroke="#C5A36A" strokeWidth=".7" strokeOpacity=".13">
+          {Array.from({length:9},(_,i)=><path key={"v"+i} d={"M"+(44+i*54)+" 18V282"}/>)}
+          {Array.from({length:6},(_,i)=><path key={"h"+i} d={"M28 "+(25+i*50)+"H492"}/>)}
+        </g>
+        <circle cx="260" cy="150" r="136" stroke="#C5A36A" strokeOpacity=".29"/>
+        {Array.from({length:72},(_,i)=>{
+          const a=i*Math.PI/36;
+          return <line key={i} x1={260+Math.cos(a)*128} y1={150+Math.sin(a)*128} x2={260+Math.cos(a)*(i%6===0?136:132)} y2={150+Math.sin(a)*(i%6===0?136:132)} stroke="#C5A36A" strokeOpacity={i%6===0 ? .5 : .24} strokeWidth=".8"/>;
+        })}
+        {Array.from({length:9},(_,i)=>{
+          const x=155+(i%3)*70,y=45+Math.floor(i/3)*70;
+          return <g key={i}>
+            <rect x={x} y={y} width="70" height="70" fill="#C5A36A" fillOpacity={isActive(i) ? (stage===2 ? .19 : .075) : 0} stroke="#C5A36A" strokeOpacity=".74" className="motion-safe:transition-[fill-opacity] motion-safe:duration-500"/>
+            <path d={"M"+(x+6)+" "+(y+15)+"V"+(y+6)+"H"+(x+15)+" M"+(x+55)+" "+(y+6)+"H"+(x+64)+"V"+(y+15)+" M"+(x+64)+" "+(y+55)+"V"+(y+64)+"H"+(x+55)+" M"+(x+15)+" "+(y+64)+"H"+(x+6)+"V"+(y+55)} stroke="#C5A36A" strokeWidth=".7" opacity=".46"/>
+            <circle cx={x+35} cy={y+35} r={isActive(i)?2.8:1.5} fill="#E6C58D" opacity={isActive(i) ? .85 : .18} className="motion-safe:transition-opacity motion-safe:duration-500"/>
+          </g>;
+        })}
+        <g stroke="#C5A36A" strokeWidth="1.1" strokeDasharray="4 5" opacity={stage===0?0.74:0} className="motion-safe:transition-opacity motion-safe:duration-500">
+          <path d="M190 80L260 150L330 220 M190 220L260 150L330 80 M190 150H330 M260 80V220"/>
+        </g>
+        <g opacity={stage===1?1:0} className="motion-safe:transition-opacity motion-safe:duration-500">
+          <path d="M190 80L260 150 M190 220L260 150 M330 80L260 150 M330 220L260 150" stroke="#C5A36A" strokeWidth="1.3" strokeDasharray="4 5"/>
+          <circle cx="260" cy="150" r="22" stroke="#E6C58D" strokeOpacity=".65"/>
+          <circle cx="260" cy="150" r="11" stroke="#E6C58D"/>
+          <circle cx="260" cy="150" r="4.5" fill="#E6C58D"/>
+        </g>
+        <g opacity={stage===2?1:0} className="motion-safe:transition-opacity motion-safe:duration-500">
+          <path d="M260 150 C292 150 290 109 324 86" stroke="#E6C58D" strokeWidth="1.8" strokeLinecap="round"/>
+          <path d="M315 86L324 86L322 95" stroke="#E6C58D" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          <circle cx="260" cy="150" r="3.5" fill="#E6C58D"/>
+          <circle cx="330" cy="80" r="23" stroke="#E6C58D" strokeOpacity=".4"/>
+          <circle cx="330" cy="80" r="13" stroke="#E6C58D" strokeOpacity=".85"/>
+          <circle cx="330" cy="80" r="4" fill="#E6C58D"/>
+        </g>
+      </svg>
+    </div>
+    <figcaption className="border-t border-[#C5A36A]/35 px-3 pb-3 pt-2 sm:px-4">
+      <div role="group" aria-label={t("选择决策阶段","Choose a decision stage")} className="grid grid-cols-3 gap-1">
+        {phases.map((phase,i)=><button key={i} type="button" aria-pressed={stage===i} data-decision-phase={i} onClick={()=>setStage(i)} className="min-h-11 min-w-0 rounded-sm border border-transparent px-1 py-1 text-xs font-semibold leading-tight text-[#E5D1A4] hover:border-[#C5A36A]/50 aria-pressed:border-[#C5A36A] aria-pressed:bg-[#C5A36A]/15 aria-pressed:text-[#FFF4D7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6C58D] motion-safe:transition-colors">{phase.label}</button>)}
+      </div>
+      <p data-decision-caption="" aria-live="polite" className="mt-2 min-h-[2.5em] text-center text-xs leading-5 text-[#E5D1A4]">{phases[stage].description}</p>
+    </figcaption>
+  </figure>;
 }
 export default function ServiceCards(){
   const {t}=useLanguage();
@@ -76,29 +111,20 @@ export default function ServiceCards(){
         </header>
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr_1fr] lg:gap-6 xl:gap-8">
           {services.map(service=>(
-            <article key={service.key} data-service-card={service.key} className="min-w-0">
-              <Link href={localizeHref(service.path)} className="group flex h-full min-w-0 flex-col border border-[#C9C3B8] bg-[#F9F6F0] hover:border-[#A4854F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A4854F] motion-safe:transition-colors">
-                <div className="relative isolate flex aspect-[16/10] flex-col justify-between overflow-hidden bg-[#202124]">
-                  {service.image ? (
-                    <>
-                      <Image src={service.image} alt={service.alt || ""} fill sizes="(max-width: 1023px) 100vw, 33vw" className={`brand-photo object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035] ${"object-center"}`}/>
-                      <span className="absolute bottom-0 left-0 max-w-[calc(100%-3rem)] bg-[#F5F2EC] px-3 py-2 text-xs font-medium text-[#202124]">{service.caption}</span>
-                    </>
-                  ) : (
-                    <div className="flex h-full min-h-0 flex-col justify-center px-4 py-4 text-[#D8C399]">
-                      <div className="min-h-0 flex-1 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035]"><DecisionGraphic/></div>
-                      <div className="flex items-center justify-between gap-2 border-t border-[#B9A37A]/30 pt-2 text-xs"><span>{t("观势","Observe")}</span><span>{t("明局","Discern")}</span><span>{t("谋定","Decide")}</span></div>
-                    </div>
-                  )}
+            <article key={service.key} data-service-card={service.key} className="group relative flex h-full min-w-0 flex-col border border-[#C9C3B8] bg-[#F9F6F0] hover:border-[#A4854F] motion-safe:transition-colors">
+              {service.image ? (
+                <div className="relative isolate aspect-[16/10] overflow-hidden bg-[#202124]">
+                  <Image src={service.image} alt={service.alt || ""} fill sizes="(max-width: 1023px) 100vw, 33vw" className="brand-photo object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035]"/>
+                  <span className="absolute bottom-0 left-0 max-w-[calc(100%-3rem)] bg-[#F5F2EC] px-3 py-2 text-xs font-medium text-[#202124]">{service.caption}</span>
                 </div>
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
+              ) : <DecisionGraphic/>}
+              <Link href={localizeHref(service.path)} className={`flex flex-1 min-w-0 flex-col p-5 sm:p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A4854F] ${service.image?"after:absolute after:inset-0 after:content-['']":""}`}>
                   <p className="text-[11px] font-semibold tracking-[.13em] text-[#6B5A40]">{service.category}</p>
                   <h3 className="mt-2 font-serif text-2xl leading-tight xl:text-3xl">{service.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-7 text-[#55534F]">{service.description}</p>
                   {service.prices && <div data-service-prices="" className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-[#571C24]">{service.prices.map(price=><span key={price} className="whitespace-nowrap">{price}</span>)}</div>}
                   <p className="mt-4 border-t border-[#DAD6CE] pt-3 text-xs leading-6 text-[#6B5A40]">{service.topics}</p>
                   <span className="mt-3 flex min-h-11 items-center justify-between gap-3 border-b border-[#A4854F] pb-1 text-sm font-semibold text-[#571C24] group-hover:text-[#6B5A40]">{service.action}<ArrowUpRight size={17} aria-hidden="true" className="shrink-0"/></span>
-                </div>
               </Link>
             </article>
           ))}
