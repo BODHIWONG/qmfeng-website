@@ -110,13 +110,13 @@ export default function Home() {
           <TrustSummary />
           <ServiceCards />
           <ProfessionalValues />
+          <ExploreMethods />
           <CasesSection />
           <FounderIntro />
-          <GoogleMapSection showRating={false} />
           <AnnualBaziBanner />
-          <ExploreMethods />
           <FoundationOverview />
           <LeadCaptureForm />
+          <GoogleMapSection showRating={false} />
         </main>
         <Footer />
       </div>

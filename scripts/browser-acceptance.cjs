@@ -39,6 +39,14 @@ async function check(name,fn){
           for(const path of ["commercial-feng-shui","feng-shui-planning","personal-advisory"])assert.equal(await services.locator(`a[href="/${lang}/${path}"]`).count(),1);
           assert.equal(await page.locator("#cases article").count(),3);
           assert.equal(await page.locator("#enquiry").count(),1);
+          const contactCentre=page.locator("#consultation-centre");
+          assert.equal(await contactCentre.count(),1);
+          assert.equal(await contactCentre.locator("h2").innerText(),lang==="zh"?"咨询中心与联系方式":"Consultation Centre & Contact");
+          assert.ok(await contactCentre.evaluate(el=>el===document.querySelector("main#main-content")?.lastElementChild),"Contact centre must be last main section, immediately before footer");
+          assert.ok(await contactCentre.evaluate(el=>Boolean(document.querySelector("#enquiry").compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)));
+          assert.equal(await contactCentre.locator('a[href="tel:+6589418791"]').count(),1);
+          assert.equal(await contactCentre.locator('iframe[loading="lazy"]').count(),1);
+          assert.ok(await page.locator("#method-summary-heading").evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("#cases"))&Node.DOCUMENT_POSITION_FOLLOWING)));
           assert.equal(await page.locator("#founder").count(),1);
           assert.equal(await page.locator("#activities").count(),0);
           assert.ok(await page.locator("#trust-summary").innerText().then(s=>s.includes("Google 5.0") && s.includes(lang==="zh"?"不贩卖焦虑":"No fear-based selling")));
@@ -92,8 +100,9 @@ async function check(name,fn){
           });
           await check("language switch preserves home route",async()=>{
             await page.getByRole("button",{name:"Switch to English"}).click();
-            await page.waitForURL("**/en");
+            await page.waitForURL("**/en#approach");
             await page.waitForFunction(()=>document.documentElement.lang==="en-SG");
+            assert.equal(await page.locator("#interactive-methods").evaluate(el=>el.open),true);
           });
         }
         await page.close();
