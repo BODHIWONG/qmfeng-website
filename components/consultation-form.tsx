@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import { AlertCircle, Loader2, Send } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/contexts/language-context";
@@ -67,6 +67,9 @@ function makeIdempotencyKey() {
 
 export default function ConsultationForm({ defaultConsultationType, className = "" }: Props) {
   const { t } = useLanguage();
+  const formId = useId();
+  const consentId = formId + "-consent";
+  const phoneHintId = formId + "-phone-hint";
   const pathname = usePathname();
   const router = useRouter();
   const idempotencyKey = useRef("");
@@ -120,7 +123,7 @@ export default function ConsultationForm({ defaultConsultationType, className = 
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(validation.data),
       });
       const result = (await response.json().catch(() => null)) as ConsultationSubmissionResponse | null;
       if (!response.ok || !result?.ok || !result.reference) throw new Error(result?.error || "SUBMISSION_FAILED");
@@ -137,7 +140,7 @@ export default function ConsultationForm({ defaultConsultationType, className = 
   const inputClass = "w-full border border-[#8D8578] bg-[#FDFBF7] px-4 py-3.5 text-[#202124] placeholder:text-[#66625C] focus:border-[#6B5A40]";
 
   const localizedErrors: Partial<Record<FieldName,string>> = {
-    phone:t("请输入有效电话号码，建议包含国家区号。","Enter a valid telephone number, preferably with country code."),
+    phone:t("请输入有效的新加坡八位号码，或带国家区号的海外号码。","Enter an eight-digit Singapore number or an international number with country code."),
     email:t("请输入有效的电子邮件地址。","Enter a valid email address."),
     consultationType:t("请选择咨询方向。","Choose an advisory area."),
     consent:t("请确认资料使用同意。","Confirm your consent to the use of the information.")
@@ -151,12 +154,12 @@ export default function ConsultationForm({ defaultConsultationType, className = 
 
       <div className="mb-7">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#6B5A40]">{t("私密咨询申请", "Private Consultation Request")}</p>
-        <h2 className="mt-3 text-2xl font-semibold text-[#202124]">{t("请简要说明您正在面对的决定或情况。", "Tell us briefly about the decision or situation you are facing.")}</h2>
+        <h2 className="mt-3 text-xl font-semibold leading-snug text-balance text-[#202124] sm:text-2xl">{t("请简要说明您正在面对的决定或情况。", "Tell us briefly about the decision or situation you are facing.")}</h2>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label><span className="mb-2 block text-sm font-semibold text-[#202124]">{t("姓名（选填）", "Name (optional)")}</span><input {...fieldProps("name")} className={fieldClass("name")} value={form.name} onChange={(e) => update("name", e.target.value)} autoComplete="name" /></label>
-        <label><span className="mb-2 block text-sm font-semibold text-[#202124]">{t("电话 / WhatsApp *", "Phone / WhatsApp *")}</span><input {...fieldProps("phone")} required placeholder="+65" className={fieldClass("phone")} value={form.phone} onChange={(e) => update("phone", e.target.value)} autoComplete="tel" type="tel" />{error("phone")}</label>
+        <label><span className="mb-2 block text-sm font-semibold text-[#202124]">{t("电话 / WhatsApp *", "Phone / WhatsApp *")}</span><input {...fieldProps("phone")} required placeholder="+65" aria-describedby={[phoneHintId, fieldErrors.phone ? "error-phone" : ""].filter(Boolean).join(" ")} className={fieldClass("phone")} value={form.phone} onChange={(e) => update("phone", e.target.value)} autoComplete="tel" type="tel" maxLength={40} /><span id={phoneHintId} className="mt-1.5 block text-xs leading-5 text-[#66625C]">{t("新加坡号码默认 +65；海外号码请加国家区号。", "Singapore numbers default to +65; for overseas numbers, include your country code.")}</span>{error("phone")}</label>
       </div>
 
       <label className="mt-5 block"><span className="mb-2 block text-sm font-semibold text-[#202124]">{t("电子邮件（选填）", "Email (optional)")}</span><input {...fieldProps("email")} className={fieldClass("email")} type="email" value={form.email} onChange={(e) => update("email", e.target.value)} autoComplete="email" />{error("email")}</label>
@@ -174,10 +177,10 @@ export default function ConsultationForm({ defaultConsultationType, className = 
         <textarea className={`${inputClass} min-h-36 resize-y`} value={form.message} onChange={(e) => update("message", e.target.value)} placeholder={t("例如：正在考虑新市场、合伙、关键人事、接班安排，或个人重大选择。", "For example: a new market, partnership, key hire, succession issue or major personal decision.")} />
       </label>
 
-      <label className="mt-5 flex items-start gap-3 text-xs leading-6 text-[#55534F]">
-        <input {...fieldProps("consent")} required type="checkbox" checked={form.consent} onChange={(e) => update("consent", e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#6B5A40]" />
-        <span>{t("我同意启明遁甲为处理本次咨询而使用我提交的资料。", "I consent to Qimen Strategy Feng Shui using the information submitted to respond to this enquiry.")}</span>
-      </label>
+      <div className="mt-5 flex items-start gap-3 text-xs leading-6 text-[#55534F]">
+        <input {...fieldProps("consent")} id={consentId} required type="checkbox" checked={form.consent} onChange={(e) => update("consent", e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#6B5A40]" />
+        <div><label htmlFor={consentId}>{t("我同意启明遁甲为处理本次咨询而使用我提交的资料。", "I consent to Qimen Strategy Feng Shui using the information submitted to respond to this enquiry.")}</label>{" "}<a data-consultation-privacy="" href="/privacy" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-[#571C24] underline underline-offset-2">{t("隐私政策（英文）", "Privacy Policy")}</a></div>
+      </div>
 
       {error("consent")}
       {formError && <div role="alert" className="mt-4 flex gap-2 border border-[#B76A65] bg-[#F7E5E2] p-3 text-sm text-[#842323]"><AlertCircle size={17} className="shrink-0" />{formError}</div>}
@@ -185,7 +188,7 @@ export default function ConsultationForm({ defaultConsultationType, className = 
       <button disabled={submitting} className="mt-7 inline-flex w-full items-center justify-center gap-3 bg-[#202124] px-6 py-4 text-sm font-semibold tracking-[0.06em] text-[#F5F2EC] hover:bg-[#34483F] disabled:opacity-60">
         {submitting ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}{t("提交私密咨询", "Submit Private Consultation")}
       </button>
-      <p className="mt-4 text-center text-xs text-[#55534F]">{t("先沟通需求，再确认服务范围及费用。", "We clarify your needs before agreeing scope and fees.")}</p>
+      <p data-consultation-privacy-note="" className="mt-3 text-center text-xs text-[#66625C]">{t("资料保密 · 仅用于处理本次咨询", "Confidential · Used to respond to this enquiry")}</p>
     </form>
   );
 }

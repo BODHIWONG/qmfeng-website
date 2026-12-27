@@ -5,8 +5,10 @@ import {
   type ConsultationType,
 } from "@/lib/consultation/types";
 
+import { normalizePhone } from "@/lib/consultation/phone";
+export { normalizePhone } from "@/lib/consultation/phone";
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_ALLOWED_PATTERN = /^[+\d\s().-]+$/;
 
 const LIMITS = {
   name: 120,
@@ -42,10 +44,6 @@ function cleanAttribution(value: unknown): ConsultationAttribution {
   };
 }
 
-export function normalizePhone(value: string) {
-  return value.replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
-}
-
 export function isConsultationType(value: string): value is ConsultationType {
   return CONSULTATION_TYPES.includes(value as ConsultationType);
 }
@@ -79,12 +77,7 @@ export function validateConsultationSubmission(input: unknown): ConsultationVali
   > = {};
 
 
-  if (
-    !phone ||
-    !PHONE_ALLOWED_PATTERN.test(phone) ||
-    normalizedPhone.replace(/\D/g, "").length < 7 ||
-    normalizedPhone.replace(/\D/g, "").length > 18
-  ) {
+  if (!normalizedPhone) {
     fieldErrors.phone = "Please enter a valid phone number, including the country code.";
   }
   if (email && !EMAIL_PATTERN.test(email)) fieldErrors.email = "Please enter a valid email address.";

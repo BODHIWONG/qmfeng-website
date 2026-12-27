@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { normalizePhone } from "@/lib/consultation/phone";
 
 type AppointmentPayload = {
   name?: string;
@@ -66,7 +67,7 @@ export async function POST(request: NextRequest) {
       receivedAt: new Date().toISOString(),
       source: "qmfeng.com/appointment",
       name: clean(body.name),
-      phone: clean(body.phone),
+      phone: normalizePhone(clean(body.phone)),
       email: clean(body.email),
       consultationType: clean(body.consultationType),
       decisionArea: clean(body.decisionArea),
@@ -81,7 +82,7 @@ export async function POST(request: NextRequest) {
 
     if (!lead.name || !lead.phone || !lead.background) {
       return NextResponse.json(
-        { ok: false, error: "Name, WhatsApp / Phone and Background / Question are required." },
+        { ok: false, error: "Name, a valid WhatsApp / Phone number (including country code for overseas numbers), and Background / Question are required." },
         { status: 400 },
       );
     }
