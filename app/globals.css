@@ -349,3 +349,11 @@ p{line-height:1.85}
 ::selection{background:var(--brand-gold-soft);color:var(--brand-ink)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--brand-gold);outline-offset:2px}
 .brand-photo{filter:saturate(.94) contrast(1.02) sepia(.06)}
+
+/* Mobile contact: keep the final content reachable above the compact floating action. */
+@media (max-width: 767px) {
+  html { scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  body:has(#mobile-navigation) [data-sticky-whatsapp],
+  body:has(input:focus, textarea:focus, select:focus) [data-sticky-whatsapp] { visibility: hidden; pointer-events: none; }
+}
