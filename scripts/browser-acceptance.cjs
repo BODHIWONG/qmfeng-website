@@ -55,7 +55,10 @@ async function check(name,fn){
           if(width===390){const photoTop=await hero.evaluate(el=>el.getBoundingClientRect().top+window.scrollY); const heroBottom=await page.locator("main section").first().evaluate(el=>el.getBoundingClientRect().bottom+window.scrollY); assert.ok(photoTop>=0 && photoTop<heroBottom,"Portrait must remain within the hero");console.log("METRIC",lang,"390 portrait top",Math.round(photoTop));}
           if([390,1440].includes(width)){
             await page.screenshot({path:out+"/"+lang+"-"+width+"-hero.png",animations:"disabled"});
-            await page.locator("#interactive-methods > summary").click();
+            assert.ok(await page.locator("#method-summary-heading").isVisible());
+            assert.equal(await page.locator("#interactive-methods").evaluate(el=>el.open),false);
+            if(lang==="en") assert.equal(await page.locator("#foundation-heading").innerText(),"Qimen Dunjia Foundation Course");
+            await page.locator('a[href="#approach"]').filter({hasText:lang==="zh"?"体验识局、察势、破局":"Explore the decision process"}).click();
             assert.equal(await page.locator("#interactive-methods").evaluate(el=>el.open),true);
             await page.locator("#decision-models").scrollIntoViewIfNeeded();
             await page.screenshot({path:out+"/"+lang+"-"+width+"-models.png",animations:"disabled"});
@@ -414,7 +417,7 @@ async function check(name,fn){
             assert.equal(await a.getAttribute("data-conversion"),tags[i]);
             const link=new URL(await a.getAttribute("href"),base);
             assert.equal(link.pathname,"/liunian");assert.equal(link.searchParams.get("lang"),lang);
-            assert.equal(link.searchParams.get("service"),i===0?null:i===1?"detailed":"combined");
+            assert.equal(link.searchParams.get("service"),i===0?"annual":i===1?"detailed":"combined");
           }
           assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"),"https://www.qmfeng.com/"+lang+"/bazi-consultation");
           assert.equal(await p.locator('link[hreflang="x-default"]').getAttribute("href"),"https://www.qmfeng.com/zh/bazi-consultation");
@@ -469,7 +472,19 @@ async function check(name,fn){
       });
     }
     await check("BaZi legacy shortlinks and sitemap",async()=>{
-      for(const lang of ["zh","en"])for(const [service,price] of [["","288"],["detailed","488"],["combined","698"],["invalid","288"]]){
+      for(const lang of ["zh","en"]) {
+        for(const service of ["","invalid"]){
+          const r=await fetch(base+"/liunian?lang="+lang+"&service="+service+"&src=fb&utm_campaign=qa&gclid=test",{redirect:"manual"});
+          assert.equal(r.status,307);
+          const dest=new URL(r.headers.get("location"));
+          assert.equal(dest.pathname,"/"+lang+"/bazi-consultation");
+          assert.equal(dest.searchParams.get("utm_campaign"),"qa");
+          assert.equal(dest.searchParams.get("utm_source"),"fb");
+          assert.equal(dest.searchParams.get("gclid"),"test");
+          assert.equal(dest.searchParams.has("service"),false);
+        }
+      }
+      for(const lang of ["zh","en"])for(const [service,price] of [["annual","288"],["detailed","488"],["combined","698"]]){
         const r=await fetch(base+"/liunian?lang="+lang+"&service="+service,{redirect:"manual"});
         assert.equal(r.status,307);
         const dest=new URL(r.headers.get("location"));

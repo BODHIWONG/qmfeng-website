@@ -76,14 +76,28 @@ function ExploreMethods() {
     document.addEventListener("click", openLinked, true);
     return () => { window.removeEventListener("hashchange", reveal); document.removeEventListener("click", openLinked, true); };
   }, []);
-  return <details id="interactive-methods" ref={ref} className="group border-y border-[#B9A37A]/45 bg-[#F3E8D4]">
+  return <section aria-labelledby="method-summary-heading" className="border-y border-[#B9A37A]/45 bg-[#F3E8D4]">
+    <div className="mx-auto max-w-6xl px-6 pt-10 pb-6 sm:px-8">
+      <h2 id="method-summary-heading" className="font-serif text-2xl font-semibold text-[#244536] sm:text-3xl">{t("启明遁甲决策方法：识局、察势、破局", "Our decision method: understand, explore, act")}</h2>
+      <div className="mt-5 grid gap-5 text-sm leading-7 text-[#45483F] sm:grid-cols-3">
+        <article><h3 className="font-semibold text-[#244536]">{t("识局 · 察势 · 破局", "Understand · Explore · Act")}</h3><p>{t("梳理现实条件，结合天时、地利、人和、神助四个传统视角，看清问题、阻力与下一步行动。", "Review real-world conditions through four traditional lenses—timing, setting, people and subtle influences—to clarify the issue, constraints and next steps.")}</p></article>
+        <article><h3 className="font-semibold text-[#244536]">{t("靶心理论", "Target theory")}</h3><p>{t("筛选复杂信息，找出决定全局的关键问题，明确优先级。", "Filter complex information to identify the pivotal issue and set priorities.")}</p></article>
+        <article><h3 className="font-semibold text-[#244536]">{t("陀螺仪理论", "Gyroscope theory")}</h3><p>{t("围绕核心目标持续校准行动，在变化中保持战略方向。", "Continually adjust actions around a central objective and retain strategic direction as circumstances change.")}</p></article>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-[#244536]">
+        <a href="#approach" className="inline-flex min-h-11 items-center underline underline-offset-4">{t("体验识局、察势、破局", "Explore the decision process")} →</a>
+        <a href="#decision-models" className="inline-flex min-h-11 items-center underline underline-offset-4">{t("体验靶心与陀螺仪模型", "Explore the target and gyroscope models")} →</a>
+      </div>
+    </div>
+    <details id="interactive-methods" ref={ref} className="group border-t border-[#B9A37A]/45">
     <summary className="mx-auto flex min-h-16 max-w-6xl cursor-pointer items-center justify-between gap-5 px-6 py-5 font-serif text-xl font-semibold text-[#244536] sm:text-2xl">
       {t("探索启明遁甲的互动决策方法", "Explore our interactive decision frameworks")}
       <span aria-hidden="true" className="text-2xl group-open:rotate-45">+</span>
     </summary>
     <RealityQimenSection />
     <DecisionModelsSection />
-  </details>;
+    </details>
+  </section>;
 }
 
 export default function Home() {

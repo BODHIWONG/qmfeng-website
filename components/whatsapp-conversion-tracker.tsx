@@ -8,7 +8,9 @@ const WHATSAPP_CONVERSION_SEND_TO = "AW-17926881970/wGZiCKyN1sscELKFmuRC";
 function isWhatsAppLink(href: string) {
   try {
     const url = new URL(href, window.location.href);
-    if (url.origin === window.location.origin && url.pathname === "/liunian") return true;
+    if (url.origin === window.location.origin && url.pathname === "/liunian") {
+      return ["annual", "detailed", "combined"].includes(url.searchParams.get("service") || "");
+    }
   } catch { /* Leave malformed links to the existing checks. */ }
   return (
     href.includes("wa.me/6589418791") ||

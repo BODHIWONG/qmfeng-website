@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -34,6 +35,19 @@ const offerings = [
 export default function BaziConsultationContent() {
   const { lang, t } = useLanguage();
   const localizeHref = useLocalizedHref();
+  const [attribution, setAttribution] = useState("");
+  const [source, setSource] = useState("web");
+  useEffect(() => {
+    const incoming = new URLSearchParams(window.location.search);
+    const src = incoming.get("src");
+    if (src && ["fb", "ig", "tt", "yt", "th", "xhs", "shop", "web", "bni", "google"].includes(src)) setSource(src);
+    const next = new URLSearchParams();
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid"]) {
+      const value = incoming.get(key);
+      if (value) next.set(key, value.slice(0, 500));
+    }
+    setAttribution(next.toString());
+  }, []);
   return (
     <div className="min-h-screen bg-[#F4EFE5] text-[#211D1B]">
       <Navbar />
@@ -50,7 +64,7 @@ export default function BaziConsultationContent() {
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {offerings.map((item) => {
               const content = lang === "en" ? item.en : item.zh;
-              const href = "/liunian?src=web&lang=" + lang + (item.service === "annual" ? "" : "&service=" + item.service);
+              const href = "/liunian?src=" + source + "&lang=" + lang + "&service=" + item.service;
               return <article key={item.service} className="flex min-w-0 flex-col border border-[#C5A36A] bg-[#FFF9EF] p-6">
                 <h3 className="font-serif text-xl font-semibold">{content.title}</h3>
                 <p className="my-4 text-3xl font-semibold text-[#571C24]">{item.price}</p>
@@ -61,7 +75,7 @@ export default function BaziConsultationContent() {
           </div>
           <p className="mt-6 text-sm leading-7">{t("以上为三项标准咨询的收费。预约前先确认服务范围与时间；如有其他需求将另行确认。传统命理分析供参考，不替代医疗、法律、财务等专业意见。","Prices shown are for the three standard consultations. We confirm scope and timing before booking; additional requirements are discussed separately. Traditional BaZi guidance does not replace medical, legal or financial advice.")}</p>
           <div className="mt-6 flex flex-wrap gap-4">
-            <Link href={localizeHref("/") + "?type=bazi#enquiry"} className="inline-flex min-h-12 items-center gap-2 border border-[#571C24] px-4 text-sm font-semibold text-[#571C24]"><MessageCircle size={16} aria-hidden="true" />{t("提交八字咨询申请","Request a BaZi consultation")}</Link>
+            <Link href={localizeHref("/") + "?type=bazi" + (attribution ? "&" + attribution : "") + "#enquiry"} className="inline-flex min-h-12 items-center gap-2 border border-[#571C24] px-4 text-sm font-semibold text-[#571C24]"><MessageCircle size={16} aria-hidden="true" />{t("提交八字咨询申请","Request a BaZi consultation")}</Link>
             <Link href={localizeHref("/zodiac-2027")} className="inline-flex min-h-12 items-center gap-2 border-b border-[#571C24] text-sm font-semibold text-[#571C24]">{t("阅读2027十二生肖专题","Explore the 2027 Chinese zodiac")} →</Link>
           </div>
         </section>
