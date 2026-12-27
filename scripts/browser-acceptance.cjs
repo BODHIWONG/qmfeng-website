@@ -91,6 +91,7 @@ async function check(name,fn){
           assert.equal(await page.locator("#activities").count(),0);
           assert.ok(await page.locator("#trust-summary").innerText().then(s=>s.includes("Google 5.0") && s.includes(lang==="zh"?"不贩卖焦虑":"No fear-based selling")));
           assert.ok(!(await page.locator("#trust-summary").innerText()).match(/37\s*(条评价|reviews)/i),"Fixed review count must not be displayed");
+          assert.ok(!(await page.locator("#trust-summary").innerText()).match(/此前核实记录|previously recorded/i),"Remove redundant rating history copy");
           assert.equal(await page.locator("#trust-summary").getByRole("link",{name:lang==="zh"?/查看 Google 客户评价/:/Read Google reviews/}).count(),1);
           assert.ok((await page.locator("#trust-summary a").getAttribute("href")).startsWith("https://www.google.com/maps/"));
           assert.ok(await page.locator("#trust-summary").evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("#services")) & Node.DOCUMENT_POSITION_FOLLOWING)));
