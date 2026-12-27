@@ -43,7 +43,7 @@ async function check(name,fn){
           assert.equal(await header.locator("[data-nav-contact]").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(87, 28, 36)");
           if(width<768){
             const bounds=await sticky.boundingBox();
-            assert.ok(bounds.width<=190 && bounds.height>=44 && bounds.x>=width-bounds.width-25 && bounds.y+bounds.height<=900);
+            assert.ok(bounds.width>=44 && bounds.width<=50 && Math.abs(bounds.width-bounds.height)<=1 && bounds.height>=44 && bounds.x>=width-bounds.width-25 && bounds.y+bounds.height<=900);
             assert.equal(await sticky.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(87, 28, 36)");
             assert.ok(await page.evaluate(()=>parseFloat(getComputedStyle(document.body).paddingBottom)>=64));
           }
@@ -78,6 +78,23 @@ async function check(name,fn){
           assert.equal(await services.locator("article").count(),3);
           for(const path of ["commercial-feng-shui","feng-shui-planning","personal-advisory"])assert.equal(await services.locator(`a[href="/${lang}/${path}"]`).count(),1);
           assert.equal(await page.locator("#cases article").count(),3);
+          const featured=page.locator("[data-leoch-case]");
+          assert.equal(await featured.count(),1);
+          const featuredPhoto=featured.locator("img");
+          assert.ok((await featuredPhoto.getAttribute("src")).includes("enterprise-4617.webp"));
+          assert.equal(await featuredPhoto.getAttribute("alt"),lang==="zh"?"理士电池项目内部办公空间与动线实景":"Leoch project office interior and circulation");
+          assert.deepEqual(await featured.locator("[data-leoch-tags] li").allTextContents(),lang==="zh"?["外局环境","办公动线","现场实勘"]:["Built environment","Office circulation","Site assessment"]);
+          assert.equal(await featured.locator('a[href="/'+lang+'/case-studies#leoch"]').count(),1);
+          if(width<640){
+            const sizes=await featured.locator("h3").evaluate(el=>({title:parseFloat(getComputedStyle(el).fontSize),body:parseFloat(getComputedStyle(el.closest("article").querySelector("[data-leoch-summary]")).fontSize)}));
+            assert.ok(sizes.title>=22 && sizes.title<=26 && sizes.body>=14 && sizes.body<=17,JSON.stringify(sizes));
+          }
+          if(width===390){
+            await featuredPhoto.scrollIntoViewIfNeeded();
+            await featuredPhoto.evaluate(el=>el.decode());
+            assert.ok(await featuredPhoto.evaluate(el=>el.naturalWidth>0));
+            await featured.screenshot({path:out+"/"+lang+"-390-featured-case.png",animations:"disabled"});
+          }
           assert.equal(await page.locator("#enquiry").count(),1);
           const contactCentre=page.locator("#consultation-centre");
           assert.equal(await contactCentre.count(),1);
