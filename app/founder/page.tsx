@@ -7,13 +7,13 @@ import FounderProfileContent from "@/components/founder-profile-content";
 
 export const metadata: Metadata = {
   title: "Huang Qiming | Qimen Dunjia Instructor, Feng Shui & Decision Consultant",
-  description: "Huang Qiming, founder of Qimen Strategy, brings 18 years of Qimen Dunjia practice to his classes, decision consultations and Feng Shui work in Singapore.",
+  description: "Huang Qiming, founder of Qimen Strategy Feng Shui, brings 18 years of Qimen Dunjia practice to his classes, decision consultations and Feng Shui work in Singapore.",
   alternates: {
     canonical: "https://www.qmfeng.com/founder",
   },
   openGraph: {
     title: "Huang Qiming | Qimen Dunjia Instructor, Feng Shui & Decision Consultant",
-    description: "Huang Qiming, founder of Qimen Strategy, brings 18 years of Qimen Dunjia practice to his classes, decision consultations and Feng Shui work in Singapore.",
+    description: "Huang Qiming, founder of Qimen Strategy Feng Shui, brings 18 years of Qimen Dunjia practice to his classes, decision consultations and Feng Shui work in Singapore.",
     url: "https://www.qmfeng.com/founder",
     type: "profile",
   },
@@ -27,7 +27,7 @@ const personSchema = {
     name: "Huang Qiming",
     alternateName: ["黄启明"],
     jobTitle: "Qimen Dunjia Instructor, Feng Shui & Decision Consultant",
-    description: "Huang Qiming, founder of Qimen Strategy, brings 18 years of Qimen Dunjia practice to his classes, decision consultations and Feng Shui work in Singapore.",
+    description: "Huang Qiming, founder of Qimen Strategy Feng Shui, brings 18 years of Qimen Dunjia practice to his classes, decision consultations and Feng Shui work in Singapore.",
     worksFor: {
       "@id": "https://www.qmfeng.com/#organization",
     },

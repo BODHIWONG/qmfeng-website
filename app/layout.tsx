@@ -31,12 +31,12 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Qimen Strategy Feng Shui offers commercial, office and residential Feng Shui in Singapore, combining traditional Feng Shui, Qimen Dunjia and BaZi.",
+    "Qimen Strategy Feng Shui offers commercial, office and residential Feng Shui in Singapore, using the Qimen Strategy Feng Shui approach, integrating Qimen Dunjia, on-site assessment and BaZi.",
   authors: [{ name: "Huang Qiming" }],
   openGraph: {
     title: "Commercial Feng Shui Singapore | Qimen Strategy Feng Shui — Feng Shui + Qimen + BaZi",
     description:
-      "Qimen Strategy Feng Shui offers commercial, office and residential Feng Shui in Singapore, combining traditional Feng Shui, Qimen Dunjia and BaZi.",
+      "Qimen Strategy Feng Shui offers commercial, office and residential Feng Shui in Singapore, using the Qimen Strategy Feng Shui approach, integrating Qimen Dunjia, on-site assessment and BaZi.",
     siteName: "Qimen Strategy Feng Shui｜启明遁甲",
     images: [
       {
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Commercial Feng Shui Singapore | Qimen Strategy Feng Shui — Feng Shui + Qimen + BaZi",
     description:
-      "Qimen Strategy Feng Shui offers commercial, office and residential Feng Shui in Singapore, combining traditional Feng Shui, Qimen Dunjia and BaZi.",
+      "Qimen Strategy Feng Shui offers commercial, office and residential Feng Shui in Singapore, using the Qimen Strategy Feng Shui approach, integrating Qimen Dunjia, on-site assessment and BaZi.",
     images: [OG_IMAGE],
   },
   robots: { index: true, follow: true },
