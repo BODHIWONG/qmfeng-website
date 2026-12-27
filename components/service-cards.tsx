@@ -57,7 +57,8 @@ export default function ServiceCards(){
     {
       key:"decision", path:"/personal-advisory", category:t("03 / 决策咨询","03 / DECISION ADVISORY"),
       title:t("奇门遁甲咨询","Qimen Dunjia Consultation"),
-      description:t("事业转折、商业合作、人生选择。黄启明老师以奇门遁甲结合现实背景，分析局势、时机与行动方向。个人咨询 S$398 起。","Discuss career changes, business partnerships and important life choices with Huang Qiming, combining Qimen Dunjia with real-world context. Personal consultations from S$398."),
+      description:t("事业转折、商业合作、人生选择。黄启明老师结合奇门遁甲与现实条件，分析局势、时机及行动方向。","Discuss career changes, business partnerships and important life choices with Huang Qiming, combining Qimen Dunjia with real-world context."),
+      prices:[t("个人 S$398 起","Personal from S$398"),t("商业 S$698 起","Business from S$698")],
       topics:t("个人决策 · 商业决策 · 合作洽谈","Personal decisions · Business · Partnerships"),
       action:t("了解奇门遁甲咨询","Explore Qimen consultation"),
     },
@@ -75,7 +76,7 @@ export default function ServiceCards(){
         </header>
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr_1fr] lg:gap-6 xl:gap-8">
           {services.map(service=>(
-            <article key={service.key} className="min-w-0">
+            <article key={service.key} data-service-card={service.key} className="min-w-0">
               <Link href={localizeHref(service.path)} className="group flex h-full min-w-0 flex-col border border-[#C9C3B8] bg-[#F9F6F0] hover:border-[#A4854F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A4854F] motion-safe:transition-colors">
                 <div className="relative isolate flex aspect-[16/10] flex-col justify-between overflow-hidden bg-[#202124]">
                   {service.image ? (
@@ -89,14 +90,14 @@ export default function ServiceCards(){
                       <div className="flex items-center justify-between gap-2 border-t border-[#B9A37A]/30 pt-2 text-xs"><span>{t("观势","Observe")}</span><span>{t("明局","Discern")}</span><span>{t("谋定","Decide")}</span></div>
                     </div>
                   )}
-                  <span aria-hidden="true" className="absolute right-0 top-0 grid h-11 w-11 place-items-center bg-[#17372B] text-[#E6C58D]"><ArrowUpRight size={18} className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"/></span>
                 </div>
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <p className="text-[11px] font-semibold tracking-[.13em] text-[#6B5A40]">{service.category}</p>
                   <h3 className="mt-2 font-serif text-2xl leading-tight xl:text-3xl">{service.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-7 text-[#55534F]">{service.description}</p>
+                  {service.prices && <div data-service-prices="" className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-[#571C24]">{service.prices.map(price=><span key={price} className="whitespace-nowrap">{price}</span>)}</div>}
                   <p className="mt-4 border-t border-[#DAD6CE] pt-3 text-xs leading-6 text-[#6B5A40]">{service.topics}</p>
-                  <span className="mt-3 flex min-h-11 items-center justify-between gap-3 border-b border-[#A4854F] pb-1 text-sm font-semibold text-[#17372B] group-hover:text-[#6B5A40]">{service.action}<ArrowUpRight size={17} aria-hidden="true" className="shrink-0"/></span>
+                  <span className="mt-3 flex min-h-11 items-center justify-between gap-3 border-b border-[#A4854F] pb-1 text-sm font-semibold text-[#571C24] group-hover:text-[#6B5A40]">{service.action}<ArrowUpRight size={17} aria-hidden="true" className="shrink-0"/></span>
                 </div>
               </Link>
             </article>

@@ -34,7 +34,25 @@ async function check(name,fn){
           await hero.waitFor({state:"visible"});
           await hero.evaluate(el=>el.decode());
           assert.ok(await hero.evaluate(el=>el.naturalWidth>0));
+          const sticky=page.locator("[data-sticky-whatsapp]");
+          assert.equal(await sticky.isVisible(),width<768);
+          assert.equal(await sticky.getAttribute("data-conversion"),"general_whatsapp_enquiry");
+          const contactUrl=new URL(await sticky.getAttribute("href"));
+          assert.equal(contactUrl.hostname,"wa.me");assert.equal(contactUrl.pathname,"/6589418791");
+          assert.ok(!/bazi|八字/i.test(contactUrl.searchParams.get("text")||""));
+          assert.equal(await header.locator("[data-nav-contact]").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(87, 28, 36)");
+          if(width<768){
+            const bounds=await sticky.boundingBox();
+            assert.ok(bounds.width<=190 && bounds.height>=44 && bounds.x>=width-bounds.width-25 && bounds.y+bounds.height<=900);
+            assert.equal(await sticky.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(87, 28, 36)");
+            assert.ok(await page.evaluate(()=>parseFloat(getComputedStyle(document.body).paddingBottom)>=64));
+          }
           const services=page.locator("#services");
+          const decision=services.locator('[data-service-card="decision"]');
+          const prices=decision.locator("[data-service-prices] > span");
+          assert.deepEqual(await prices.allTextContents(),lang==="zh"?["个人 S$398 起","商业 S$698 起"]:["Personal from S$398","Business from S$698"]);
+          assert.ok(await prices.evaluateAll(els=>els.every(el=>getComputedStyle(el).whiteSpace==="nowrap")));
+          for(const card of await services.locator("article").all()) assert.equal(await card.locator("svg.lucide-arrow-up-right").count(),1);
           assert.equal(await services.locator("article").count(),3);
           for(const path of ["commercial-feng-shui","feng-shui-planning","personal-advisory"])assert.equal(await services.locator(`a[href="/${lang}/${path}"]`).count(),1);
           assert.equal(await page.locator("#cases article").count(),3);
@@ -76,7 +94,7 @@ async function check(name,fn){
             await page.locator("#decision-models").getByRole("button",{name:lang==="zh"?/命中/:/Precision/}).click();
             await page.locator("#decision-models").getByRole("button",{name:lang==="zh"?/命中/:/Precision/}).getAttribute("aria-pressed").then(v=>assert.equal(v,"true"));
             await page.screenshot({path:out+"/"+lang+"-"+width+"-target-final.png",animations:"disabled"});
-            if(width===390){await services.screenshot({path:out+"/"+lang+"-390-services.png",animations:"disabled"});}
+            if(width===390){await services.screenshot({path:out+"/"+lang+"-390-services.png",animations:"disabled"});await decision.scrollIntoViewIfNeeded();await page.screenshot({path:out+"/"+lang+"-390-decision-mobile.png",animations:"disabled"});}
             if(width===1440){for(const id of ["services","approach","cases","founder","enquiry"]){await page.locator("#"+id).scrollIntoViewIfNeeded();await page.locator("#"+id).screenshot({path:out+"/"+lang+"-"+id+".png",animations:"disabled"});}}
           }
         });
