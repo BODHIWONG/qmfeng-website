@@ -49,6 +49,28 @@ async function check(name,fn){
           }
           const services=page.locator("#services");
           const decision=services.locator('[data-service-card="decision"]');
+          const model=decision.locator("[data-decision-stage]");
+          const stages=model.locator("[data-decision-phase]");
+          assert.deepEqual(await stages.allTextContents(),lang==="zh"?["观势","明局","谋定"]:["Observe","Discern","Decide"]);
+          assert.equal(await model.getAttribute("data-decision-stage"),"0");
+          assert.equal(await model.locator("a, a button").count(),0,"Stage controls must not be nested inside the card link");
+          assert.equal(await decision.locator('a[href="/'+lang+'/personal-advisory"]').count(),1);
+          if([320,390,1440].includes(width)){
+            const before=page.url();
+            assert.ok(await stages.evaluateAll(els=>els.every(el=>el.getBoundingClientRect().height>=44)));
+            await stages.nth(1).click();
+            assert.equal(await model.getAttribute("data-decision-stage"),"1");
+            assert.equal(await stages.nth(1).getAttribute("aria-pressed"),"true");
+            assert.equal(await model.locator("[data-decision-caption]").innerText(),lang==="zh"?"从复杂信息中识别核心问题。":"Identify the pivotal issue within complex information.");
+            await stages.nth(2).focus();
+            await stages.nth(2).press("Enter");
+            assert.equal(await model.getAttribute("data-decision-stage"),"2");
+            assert.equal(await stages.nth(2).getAttribute("aria-pressed"),"true");
+            assert.equal(await page.url(),before,"Stage changes must not navigate away");
+            if(width===390)await model.screenshot({path:out+"/"+lang+"-390-nine-palace.png",animations:"disabled"});
+            await stages.nth(0).click();
+            assert.equal(await model.getAttribute("data-decision-stage"),"0");
+          }
           const prices=decision.locator("[data-service-prices] > span");
           assert.deepEqual(await prices.allTextContents(),lang==="zh"?["个人 S$398 起","商业 S$698 起"]:["Personal from S$398","Business from S$698"]);
           assert.ok(await prices.evaluateAll(els=>els.every(el=>getComputedStyle(el).whiteSpace==="nowrap")));
