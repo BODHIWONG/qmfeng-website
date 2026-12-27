@@ -420,6 +420,8 @@ async function check(name,fn){
       try{
         const response=await p.goto(base+"/study",{waitUntil:"load"});assert.equal(response.status(),200);
         assert.ok(new URL(p.url()).pathname==="/study.html");
+        assert.equal(await p.locator("header .tag").innerText(),"学员研修");
+        assert.ok(!/公开测试版|V0\.3|Public beta/i.test(await p.locator("header").innerText()));
         assert.equal(await p.locator('nav [data-go="chart"], [data-manual-chart], #nine-step').count(),0);
         await p.locator("[data-auto-entry]").waitFor();
         await p.locator('nav [data-go="library"]').click();
@@ -449,6 +451,8 @@ async function check(name,fn){
       const p=await browser.newPage({viewport:{width,height:900}});
       try{
         await p.goto(base+"/study.html?lang=en");
+        await p.waitForFunction(()=>document.querySelector("header .tag")?.textContent.trim()==="Student Academy");
+        assert.ok(!/公开测试版|V0\.3|Public beta/i.test(await p.locator("header").innerText()));
         await p.locator('nav [data-go="library"]').click();
         assert.deepEqual(await p.locator(".material-group h2").allTextContents(),["Fundamentals","Core symbols","Chart rules","Combinations"]);
         assert.equal(await p.locator('[data-cat="九宫"]').getAttribute("aria-pressed"),"true");
