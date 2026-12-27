@@ -154,7 +154,7 @@ export default function ConsultationForm({ defaultConsultationType, className = 
 
       <div className="mb-7">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#6B5A40]">{t("私密咨询申请", "Private Consultation Request")}</p>
-        <h2 className="mt-3 text-xl font-semibold leading-snug text-balance text-[#202124] sm:text-2xl">{t("请简要说明您正在面对的决定或情况。", "Tell us briefly about the decision or situation you are facing.")}</h2>
+        <h2 className="mt-3 text-xl font-semibold leading-snug text-balance text-[#202124] sm:text-2xl">{t("请简述您面对的决定或问题", "Briefly describe your decision or question")}</h2>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
