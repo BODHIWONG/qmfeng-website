@@ -35,7 +35,7 @@ export default function FengShuiPlanningContent() {
               {t("风水布局，不止看空间，更要理解人在其中如何生活与经营。", "Feng Shui Begins with Understanding How People Live and Work in a Space.")}
             </h1>
             <p className="mt-7 max-w-3xl text-base leading-8 text-[#DAD6CE] md:text-lg">
-              {t("黄启明老师拥有18年奇门遁甲与风水实战经验。以奇门遁甲时空分析为核心，融合传统风水形势与理气，按需要结合居住者八字五行喜忌，因人、因宅、因时而施策，为新加坡住宅、HDB、办公室与企业制定针对性布局建议。", "With 18 years of practical Qimen Dunjia and Feng Shui experience, Huang Qiming combines Qimen time-space analysis, classical Feng Shui form and Li Qi, and where appropriate the occupants’ BaZi Five Element considerations. Recommendations are tailored to homes, HDB flats, offices and commercial premises in Singapore.")}
+              {t("黄启明老师拥有18年奇门遁甲与风水实战经验。以奇门遁甲时空分析为核心，运用启明遁甲决策风水实战方法，结合风水形势与理气，按需要结合居住者八字五行喜忌，因人、因宅、因时而施策，为新加坡住宅、HDB、办公室与企业制定针对性布局建议。", "With 18 years of practical Qimen Dunjia and Feng Shui experience, Huang Qiming combines Qimen time-space analysis, Feng Shui form and Li Qi, and where appropriate the occupants’ BaZi Five Element considerations. Recommendations are tailored to homes, HDB flats, offices and commercial premises in Singapore.")}
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <a href={enquiry} target="_blank" rel="noopener noreferrer" data-conversion="enquiry_whatsapp" className="inline-flex items-center justify-center gap-3 bg-[#B9A37A] px-7 py-4 text-sm font-bold text-[#202124] hover:bg-[#DAD6CE]">
@@ -55,7 +55,7 @@ export default function FengShuiPlanningContent() {
         <section className="bg-[#F5F2EC] px-5 py-12 text-[#202124] sm:px-8 md:py-20">
           <div className="mx-auto max-w-6xl">
             <h2 className="font-serif text-3xl leading-tight md:text-5xl">{t("风水之道，贵在识气、察势、调局","Understand Qi. Read the Environment. Refine the Layout.")}</h2>
-            <p className="mt-4 max-w-3xl leading-7 text-[#55534F]">{t("我们不只告诉您如何布局，更解释为什么这样布局。传统风水与奇门遁甲相结合，从现实空间出发，寻找适合您的方案。","We explain why a layout is recommended, not just what to change. Classical Feng Shui and Qimen Dunjia are considered alongside your actual space and needs.")}</p>
+            <p className="mt-4 max-w-3xl leading-7 text-[#55534F]">{t("我们不只告诉您如何布局，更解释为什么这样布局。运用启明遁甲决策风水实战方法，从现实空间出发，寻找适合您的方案。","We explain why a layout is recommended, not just what to change. Our Qimen Strategy Feng Shui approach considers Qimen Dunjia, site assessment and your actual needs.")}</p>
             <div className="mt-7 grid gap-4 md:grid-cols-3">
               {[
                 [t("识气","Understand qi"),t("观察形势、入口、朝向、动线与空间使用，理解气机聚散的传统分析依据。","Examine form, entrances, orientation, circulation and how the space is used.")],

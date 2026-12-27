@@ -102,9 +102,9 @@ export default function Navbar(){
     ? { "data-conversion": "course_enquiry", "data-course-level-id": "foundation", "data-course-placement": "navigation" }
     : { "data-conversion": "navigation_consultation" };
   return <header ref={header} className={`fixed inset-x-0 top-0 z-50 border-b bg-[#F8EFDF]/[.98] text-[#202124] backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${scrolled?"border-[#C9C3B8] shadow-[0_4px_20px_rgba(32,33,36,0.06)]":"border-[#B9975B]"} ${springFestival2027 && (current === "/" || current === "/zodiac-2027" || current.startsWith("/zodiac-2027/")) ? "spring-festival-nav" : ""}`}>
-    <nav aria-label={t("主导航","Main navigation")} className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:px-8 xl:gap-4 xl:px-8">
-      <Link href={href("/")} onClick={()=>setOpen(false)} aria-label={t("启明遁甲首页","Qimen Strategy Feng Shui home")} className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
-        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" data-nav-seal className="h-10 w-10 shrink-0 sm:h-14 sm:w-14">
+    <nav aria-label={t("主导航","Main navigation")} className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-1.5 px-2 min-[375px]:gap-3 min-[375px]:px-4 sm:h-20 sm:px-8 xl:gap-4 xl:px-8">
+      <Link href={href("/")} onClick={()=>setOpen(false)} aria-label={t("启明遁甲首页","Qimen Strategy Feng Shui home")} className="flex min-w-0 flex-1 items-center gap-1.5 min-[375px]:gap-2 sm:gap-3 xl:flex-none">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" data-nav-seal className="h-8 w-8 shrink-0 min-[375px]:h-10 min-[375px]:w-10 sm:h-14 sm:w-14">
           <rect width="64" height="64" rx="3" fill="#20211E"/>
           <g fill="none" stroke="#C7A76A" strokeWidth="1.8" strokeLinejoin="miter">
             <path d="M7 22V7H22M42 7H57V22M57 42V57H42M22 57H7V42"/>
@@ -119,8 +119,8 @@ export default function Navbar(){
           <circle cx="32" cy="29" r="1" fill="#D9BD83"/><circle cx="32" cy="35" r="1" fill="#20211E"/>
         </svg>
         <span className="min-w-0">
-          <span className="block whitespace-nowrap font-serif text-lg font-bold leading-tight tracking-[.08em] sm:text-xl">启明遁甲</span>
-          <span className="mt-1 block whitespace-nowrap text-[9px] font-semibold leading-none tracking-[.13em] text-[#6B5A40] sm:text-[10px] sm:tracking-[.18em]">QIMEN STRATEGY FENG SHUI</span>
+          <span className="block whitespace-nowrap font-serif text-base font-bold leading-tight tracking-[.06em] min-[375px]:text-lg sm:text-xl">启明遁甲</span>
+          <span className="mt-1 block text-[8px] font-semibold leading-[1.15] tracking-[.08em] text-[#6B5A40] min-[375px]:text-[9px] sm:whitespace-nowrap sm:text-[10px] sm:tracking-[.18em]">QIMEN STRATEGY FENG SHUI</span>
         </span>
       </Link>
       <div className="hidden min-w-0 flex-1 items-center justify-center gap-2 xl:flex 2xl:gap-4">
@@ -129,9 +129,9 @@ export default function Navbar(){
           <span aria-hidden="true" className={`absolute inset-x-0 bottom-3 h-px origin-left bg-[#6B5A40] transition-transform duration-300 motion-reduce:transition-none ${isCurrent(item.href)?"scale-x-100":"scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"}`}/>
         </Link>)}
       </div>
-      <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-        <button type="button" onClick={switchLanguage} aria-label={locale==="zh"?"Switch to English":"切换至中文"} className="flex min-h-11 items-center justify-center px-2 text-xs font-semibold tracking-wide text-[#6B5A40] hover:text-[#202124] sm:px-3">
-          {locale==="zh"?"EN":"中文"}
+      <div className="flex shrink-0 items-center gap-0.5 min-[375px]:gap-2 sm:gap-4">
+        <button type="button" onClick={switchLanguage} aria-label={locale==="zh"?"Switch to English":"Switch to Chinese"} className="flex min-h-11 min-w-11 items-center justify-center px-1 text-xs font-semibold tracking-wide text-[#6B5A40] hover:text-[#202124] sm:px-3">
+          {locale==="zh"?"EN":"ZH"}
         </button>
         <span className="hidden h-6 w-px bg-[#C9C3B8] xl:block" aria-hidden="true"/>
         <a href={contactHref} {...contactTracking} target="_blank" rel="noopener noreferrer" aria-label={cta + " · WhatsApp"} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 bg-[#17372B] px-3 text-xs font-semibold text-[#FFF9EF] transition-colors hover:bg-[#34483F] sm:px-5">

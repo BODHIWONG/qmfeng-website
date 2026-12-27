@@ -9,17 +9,16 @@ export default function CasesSection(){
   const {t}=useLanguage();
   const localizeHref=useLocalizedHref();
   return (
-    <section id="cases" className="bg-[#F5F2EC] text-[#202124] py-20 md:py-28">
+    <section id="cases" className="bg-[#F5F2EC] text-[#202124] py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-6">
         <header className="mb-12 border-b border-[#B9A37A] pb-8">
           <p className="text-xs tracking-[0.24em] text-[#6B5A40]">SELECTED CASES / SINGAPORE</p>
           <h2 className="mt-5 text-4xl leading-tight md:text-6xl" style={{fontFamily:"var(--font-cormorant), var(--font-noto-serif), serif"}}>{t("真实案例，实战见证。","Real cases. Experience in practice.")}</h2>
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#55534F]">{t("从大型企业到本地中小企业，每一个项目都承载着客户的信任。通过现场勘察、专业分析、风水布局与客户反馈，了解启明遁甲的实战方法。","From large corporations to local SMEs, every project begins with a client's trust. Explore Qimen Strategy's practical approach through site assessments, analysis, Feng Shui recommendations and client feedback.")}</p>
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#55534F]">{t("从大型企业到本地中小企业，每一个项目都承载着客户的信任。通过现场勘察、专业分析、风水布局与客户反馈，了解启明遁甲的实战方法。","From large corporations to local SMEs, every project begins with a client's trust. Explore Qimen Strategy Feng Shui's practical approach through site assessments, analysis, Feng Shui recommendations and client feedback.")}</p>
         </header>
-        <article className="mb-16 border-b border-[#B9A37A] pb-12">
-          <div className="grid gap-2 md:grid-cols-[1.4fr_1fr]">
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#DAD6CE] md:aspect-auto md:h-[450px]"><Image src="/enterprise-4616.webp" alt={t("理士电池项目外部环境","Leoch project exterior environment")} fill sizes="(max-width: 767px) 100vw, 55vw" className="object-cover" /></div>
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#DAD6CE] md:aspect-auto md:h-[450px]"><Image src="/enterprise-4619.webp" alt={t("理士电池项目内部空间","Leoch project interior space")} fill sizes="(max-width: 767px) 100vw, 40vw" className="object-cover" /></div>
+        <article className="mb-9 border-b border-[#B9A37A] pb-9">
+          <div className="grid gap-2">
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#DAD6CE] md:aspect-auto md:h-[280px]"><Image src="/enterprise-4616.webp" alt={t("理士电池项目外部环境","Leoch project exterior environment")} fill sizes="(max-width: 767px) 100vw, 1100px" className="object-cover" /></div>
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <div><p className="text-xs tracking-[0.22em] text-[#6B5A40]">01 / FEATURED PROJECT / LEOCH</p><h3 className="mt-4 text-3xl md:text-5xl">{t("理士电池 · 企业空间规划","Leoch · Corporate Spatial Planning")}</h3></div>
@@ -66,6 +65,7 @@ export default function CasesSection(){
             </ol>
           </div>
         </article>
+        <p className="mt-6 text-sm leading-6 text-[#55534F]">{t("案例记录项目经历与客户反馈；经营成果受多种因素影响，不作未来业绩承诺。","Cases record project experience and client feedback; business outcomes depend on many factors and are not guarantees of future performance.")}</p>
         <Link href={localizeHref("/case-studies")} className="mt-6 inline-flex items-center gap-4 border-b border-[#B9A37A] py-3 text-sm font-semibold">{t("探索更多案例","Explore the archive")}<ArrowRight size={16}/></Link>
       </div>
     </section>
