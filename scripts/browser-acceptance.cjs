@@ -394,6 +394,90 @@ async function check(name,fn){
         await p.waitForURL(url=>url.pathname==="/study-auto.html" && (url.searchParams.get("lang")||"zh")===lang);
       }finally{await p.close()}
     });
+
+    // Audit 2026-12-27: exercise only local mocked lead/WhatsApp interactions.
+    for(const lang of ["zh","en"]){
+      await check(lang+" BaZi comparison and localized booking events",async()=>{
+        const p=await browser.newPage({viewport:{width:390,height:900}});
+        try{
+          await p.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+          const response=await p.goto(base+"/"+lang+"/bazi-consultation",{waitUntil:"domcontentloaded"});assert.equal(response.status(),200);
+          assert.ok((await p.content()).includes("G-D2Y8103TK2"),"Configured GA4 stream must be the verified qmfeng.com measurement ID");
+          assert.ok(!(await p.content()).includes("G-0K05C1M5NH"),"Retired incorrect GA4 ID must not remain");
+          await p.waitForFunction(l=>document.documentElement.lang===l+"-SG",lang);
+          const cards=p.locator("main article");assert.equal(await cards.count(),3);
+          const tags=["annual_bazi_enquiry","bazi_detailed_enquiry","bazi_qimen_enquiry"];
+          const prices=["S$288","S$488","S$698"];
+          for(let i=0;i<3;i++){
+            assert.ok((await cards.nth(i).innerText()).includes(prices[i]));
+            const a=cards.nth(i).locator("a");
+            assert.equal(await a.getAttribute("data-conversion"),tags[i]);
+            const link=new URL(await a.getAttribute("href"),base);
+            assert.equal(link.pathname,"/liunian");assert.equal(link.searchParams.get("lang"),lang);
+            assert.equal(link.searchParams.get("service"),i===0?null:i===1?"detailed":"combined");
+          }
+          assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"),"https://www.qmfeng.com/"+lang+"/bazi-consultation");
+          assert.equal(await p.locator('link[hreflang="x-default"]').getAttribute("href"),"https://www.qmfeng.com/zh/bazi-consultation");
+          const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+          assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
+          await p.evaluate(()=>{
+            window.__baziQaEvents=[];window.gtag=(...args)=>window.__baziQaEvents.push(args);window.oaiq=()=>{};
+            document.addEventListener("click",e=>{if(e.target.closest?.('main a[data-conversion]'))e.preventDefault()},true);
+          });
+          for(const tag of tags)await p.locator('main a[data-conversion="'+tag+'"]').click();
+          const clicks=await p.evaluate(()=>window.__baziQaEvents.filter(e=>e[1]==="whatsapp_click"));
+          assert.deepEqual(clicks.map(e=>e[2].service_type),tags);
+          assert.ok(clicks.every(e=>e[2].page_path==="/"+lang+"/bazi-consultation"));
+          await p.getByRole("button",{name:lang==="zh"?"Switch to English":"Switch to Chinese"}).click();
+          await p.waitForURL("**/"+(lang==="zh"?"en":"zh")+"/bazi-consultation");
+          await p.waitForFunction(l=>document.documentElement.lang===(l==="zh"?"en-SG":"zh-SG"),lang);
+        }finally{await p.close()}
+      });
+      await check(lang+" BaZi form submission and lead event, mocked CRM only",async()=>{
+        const p=await browser.newPage({viewport:{width:390,height:900}});
+        let payload;const ref="LOCAL-QA-148-"+lang;
+        try{
+          await p.route("**/*",async r=>{
+            const u=new URL(r.request().url());
+            if(u.origin!==base)return r.abort();
+            if(u.pathname==="/api/contact"){payload=r.request().postDataJSON();return r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,reference:ref})});}
+            return r.continue();
+          });
+          await p.goto(base+"/"+lang+"/bazi-consultation",{waitUntil:"domcontentloaded"});
+          await p.getByRole("link",{name:lang==="zh"?"提交八字咨询申请":"Request a BaZi consultation"}).click();
+          await p.waitForURL("**/"+lang+"?type=bazi#enquiry");
+          await p.waitForFunction(()=>document.querySelector('select[name="consultationType"]')?.value==="Bazi");
+          const select=p.locator('select[name="consultationType"]');
+          assert.equal(await select.locator('option[value="Bazi"]').innerText(),lang==="zh"?"八字 / 2027 流年咨询":"BaZi / 2027 Annual Consultation");
+          await p.evaluate(()=>{window.__baziLeadQa=[];window.gtag=(...a)=>window.__baziLeadQa.push(a);window.oaiq=()=>{}});
+          await p.locator('input[name="phone"]').fill("+6500000000");
+          await p.locator('input[name="consent"]').check();
+          await p.getByRole("button",{name:lang==="zh"?"提交私密咨询":"Submit Private Consultation"}).click();
+          await p.waitForURL("**/contact-success?ref="+ref);
+          assert.equal(payload.consultationType,"Bazi");assert.equal(payload.consent,true);assert.ok(payload.idempotencyKey);assert.equal(payload.attribution.pagePath,"/"+lang);
+          await p.waitForFunction(r=>(window.__baziLeadQa||[]).some(e=>e[1]==="generate_lead"&&e[2].consultation_type==="Bazi"&&e[2].lead_reference===r),ref);
+          assert.equal(await p.evaluate(()=>window.__baziLeadQa.filter(e=>e[1]==="generate_lead").length),1);
+        }finally{await p.close()}
+      });
+      await check(lang+" personal advisory canonical default and confirmed fee",async()=>{
+        const p=await browser.newPage();
+        try{
+          const r=await p.goto(base+"/"+lang+"/personal-advisory",{waitUntil:"domcontentloaded"});assert.equal(r.status(),200);
+          assert.equal(await p.locator('link[hreflang="x-default"]').getAttribute("href"),"https://www.qmfeng.com/zh/personal-advisory");
+          assert.ok((await p.locator("main").innerText()).includes("S$1,698"));
+        }finally{await p.close()}
+      });
+    }
+    await check("BaZi legacy shortlinks and sitemap",async()=>{
+      for(const lang of ["zh","en"])for(const [service,price] of [["","288"],["detailed","488"],["combined","698"],["invalid","288"]]){
+        const r=await fetch(base+"/liunian?lang="+lang+"&service="+service,{redirect:"manual"});
+        assert.equal(r.status,307);
+        const dest=new URL(r.headers.get("location"));
+        assert.equal(dest.hostname,"wa.me");assert.equal(dest.pathname,"/6589418791");assert.ok(dest.searchParams.get("text").includes("S$"+price));
+      }
+      const xml=await (await fetch(base+"/sitemap.xml")).text();
+      assert.ok(xml.includes("https://www.qmfeng.com/zh/bazi-consultation"));assert.ok(xml.includes("https://www.qmfeng.com/en/bazi-consultation"));
+    });
     await check("WASM automatic chart actual browser 390px",async()=>{const p=await browser.newPage({viewport:{width:390,height:900}});try{await p.goto(base+"/study.html");await p.locator("[data-auto-entry]").click();await p.waitForURL("**/study-auto.html");await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("#auto-ref").count(),0);await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok((await p.locator("#qiming-auto").innerText()).includes("阴遁7局"));assert.ok((await p.locator('[data-auto-palace="9"]').innerText()).includes("禽芮"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();assert.ok((await p.locator("#qiming-auto [role=status]").innerText()).includes("排盘成功"));await p.locator("#auto-date").fill("2026-12-07T21:40");await p.locator("#auto-calc").click();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok(!(await p.locator("body").innerText()).includes("排盘引擎：qimen-rs"));assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-next").click();assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="5"]').getAttribute("aria-pressed"),"false");assert.ok((await p.locator('[data-auto-palace="9"] .chart-marks').innerText()).includes("○"));assert.ok((await p.locator('[data-auto-palace="4"] .chart-marks').innerText()).includes("马"));await p.locator("#auto-mask").click();assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="earth"]').innerText(),"丁");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="5"] [data-plate="heaven"]').innerText(),"");await p.locator('[data-auto-palace="1"]').click();assert.ok((await p.locator("#auto-detail").innerText()).includes("坎一"));}finally{await p.close()}});
   } finally {await browser.close();fs.writeFileSync(out+"/results.json",JSON.stringify(results,null,2));}
   const failed=results.filter(x=>!x.pass);console.log("RESULT",results.length-failed.length+"/"+results.length);

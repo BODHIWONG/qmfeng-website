@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     languages: {
       "en-SG": "https://www.qmfeng.com/en/personal-advisory",
       "zh-SG": "https://www.qmfeng.com/zh/personal-advisory",
+      "x-default": "https://www.qmfeng.com/zh/personal-advisory",
     },
   },
   openGraph: {

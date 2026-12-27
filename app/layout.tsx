@@ -78,7 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <WhatsAppConversionTracker />
         {children}
         {process.env.NODE_ENV === "production" && <Analytics />}
-      <script dangerouslySetInnerHTML={{__html:`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0K05C1M5NH');`}} /><StickyWhatsApp /></body>
+      <script dangerouslySetInnerHTML={{__html:`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-D2Y8103TK2');`}} /><StickyWhatsApp /></body>
     </DocumentLanguage>
   );
 }

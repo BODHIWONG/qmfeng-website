@@ -8,7 +8,7 @@ import { foundationEnquiryHref } from "@/components/foundation-overview";
 import { useLanguage } from "@/contexts/language-context";
 import { springFestival2027 } from "@/lib/seasonal-theme";
 
-const localized = new Set(["/","/personal-advisory","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/case-studies/stay-or-change-jobs","/insights","/zodiac-2027","/zodiac-2027/rabbit","/founder","/courses","/courses/foundation","/academy","/academy/eight-gates","/academy/nine-stars","/academy/eight-deities","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
+const localized = new Set(["/","/personal-advisory","/bazi-consultation","/decision","/feng-shui-planning","/enterprise-strategic-advisory","/commercial-feng-shui","/family-business-succession","/chairman-founder-advisory","/case-studies","/case-studies/stay-or-change-jobs","/insights","/zodiac-2027","/zodiac-2027/rabbit","/founder","/courses","/courses/foundation","/academy","/academy/eight-gates","/academy/nine-stars","/academy/eight-deities","/relationship-clarity-reading-singapore","/contact","/contact-success"]);
 const links = [
   { href:"/commercial-feng-shui", zh:"企业风水", en:"Commercial Feng Shui" },
   { href:"/feng-shui-planning", zh:"居家风水", en:"Residential Feng Shui" },

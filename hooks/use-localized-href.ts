@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 const LOCALIZED_PATHS = new Set([
   "/",
   "/personal-advisory",
+  "/bazi-consultation",
   "/decision",
   "/relationship-clarity-reading-singapore",
   "/enterprise-strategic-advisory",

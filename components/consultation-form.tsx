@@ -26,6 +26,7 @@ type Props = { defaultConsultationType?: ConsultationType; className?: string };
 const DISPLAY_TYPES: ConsultationType[] = [
   "Personal Decision",
   "Feng Shui",
+  "Bazi",
   "Business Advisory",
   "Chairman & Founder Advisory",
   "Family Business & Succession",
@@ -38,6 +39,7 @@ const TYPE_LABELS: Partial<Record<ConsultationType, { zh: string; en: string }>>
   "Family Business & Succession": { zh: "家族企业与传承", en: "Family Business & Succession" },
   "Personal Decision": { zh: "个人与商业决策咨询", en: "Personal & Business Decision Advisory" },
   "Feng Shui": { zh: "个人与企业风水布局", en: "Personal & Business Feng Shui Planning" },
+  Bazi: { zh: "八字 / 2027 流年咨询", en: "BaZi / 2027 Annual Consultation" },
   Other: { zh: "其他", en: "Other" },
 };
 
@@ -52,6 +54,9 @@ const QUERY_TYPE_MAP: Record<string, ConsultationType> = {
   decision: "Personal Decision",
   fengshui: "Feng Shui",
   "feng-shui": "Feng Shui",
+  bazi: "Bazi",
+  "annual-bazi": "Bazi",
+  liunian: "Bazi",
   other: "Other",
 };
 
