@@ -27,7 +27,7 @@ function TrustSummary() {
           <a href="https://www.google.com/maps/search/?api=1&query=Qimen+Strategy+Feng+Shui+210+New+Upper+Changi+Road+Singapore" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 font-semibold text-[#571C24] underline-offset-4 hover:underline">
             <span className="text-2xl leading-tight">Google 5.0 <span aria-hidden="true" className="whitespace-nowrap text-lg text-[#9A7638]">★★★★★</span></span><span className="text-sm">{t("查看 Google 客户评价","Read Google reviews")} ↗</span>
           </a>
-          <p className="mt-1 text-xs leading-5 text-[#55534F]">{t("此前核实记录；最新评分与评价以 Google 为准。","Previously recorded; see Google for the current rating and reviews.")}</p>
+          <p className="mt-1 text-xs leading-5 text-[#55534F]">{t("最新评分以 Google 为准。","See Google for the latest rating.")}</p>
         </div>
         <div className="border-t border-[#B9A37A]/45 pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
           <h2 className="font-serif text-xl font-semibold leading-snug text-[#571C24] sm:text-2xl">{t("您身边的奇门遁甲决策与风水专家","Your trusted specialist in Qimen decision-making and Feng Shui")}</h2>
