@@ -402,6 +402,8 @@ async function check(name,fn){
         try{
           await p.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
           const response=await p.goto(base+"/"+lang+"/bazi-consultation",{waitUntil:"domcontentloaded"});assert.equal(response.status(),200);
+          assert.ok((await p.content()).includes("G-D2Y8103TK2"),"Configured GA4 stream must be the verified qmfeng.com measurement ID");
+          assert.ok(!(await p.content()).includes("G-0K05C1M5NH"),"Retired incorrect GA4 ID must not remain");
           await p.waitForFunction(l=>document.documentElement.lang===l+"-SG",lang);
           const cards=p.locator("main article");assert.equal(await cards.count(),3);
           const tags=["annual_bazi_enquiry","bazi_detailed_enquiry","bazi_qimen_enquiry"];
