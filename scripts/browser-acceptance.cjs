@@ -39,6 +39,13 @@ async function check(name,fn){
           for(const path of ["commercial-feng-shui","feng-shui-planning","personal-advisory"])assert.equal(await services.locator(`a[href="/${lang}/${path}"]`).count(),1);
           assert.equal(await page.locator("#cases article").count(),3);
           assert.equal(await page.locator("#enquiry").count(),1);
+          assert.equal(await page.locator("#founder").count(),1);
+          assert.equal(await page.locator("#activities").count(),0);
+          assert.ok(await page.locator("#trust-summary").innerText().then(s=>s.includes("Google 5.0") && s.includes(lang==="zh"?"不贩卖焦虑":"No fear-based selling")));
+          assert.ok(await page.locator("#trust-summary").evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("#services")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+          const links=await services.locator("article a").evaluateAll(els=>els.map(el=>el.getAttribute("href")));
+          assert.deepEqual(links,[`/${lang}/commercial-feng-shui`,`/${lang}/feng-shui-planning`,`/${lang}/personal-advisory`]);
+          if(lang==="en")assert.ok(!(await page.locator("main h1, main h2, main h3").allTextContents()).some(s=>/[\u3400-\u9fff]/.test(s)),"English homepage heading retains Chinese");
           assert.equal(await services.locator('img[src*="Strategic.png"],img[src*="Space.png"]').count(),0);
           const servicePhoto=services.locator("img").first();
           await servicePhoto.scrollIntoViewIfNeeded();
@@ -48,7 +55,8 @@ async function check(name,fn){
           if(width===390){const photoTop=await hero.evaluate(el=>el.getBoundingClientRect().top+window.scrollY); const heroBottom=await page.locator("main section").first().evaluate(el=>el.getBoundingClientRect().bottom+window.scrollY); assert.ok(photoTop>=0 && photoTop<heroBottom,"Portrait must remain within the hero");console.log("METRIC",lang,"390 portrait top",Math.round(photoTop));}
           if([390,1440].includes(width)){
             await page.screenshot({path:out+"/"+lang+"-"+width+"-hero.png",animations:"disabled"});
-            await page.getByText(lang==="zh"?"探索启明遁甲的互动决策方法":"Explore our interactive decision frameworks",{exact:true}).click();
+            await page.locator("#interactive-methods > summary").click();
+            assert.equal(await page.locator("#interactive-methods").evaluate(el=>el.open),true);
             await page.locator("#decision-models").scrollIntoViewIfNeeded();
             await page.screenshot({path:out+"/"+lang+"-"+width+"-models.png",animations:"disabled"});
             await page.locator("#decision-models").getByRole("button",{name:lang==="zh"?/命中/:/Precision/}).click();
@@ -93,7 +101,8 @@ async function check(name,fn){
     await check("animated target auto-advances and stops at precision",async()=>{
       await animationPage.goto(base+"/en",{waitUntil:"domcontentloaded"});
       const target=animationPage.locator("#decision-models article").first();
-      await animationPage.getByText("Explore our interactive decision frameworks",{exact:true}).click();
+      await animationPage.locator("#interactive-methods > summary").click();
+      assert.equal(await animationPage.locator("#interactive-methods").evaluate(el=>el.open),true);
       await target.scrollIntoViewIfNeeded();
       await target.getByRole("button",{name:"Play",exact:true}).click();
       const precision=target.getByRole("button",{name:/Precision/});
@@ -102,6 +111,7 @@ async function check(name,fn){
       await target.getByRole("button",{name:"Replay"}).waitFor();
     });
     await check("gyroscope runs and returns to stable axis",async()=>{
+      if(!await animationPage.locator("#interactive-methods").evaluate(el=>el.open))await animationPage.locator("#interactive-methods > summary").click();
       const gyro=animationPage.locator("#decision-models article").nth(1);
       const button=gyro.getByRole("button",{name:"Simulate change"});
       await button.click();
@@ -124,6 +134,21 @@ async function check(name,fn){
         await page.locator("h1").first().waitFor();
         const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
         assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
+        if(route==="founder"){
+          const gallery=page.locator("#activities");
+          assert.equal(await gallery.count(),1);
+          assert.equal(await gallery.locator("img").count(),16);
+          if(lang==="en"){
+            assert.ok(!/[\u3400-\u9fff]/.test(await gallery.innerText()),"English founder gallery retains Chinese");
+            const alts=await gallery.locator("img").evaluateAll(els=>els.map(el=>el.getAttribute("alt")||""));
+            assert.ok(alts.every(s=>s.length>0&&!/[\u3400-\u9fff]/.test(s)),"English gallery alt missing or untranslated");
+          }
+          for(const photo of await gallery.locator("img").all()){
+            await photo.scrollIntoViewIfNeeded();
+            await photo.evaluate(el=>el.decode());
+            assert.ok(await photo.evaluate(el=>el.naturalWidth>0),"Gallery image not decoded");
+          }
+        }
         if(route==="case-studies"){
           assert.equal(await page.locator("#leoch").count(),1);
           assert.equal(await page.locator("#singapore-sme").count(),1);
@@ -271,7 +296,7 @@ async function check(name,fn){
         for(const link of await links.all()){await link.waitFor({state:"visible"});const u=new URL(await link.getAttribute("href"));assert.equal(u.hostname,"wa.me");assert.equal(u.pathname,"/6589418791");}
         const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));assert.ok(size.scroll<=size.viewport+2,JSON.stringify(size));
         await p.screenshot({path:out+"/"+lang+"-"+width+"-foundation.png",fullPage:true});
-        await p.locator('header button[aria-label="'+(lang==="zh"?"Switch to English":"切换至中文")+'"]').click();
+        await p.locator('header button[aria-label="'+(lang==="zh"?"Switch to English":"Switch to Chinese")+'"]').click();
         await p.waitForURL(url=>url.pathname==="/"+(lang==="zh"?"en":"zh")+"/courses/foundation");
       }finally{await p.close()}
     });
