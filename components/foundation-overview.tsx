@@ -9,7 +9,7 @@ import { useLocalizedHref } from "@/hooks/use-localized-href";
 export function foundationEnquiryHref(language: "zh" | "en", format?: "standard" | "premium") {
   const message = language === "zh"
     ? "您好，我想了解新加坡奇门遁甲基础班。请问下一期的日期、授课语言及报名方式是什么？"
-    : "Hello, I would like to enquire about the Qi Men Dun Jia Foundation Course in Singapore. Could you share the next intake dates, teaching language and enrolment details?";
+    : "Hello, I would like to enquire about the Qimen Dunjia Foundation Course in Singapore. Could you share the next intake dates, teaching language and enrolment details?";
   const selection = format === "standard" ? (language === "zh" ? " 我对标准班（S$990）感兴趣。" : " I am interested in the Standard class (S$990).") : format === "premium" ? (language === "zh" ? " 我对精品小班（S$1,988）感兴趣。" : " I am interested in the Premium small group (S$1,988).") : "";
   return "https://wa.me/6589418791?text=" + encodeURIComponent(message + selection);
 }
@@ -24,7 +24,7 @@ export default function FoundationOverview({ onCoursePage = false }: { onCourseP
         <div>
           <div aria-hidden="true" className="mb-4 h-[3px] w-14 bg-[#A4854F]" />
           <h2 id="foundation-heading" className="font-serif font-semibold text-3xl leading-tight md:text-4xl">
-            {t("奇门遁甲基础班", "Qi Men Dun Jia Foundation Course")}
+            {t("奇门遁甲基础班", "Qimen Dunjia Foundation Course")}
           </h2>
           <p className="mt-3 max-w-lg text-base leading-7 text-[#45483F]">
             {t("黄启明老师亲授，两天线下课程，适合零基础学员。从九宫、八门、九星、八神入门，通过工作与合作案例练习基础读盘。",

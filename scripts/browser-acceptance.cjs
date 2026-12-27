@@ -39,9 +39,20 @@ async function check(name,fn){
           for(const path of ["commercial-feng-shui","feng-shui-planning","personal-advisory"])assert.equal(await services.locator(`a[href="/${lang}/${path}"]`).count(),1);
           assert.equal(await page.locator("#cases article").count(),3);
           assert.equal(await page.locator("#enquiry").count(),1);
+          const contactCentre=page.locator("#consultation-centre");
+          assert.equal(await contactCentre.count(),1);
+          assert.equal(await contactCentre.locator("h2").innerText(),lang==="zh"?"咨询中心与联系方式":"Consultation Centre & Contact");
+          assert.ok(await contactCentre.evaluate(el=>el===document.querySelector("main#main-content")?.lastElementChild),"Contact centre must be last main section, immediately before footer");
+          assert.ok(await contactCentre.evaluate(el=>Boolean(document.querySelector("#enquiry").compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)));
+          assert.equal(await contactCentre.locator('a[href="tel:+6589418791"]').count(),1);
+          assert.equal(await contactCentre.locator('iframe[loading="lazy"]').count(),1);
+          assert.ok(await page.locator("#method-summary-heading").evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("#cases"))&Node.DOCUMENT_POSITION_FOLLOWING)));
           assert.equal(await page.locator("#founder").count(),1);
           assert.equal(await page.locator("#activities").count(),0);
           assert.ok(await page.locator("#trust-summary").innerText().then(s=>s.includes("Google 5.0") && s.includes(lang==="zh"?"不贩卖焦虑":"No fear-based selling")));
+          assert.ok(!(await page.locator("#trust-summary").innerText()).match(/37\s*(条评价|reviews)/i),"Fixed review count must not be displayed");
+          assert.equal(await page.locator("#trust-summary").getByRole("link",{name:lang==="zh"?/查看 Google 客户评价/:/Read Google reviews/}).count(),1);
+          assert.ok((await page.locator("#trust-summary a").getAttribute("href")).startsWith("https://www.google.com/maps/"));
           assert.ok(await page.locator("#trust-summary").evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("#services")) & Node.DOCUMENT_POSITION_FOLLOWING)));
           const links=await services.locator("article a").evaluateAll(els=>els.map(el=>el.getAttribute("href")));
           assert.deepEqual(links,[`/${lang}/commercial-feng-shui`,`/${lang}/feng-shui-planning`,`/${lang}/personal-advisory`]);
@@ -55,7 +66,10 @@ async function check(name,fn){
           if(width===390){const photoTop=await hero.evaluate(el=>el.getBoundingClientRect().top+window.scrollY); const heroBottom=await page.locator("main section").first().evaluate(el=>el.getBoundingClientRect().bottom+window.scrollY); assert.ok(photoTop>=0 && photoTop<heroBottom,"Portrait must remain within the hero");console.log("METRIC",lang,"390 portrait top",Math.round(photoTop));}
           if([390,1440].includes(width)){
             await page.screenshot({path:out+"/"+lang+"-"+width+"-hero.png",animations:"disabled"});
-            await page.locator("#interactive-methods > summary").click();
+            assert.ok(await page.locator("#method-summary-heading").isVisible());
+            assert.equal(await page.locator("#interactive-methods").evaluate(el=>el.open),false);
+            if(lang==="en") assert.equal(await page.locator("#foundation-heading").innerText(),"Qimen Dunjia Foundation Course");
+            await page.locator('a[href="#approach"]').filter({hasText:lang==="zh"?"体验识局、察势、破局":"Explore the decision process"}).click();
             assert.equal(await page.locator("#interactive-methods").evaluate(el=>el.open),true);
             await page.locator("#decision-models").scrollIntoViewIfNeeded();
             await page.screenshot({path:out+"/"+lang+"-"+width+"-models.png",animations:"disabled"});
@@ -89,8 +103,9 @@ async function check(name,fn){
           });
           await check("language switch preserves home route",async()=>{
             await page.getByRole("button",{name:"Switch to English"}).click();
-            await page.waitForURL("**/en");
+            await page.waitForURL("**/en#approach");
             await page.waitForFunction(()=>document.documentElement.lang==="en-SG");
+            assert.equal(await page.locator("#interactive-methods").evaluate(el=>el.open),true);
           });
         }
         await page.close();
@@ -414,7 +429,7 @@ async function check(name,fn){
             assert.equal(await a.getAttribute("data-conversion"),tags[i]);
             const link=new URL(await a.getAttribute("href"),base);
             assert.equal(link.pathname,"/liunian");assert.equal(link.searchParams.get("lang"),lang);
-            assert.equal(link.searchParams.get("service"),i===0?null:i===1?"detailed":"combined");
+            assert.equal(link.searchParams.get("service"),i===0?"annual":i===1?"detailed":"combined");
           }
           assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"),"https://www.qmfeng.com/"+lang+"/bazi-consultation");
           assert.equal(await p.locator('link[hreflang="x-default"]').getAttribute("href"),"https://www.qmfeng.com/zh/bazi-consultation");
@@ -469,7 +484,19 @@ async function check(name,fn){
       });
     }
     await check("BaZi legacy shortlinks and sitemap",async()=>{
-      for(const lang of ["zh","en"])for(const [service,price] of [["","288"],["detailed","488"],["combined","698"],["invalid","288"]]){
+      for(const lang of ["zh","en"]) {
+        for(const service of ["","invalid"]){
+          const r=await fetch(base+"/liunian?lang="+lang+"&service="+service+"&src=fb&utm_campaign=qa&gclid=test",{redirect:"manual"});
+          assert.equal(r.status,307);
+          const dest=new URL(r.headers.get("location"));
+          assert.equal(dest.pathname,"/"+lang+"/bazi-consultation");
+          assert.equal(dest.searchParams.get("utm_campaign"),"qa");
+          assert.equal(dest.searchParams.get("utm_source"),"fb");
+          assert.equal(dest.searchParams.get("gclid"),"test");
+          assert.equal(dest.searchParams.has("service"),false);
+        }
+      }
+      for(const lang of ["zh","en"])for(const [service,price] of [["annual","288"],["detailed","488"],["combined","698"]]){
         const r=await fetch(base+"/liunian?lang="+lang+"&service="+service,{redirect:"manual"});
         assert.equal(r.status,307);
         const dest=new URL(r.headers.get("location"));

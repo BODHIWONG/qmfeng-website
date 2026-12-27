@@ -11,8 +11,25 @@ export function GET(request: NextRequest) {
   const source = params.get("src") || "";
   const label = Object.prototype.hasOwnProperty.call(sources, source) ? sources[source] : "";
   const english = params.get("lang") === "en";
-  if (label) console.info("WhatsApp referral", label, english ? "en" : "zh");
   const service = params.get("service");
+  // A general campaign entry is a landing-page visit, not a WhatsApp enquiry.
+  if (service !== "annual" && service !== "detailed" && service !== "combined") {
+    const landing = request.nextUrl.clone();
+    landing.pathname = english ? "/en/bazi-consultation" : "/zh/bazi-consultation";
+    landing.search = "";
+    if (label) landing.searchParams.set("src", source);
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid"]) {
+      const value = params.get(key);
+      if (value) landing.searchParams.set(key, value.slice(0, 500));
+    }
+    if (label && source !== "web" && !landing.searchParams.has("utm_source")) {
+      landing.searchParams.set("utm_source", source);
+    }
+    const response = NextResponse.redirect(landing, 307);
+    response.headers.set("Cache-Control", "no-store");
+    return response;
+  }
+  if (label) console.info("WhatsApp referral", label, english ? "en" : "zh", service);
   const message = service === "detailed"
     ? (english
       ? "Hello Master Qiming, I would like to book the Detailed BaZi Consultation (S$488). Could you confirm the scope and available appointments?"

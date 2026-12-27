@@ -258,7 +258,7 @@ export function zodiacHref(locale: ZodiacLocale, animal?: string) {
   return `/${locale}/zodiac-2027${animal ? "/" + animal : ""}`;
 }
 export function annualBookingHref(locale: ZodiacLocale) {
-  return `/liunian?src=web&lang=${locale}`;
+  return `/liunian?src=web&lang=${locale}&service=annual`;
 }
 
 export const ratArticle: Record<ZodiacLocale, Guide> = {
