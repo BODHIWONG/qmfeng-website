@@ -281,10 +281,36 @@ async function check(name,fn){
       });
       await interactive.close();
     }
-    for(const lang of ["zh","en"])for(const width of [390,1440]){
+    for(const lang of ["zh","en"])for(const width of [320,390,1440]){
       const p=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
       await check(lang+" interactive spatial explorer "+width+"px",async()=>{
         await p.goto(base+"/"+lang+"/feng-shui-planning",{waitUntil:"domcontentloaded"});
+        const tabs=p.locator("[data-space-kind]");
+        assert.deepEqual(await tabs.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-space-kind"))),["1","0"]);
+        assert.equal(await tabs.first().getAttribute("aria-pressed"),"true");
+        assert.equal(await tabs.first().evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(87, 28, 36)");
+        assert.ok((await p.locator("[data-space-zone='2']").innerText()).includes(lang==="zh"?"管理者空间":"Leadership"));
+        assert.equal(await p.locator("[data-legacy-floating-actions]").count(),0);
+        const floorplan=p.locator("[data-space-floorplan]");
+        const sticky=p.locator("[data-sticky-whatsapp]");
+        assert.equal(await floorplan.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(33, 29, 27)");
+        if(width<768){
+          const font=await p.locator("#space-explorer-heading").evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+          assert.ok(font>=24 && font<=28);
+          await floorplan.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+          await p.waitForFunction(()=>document.querySelector("[data-sticky-whatsapp]")?.getAttribute("data-floorplan-visible")==="true");
+          await sticky.waitFor({state:"hidden"});
+          for(const zone of await floorplan.locator("[data-space-zone]").all()){
+            await zone.click();
+            assert.equal(await zone.getAttribute("aria-pressed"),"true");
+            await zone.click();
+            assert.equal(await zone.getAttribute("aria-pressed"),"false");
+          }
+          if(width===390)await p.screenshot({path:out+"/"+lang+"-390-space-no-overlap.png",animations:"disabled"});
+          await p.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+          await sticky.waitFor({state:"visible"});
+        }
+        await p.locator("[data-space-kind='0']").click();
         await p.locator("[data-space-property='0']").click();
         await p.locator("[data-space-zone='0']").click();
         await p.locator("[data-space-zone='1']").click();
@@ -307,6 +333,7 @@ async function check(name,fn){
         assert.ok(url.searchParams.get("text").includes("QA example"));
         await p.locator("#space-explorer").screenshot({path:out+"/"+lang+"-"+width+"-spatial-explorer.png",animations:"disabled"});
         await p.locator("[data-space-reset]").click();
+        assert.equal(await p.locator("[data-space-kind='1']").getAttribute("aria-pressed"),"true");
         assert.equal(await p.locator("[data-space-disabled]").isDisabled(),true);
         assert.equal(await p.locator("[data-space-context]").inputValue(),"");
         const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));

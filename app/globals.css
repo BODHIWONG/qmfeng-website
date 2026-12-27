@@ -355,6 +355,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brand-gold);outline
   html { scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
   body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
   [data-sticky-whatsapp][data-enquiry-visible="true"],
+  [data-sticky-whatsapp][data-floorplan-visible="true"],
+  [data-legacy-floating-actions],
   body:has(#mobile-navigation) [data-sticky-whatsapp],
   body:has(input:focus, textarea:focus, select:focus) [data-sticky-whatsapp] { visibility: hidden; pointer-events: none; }
 }

@@ -5,7 +5,6 @@ import SpatialExplorer from "@/components/spatial-explorer";
 import { ArrowRight, Compass, MessageCircle } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
-import FloatingActions from "@/components/floating-actions";
 import { useLanguage } from "@/contexts/language-context";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
 
@@ -116,7 +115,6 @@ export default function FengShuiPlanningContent() {
         </section>
       </main>
       <Footer />
-      <FloatingActions />
     </div>
   );
 }
