@@ -6,6 +6,10 @@ import { useEffect } from "react";
 const WHATSAPP_CONVERSION_SEND_TO = "AW-17926881970/wGZiCKyN1sscELKFmuRC";
 
 function isWhatsAppLink(href: string) {
+  try {
+    const url = new URL(href, window.location.href);
+    if (url.origin === window.location.origin && url.pathname === "/liunian") return true;
+  } catch { /* Leave malformed links to the existing checks. */ }
   return (
     href.includes("wa.me/6589418791") ||
     href.includes("api.whatsapp.com/send") ||

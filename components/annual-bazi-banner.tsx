@@ -19,8 +19,16 @@ export default function AnnualBaziBanner() {
           <p className="mt-2 flex-1 text-sm leading-6 text-[#E6DED0]">{t("黄启明老师亲自咨询，中英文服务。传统八字命理参考，不替代医疗或专业财务意见。","Personal Four Pillars (BaZi) consultation with Huang Qiming in English or Mandarin. Traditional guidance is not a substitute for medical or professional financial advice.")}</p>
           <Link href={localizeHref("/zodiac-2027")} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#E6C58D] underline underline-offset-4">{t("阅读2027十二生肖专题", "Explore the 2027 Chinese zodiac")} →</Link>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#B9975B]/40 pt-4">
-            <div><p className="text-xs text-[#D9BD83]">{t("年度专题咨询","ANNUAL CONSULTATION")}</p><p className="mt-1 font-serif text-4xl font-semibold text-[#E6C58D]">{lang === "en" && <span className="mr-1 font-sans text-sm font-medium">From</span>}S$168{lang === "zh" && <span className="ml-1 font-sans text-sm font-medium">起</span>}</p></div>
+            <div><p className="text-xs text-[#D9BD83]">{t("年度专题咨询","ANNUAL CONSULTATION")}</p><p className="mt-1 font-serif text-4xl font-semibold text-[#E6C58D]">S$288</p></div>
             <a href={href} data-conversion="annual_bazi_enquiry" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 bg-[#D9AF63] px-4 text-sm font-semibold text-[#171B18] hover:bg-[#E6DED0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E6C58D]">{t("WhatsApp 预约咨询","Book on WhatsApp")}<ArrowUpRight size={16} aria-hidden="true"/></a>
+          </div>
+          <div className="mt-5 space-y-3 border-t border-[#B9975B]/40 pt-4">
+            <a href={href + "&service=detailed"} data-conversion="bazi_detailed_enquiry" target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-between gap-3 py-1 text-sm text-[#FFF9EF] hover:text-[#E6C58D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E6C58D]">
+              <span>{t("八字命理详批","Detailed BaZi Consultation")}<span className="block text-xs leading-5 text-[#E6DED0]">{t("命局格局、大运与人生方向","Chart structure, luck cycles and life direction")}</span></span><strong className="flex shrink-0 items-center gap-2 text-[#E6C58D]">S$488<ArrowUpRight size={15} aria-hidden="true"/></strong>
+            </a>
+            <a href={href + "&service=combined"} data-conversion="bazi_qimen_enquiry" target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-between gap-3 py-1 text-sm text-[#FFF9EF] hover:text-[#E6C58D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E6C58D]">
+              <span>{t("八字与奇门合参咨询","Combined BaZi & Qimen Consultation")}<span className="block text-xs leading-5 text-[#E6DED0]">{t("长期趋势、当下问题与行动方向","Long-term trends, current questions and next steps")}</span></span><strong className="flex shrink-0 items-center gap-2 text-[#E6C58D]">S$698<ArrowUpRight size={15} aria-hidden="true"/></strong>
+            </a>
           </div>
         </article>
         <article id="qimen-consultation" aria-labelledby="qimen-consultation-heading" className="flex scroll-mt-28 flex-col border border-[#B9975B] bg-[#17372B] p-6 text-[#FFF9EF] sm:p-8">
