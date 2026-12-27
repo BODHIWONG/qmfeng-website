@@ -89,7 +89,7 @@ function InsightsContent() {
           <h2 id="feng-shui-hubs" className="mb-4 text-2xl font-bold">{t("风水服务与实战", "Feng Shui Services & Cases")}</h2>
           <div className="grid gap-4 md:grid-cols-2">
             {fengShuiHubs.map((hub) => (
-              <Link key={hub.href} href={localizeHref(hub.href)} className="group flex min-h-40 flex-col justify-between border border-[#B9975B] bg-[#741E32] p-6 text-[#FFF9EF] transition-colors hover:bg-[#5D1728] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#741E32]">
+              <Link key={hub.href} href={localizeHref(hub.href)} className="group flex min-h-40 flex-col justify-between border border-[#B9975B] bg-[#571C24] p-6 text-[#FFF9EF] transition-colors hover:bg-[#741E32] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#571C24]">
                 <div>
                   <h3 className="text-2xl font-bold leading-snug">{t(hub.titleZh, hub.titleEn)}</h3>
                   <p className="mt-3 text-sm leading-6 text-[#F1E5D7]">{t(hub.descriptionZh, hub.descriptionEn)}</p>
@@ -118,7 +118,7 @@ function InsightsContent() {
           <div className="mb-8"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#6B5A40]">{t("中文文章库", "English Article Library")}</p><h2 id="latest-insights" className="mt-3 text-3xl font-bold text-[#202124] md:text-4xl">{t("案例分析与博客", "Case Studies & Blog")}</h2></div>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-sm text-[#55534F]">
             <p>{t(`共 ${visiblePosts.length} 篇中文及历史双语文章`, `${visiblePosts.length} English articles`)}</p>
-            <Link href={otherLanguageHref} lang={lang === "zh" ? "en" : "zh"} className="font-semibold text-[#741E32] underline underline-offset-4">{t("English articles", "中文文章")}</Link>
+            <Link href={otherLanguageHref} lang={lang === "zh" ? "en" : "zh"} className="font-semibold text-[#571C24] underline underline-offset-4">{t("English articles", "中文文章")}</Link>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visiblePosts.map((post) => (
