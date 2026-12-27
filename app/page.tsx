@@ -12,6 +12,7 @@ import RealityQimenSection from "@/components/reality-qimen-section";
 import DecisionModelsSection from "@/components/decision-models-section";
 import CasesSection from "@/components/cases-section";
 import FounderIntro from "@/components/founder-intro";
+import FeaturedVideo from "@/components/featured-video";
 import LeadCaptureForm from "@/components/lead-capture-form";
 import Footer from "@/components/footer";
 import Link from "next/link";
@@ -113,6 +114,7 @@ export default function Home() {
           <ExploreMethods />
           <CasesSection />
           <FounderIntro />
+          <FeaturedVideo />
           <AnnualBaziBanner />
           <FoundationOverview />
           <LeadCaptureForm />
