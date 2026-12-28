@@ -5,7 +5,6 @@ import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { LanguageProvider } from "@/contexts/language-context";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
-import FloatingActions from "@/components/floating-actions";
 
 const WHATSAPP_NUMBER = "6589418791";
 
@@ -108,7 +107,7 @@ function AppointmentPageContent() {
         }),
       });
 
-      const result = (await response.json()) as { ok?: boolean; leadId?: string; error?: string };
+      const result = (await response.json()) as { ok?: boolean; leadId?: string; error?: string; notifications?: { customer?: string } };
 
       if (!response.ok || !result.ok) {
         throw new Error(result.error || "Unable to save this appointment request.");
@@ -120,6 +119,7 @@ function AppointmentPageContent() {
       window.sessionStorage.setItem("qimenAppointmentLeadId", result.leadId || "");
       window.sessionStorage.setItem("qimenAppointmentMessage", message);
       window.sessionStorage.setItem("qimenAppointmentWhatsAppUrl", finalWaUrl);
+      window.sessionStorage.setItem("qimenAppointmentEmailStatus", result.notifications?.customer || "not_requested");
       window.location.href = "/appointment/thank-you";
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unable to save this appointment request.";
@@ -185,15 +185,15 @@ function AppointmentPageContent() {
               <form onSubmit={handleSubmit} className="border border-[oklch(0.88_0.018_70)] bg-white p-6 shadow-[0_18px_50px_rgba(0,0,0,0.05)] md:p-8">
                 <div className="grid gap-5 md:grid-cols-2">
                   <label className="block">
-                    <span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[oklch(0.35_0.02_60)]">Name *</span>
-                    <input required value={form.name} onChange={(event) => updateField("name", event.target.value)} className="w-full border border-[oklch(0.84_0.018_70)] bg-white px-4 py-3 text-sm outline-none transition focus:border-[oklch(0.60_0.08_65)]" placeholder="Your name" />
+                    <span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[oklch(0.35_0.02_60)]">Name (optional)</span>
+                    <input value={form.name} onChange={(event) => updateField("name", event.target.value)} className="w-full border border-[oklch(0.84_0.018_70)] bg-white px-4 py-3 text-sm outline-none transition focus:border-[oklch(0.60_0.08_65)]" placeholder="Your name" />
                   </label>
                   <label className="block">
                     <span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[oklch(0.35_0.02_60)]">WhatsApp / Phone *</span>
-                    <input required value={form.phone} onChange={(event) => updateField("phone", event.target.value)} className="w-full border border-[oklch(0.84_0.018_70)] bg-white px-4 py-3 text-sm outline-none transition focus:border-[oklch(0.60_0.08_65)]" placeholder="+65 ..." />
+                    <input required type="tel" autoComplete="tel" value={form.phone} onChange={(event) => updateField("phone", event.target.value)} className="w-full border border-[oklch(0.84_0.018_70)] bg-white px-4 py-3 text-sm outline-none transition focus:border-[oklch(0.60_0.08_65)]" placeholder="+65 ..." />
                   </label>
                   <label className="block md:col-span-2">
-                    <span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[oklch(0.35_0.02_60)]">Email</span>
+                    <span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[oklch(0.35_0.02_60)]">Email (optional)</span>
                     <input type="email" value={form.email} onChange={(event) => updateField("email", event.target.value)} className="w-full border border-[oklch(0.84_0.018_70)] bg-white px-4 py-3 text-sm outline-none transition focus:border-[oklch(0.60_0.08_65)]" placeholder="Optional" />
                   </label>
                   <label className="block">
@@ -221,8 +221,8 @@ function AppointmentPageContent() {
                     </select>
                   </label>
                   <label className="block md:col-span-2">
-                    <span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[oklch(0.35_0.02_60)]">Background / Question *</span>
-                    <textarea required rows={6} value={form.background} onChange={(event) => updateField("background", event.target.value)} className="w-full border border-[oklch(0.84_0.018_70)] bg-white px-4 py-3 text-sm leading-7 outline-none transition focus:border-[oklch(0.60_0.08_65)]" placeholder="Briefly describe the decision, situation, timing, options or concerns." />
+                    <span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[oklch(0.35_0.02_60)]">Background / Question (optional)</span>
+                    <textarea rows={6} value={form.background} onChange={(event) => updateField("background", event.target.value)} className="w-full border border-[oklch(0.84_0.018_70)] bg-white px-4 py-3 text-sm leading-7 outline-none transition focus:border-[oklch(0.60_0.08_65)]" placeholder="Briefly describe the decision, situation, timing, options or concerns." />
                   </label>
                 </div>
 
@@ -254,7 +254,7 @@ function AppointmentPageContent() {
         </section>
       </main>
       <Footer />
-      <FloatingActions />
+
     </div>
   );
 }

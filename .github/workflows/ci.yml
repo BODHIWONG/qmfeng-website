@@ -38,6 +38,9 @@ jobs:
       - name: Verify Qiming chart teaching engine
         run: node scripts/study-engine-test.cjs
 
+      - name: Verify consultation notification behaviour
+        run: node scripts/consultation-notifications-test.cjs
+
       - name: Build Next.js application
         run: pnpm build
 

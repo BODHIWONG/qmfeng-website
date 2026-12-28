@@ -8,6 +8,7 @@ import type {
 import { validateConsultationSubmission } from "@/lib/consultation/validation";
 import { isZohoConfigured } from "@/lib/zoho/client";
 import { submitConsultationToZoho } from "@/lib/zoho/leads";
+import { sendConsultationNotifications } from "@/lib/consultation/notifications";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -114,6 +115,7 @@ async function processSubmission(
   submission: ConsultationSubmission,
   reference: string
 ): Promise<ConsultationSubmissionResponse> {
+  const notify = () => sendConsultationNotifications({ reference, phone: submission.phone, email: submission.email, consultationType: submission.consultationType, source: "contact", chinese: !/^\/en(?:\/|$)/.test(submission.attribution.pagePath) });
   if (isZohoConfigured()) {
     const result = await submitConsultationToZoho(submission, reference);
     console.info("[QimenContactSubmitted]", {
@@ -122,7 +124,7 @@ async function processSubmission(
       action: result.action,
       leadSource: result.leadSource,
     });
-    return { ok: true, reference, duplicate: result.action === "update" };
+    return { ok: true, reference, duplicate: result.action === "update", notifications: await notify() };
   }
 
   await submitToLegacyWebhook(submission, reference);
@@ -130,7 +132,7 @@ async function processSubmission(
     reference,
     reason: "zoho_not_configured",
   });
-  return { ok: true, reference };
+  return { ok: true, reference, notifications: await notify() };
 }
 
 export async function POST(request: NextRequest) {

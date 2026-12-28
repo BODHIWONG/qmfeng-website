@@ -25,6 +25,7 @@ export default function StickyWhatsApp() {
     observer.observe(enquiry);
     return () => observer.disconnect();
   }, [pathname]);
+  if (/(?:^|\/)(?:contact-success|appointment)(?:\/|$)/.test(pathname || "")) return null;
   const label = english ? "Book a consultation on WhatsApp" : "WhatsApp 预约咨询";
   return (
     <a

@@ -126,7 +126,7 @@ export default function ConsultationForm({ defaultConsultationType, className = 
       if (!response.ok || !result?.ok || !result.reference) throw new Error(result?.error || "SUBMISSION_FAILED");
       sessionStorage.setItem("qimen-contact-success", JSON.stringify({ reference: result.reference, consultationType: form.consultationType, recordedAt: Date.now() }));
       const locale = pathname.startsWith("/zh") ? "zh" : pathname.startsWith("/en") ? "en" : "";
-      router.push(`${locale ? `/${locale}` : ""}/contact-success?ref=${encodeURIComponent(result.reference)}`);
+      router.push(`${locale ? `/${locale}` : ""}/contact-success?ref=${encodeURIComponent(result.reference)}&email=${encodeURIComponent(result.notifications?.customer || "not_requested")}`);
     } catch {
       setFormError(t("目前无法提交，请稍后再试或直接通过WhatsApp联系我们。", "We could not submit your enquiry. Please try again or contact us on WhatsApp."));
     } finally {
@@ -151,7 +151,7 @@ export default function ConsultationForm({ defaultConsultationType, className = 
 
       <div className="mb-7">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#6B5A40]">{t("私密咨询申请", "Private Consultation Request")}</p>
-        <h2 className="mt-3 text-2xl font-semibold text-[#202124]">{t("请简要说明您正在面对的决定或情况。", "Tell us briefly about the decision or situation you are facing.")}</h2>
+        <h2 className="mt-3 text-2xl font-semibold text-[#202124]">{t("请简述您面对的决定或问题。", "Tell us briefly about the decision or situation you are facing.")}</h2>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
