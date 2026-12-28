@@ -35,6 +35,8 @@ const serviceTypes = [
     icon: Building2,
     titleZh: "办公室风水",
     titleEn: "Office Feng Shui",
+    ctaZh: "评估办公室",
+    ctaEn: "Assess Your Office",
     suitableZh: "适合办公室、诊所、教育机构、工作室及一般商业单位。",
     suitableEn: "For offices, clinics, education centres, studios and general commercial units.",
     bodyZh:
@@ -47,10 +49,13 @@ const serviceTypes = [
       "Hello Qimen Strategy Feng Shui, I would like to enquire about Office Feng Shui. Property type: Office. Approximate size: ____. Location: ____. Industry: ____. Team size: ____. My main concern is: ____. ",
   },
   {
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85",
+    // Unsplash warehouse scene, not a Qiming client case.
+    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85",
     icon: Factory,
-    titleZh: "新加坡工厂与工业空间风水",
-    titleEn: "Factory Feng Shui in Singapore",
+    titleZh: "工厂与工业空间风水",
+    titleEn: "Factory & Industrial Feng Shui",
+    ctaZh: "评估工厂与仓储",
+    ctaEn: "Assess Factory & Warehouse",
     suitableZh: "适合工厂、厂房、生产设施、仓库、物流及工业单位。",
     suitableEn: "For factories, production facilities, warehouses, logistics and industrial units.",
     bodyZh:
@@ -65,8 +70,10 @@ const serviceTypes = [
   {
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85",
     icon: Landmark,
-    titleZh: "企业办公大楼与总部风水",
-    titleEn: "Corporate Building & Headquarters Feng Shui",
+    titleZh: "企业总部与办公大楼风水",
+    titleEn: "Corporate & Headquarters Feng Shui",
+    ctaZh: "评估总部大楼",
+    ctaEn: "Assess Headquarters",
     suitableZh: "适合企业总部、独立办公大楼、多层办公空间及企业园区。",
     suitableEn: "For corporate headquarters, standalone office buildings, multi-storey offices and business campuses.",
     bodyZh:
@@ -248,11 +255,11 @@ export default function CommercialFengShuiContent() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(214,173,99,0.20),transparent_36%)]" />
           <div className="absolute inset-y-0 right-0 hidden w-[58%] md:block">
             <img src="/images/office-panorama.jpg" alt="" className="h-full w-full object-cover object-center opacity-75" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#070604] via-[#070604]/75 to-[#070604]/10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#070604] via-[#070604]/85 to-[#070604]/30" />
           </div>
           <div className="absolute inset-0 md:hidden">
             <img src="/images/office-panorama.jpg" alt="" className="h-full w-full object-cover opacity-20" />
-            <div className="absolute inset-0 bg-[#070604]/70" />
+            <div className="absolute inset-0 bg-[#070604]/80" />
           </div>
           <div className="container relative mx-auto max-w-6xl">
             <div className="max-w-5xl">
@@ -271,11 +278,10 @@ export default function CommercialFengShuiContent() {
                   "Your Business Space Should Support How the Organisation Operates"
                 )}
               </h1>
-              <p className="mt-7 max-w-4xl text-base leading-8 text-white/72 md:text-lg">
-                {t(
-                  "启明遁甲的商业风水服务覆盖办公室、工厂与工业空间，以及企业办公大楼与总部。以奇门遁甲时空分析为核心，运用启明遁甲决策风水实战方法，结合风水形势与理气，检查朝向、空间格局、团队及客户动线，结合企业实际经营需求提出针对性方案。",
-                  "Qimen Strategy Feng Shui provides Commercial Feng Shui for offices, factories and industrial facilities, as well as corporate buildings and headquarters. The Qimen Strategy Feng Shui approach combines Qimen time-space analysis, Feng Shui form and Li Qi with an assessment of orientation, layout, staff and visitor circulation, tailored to actual business needs."
-                )}
+              <p data-commercial-hero-copy="" className="mt-7 max-w-4xl text-pretty text-base leading-8 text-white/80 md:text-lg">
+                {lang === "zh" ? <>
+                  启明遁甲的商业风水服务覆盖办公室、工厂与工业空间，以及企业办公大楼与总部。以奇门遁甲时空分析为核心，运用启明遁甲决策风水实战方法，结合风水形势与理气，评估朝向、空间格局及团队与客户动线。根据企业实际经营需求，<span className="whitespace-nowrap">提出针对性布局建议。</span>
+                </> : "Qimen Strategy Feng Shui provides Commercial Feng Shui for offices, factories and industrial facilities, as well as corporate buildings and headquarters. The Qimen Strategy Feng Shui approach combines Qimen time-space analysis, Feng Shui form and Li Qi with an assessment of orientation, layout, staff and visitor circulation, tailored to actual business needs."}
               </p>
               <div className="mt-8 flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-[0.11em] text-[#e2bd6b]">
                 <span className="border border-[#d6ad63]/35 px-4 py-2">{t("办公室", "Office")}</span>
@@ -327,12 +333,13 @@ export default function CommercialFengShuiContent() {
                 return (
                   <article key={service.titleEn} id={service.icon === Factory ? "factory-feng-shui" : undefined} className="flex h-full scroll-mt-28 flex-col overflow-hidden border border-[#d6ad63]/25 bg-white/[0.035]">
                     <div className="relative h-48 overflow-hidden">
-                      <img src={service.image} alt={t(service.titleZh, service.titleEn)} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]" />
+                      <img src={service.image} alt={service.icon === Factory ? t("仓储物流实景示意：货架、库存与工业空间", "Warehouse logistics reference photograph: storage racks, inventory and industrial space") : t(service.titleZh, service.titleEn)} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#070604]/75 via-transparent to-transparent" />
                       <Icon className="absolute bottom-4 left-5 text-[#f0c875]" size={27} />
+                      {service.icon === Factory && <span className="absolute bottom-4 right-4 text-xs text-white/90">{t("仓储物流场景示意", "Warehouse reference photo")}</span>}
                     </div>
                     <div className="flex flex-1 flex-col p-7">
-                    <h3 className="mt-5 text-2xl font-semibold text-[#f4dfb0]">{t(service.titleZh, service.titleEn)}</h3>
+                    <h3 className="text-2xl font-semibold leading-tight text-[#f4dfb0] lg:min-h-[3.75rem] lg:text-xl xl:text-2xl">{t(service.titleZh, service.titleEn)}</h3>
                     <p className="mt-3 text-sm font-semibold leading-6 text-[#d6ad63]">{t(service.suitableZh, service.suitableEn)}</p>
                     <p className="mt-4 text-sm leading-7 text-white/62">{t(service.bodyZh, service.bodyEn)}</p>
                     <div className="mt-6 space-y-3 border-t border-white/10 pt-5">
@@ -343,15 +350,18 @@ export default function CommercialFengShuiContent() {
                         </p>
                       ))}
                     </div>
+                    <div className="mt-auto pt-6">
                     <a
+                      data-commercial-service-cta=""
                       href={whatsappLink(service.message)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-auto inline-flex items-center justify-between border border-[#d6ad63]/60 px-5 py-3.5 text-sm font-bold text-[#f4dfb0] transition hover:bg-[#d6ad63] hover:text-black"
+                      className="inline-flex min-h-12 w-full items-center justify-between gap-3 border border-[#d6ad63]/60 px-5 py-3.5 text-sm font-bold text-[#f4dfb0] transition hover:bg-[#d6ad63] hover:text-black"
                     >
-                      {t("咨询此项服务", "Enquire About This Service")}
-                      <ArrowRight size={16} />
+                      {t(service.ctaZh, service.ctaEn)}
+                      <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
                     </a>
+                    </div>
                     </div>
                   </article>
                 );
