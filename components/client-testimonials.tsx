@@ -26,7 +26,7 @@ export function ClientTestimonialTeaser() {
   );
 }
 
-export default function ClientTestimonials() {
+export default function ClientTestimonials({ placement = "cases" }: { placement?: "commercial" | "cases" }) {
   const { t, lang } = useLanguage();
   const [opened, setOpened] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
@@ -77,7 +77,7 @@ export default function ClientTestimonials() {
                 {t("预约办公室风水初评", "Request an office Feng Shui assessment")}<ArrowRight size={16} aria-hidden="true" className="shrink-0" />
               </a>
               <a href={VIDEO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#571C24] underline underline-offset-4">{t("在 YouTube 观看", "Watch on YouTube")}<ArrowUpRight size={15} aria-hidden="true" /></a>
-              {lang && <a href={`/${lang}/commercial-feng-shui`} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#571C24] underline underline-offset-4">{t("了解企业风水服务", "Explore commercial Feng Shui")}<ArrowRight size={15} aria-hidden="true" /></a>}
+              {lang && <a href={placement === "commercial" ? `/${lang}/case-studies#client-testimonials` : `/${lang}/commercial-feng-shui`} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#571C24] underline underline-offset-4">{placement === "commercial" ? t("查看客户见证专区", "Explore client testimonials") : t("了解企业风水服务", "Explore commercial Feng Shui")}<ArrowRight size={15} aria-hidden="true" /></a>}
             </div>
           </div>
         </article>
