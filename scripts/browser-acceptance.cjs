@@ -605,6 +605,28 @@ async function check(name,fn){
         }
       }finally{await p.close()}
     });
+    for(const lang of ["zh","en"])await check(lang+" precise action labels and transparent open tools",async()=>{
+      const p=await browser.newPage({viewport:{width:390,height:900}});
+      try{
+        const zh=lang==="zh";
+        await p.goto(base+"/"+lang,{waitUntil:"domcontentloaded"});
+        const study=p.locator('footer a[href="'+(zh?"/study.html":"/study.html?lang=en")+'"]');
+        assert.equal(await study.innerText(),zh?"启明奇门学堂":"Qimen Study Academy");
+        const labLink=p.locator('main a[href="/'+lang+'/feng-shui-lab"]').first();
+        assert.equal((await labLink.innerText()).replace(/\s*→\s*$/,""),zh?"互动体验风水空间规划":"Try the interactive Feng Shui space planner");
+        assert.ok((await p.locator('#qimen-consultation').innerText()).includes(zh?"查看咨询方案与费用":"View consultation options & fees"));
+        assert.ok((await p.locator('main a[href="/'+lang+'/case-studies"]').allTextContents()).some(t=>t.includes(zh?"查看全部实战案例":"View all case studies")));
+        await p.goto(base+"/"+lang+"/commercial-feng-shui",{waitUntil:"domcontentloaded"});
+        const model=p.getByRole("link",{name:zh?"体验办公室与工厂风水模型":"Try the office & factory Feng Shui model"});
+        assert.equal(await model.getAttribute("href"),"/"+lang+"/feng-shui-lab");
+        await p.goto(base+"/"+lang+"/feng-shui-lab",{waitUntil:"domcontentloaded"});
+        assert.ok(!(await p.title()).match(/\bFree\b|免费/i));
+        assert.ok((await p.locator("main aside").last().innerText()).includes(zh?"无需付费":"at no charge"));
+        assert.equal(await p.locator("main h1").innerText(),zh?"互动体验风水空间规划":"Interactive Feng Shui space planning");
+        await p.goto(base+"/"+lang+"/feng-shui-planning",{waitUntil:"domcontentloaded"});
+        assert.equal((await p.locator('a[href="#space-explorer"]').first().innerText()).trim(),zh?"互动体验空间规划":"Try interactive space planning");
+      }finally{await p.close()}
+    });
     await check("BaZi legacy shortlinks and sitemap",async()=>{
       for(const lang of ["zh","en"]) {
         for(const service of ["","invalid"]){

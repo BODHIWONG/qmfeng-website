@@ -23,10 +23,10 @@ const insightLinks = [
 const companyLinks = [
   { href: "/academy", zh: "奇门知识库", en: "Qimen Knowledge Library" },
   { href: "/courses", zh: "奇门遁甲课程", en: "Qimen Dunjia Courses" },
-  { href: "/study.html", zh: "免费奇门学堂", en: "Free Qimen Study" },
+  { href: "/study.html", zh: "启明奇门学堂", en: "Qimen Study Academy" },
   { href: "/founder", zh: "关于黄启明", en: "About Huang Qiming" },
   { href: "/#decision-models", zh: "我们的方法", en: "Our Approach" },
-  { href: "/feng-shui-lab", zh: "Architecture Studio · 风水空间探索", en: "Architecture Studio · Feng Shui Lab" },
+  { href: "/feng-shui-lab", zh: "风水空间互动模型", en: "Interactive Feng Shui Space Planner" },
   { href: "/case-studies", zh: "案例研究", en: "Case Studies" },
 
 ];

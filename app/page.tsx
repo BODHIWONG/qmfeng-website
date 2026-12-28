@@ -49,7 +49,7 @@ function ProfessionalValues() {
         <h2 className="font-serif text-3xl leading-tight text-[#E5D1A4] sm:text-4xl">{t("奇门识局，风水调局，智慧破局", "Qimen for insight. Feng Shui for alignment. Wisdom for action.")}</h2>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-8">{t("以奇门遁甲分析时机与局势，结合实地风水勘察与八字命理，因人、因地、因时制定调整建议。这是启明遁甲决策风水实战方法。", "Our Qimen Strategy Feng Shui approach combines Qimen Dunjia analysis, on-site Feng Shui assessment and BaZi to develop recommendations suited to the person, place and time.")}</p>
         <Link href={href("/founder#founder-message")} className="mt-5 inline-flex min-h-11 items-center border-b border-[#E5D1A4] text-sm font-semibold text-[#E5D1A4]">{t("阅读创始人寄语", "Read the founder’s message")} →</Link>
-        <Link href={href("/feng-shui-lab")} className="ml-5 mt-5 inline-flex min-h-11 items-center border-b border-[#E5D1A4] text-sm font-semibold text-[#E5D1A4]">{t("探索风水空间", "Explore Feng Shui spaces")} →</Link>
+        <Link href={href("/feng-shui-lab")} className="ml-5 mt-5 inline-flex min-h-11 items-center border-b border-[#E5D1A4] text-sm font-semibold text-[#E5D1A4]">{t("互动体验风水空间规划", "Try the interactive Feng Shui space planner")} →</Link>
       </div>
     </section>
   );
@@ -92,7 +92,7 @@ function ExploreMethods() {
     </div>
     <details id="interactive-methods" ref={ref} className="group border-t border-[#B9A37A]/45">
     <summary className="mx-auto flex min-h-16 max-w-6xl cursor-pointer items-center justify-between gap-5 px-6 py-5 font-serif text-xl font-semibold text-[#244536] sm:text-2xl">
-      {t("探索启明遁甲的互动决策方法", "Explore our interactive decision frameworks")}
+      {t("互动体验决策模型", "Interactive decision models")}
       <span aria-hidden="true" className="text-2xl group-open:rotate-45">+</span>
     </summary>
     <RealityQimenSection />
