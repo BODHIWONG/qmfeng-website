@@ -4,6 +4,7 @@ import { LanguageProvider, useLanguage } from "@/contexts/language-context";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import FloatingActions from "@/components/floating-actions";
+import ClientTestimonials from "@/components/client-testimonials";
 import Link from "next/link";
 import Image from "next/image";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
@@ -208,6 +209,7 @@ function CaseStudiesContent() {
         </div>
         <p className="mt-5 text-sm leading-6 text-[#55534F]">{t("以上为客户个人经历与反馈，不代表未来结果承诺。","These are individual client experiences and feedback, not guarantees of future results.")}</p>
       </section>
+      <ClientTestimonials />
       <section className="bg-[#202124] px-6 py-20 text-[#F5F2EC]">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs tracking-[0.24em] text-[#C9B58D]">REALITY × QIMEN</p>

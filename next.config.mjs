@@ -6,6 +6,8 @@ const nextConfig = {
   images: {
     unoptimized: false,
     formats: ["image/webp"],
+    // Only the approved testimonial cover; the browser loads it through Next.js image optimisation.
+    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/yYqZ3CXVTI4/hqdefault.jpg", search: "" }],
   },
   async headers() {
     return [{ source: '/study-auto.html', headers: [{ key: 'Cache-Control', value: 'no-cache, must-revalidate' }, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }, { source: '/study-auto.js', headers: [{ key: 'Cache-Control', value: 'no-cache, must-revalidate' }] }, { source: '/study.html', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Referrer-Policy', value: 'no-referrer' }] }];
