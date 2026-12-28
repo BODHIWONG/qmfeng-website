@@ -650,7 +650,7 @@ async function check(name,fn){
       for(const lang of ["zh","en"])for(const [short,service] of [["qiye","commercial-feng-shui"],["jujia","feng-shui-planning"],["qimen","personal-advisory"]]){
         const r=await fetch(base+"/"+short+"?lang="+lang+"&src=fb&utm_campaign=qa&gclid=test",{redirect:"manual"});
         assert.equal(r.status,307);
-        const dest=new URL(r.headers.get("location"));
+        const dest=new URL(r.headers.get("location"),base);
         assert.equal(dest.pathname,"/"+lang+"/"+service);
         assert.equal(dest.searchParams.get("src"),"fb");
         assert.equal(dest.searchParams.get("utm_source"),"fb");
@@ -660,14 +660,14 @@ async function check(name,fn){
       }
       const typo=await fetch(base+"/liunian"+encodeURIComponent("。")+"?lang=en&src=fb&utm_campaign=qa",{redirect:"manual"});
       assert.equal(typo.status,307);
-      const corrected=new URL(typo.headers.get("location"));
+      const corrected=new URL(typo.headers.get("location"),base);
       assert.equal(corrected.pathname,"/liunian");assert.equal(corrected.searchParams.get("utm_campaign"),"qa");
       const landing=await fetch(corrected,{redirect:"manual"});
-      assert.equal(new URL(landing.headers.get("location")).pathname,"/en/bazi-consultation");
+      assert.equal(new URL(landing.headers.get("location"),base).pathname,"/en/bazi-consultation");
       for(const suffix of ["（2027八字流年咨询","（打开后请把预填文字改成【案例咨询】再发送）","，客户扫一眼就知道点哪里。","；没有的话说明账号权限不够，文案里带链接也能补"]){
         const copied=await fetch(base+"/liunian"+encodeURIComponent(suffix)+"?src=fb",{redirect:"manual"});
         assert.equal(copied.status,307);
-        const target=new URL(copied.headers.get("location"));assert.equal(target.pathname,"/liunian");assert.equal(target.searchParams.get("src"),"fb");
+        const target=new URL(copied.headers.get("location"),base);assert.equal(target.pathname,"/liunian");assert.equal(target.searchParams.get("src"),"fb");
       }
       const bad=await fetch(base+"/nonexistent-qa-url"+encodeURIComponent("。"),{redirect:"manual"});assert.equal(bad.status,404);
     });
