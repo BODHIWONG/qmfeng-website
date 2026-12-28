@@ -34,7 +34,7 @@ export default function QimenIntroduction({ tone = "dark" }: { tone?: "dark" | "
 
   return (
     <div className="mt-6 w-full">
-      <div role="group" aria-label={t("探索奇门遁甲", "Explore Qi Men Dun Jia")} className="flex flex-wrap gap-2">
+      <div role="group" aria-label={t("探索奇门遁甲", "Explore Qimen Dunjia")} className="flex flex-wrap gap-2">
         {topics.map(({ id, label }) => (
           <button
             key={id}
@@ -55,7 +55,7 @@ export default function QimenIntroduction({ tone = "dark" }: { tone?: "dark" | "
               {t("「帝王之术」与「术数之王」", "The “Art of Emperors” and the “King of Chinese Metaphysical Arts”")}
             </strong>
             {t("是奇门遁甲在传统文化中的美誉。这门中国传统术数结合时间、方位与盘面符号来分析局势。",
-              " are traditional honorifics for Qi Men Dun Jia. It uses time, direction and chart symbols to interpret situations.")}
+              " are traditional honorifics for Qimen Dunjia. It uses time, direction and chart symbols to interpret situations.")}
           </>
         ) : topic && "description" in topic && t(...topic.description)}
       </p>

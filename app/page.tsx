@@ -82,7 +82,7 @@ function ExploreMethods() {
       <h2 id="method-summary-heading" className="font-serif text-2xl font-semibold text-[#244536] sm:text-3xl">{t("启明遁甲决策方法：识局、察势、破局", "Our decision method: understand, explore, act")}</h2>
       <div className="mt-5 grid gap-5 text-sm leading-7 text-[#45483F] sm:grid-cols-3">
         <article><h3 className="font-semibold text-[#244536]">{t("识局 · 察势 · 破局", "Understand · Explore · Act")}</h3><p>{t("梳理现实条件，结合天时、地利、人和、神助四个传统视角，看清问题、阻力与下一步行动。", "Review real-world conditions through four traditional lenses—timing, setting, people and subtle influences—to clarify the issue, constraints and next steps.")}</p></article>
-        <article><h3 className="font-semibold text-[#244536]">{t("靶心理论", "Target theory")}</h3><p>{t("筛选复杂信息，找出决定全局的关键问题，明确优先级。", "Filter complex information to identify the pivotal issue and set priorities.")}</p></article>
+        <article><h3 className="font-semibold text-[#244536]">{t("靶心理论", "Target theory")}</h3><p>{t("筛选复杂信息，找出决定全局的关键问题，", "Filter complex information to identify the pivotal issue and set priorities.")}<span className="whitespace-nowrap">{t("明确优先级。", "")}</span></p></article>
         <article><h3 className="font-semibold text-[#244536]">{t("陀螺仪理论", "Gyroscope theory")}</h3><p>{t("围绕核心目标持续校准行动，在变化中保持战略方向。", "Continually adjust actions around a central objective and retain strategic direction as circumstances change.")}</p></article>
       </div>
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-[#244536]">

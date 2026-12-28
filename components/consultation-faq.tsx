@@ -51,8 +51,15 @@ const rows = [
   }
 ];
 
+// Keep short semantic units together without changing the FAQPage JSON-LD strings.
+function keepTogether(value: string) {
+  return value.split(/(\+65 8941 8791|风水物品吗？|生辰八字吗？|风水物品。)/g).map((part, index) =>
+    index % 2 ? <span key={index} className="whitespace-nowrap">{part}</span> : part
+  );
+}
+
 export default function ConsultationFaq({isChinese}: {isChinese: boolean}) {
  const items=rows.map(row=>isChinese?row.zh:row.en);
  const schema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:items.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
- return <section aria-label={isChinese?"常见问题":"Frequently asked questions"} className="mt-12 border-t border-[#C9C3B8] pt-8 text-[#202124]"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/><h2 className="font-serif text-3xl font-semibold">{isChinese?"常见问题":"Frequently asked questions"}</h2><div className="mt-5 divide-y divide-[#DAD6CE]">{items.map(([q,a])=><div key={q} className="py-5"><h3 className="text-lg font-semibold">{q}</h3><p className="mt-2 text-base leading-7 text-[#55534F]">{a}</p></div>)}</div><a href="https://wa.me/6589418791" className="mt-5 inline-flex border border-[#6B5A40] bg-[#E9E5DD] px-5 py-3 font-semibold text-[#202124]" target="_blank" rel="noopener noreferrer">{isChinese?"WhatsApp 预约咨询":"Book a consultation via WhatsApp"}</a></section>;
+ return <section aria-label={isChinese?"常见问题":"Frequently asked questions"} className="mt-12 border-t border-[#C9C3B8] pt-8 text-[#202124]"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/><h2 className="font-serif text-3xl font-semibold">{isChinese?"常见问题":"Frequently asked questions"}</h2><div className="mt-5 divide-y divide-[#DAD6CE]">{items.map(([q,a])=><div key={q} className="py-5"><h3 className="text-lg font-semibold text-pretty">{keepTogether(q)}</h3><p className="mt-2 text-base leading-7 text-[#55534F]">{keepTogether(a)}</p></div>)}</div><a href="https://wa.me/6589418791" className="mt-5 inline-flex border border-[#6B5A40] bg-[#E9E5DD] px-5 py-3 font-semibold text-[#202124]" target="_blank" rel="noopener noreferrer">{isChinese?"WhatsApp 预约咨询":"Book a consultation via WhatsApp"}</a></section>;
 }
