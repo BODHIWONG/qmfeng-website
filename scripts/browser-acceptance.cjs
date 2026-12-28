@@ -285,9 +285,15 @@ async function check(name,fn){
       const p=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
       await check(lang+" interactive spatial explorer "+width+"px",async()=>{
         await p.goto(base+"/"+lang+"/feng-shui-planning",{waitUntil:"domcontentloaded"});
+        assert.equal(await p.locator("[data-space-kind='1']").getAttribute("aria-pressed"),"true");
+        await p.locator("[data-space-kind='0']").click();
         await p.locator("[data-space-property='0']").click();
         await p.locator("[data-space-zone='0']").click();
         await p.locator("[data-space-zone='1']").click();
+        if(width<768){
+          await p.waitForFunction(()=>getComputedStyle(document.querySelector("[data-sticky-whatsapp]")).display==="none");
+          assert.equal(await p.locator("[data-floating-actions]").isVisible(),false);
+        }
         assert.equal(await p.locator("[data-space-zone='1']").getAttribute("aria-pressed"),"true");
         await p.locator("[data-space-zone='0']").click();
         assert.equal(await p.locator("[data-space-zone='0']").getAttribute("aria-pressed"),"false");
@@ -307,6 +313,7 @@ async function check(name,fn){
         assert.ok(url.searchParams.get("text").includes("QA example"));
         await p.locator("#space-explorer").screenshot({path:out+"/"+lang+"-"+width+"-spatial-explorer.png",animations:"disabled"});
         await p.locator("[data-space-reset]").click();
+        assert.equal(await p.locator("[data-space-kind='1']").getAttribute("aria-pressed"),"true");
         assert.equal(await p.locator("[data-space-disabled]").isDisabled(),true);
         assert.equal(await p.locator("[data-space-context]").inputValue(),"");
         const size=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
@@ -357,6 +364,7 @@ async function check(name,fn){
         const clicks=events.filter(e=>e[0]==="event"&&e[1]==="whatsapp_click");
         const conversions=events.filter(e=>e[0]==="event"&&e[1]==="conversion");
         assert.equal(clicks.length,1);assert.equal(conversions.length,1);
+        assert.equal(clicks[0][2].send_to,"G-D2Y8103TK2");
         assert.equal(clicks[0][2].service_type,"course_enquiry");
         assert.equal(clicks[0][2].course_level,"disciple");
         assert.equal(clicks[0][2].course_placement,"learning_brief");
@@ -626,6 +634,42 @@ async function check(name,fn){
         await p.goto(base+"/"+lang+"/feng-shui-planning",{waitUntil:"domcontentloaded"});
         assert.equal((await p.locator('a[href="#space-explorer"]').first().innerText()).trim(),zh?"互动体验空间规划":"Try interactive space planning");
       }finally{await p.close()}
+    });
+    await check("English metadata and case signatures use current brand",async()=>{
+      const p=await browser.newPage();
+      try{
+        for(const path of ["/en","/en/founder","/en/academy","/en/personal-advisory","/insights/singapore-business-feng-shui-wealth-sector-case","/insights/singapore-factory-commercial-feng-shui-case-study"]){
+          assert.equal((await p.goto(base+path,{waitUntil:"domcontentloaded"})).status(),200);
+          const meta=await p.evaluate(()=>[document.title,...Array.from(document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"],script[type="application/ld+json"]')).map(x=>x.getAttribute("content")||x.textContent)].join("\n"));
+          assert.ok(!/Qiming Dunjia Singapore|QIMING DUNJIA|S\$168|Qi Men Dun Jia/.test(meta),path);
+          if(path.startsWith("/insights/"))assert.ok(!(await p.locator("body").innerText()).includes("Qiming Dunjia Singapore"),path);
+        }
+      }finally{await p.close()}
+    });
+    await check("Campaign shortlinks preserve attribution and do not auto-convert",async()=>{
+      for(const lang of ["zh","en"])for(const [short,service] of [["qiye","commercial-feng-shui"],["jujia","feng-shui-planning"],["qimen","personal-advisory"]]){
+        const r=await fetch(base+"/"+short+"?lang="+lang+"&src=fb&utm_campaign=qa&gclid=test",{redirect:"manual"});
+        assert.equal(r.status,307);
+        const dest=new URL(r.headers.get("location"),base);
+        assert.equal(dest.pathname,"/"+lang+"/"+service);
+        assert.equal(dest.searchParams.get("src"),"fb");
+        assert.equal(dest.searchParams.get("utm_source"),"fb");
+        assert.equal(dest.searchParams.get("utm_campaign"),"qa");
+        assert.equal(dest.searchParams.get("gclid"),"test");
+        assert.equal((await fetch(dest)).status,200);
+      }
+      const typo=await fetch(base+"/liunian"+encodeURIComponent("。")+"?lang=en&src=fb&utm_campaign=qa",{redirect:"manual"});
+      assert.equal(typo.status,307);
+      const corrected=new URL(typo.headers.get("location"),base);
+      assert.equal(corrected.pathname,"/liunian");assert.equal(corrected.searchParams.get("utm_campaign"),"qa");
+      const landing=await fetch(corrected,{redirect:"manual"});
+      assert.equal(new URL(landing.headers.get("location"),base).pathname,"/en/bazi-consultation");
+      for(const suffix of ["（2027八字流年咨询","（打开后请把预填文字改成【案例咨询】再发送）","，客户扫一眼就知道点哪里。","；没有的话说明账号权限不够，文案里带链接也能补"]){
+        const copied=await fetch(base+"/liunian"+encodeURIComponent(suffix)+"?src=fb",{redirect:"manual"});
+        assert.equal(copied.status,307);
+        const target=new URL(copied.headers.get("location"),base);assert.equal(target.pathname,"/liunian");assert.equal(target.searchParams.get("src"),"fb");
+      }
+      const bad=await fetch(base+"/nonexistent-qa-url"+encodeURIComponent("。"),{redirect:"manual"});assert.equal(bad.status,404);
     });
     await check("BaZi legacy shortlinks and sitemap",async()=>{
       for(const lang of ["zh","en"]) {

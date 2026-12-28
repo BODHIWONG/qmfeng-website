@@ -199,8 +199,8 @@ function renderParagraph(content: string, index: number, category: string) {
     const whatsappText = isRelationshipPost
       ? "Hello Qimen Strategy Feng Shui, I would like to book a private relationship consultation."
       : isBusinessPost
-        ? "Hello Qimen Strategy Feng Shui, I would like to enquire about a private Qi Men Dun Jia business decision consultation in Singapore."
-        : "Hello Qimen Strategy Feng Shui, I would like to book a confidential Qi Men Dun Jia Strategic Decision Advisory consultation.";
+        ? "Hello Qimen Strategy Feng Shui, I would like to enquire about a private Qimen Dunjia business decision consultation in Singapore."
+        : "Hello Qimen Strategy Feng Shui, I would like to book a confidential Qimen Dunjia Strategic Decision Advisory consultation.";
 
     return (
       <a

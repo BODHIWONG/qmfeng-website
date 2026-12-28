@@ -116,7 +116,7 @@ export default function FengShuiPlanningContent() {
         </section>
       </main>
       <Footer />
-      <FloatingActions />
+      <FloatingActions desktopOnly />
     </div>
   );
 }

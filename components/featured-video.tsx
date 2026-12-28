@@ -46,7 +46,8 @@ export default function FeaturedVideo({ variant = "founder" }: { variant?: keyof
             <button type="button" data-featured-video-open="" onClick={openPlayer}
               aria-label={t("播放短片：", "Play short video: ") + title}
               className="group relative flex aspect-[9/16] w-full items-center justify-center overflow-hidden bg-[#211D1B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#571C24]">
-              {hasThumbnail && <img src={poster} style={{ objectPosition: video.posterPosition }} alt="" loading="lazy" decoding="async" onError={()=>setHasThumbnail(false)} className="absolute inset-0 h-full w-full object-cover object-center" />}
+              {hasThumbnail && <img src={poster} style={{ objectPosition: video.posterPosition }} alt="" loading="lazy" decoding="async" onError={()=>setHasThumbnail(false)} className={"absolute inset-0 h-full w-full object-cover object-center " + (variant === "advisory" ? "brightness-[0.88]" : "")} />}
+              {variant === "advisory" && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#211D1B] via-[#211D1B]/75 to-transparent px-2 pb-3 pt-10 text-center text-[10px] font-semibold tracking-wide text-[#FFF4E5] sm:text-xs">{t("黄启明 · 奇门决策", "Huang Qiming · Qimen Advisory")}</span>}
               <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#C5A36A] bg-[#571C24] text-[#F4EFE5] shadow-md group-hover:bg-[#211D1B]"><Play size={20} aria-hidden="true" fill="currentColor" /></span>
             </button>
           )}

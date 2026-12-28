@@ -49,7 +49,7 @@ const quickLinks = [
   },
 ];
 
-export default function FloatingActions() {
+export default function FloatingActions({ desktopOnly = false }: { desktopOnly?: boolean }) {
   const { t } = useLanguage();
   const [showTop, setShowTop] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -61,7 +61,7 @@ export default function FloatingActions() {
   }, []);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div data-floating-actions="" className={"fixed bottom-6 right-6 z-50 flex-col items-end gap-3 " + (desktopOnly ? "hidden md:flex" : "flex")}>
       <AnimatePresence>
         {showTop && (
           <motion.button
@@ -92,7 +92,7 @@ export default function FloatingActions() {
               {t("快速咨询", "Quick Enquiry")}
             </p>
             <p className="mb-3 text-xs text-[oklch(0.72_0.02_70)]">
-              {t("WhatsApp：+65 8941 8791", "WhatsApp: +65 8941 8791")}
+              {t("WhatsApp：", "WhatsApp: ")}<span className="whitespace-nowrap">+65 8941 8791</span>
             </p>
             <div className="space-y-2">
               {quickLinks.map((link, i) => {

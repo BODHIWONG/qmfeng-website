@@ -115,6 +115,7 @@ export default function WhatsAppConversionTracker() {
 
       if (typeof window.gtag === "function") {
         window.gtag("event", "whatsapp_click", {
+          send_to: "G-D2Y8103TK2",
           service_type: serviceType,
           page_path: window.location.pathname,
           ...courseDimensions,

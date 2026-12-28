@@ -1067,7 +1067,7 @@ export const qimenBusinessCaseStudyPosts: InsightPost[] = [
     "Qimen Strategy Feng Shui provides Feng Shui consultations and layout planning for factories, warehouses, offices, retail premises and homes. Huang Qiming considers the actual premises and the client's requirements.",
     "If your business is facing operational challenges, or you are planning a new factory or office, you are welcome to discuss an on-site Feng Shui consultation with us.",
     "> Sincerity, mindfulness and professional service, without fear-based selling.",
-    "Huang Qiming | Qimen Strategy Feng Shui Singapore",
+    "Huang Qiming | Qimen Strategy Feng Shui",
     "This project account draws on Huang Qiming’s on-site consultation and the client’s subsequent feedback. Identifying details are kept private.",
     "LINK:Factory Feng Shui consultation in Singapore|/en/commercial-feng-shui#factory-feng-shui",
     "LINK:Residential and commercial Feng Shui planning|/en/feng-shui-planning",

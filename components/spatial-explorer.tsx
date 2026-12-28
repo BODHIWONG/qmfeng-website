@@ -26,7 +26,7 @@ const phases=[["选址 / 购置前","Before selection"],["装修 / 搬迁前","B
 const goals=[["评估整体格局","Assess overall layout"],["优化家具与动线","Review furniture & circulation"],["确定调整优先级","Prioritise adjustments"],["规划新空间","Plan a new space"]];
 export default function SpatialExplorer(){
  const {t}=useLanguage();
- const [kind,setKind]=useState(0);
+ const [kind,setKind]=useState(1);
  const [property,setProperty]=useState<number|null>(null);
  const [zones,setZones]=useState<number[]>([]);
  const [focused,setFocused]=useState<number|null>(null);
@@ -37,7 +37,7 @@ export default function SpatialExplorer(){
  const current=spaces[kind];
  const change=(i:number)=>{if(kind!==i){setKind(i);setProperty(null);setZones([]);setFocused(null);}};
  const toggle=(i:number)=>{setFocused(i);setZones(old=>old.includes(i)?old.filter(x=>x!==i):[...old,i]);};
- const reset=()=>{setKind(0);setProperty(null);setZones([]);setFocused(null);setPhase(null);setGoal(null);setPlan(null);setContext("");};
+ const reset=()=>{setKind(1);setProperty(null);setZones([]);setFocused(null);setPhase(null);setGoal(null);setPlan(null);setContext("");};
  const kindText=kind===0?t("个人住宅风水布局","Residential Feng Shui Planning"):t("企业与商业空间风水布局","Business & Commercial Feng Shui");
  const propertyText=property===null?"":t(...(current.types[property] as [string,string]));
  const zoneText=zones.map(i=>t(current.zones[i].zh,current.zones[i].en)).join(t("、",", "));
