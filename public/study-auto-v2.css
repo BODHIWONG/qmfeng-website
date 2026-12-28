@@ -1,0 +1,76 @@
+/* Presentation only. Keep the original south-up palace order and positional slots. */
+header{background:#782632}
+header small{color:#f0dfc3}
+#qiming-auto .card{min-width:0}
+#qiming-auto input,#qiming-auto select{min-width:0;max-width:100%}
+#qiming-auto .chart-result{padding:clamp(8px,2.4vw,24px)}
+.chart-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chart-title h2{margin:0 0 8px;font-size:clamp(21px,3vw,30px)}
+.chart-pillars{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chart-pillars .card{text-align:center;padding:6px 2px}
+.chart-pillar{font-size:clamp(17px,3vw,30px);letter-spacing:0}
+.chart-meta{margin-top:10px;font-size:clamp(12px,1.8vw,15px)}
+.chart-meta p{margin:4px 0;overflow-wrap:anywhere}
+.chart-meta details{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+.chart-meta summary{cursor:pointer;color:#62543b}
+.chart-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto;color:#782632}
+.chart-brand strong{display:block;font:600 19px/1.4 serif;letter-spacing:.12em}
+.chart-brand small{display:block;font-size:9px;letter-spacing:.08em}
+.chart-toolbar,.chart-options{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.chart-toolbar{margin:0 auto 10px;max-width:820px}
+.chart-toolbar label,.chart-options label{display:flex;align-items:center;gap:4px;min-height:44px;margin:0;font-size:13px;cursor:pointer}
+.chart-toolbar .btn[aria-pressed=true]{background:#782632;color:#fff;border-color:#782632}
+.chart-practice{background:#f5f0e7;padding:8px;margin-bottom:10px;border:1px solid #d9d0c3}
+.chart-compass{max-width:820px;margin:auto}
+.chart-mid{display:grid;grid-template-columns:14px minmax(0,1fr) 14px;align-items:center;gap:2px}
+.chart-cardinal{text-align:center;font-size:11px;color:#66583d}
+.chart-directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 16px;color:#66583d;text-align:center;font-size:11px}
+#qiming-auto .board{width:100%;max-width:none;min-width:0}
+#qiming-auto .chart-cell{min-height:114px;aspect-ratio:1.04;padding:clamp(3px,.9vw,10px);gap:3px;grid-template-rows:auto repeat(3,minmax(0,1fr))}
+.chart-heading{display:flex;align-items:flex-start;justify-content:space-between;min-height:23px;gap:1px}
+.chart-palace{color:#685a41;white-space:nowrap;text-align:left}
+.chart-marks{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end;line-height:1}
+.chart-row{grid-template-columns:minmax(0,1fr) minmax(0,2.6fr) minmax(0,1fr);font-size:clamp(14px,2.6vw,26px);gap:1px;min-width:0}
+.chart-row>span,.chart-row>b{min-width:0}
+.chart-symbol{position:relative;display:flex;align-items:center;justify-content:center;font-weight:600}
+.chart-symbol .chart-badge{position:absolute;right:0;top:-.65em;font-size:9px;line-height:1}
+.chart-stem{display:inline-block;line-height:1.15;padding:1px}
+.stem-day,.stem-hour{color:#175d9f;background:#e2edf8;border:1px solid transparent;padding:1px 2px}
+.stem-day{border-radius:50%}
+.stem-hour{border-radius:3px;border-color:#8ba9ca}
+.stem-day.stem-hour{border-radius:50%;border:2px solid #175d9f}
+[data-plate=earth] .chart-stem:not(.stem-day):not(.stem-hour),[data-plate=earth-host] .chart-stem:not(.stem-day):not(.stem-hour){background:#efede7;border-radius:3px}
+.chart-badge{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:3px;font-size:10px;line-height:1.15;padding:1px 2px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.chief-mark{color:#72541a;background:#f8edcd;border-color:#bda15f}
+.envoy-mark{color:#644179;background:#f1e8f6;border-color:#a58ab9}
+.void-mark{color:#626663;border:1px dashed #828680;background:#f0f0ec;border-radius:50%}
+.horse-mark{color:#914c16;background:#fae8d8;border-color:#d29a65}
+.host-mark{color:#685a41;background:#eee8da;border-color:#c6bda9}
+.chart-legend{display:flex;align-items:center;justify-content:center;gap:4px 5px;flex-wrap:wrap;font-size:11px;margin:8px auto}
+.chart-help{text-align:center;font-size:12px}
+.chart-detail{margin-top:12px;border-left-color:#782632;scroll-margin:15px}
+.chart-detail dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin:8px 0}
+.chart-detail dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.chart-detail .btn{min-height:44px;padding:5px 12px}
+@media(max-width:400px){
+ main{padding-inline:8px}
+ #qiming-auto .chart-result{padding:7px}
+ .chart-mid{grid-template-columns:10px minmax(0,1fr) 10px;gap:1px}
+ .chart-directions{margin-inline:10px}
+ #qiming-auto .chart-cell{padding:3px 2px;min-height:110px}
+ .chart-row{font-size:14px;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr)}
+ .chart-heading{min-height:25px}
+ .chart-palace{font-size:10px}
+ .chart-marks{max-width:25px}
+ .chart-badge{font-size:9px;padding:0 1px}
+ .chart-symbol .chart-badge{top:-8px;right:0;font-size:8px}
+ .chart-stem,.stem-day,.stem-hour{padding:0 1px}
+}
+@media print{.chart-toolbar,.chart-practice,.chart-help,.chart-detail{display:none!important}.chart-compass{break-inside:avoid}}
+/* Keep all nine cells visually distinct, including on high-density mobile screens. */
+#qiming-auto .chart-cell{border:1px solid #e1dbce}
+dialog.chart-detail{position:fixed;inset:auto 0 0;width:min(100% - 16px,560px);max-height:80dvh;overflow:auto;margin:0 auto;padding:16px 18px max(16px,env(safe-area-inset-bottom));border:1px solid #cec4b1;border-top:3px solid #782632;border-radius:12px 12px 0 0;background:#fffdf8;color:#202124;box-shadow:0 -8px 36px #211d1830}
+dialog.chart-detail::backdrop{background:#201a1566}
+dialog.chart-detail[open]{animation:chart-sheet-in .17s ease-out}
+@keyframes chart-sheet-in{from{transform:translateY(12px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){dialog.chart-detail[open]{animation:none}}
