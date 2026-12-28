@@ -664,6 +664,11 @@ async function check(name,fn){
       assert.equal(corrected.pathname,"/liunian");assert.equal(corrected.searchParams.get("utm_campaign"),"qa");
       const landing=await fetch(corrected,{redirect:"manual"});
       assert.equal(new URL(landing.headers.get("location")).pathname,"/en/bazi-consultation");
+      for(const suffix of ["（2027八字流年咨询","（打开后请把预填文字改成【案例咨询】再发送）","，客户扫一眼就知道点哪里。","；没有的话说明账号权限不够，文案里带链接也能补"]){
+        const copied=await fetch(base+"/liunian"+encodeURIComponent(suffix)+"?src=fb",{redirect:"manual"});
+        assert.equal(copied.status,307);
+        const target=new URL(copied.headers.get("location"));assert.equal(target.pathname,"/liunian");assert.equal(target.searchParams.get("src"),"fb");
+      }
       const bad=await fetch(base+"/nonexistent-qa-url"+encodeURIComponent("。"),{redirect:"manual"});assert.equal(bad.status,404);
     });
     await check("BaZi legacy shortlinks and sitemap",async()=>{
