@@ -61,6 +61,7 @@ export type ConsultationSubmissionResponse = {
   ok: boolean;
   reference?: string;
   duplicate?: boolean;
+  notifications?: import("./notifications").ConsultationNotifications;
   error?: string;
   fieldErrors?: Partial<Record<"name" | "phone" | "email" | "consultationType" | "message" | "consent", string>>;
 };

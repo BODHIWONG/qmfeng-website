@@ -6,14 +6,12 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { LanguageProvider } from "@/contexts/language-context";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
-import FloatingActions from "@/components/floating-actions";
 
 function AppointmentThankYouContent() {
   const [whatsAppUrl, setWhatsAppUrl] = useState("https://wa.me/6589418791");
   const [message, setMessage] = useState("");
   const [leadId, setLeadId] = useState("");
-  const [redirectSeconds, setRedirectSeconds] = useState(3);
-  const [hasTriedRedirect, setHasTriedRedirect] = useState(false);
+  const [emailStatus, setEmailStatus] = useState("");
 
   useEffect(() => {
     const storedLeadId = window.sessionStorage.getItem("qimenAppointmentLeadId");
@@ -23,25 +21,8 @@ function AppointmentThankYouContent() {
     if (storedLeadId) setLeadId(storedLeadId);
     if (storedMessage) setMessage(storedMessage);
 
-    if (storedUrl) {
-      setWhatsAppUrl(storedUrl);
-
-      const countdown = window.setInterval(() => {
-        setRedirectSeconds((current) => Math.max(current - 1, 0));
-      }, 1000);
-
-      const redirect = window.setTimeout(() => {
-        setHasTriedRedirect(true);
-        window.location.assign(storedUrl);
-      }, 3000);
-
-      return () => {
-        window.clearInterval(countdown);
-        window.clearTimeout(redirect);
-      };
-    } else {
-      setHasTriedRedirect(true);
-    }
+    if (storedUrl) setWhatsAppUrl(storedUrl);
+    setEmailStatus(window.sessionStorage.getItem("qimenAppointmentEmailStatus") || "");
   }, []);
 
   const copyButtonLabel = useMemo(() => {
@@ -68,14 +49,14 @@ function AppointmentThankYouContent() {
                 Appointment Request Saved
               </p>
               <h1 className="mb-5 text-4xl font-bold leading-tight text-[oklch(0.15_0.02_60)] md:text-5xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
-                {hasTriedRedirect ? "Open WhatsApp to Complete" : "Redirecting You to WhatsApp"}
+                {leadId ? "Thank you. Your request is saved." : "Contact Qimen Strategy"}
               </h1>
               <p className="mx-auto mb-5 max-w-2xl text-base leading-8 text-[oklch(0.42_0.02_60)]">
-                {hasTriedRedirect
-                  ? "Your appointment request has been saved. If WhatsApp did not open automatically, please click the button below to send the prepared message to Master Qiming."
-                  : `Your appointment request has been saved. WhatsApp will open automatically in ${redirectSeconds} seconds so you can send the prepared message to Master Qiming.`}
+                {leadId ? "We will contact you using the details provided. Your appointment time is not yet confirmed. You may continue on WhatsApp if you wish." : "If you have an enquiry, please contact us on WhatsApp."}
               </p>
 
+              {leadId && emailStatus === "accepted" && <p className="mb-4 text-sm">A confirmation email has been submitted for delivery. Please check your inbox and spam folder.</p>}
+              {leadId && emailStatus === "failed" && <p className="mb-4 text-sm">Your request is saved, but the confirmation email could not be sent. Please keep your reference.</p>}
               {leadId && (
                 <p className="mx-auto mb-8 inline-flex border border-[oklch(0.88_0.018_70)] bg-[oklch(0.98_0.006_75)] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[oklch(0.38_0.02_60)]">
                   Reference: {leadId}
@@ -122,7 +103,7 @@ function AppointmentThankYouContent() {
         </section>
       </main>
       <Footer />
-      <FloatingActions />
+
     </div>
   );
 }

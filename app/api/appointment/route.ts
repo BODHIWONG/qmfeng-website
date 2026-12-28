@@ -1,4 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
+import { sendConsultationNotifications } from "@/lib/consultation/notifications";
+
+const appointmentAttempts = new Map<string, number[]>();
+function rateLimited(request: NextRequest) {
+  const now = Date.now();
+  for (const [key, times] of appointmentAttempts) {
+    const recent = times.filter(time => now - time < 600_000);
+    if (recent.length) appointmentAttempts.set(key, recent); else appointmentAttempts.delete(key);
+  }
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const times = appointmentAttempts.get(ip) || [];
+  if (times.length >= 5) return true;
+  appointmentAttempts.set(ip, [...times, now]);
+  return false;
+}
 
 type AppointmentPayload = {
   name?: string;
@@ -59,7 +74,9 @@ function businessType(consultationType: string) {
 
 export async function POST(request: NextRequest) {
   try {
+    if (rateLimited(request)) return NextResponse.json({ ok: false, error: "Too many attempts. Please try again later or contact us on WhatsApp." }, { status: 429 });
     const body = (await request.json()) as AppointmentPayload;
+    if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
 
     const lead = {
       leadId: createLeadId(),
@@ -79,13 +96,15 @@ export async function POST(request: NextRequest) {
       utm: cleanRecord(body.utm),
     };
 
-    if (!lead.name || !lead.phone || !lead.background) {
+    if (!lead.phone || !lead.consultationType || !/^[+\d\s().-]+$/.test(lead.phone) || lead.phone.replace(/\D/g, "").length < 7 || lead.phone.replace(/\D/g, "").length > 18) {
       return NextResponse.json(
-        { ok: false, error: "Name, WhatsApp / Phone and Background / Question are required." },
+        { ok: false, error: "WhatsApp / Phone and consultation type are required." },
         { status: 400 },
       );
     }
 
+
+    if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return NextResponse.json({ ok: false, error: "Please enter a valid email address." }, { status: 400 });
 
     const enquirySummary = `[${lead.leadId}] ${lead.consultationType || "-"} / ${lead.decisionArea || "-"} / ${lead.timeframe || "-"} / ${lead.language || "-"}. Background: ${lead.background} UTM: ${JSON.stringify(lead.utm)}`;
     const hubspotToken = process.env.HUBSPOT_ACCESS_TOKEN;
@@ -94,7 +113,7 @@ export async function POST(request: NextRequest) {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${hubspotToken}` },
         body: JSON.stringify({ properties: {
-          firstname: lead.name, phone: lead.phone, email: lead.email || undefined,
+          firstname: lead.name || (lead.email ? undefined : "Website enquiry"), phone: lead.phone, email: lead.email || undefined,
           qm_customer_source: (lead.utm.gclid || ["cpc","ppc","paid"].includes((lead.utm.utm_medium||"").toLowerCase())) ? "google_ads" : "organic_website",
           qm_business_type: businessType(lead.consultationType),
           message: enquirySummary,
@@ -156,8 +175,10 @@ export async function POST(request: NextRequest) {
       console.error("[QimenAppointmentHubSpotNotConfigured]", { leadId: lead.leadId });
     }
     const webhookUrl = process.env.APPOINTMENT_WEBHOOK_URL;
+    let webhookSaved = false;
 
     if (webhookUrl) {
+      try {
       const webhookResponse = await fetch(webhookUrl, {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -165,20 +186,23 @@ export async function POST(request: NextRequest) {
         cache: "no-store",
       });
 
-      if (!webhookResponse.ok) {
-        console.error("[QimenAppointmentLeadWebhookFailed]", { leadId: lead.leadId, status: webhookResponse.status });
-        return NextResponse.json({ ok: false, error: "Unable to save appointment. Please contact us on WhatsApp." }, { status: 502 });
+      webhookSaved = webhookResponse.ok;
+      if (!webhookSaved) console.error("[QimenAppointmentLeadWebhookFailed]", { leadId: lead.leadId, status: webhookResponse.status });
+      } catch {
+        console.error("[QimenAppointmentLeadWebhookError]", { leadId: lead.leadId });
       }
     }
 
-    if (!webhookUrl && !hubspotToken) {
+    if (!webhookSaved && !hubspotToken) {
       console.error("[QimenAppointmentLeadNoWebhook]", { leadId: lead.leadId });
       return NextResponse.json({ ok: false, error: "Appointment system unavailable. Please contact us on WhatsApp." }, { status: 503 });
     }
     console.info("[QimenAppointmentLead]", JSON.stringify({ leadId: lead.leadId, consultationType: lead.consultationType }));
 
+    const notifications = await sendConsultationNotifications({ reference: lead.leadId, phone: lead.phone, email: lead.email, consultationType: lead.consultationType, source: "appointment", chinese: /中文|chinese/i.test(lead.language) });
     return NextResponse.json({
       ok: true,
+      notifications,
       leadId: lead.leadId,
       receivedAt: lead.receivedAt,
       webhookConfigured: Boolean(webhookUrl),

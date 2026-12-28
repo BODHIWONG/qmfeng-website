@@ -540,12 +540,12 @@ async function check(name,fn){
       });
       await check(lang+" BaZi form submission and lead event, mocked CRM only",async()=>{
         const p=await browser.newPage({viewport:{width:390,height:900}});
-        let payload;const ref="LOCAL-QA-148-"+lang;
+        let payload;const ref=lang==="zh"?"QML-20261228-AABBCC":"QML-20261228-DDEEFF";
         try{
           await p.route("**/*",async r=>{
             const u=new URL(r.request().url());
             if(u.origin!==base)return r.abort();
-            if(u.pathname==="/api/contact"){payload=r.request().postDataJSON();return r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,reference:ref})});}
+            if(u.pathname==="/api/contact"){payload=r.request().postDataJSON();return r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,reference:ref,notifications:{admin:"accepted",customer:"not_requested"}})});}
             return r.continue();
           });
           await p.goto(base+"/"+lang+"/bazi-consultation",{waitUntil:"domcontentloaded"});
@@ -558,7 +558,10 @@ async function check(name,fn){
           await p.locator('input[name="phone"]').fill("+6500000000");
           await p.locator('input[name="consent"]').check();
           await p.getByRole("button",{name:lang==="zh"?"提交私密咨询":"Submit Private Consultation"}).click();
-          await p.waitForURL("**/contact-success?ref="+ref);
+          await p.waitForURL(u=>u.pathname.endsWith("/contact-success")&&u.searchParams.get("ref")===ref&&u.searchParams.get("email")==="not_requested");
+          await p.getByText(ref,{exact:true}).waitFor();
+          assert.equal(await p.locator("[data-sticky-whatsapp]").count(),0);
+          assert.equal(await p.getByRole("button",{name:lang==="zh"?"选择咨询方向":"Choose consultation type"}).count(),0);
           assert.equal(payload.consultationType,"Bazi");assert.equal(payload.consent,true);assert.ok(payload.idempotencyKey);assert.equal(payload.attribution.pagePath,"/"+lang);
           await p.waitForFunction(r=>(window.__baziLeadQa||[]).some(e=>e[1]==="generate_lead"&&e[2].consultation_type==="Bazi"&&e[2].lead_reference===r),ref);
           assert.equal(await p.evaluate(()=>window.__baziLeadQa.filter(e=>e[1]==="generate_lead").length),1);
