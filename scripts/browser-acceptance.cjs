@@ -78,6 +78,8 @@ async function check(name,fn){
           assert.equal(await services.locator("article").count(),3);
           for(const path of ["commercial-feng-shui","feng-shui-planning","personal-advisory"])assert.equal(await services.locator(`a[href="/${lang}/${path}"]`).count(),1);
           assert.equal(await page.locator("#cases article").count(),3);
+          assert.equal(await page.locator("[data-testimonial-teaser]").getAttribute("href"),"/"+lang+"/case-studies#client-testimonials");
+          assert.equal(await page.locator('iframe[src*="youtube-nocookie.com/embed/yYqZ3CXVTI4"]').count(),0);
           const featured=page.locator("[data-leoch-case]");
           assert.equal(await featured.count(),1);
           const featuredPhoto=featured.locator("img");
@@ -279,6 +281,49 @@ async function check(name,fn){
         if(width===390||width===1024)await section.screenshot({path:out+"/"+lang+"-"+width+"-commercial-video-open.png",animations:"disabled"});
       });
       await videoPage.close();
+    }
+    // The client testimonial uses the same component on both service and case pages.
+    for(const lang of ["zh","en"])for(const route of ["commercial-feng-shui","case-studies"])for(const width of [320,390,768,1024,1440]){
+      const p=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+      p.setDefaultTimeout(12000);
+      await check(lang+" "+route+" testimonial "+width+"px",async()=>{
+        let externalRequests=0;
+        await p.route(/^https:\/\/(?:www\.youtube-nocookie\.com|i\.ytimg\.com|www\.youtube\.com)\//,r=>{
+          externalRequests++;
+          return r.fulfill({status:200,contentType:"text/html",body:"<!doctype html><html><body>Mock YouTube player</body></html>"});
+        });
+        const result=await p.goto(base+"/"+lang+"/"+route+"#client-testimonials",{waitUntil:"domcontentloaded"});
+        assert.equal(result.status(),200);
+        const section=p.locator("#client-testimonials"), button=section.getByRole("button",{name:lang==="zh"?/播放客户见证视频/:/Play client testimonial/});
+        await button.waitFor();
+        assert.equal(await section.locator("h2").innerText(),lang==="zh"?"客户见证":"Client testimonials");
+        assert.equal(await section.locator("iframe").count(),0);
+        assert.equal(externalRequests,0);
+        assert.equal(await section.locator('a[href="https://www.youtube.com/watch?v=yYqZ3CXVTI4"]').count(),1);
+        const enquiry=section.locator("[data-testimonial-enquiry]");
+        const url=new URL(await enquiry.getAttribute("href"));
+        assert.equal(url.hostname,"wa.me");assert.equal(url.pathname,"/6589418791");
+        assert.ok(url.searchParams.get("text").includes(lang==="zh"?"办公室风水":"office Feng Shui"));
+        assert.equal(await enquiry.getAttribute("data-conversion"),"commercial_feng_shui_enquiry");
+        assert.ok((await enquiry.boundingBox()).height>=44);
+        if(lang==="en")assert.ok(!/[\u3400-\u9fff]/.test(await section.innerText()));
+        const dims=await section.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
+        assert.ok(dims.scroll<=dims.client+2,JSON.stringify(dims));
+        const box=await button.boundingBox();
+        assert.ok(box.width>220 && Math.abs(box.width/box.height-16/9)<0.04 && box.x>=0 && box.x+box.width<=width+1,JSON.stringify(box));
+        if(width===390 || width===1024)await section.screenshot({path:out+"/"+lang+"-"+route+"-"+width+"-testimonial.png",animations:"disabled"});
+        await button.click();
+        const frame=section.locator("iframe");
+        await frame.waitFor();
+        const src=new URL(await frame.getAttribute("src"));
+        assert.equal(src.hostname,"www.youtube-nocookie.com");assert.equal(src.pathname,"/embed/yYqZ3CXVTI4");
+        assert.equal(src.searchParams.get("playsinline"),"1");
+        await frame.contentFrame().locator("body").waitFor();
+        assert.equal(externalRequests,1);
+        const opened=await frame.boundingBox();
+        assert.ok(Math.abs(opened.width/opened.height-16/9)<0.04 && opened.x>=0 && opened.x+opened.width<=width+1,JSON.stringify(opened));
+      });
+      await p.close();
     }
     const animationPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
     animationPage.setDefaultTimeout(20000);
