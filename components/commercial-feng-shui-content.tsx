@@ -360,7 +360,7 @@ export default function CommercialFengShuiContent() {
           </div>
         </section>
 
-        <CommercialVideo enquiryHref={whatsappLink(GENERAL_WHATSAPP_MESSAGE)} />
+        <CommercialVideo enquiryHref={whatsappLink(t("您好，启明遁甲，我想预约企业风水初步评估。场所：办公室／商铺／工厂；地点：____；面积：____；希望了解的问题：____。", "Hello Qimen Strategy Feng Shui, I would like to arrange an initial Commercial Feng Shui assessment. Property: Office / Shop / Factory. Location: ____. Approximate size: ____. Main concern: ____."))} />
 
         <section id="office-importance" className="bg-[#f6f0e6] px-4 py-20 text-[#241b14] md:py-28">
           <div className="container mx-auto max-w-6xl">

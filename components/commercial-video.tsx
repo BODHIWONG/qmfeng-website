@@ -44,18 +44,18 @@ export default function CommercialVideo({ enquiryHref }: { enquiryHref: string }
       <div className="mx-auto max-w-5xl">
         <h2 id="commercial-video-heading" className="mb-5 font-serif text-2xl font-semibold leading-tight text-[#571C24] sm:text-3xl">{t("黄启明老师 · 企业风水实务", "Master Huang Qiming · Commercial Feng Shui")}</h2>
         <article className="grid items-center gap-5 border border-[#C9C3B8] bg-[#F9F6F0] p-3 sm:p-6 md:grid-cols-[267px_minmax(0,1fr)] md:gap-8">
-          <div className="mx-auto w-full max-w-[267px]">
+          <div className="mx-auto w-full max-w-[380px] md:max-w-[267px]">
             {opened ? (
-              <div className="aspect-[267/476] overflow-hidden bg-[#211D1B]">
+              <div className="mx-auto aspect-[267/476] w-full max-w-[267px] overflow-hidden bg-[#211D1B]">
                 <iframe src={PLAYER_URL} title={title} className="h-full w-full border-0"
                   referrerPolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
               </div>
             ) : (
               <button type="button" onClick={openPlayer} aria-label={t("加载 Facebook 视频：", "Load Facebook video: ") + title}
-                className="group relative flex aspect-[267/476] w-full items-center justify-center overflow-hidden bg-[#211D1B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#571C24]">
-                <img src={POSTER} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[74%_36%] opacity-80" />
-                <span className="relative flex h-14 w-14 items-center justify-center rounded-full border border-[#C5A36A] bg-[#571C24] text-[#F4EFE5] shadow-md group-hover:bg-[#211D1B]"><Play size={24} fill="currentColor" aria-hidden="true" /></span>
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#211D1B] via-[#211D1B]/80 to-transparent px-3 pb-4 pt-12 text-center text-xs font-semibold text-white">{t("点击加载视频 · Facebook", "Load video · Facebook")}</span>
+                className="group relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden md:aspect-[267/476] bg-[#211D1B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#571C24]">
+                <img src={POSTER} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[74%_42%] opacity-90" />
+                <span data-commercial-play-icon="" className="absolute left-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-[#C5A36A] bg-[#571C24] text-[#F4EFE5] shadow-md group-hover:bg-[#211D1B] md:left-4 md:top-4 md:h-12 md:w-12"><Play size={19} fill="currentColor" aria-hidden="true" /></span>
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#211D1B] via-[#211D1B]/80 to-transparent px-3 pb-3 pt-8 text-center text-xs font-semibold text-white">{t("点击加载视频 · Facebook", "Load video · Facebook")}</span>
               </button>
             )}
           </div>
@@ -68,8 +68,8 @@ export default function CommercialVideo({ enquiryHref }: { enquiryHref: string }
             )}</p>
             <p className="mt-3 text-sm leading-6 text-[#6B5A40]">{t("适合新加坡办公室、商铺与工厂的经营者；可先准备平面图或现场照片，沟通评估范围。", "For Singapore office, shop and factory operators. Share a floor plan or photos to discuss the scope of an assessment.")}</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a href={enquiryHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 bg-[#571C24] px-5 py-3 text-sm font-semibold text-[#FFF4E5] hover:bg-[#4D252A]">
-                {t("预约企业风水咨询", "Enquire about Commercial Feng Shui")}<ArrowRight size={16} aria-hidden="true" />
+              <a href={enquiryHref} target="_blank" rel="noopener noreferrer" data-commercial-video-enquiry="" data-conversion="commercial_feng_shui_enquiry" className="inline-flex min-h-11 items-center gap-2 border border-[#571C24] px-4 py-2.5 text-sm font-semibold text-[#571C24] hover:bg-[#571C24] hover:text-[#FFF4E5]">
+                {t("预约企业风水初评", "Request an initial Feng Shui assessment")}<ArrowRight size={16} aria-hidden="true" />
               </a>
               <a href={VIDEO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#571C24] underline underline-offset-4">
                 {t("在 Facebook 观看", "Watch on Facebook")}<ArrowUpRight size={15} aria-hidden="true" />

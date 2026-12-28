@@ -56,12 +56,13 @@ export default function FloatingActions({ desktopOnly = false }: { desktopOnly?:
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 400);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <div data-floating-actions="" className={"fixed bottom-6 right-6 z-50 flex-col items-end gap-3 " + (desktopOnly ? "hidden md:flex" : "flex")}>
+    <div data-floating-actions="" data-mobile-floating-actions={desktopOnly ? undefined : ""} className={"fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50 flex-col items-end gap-3 md:bottom-6 md:right-6 " + (desktopOnly ? "hidden md:flex" : "flex")}>
       <AnimatePresence>
         {showTop && (
           <motion.button
@@ -69,7 +70,8 @@ export default function FloatingActions({ desktopOnly = false }: { desktopOnly?:
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex h-10 w-10 items-center justify-center border border-[oklch(0.88_0.018_70)] bg-[oklch(0.97_0.012_75)] text-[oklch(0.50_0.02_65)] shadow-md transition-all duration-300 hover:border-[oklch(0.60_0.08_65)] hover:text-[oklch(0.60_0.08_65)]"
+            aria-label={t("返回顶部", "Back to top")}
+            className="hidden h-10 w-10 items-center justify-center md:flex border border-[oklch(0.88_0.018_70)] bg-[oklch(0.97_0.012_75)] text-[oklch(0.50_0.02_65)] shadow-md transition-all duration-300 hover:border-[oklch(0.60_0.08_65)] hover:text-[oklch(0.60_0.08_65)]"
           >
             <ChevronUp size={16} />
           </motion.button>
@@ -83,7 +85,7 @@ export default function FloatingActions({ desktopOnly = false }: { desktopOnly?:
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             transition={{ duration: 0.2 }}
-            className="w-72 border border-[oklch(0.25_0.02_60)] bg-[oklch(0.10_0.02_60)] p-4 shadow-2xl"
+            className="max-h-[65dvh] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto border border-[oklch(0.25_0.02_60)] bg-[oklch(0.10_0.02_60)] p-4 shadow-2xl"
           >
             <p
               className="mb-3 text-xs font-semibold uppercase tracking-widest text-[oklch(0.60_0.08_65)]"
@@ -123,11 +125,14 @@ export default function FloatingActions({ desktopOnly = false }: { desktopOnly?:
 
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
-        initial={{ opacity: 0, scale: 0.8 }}
+        initial={false}
         animate={{ opacity: 1, scale: 1 }}
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
-        className="relative flex items-center gap-2 px-5 py-3.5 shadow-xl transition-all duration-300"
+        aria-label={isOpen ? t("关闭咨询菜单", "Close consultation menu") : t("选择咨询方向", "Choose consultation type")}
+        aria-expanded={isOpen}
+        data-floating-consult=""
+        className="relative flex min-h-11 items-center gap-2 px-3.5 py-2.5 shadow-md transition-all duration-300 md:px-5 md:py-3.5 md:shadow-xl"
         style={{
           background: isOpen ? "oklch(0.50 0.07 60)" : "oklch(0.60 0.08 65)",
           color: "oklch(0.98 0.005 75)",
@@ -135,7 +140,7 @@ export default function FloatingActions({ desktopOnly = false }: { desktopOnly?:
       >
         {!isOpen && (
           <motion.span
-            className="absolute inset-0"
+            className="absolute inset-0 hidden md:block"
             style={{ background: "oklch(0.60 0.08 65)" }}
             animate={{ scale: [1, 1.12, 1], opacity: [0.4, 0, 0.4] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
@@ -149,7 +154,8 @@ export default function FloatingActions({ desktopOnly = false }: { desktopOnly?:
           className="relative z-10 text-sm font-bold uppercase tracking-wider"
           style={{ fontFamily: "var(--font-lato), sans-serif" }}
         >
-          {isOpen ? t("关闭", "Close") : t("选择咨询方向", "Choose consultation type")}
+          <span className="md:hidden">{isOpen ? t("关闭", "Close") : t("咨询", "Enquire")}</span>
+          <span className="hidden md:inline">{isOpen ? t("关闭", "Close") : t("选择咨询方向", "Choose consultation type")}</span>
         </span>
       </motion.button>
     </div>
