@@ -39,7 +39,7 @@ export default function AnnualBaziBanner() {
           <p className="mt-2 flex-1 text-sm leading-6 text-[#E6DED0]">{t("黄启明老师亲自分析具体问题，结合现实情况探讨局势、时机与行动方向。","Discuss specific questions with Huang Qiming, considering timing, circumstances and possible next steps.")}</p>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#B9975B]/40 pt-4">
             <div><p className="text-xs text-[#D9BD83]">{t("一对一专业咨询","ONE-TO-ONE CONSULTATION")}</p><p className="mt-1 font-serif text-4xl font-semibold text-[#E6C58D]">{lang === "en" && <span className="mr-1 font-sans text-sm font-medium">From</span>}S$398{lang === "zh" && <span className="ml-1 font-sans text-sm font-medium">起</span>}</p></div>
-            <Link href={localizeHref("/personal-advisory")} className="inline-flex min-h-12 items-center gap-2 bg-[#D9AF63] px-4 text-sm font-semibold text-[#171B18] hover:bg-[#E6DED0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E6C58D]">{t("了解并预约","Explore & enquire")}<ArrowUpRight size={16} aria-hidden="true"/></Link>
+            <Link href={localizeHref("/personal-advisory")} className="inline-flex min-h-12 items-center gap-2 bg-[#D9AF63] px-4 text-sm font-semibold text-[#171B18] hover:bg-[#E6DED0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E6C58D]">{t("查看咨询方案与费用","View consultation options & fees")}<ArrowUpRight size={16} aria-hidden="true"/></Link>
           </div>
         </article>
       </div>

@@ -75,7 +75,7 @@ export default function CasesSection(){
           </div>
         </article>
         <p className="mt-6 text-sm leading-6 text-[#55534F]">{t("案例记录项目经历与客户反馈；经营成果受多种因素影响，不作未来业绩承诺。","Cases record project experience and client feedback; business outcomes depend on many factors and are not guarantees of future performance.")}</p>
-        <Link href={localizeHref("/case-studies")} className="mt-6 inline-flex items-center gap-4 border-b border-[#B9A37A] py-3 text-sm font-semibold">{t("探索更多案例","Explore the archive")}<ArrowRight size={16}/></Link>
+        <Link href={localizeHref("/case-studies")} className="mt-6 inline-flex items-center gap-4 border-b border-[#B9A37A] py-3 text-sm font-semibold">{t("查看全部实战案例","View all case studies")}<ArrowRight size={16}/></Link>
       </div>
     </section>
   );

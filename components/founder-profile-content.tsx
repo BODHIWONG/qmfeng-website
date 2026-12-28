@@ -186,7 +186,7 @@ export default function FounderProfileContent() {
             {t("基础班从九宫、八门、九星、八神入门，配合手工排盘与案例练习，适合零基础学员。", "The foundation course introduces the Nine Palaces, Eight Gates, Nine Stars and Eight Deities through hands-on charting and case discussions. No prior experience is needed.")}
           </p>
           <Link href={localizeHref("/courses")} className="mt-8 inline-flex items-center justify-center gap-3 bg-[#B9A37A] px-8 py-4 text-sm font-bold uppercase tracking-[0.12em] text-[#202124] hover:bg-[#F5F2EC]">
-            {t("探索奇门课程", "Explore courses")}<ArrowRight size={17} />
+            {t("查看奇门课程详情", "View Qimen course details")}<ArrowRight size={17} />
           </Link>
         </div>
       </section>

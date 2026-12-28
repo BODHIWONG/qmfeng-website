@@ -21,7 +21,7 @@ export default function ContactPageContent() {
             className="mx-auto mt-8 inline-flex w-full max-w-md items-center justify-center gap-3 bg-[#d6ad63] px-6 py-4 text-sm font-bold text-[#070604] transition hover:bg-[#f0d49b] md:text-base"
           >
             <MessageCircle size={20} />
-            {t("通过 WhatsApp 立即咨询", "Enquire on WhatsApp")}
+            {t("WhatsApp 咨询", "Enquire on WhatsApp")}
           </a>
           <p className="mt-5 text-sm text-white/55">
             {t("WhatsApp：+65 8941 8791", "WhatsApp: +65 8941 8791")}

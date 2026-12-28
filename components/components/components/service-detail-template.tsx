@@ -150,7 +150,7 @@ export default function ServiceDetailTemplate({ content }: Props) {
                     color: "oklch(0.98 0.005 75)",
                   }}
                 >
-                  {t("WhatsApp 立即咨询", "WhatsApp Consultation")}
+                  {t("WhatsApp 咨询", "Enquire on WhatsApp")}
                   <ArrowRight size={16} />
                 </a>
 
@@ -451,7 +451,7 @@ export default function ServiceDetailTemplate({ content }: Props) {
                   color: "oklch(0.98 0.005 75)",
                 }}
               >
-                {t("WhatsApp 立即咨询", "WhatsApp Consultation")}
+                {t("WhatsApp 咨询", "Enquire on WhatsApp")}
                 <ArrowRight size={16} />
               </a>
             </div>

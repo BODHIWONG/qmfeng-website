@@ -44,7 +44,7 @@ const quickLinks = [
   {
     icon: GraduationCap,
     labelZh: "了解奇门课程",
-    labelEn: "Qi Men Courses",
+    labelEn: "Qimen Dunjia Courses",
     message: "你好，启明遁甲，请介绍奇门课程详情。",
   },
 ];
@@ -149,7 +149,7 @@ export default function FloatingActions() {
           className="relative z-10 text-sm font-bold uppercase tracking-wider"
           style={{ fontFamily: "var(--font-lato), sans-serif" }}
         >
-          {isOpen ? t("关闭", "Close") : t("从这里开始", "Start Here")}
+          {isOpen ? t("关闭", "Close") : t("选择咨询方向", "Choose consultation type")}
         </span>
       </motion.button>
     </div>

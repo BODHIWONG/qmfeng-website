@@ -41,7 +41,7 @@ export default function FengShuiPlanningContent() {
               <a href={enquiry} target="_blank" rel="noopener noreferrer" data-conversion="enquiry_whatsapp" className="inline-flex items-center justify-center gap-3 bg-[#B9A37A] px-7 py-4 text-sm font-bold text-[#202124] hover:bg-[#DAD6CE]">
                 {t("WhatsApp 预约风水咨询","Book a Feng Shui consultation")}<MessageCircle size={17} />
               </a>
-              <a href="#space-explorer" className="inline-flex items-center justify-center gap-2 border border-white/20 px-5 py-4 text-sm font-semibold text-[#F5F2EC] hover:border-[#B9A37A]">{t("探索我的空间","Explore my space")}<ArrowRight size={16}/></a>
+              <a href="#space-explorer" className="inline-flex items-center justify-center gap-2 border border-white/20 px-5 py-4 text-sm font-semibold text-[#F5F2EC] hover:border-[#B9A37A]">{t("互动体验空间规划","Try interactive space planning")}<ArrowRight size={16}/></a>
               <Link href={localizeHref("/case-studies#leoch")} className="inline-flex items-center justify-center gap-2 border border-white/20 px-7 py-4 text-sm font-semibold text-[#F5F2EC] hover:border-[#B9A37A]">
                 {t("查看企业风水案例", "Explore Corporate Feng Shui Projects")}<ArrowRight size={16} />
               </Link>
