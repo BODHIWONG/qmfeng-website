@@ -150,11 +150,11 @@ export default function PersonalAdvisoryContent() {
                 </aside>
               </div>
             </section>
+            <FeaturedVideo variant="advisory" />
             <ConsultationFaq isChinese={t("zh","en")==="zh"} />
             <div className="mt-8 border-t border-[#C9C3B8] pt-6 text-sm leading-7 text-[#55534F]"><p className="font-semibold text-[#6B5A40]">{t("咨询原则","Our approach")}</p><p className="mt-2">{t("先厘清问题与现实背景，再结合实际条件进行分析。奇门提供参考视角，不代替客户作出决定。","We first clarify the question and real-world context. Qimen offers a supplementary perspective; the final decision remains yours.")}</p></div>
           </div>
         </section>
-        <FeaturedVideo variant="advisory" />
       </main>
       <Footer />
     </div>

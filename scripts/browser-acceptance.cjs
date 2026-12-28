@@ -573,6 +573,38 @@ async function check(name,fn){
         }finally{await p.close()}
       });
     }
+    for(const lang of ["zh","en"])for(const width of [320,390])await check(lang+" advisory video, footer entity and typography "+width+"px",async()=>{
+      const p=await browser.newPage({viewport:{width,height:900}});
+      try{
+        await p.goto(base+"/"+lang+"/personal-advisory",{waitUntil:"domcontentloaded"});
+        const video=p.locator("#advisory-video");
+        const faq=p.getByRole("region",{name:lang==="zh"?"常见问题":"Frequently asked questions"});
+        assert.equal(await video.count(),1);
+        assert.ok(await video.evaluate((el)=>Boolean(el.compareDocumentPosition(document.querySelector('section[aria-label="常见问题"], section[aria-label="Frequently asked questions"]'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+        assert.equal(await faq.locator("span.whitespace-nowrap").filter({hasText:"+65 8941 8791"}).count(),1);
+        assert.equal(await video.locator("iframe").count(),0);
+        const poster=video.locator("img");await poster.scrollIntoViewIfNeeded();await poster.evaluate(el=>el.decode());assert.ok(await poster.evaluate(el=>el.naturalWidth>0));
+        assert.equal(await poster.getAttribute("src"),"/images/master-office-luopan.jpg");
+        assert.equal(await video.locator('a[href="https://www.youtube.com/shorts/HYmALbt_9Z8"]').count(),1);
+        await p.route("https://www.youtube-nocookie.com/**",route=>route.fulfill({status:200,contentType:"text/html",body:"<!doctype html><html><body>Mock player</body></html>"}));
+        await video.locator("[data-featured-video-open]").click();
+        assert.equal(new URL(await video.locator("iframe").getAttribute("src")).pathname,"/embed/HYmALbt_9Z8");
+        assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+        const linkedin="https://www.linkedin.com/company/qimen-strategy-feng-shui";
+        assert.equal(await p.locator('footer a[href="'+linkedin+'"]').count(),1);
+        const entities=await p.locator('script[type="application/ld+json"]').allTextContents();
+        const org=entities.map(JSON.parse).find(x=>x["@id"]==="https://www.qmfeng.com/#organization");
+        assert.ok(org.sameAs.includes(linkedin));assert.ok(!JSON.stringify(org).includes("Qi Men Dun Jia"));
+        if(width===390)await faq.screenshot({path:out+"/"+lang+"-390-advisory-faq.png",animations:"disabled"});
+        await p.goto(base+"/"+lang,{waitUntil:"domcontentloaded"});
+        assert.equal(await p.locator('footer a[href="'+linkedin+'"]').count(),1);
+        if(lang==="en")assert.ok(!(await p.locator("#foundation-overview").innerText()).includes("Qi Men Dun Jia"));
+        else {
+          assert.ok(await p.locator("#founder-heading .whitespace-nowrap").filter({hasText:"初心。"}).count());
+          assert.ok(await p.locator(".whitespace-nowrap").filter({hasText:"明确优先级。"}).count());
+        }
+      }finally{await p.close()}
+    });
     await check("BaZi legacy shortlinks and sitemap",async()=>{
       for(const lang of ["zh","en"]) {
         for(const service of ["","invalid"]){
