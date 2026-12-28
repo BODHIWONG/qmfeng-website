@@ -298,6 +298,10 @@ async function check(name,fn){
         await button.waitFor();
         assert.equal(await section.locator("h2").innerText(),lang==="zh"?"客户见证":"Client testimonials");
         assert.equal(await section.locator("iframe").count(),0);
+        const cover=button.locator("img");
+        await cover.waitFor();
+        await p.waitForFunction(()=>{const img=document.querySelector("[data-office-testimonial] button img");return img instanceof HTMLImageElement && img.complete && img.naturalWidth>0;});
+        assert.ok(decodeURIComponent(await cover.getAttribute("src")).includes("/images/office-client-testimonial-cover.webp"));
         assert.equal(externalRequests,0);
         assert.equal(await section.locator('a[href="https://www.youtube.com/watch?v=yYqZ3CXVTI4"]').count(),1);
         const enquiry=section.locator("[data-testimonial-enquiry]");
