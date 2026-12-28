@@ -48,8 +48,8 @@ const serviceTypes = [
   {
     image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85",
     icon: Factory,
-    titleZh: "工厂与工业空间风水",
-    titleEn: "Factory & Industrial Feng Shui",
+    titleZh: "新加坡工厂与工业空间风水",
+    titleEn: "Factory Feng Shui in Singapore",
     suitableZh: "适合工厂、厂房、生产设施、仓库、物流及工业单位。",
     suitableEn: "For factories, production facilities, warehouses, logistics and industrial units.",
     bodyZh:
@@ -324,7 +324,7 @@ export default function CommercialFengShuiContent() {
                 const Icon = service.icon;
                 const bullets = lang === "zh" ? service.bulletsZh : service.bulletsEn;
                 return (
-                  <article key={service.titleEn} className="flex h-full flex-col overflow-hidden border border-[#d6ad63]/25 bg-white/[0.035]">
+                  <article key={service.titleEn} id={service.icon === Factory ? "factory-feng-shui" : undefined} className="flex h-full scroll-mt-28 flex-col overflow-hidden border border-[#d6ad63]/25 bg-white/[0.035]">
                     <div className="relative h-48 overflow-hidden">
                       <img src={service.image} alt={t(service.titleZh, service.titleEn)} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#070604]/75 via-transparent to-transparent" />
@@ -528,7 +528,7 @@ export default function CommercialFengShuiContent() {
             <div className="mt-8 border-t border-[#d6ad63]/30 pt-6">
               <h3 className="text-2xl font-semibold text-[#f4dfb0]">{t("工厂经营卡点：客户反馈生意好转、应收账款陆续收回", "Factory Feng Shui: improved business and recovery of outstanding payments")}</h3>
               <p className="mt-3 max-w-3xl leading-7 text-white/70">{t("2026年9月，黄启明老师结合奇门遁甲与现场格局，针对工厂财位及大门纳气口进行调整。约一个月后，客户反馈经营已有起色。", "In September 2026, Huang Qiming reviewed a factory’s wealth sector and main entrance through Qimen Dunjia and an on-site assessment. About a month later, the client reported improved business.")}</p>
-              <a href={lang === "zh" ? "/insights/singapore-factory-commercial-feng-shui-case-study-zh" : "/insights/singapore-factory-commercial-feng-shui-case-study"} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[#f4dfb0] underline underline-offset-4">{t("阅读完整工厂风水案例", "Read the factory Feng Shui case")}<ArrowRight size={16}/></a>
+              <a href={lang === "zh" ? "/insights/singapore-factory-commercial-feng-shui-case-study-zh" : "/insights/singapore-factory-commercial-feng-shui-case-study"} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[#f4dfb0] underline underline-offset-4">{t("阅读新加坡工厂风水案例", "Read the Singapore factory Feng Shui case")}<ArrowRight size={16}/></a>
             </div>
             <div className="mt-8 border-t border-[#d6ad63]/30 pt-6">
               <h3 className="text-2xl font-semibold text-[#f4dfb0]">{t("企业风水的核心：识气、察势、调局", "Commercial Feng Shui: understanding qi, reading the situation and refining the layout")}</h3>

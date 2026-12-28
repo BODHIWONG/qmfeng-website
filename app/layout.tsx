@@ -12,14 +12,21 @@ const openAiAdsPixelInit = [
   'oaiq("init",{pixelId:"Etg829rh4oDyxewp7qa3gn"});',
 ].join("\n");
 
-const googleAdsId = "AW" + "-" + "17926881970";
-const googleAdsLoader = `https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`;
-const googleAdsInit = [
-  "window.dataLayer = window.dataLayer || [];",
-  "window['g' + 'tag'] = function(){window.dataLayer.push(arguments);};",
-  "window['g' + 'tag']('js', new Date());",
-  `window['g' + 'tag']('config', '${googleAdsId}');`,
-].join("\n");
+const googleTagInit = `(function () {
+  // Prevent preview, staging and local environments from sending Google Analytics
+  // or Google Ads events to the live site's measurement destinations.
+  if (window.location.protocol !== "https:" ||
+      !["www.qmfeng.com", "qmfeng.com"].includes(window.location.hostname)) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", "AW-17926881970");
+  window.gtag("config", "G-D2Y8103TK2");
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=AW-17926881970";
+  document.head.appendChild(script);
+})();`;
 
 const OG_IMAGE =
   "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/21801776239127_.pic_hd.jpg-EkcBpRqOTKcVaoZhsifm0L0hrfZ9uJ.png";
@@ -72,13 +79,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <DocumentLanguage>
       <body className="font-sans antialiased">
         <Script id="openai-ads-pixel" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: openAiAdsPixelInit }} />
-        <Script async src={googleAdsLoader} strategy="afterInteractive" />
-        <Script id="google-ads-init" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: googleAdsInit }} />
+        <Script id="google-tag-init" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: googleTagInit }} />
         <SiteStructuredData />
         <WhatsAppConversionTracker />
         {children}
         {process.env.NODE_ENV === "production" && <Analytics />}
-      <script dangerouslySetInnerHTML={{__html:`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-D2Y8103TK2');`}} /><StickyWhatsApp /></body>
+        <StickyWhatsApp />
+      </body>
     </DocumentLanguage>
   );
 }

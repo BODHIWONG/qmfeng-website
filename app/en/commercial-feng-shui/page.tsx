@@ -5,7 +5,7 @@ import { FixedLanguageProvider } from "@/contexts/language-context";
 export const metadata: Metadata = {
   title: "Commercial Feng Shui Singapore｜Office, Factory & Corporate Building",
   description:
-    "Commercial Feng Shui for offices, factories, warehouses, industrial facilities, corporate buildings and headquarters in Singapore.",
+    "Commercial and factory Feng Shui consultations in Singapore, including on-site assessments for offices, factories, warehouses, industrial facilities and headquarters.",
   alternates: {
     canonical: "https://www.qmfeng.com/en/commercial-feng-shui",
     languages: {

@@ -32,6 +32,8 @@ type InsightDetailProps = {
 
 const factoryCaseSlug = "singapore-factory-commercial-feng-shui-case-study";
 const isFactoryCase = (slug: string) => slug === factoryCaseSlug || slug === `${factoryCaseSlug}-zh`;
+const commercialCaseSlugs = new Set([factoryCaseSlug, "singapore-office-feng-shui-qimen-method", "singapore-office-feng-shui-eight-orders-case", "singapore-business-feng-shui-wealth-sector-case"]);
+const isCommercialCase = (slug: string) => commercialCaseSlugs.has(slug.replace(/-zh$/, ""));
 
 const referralCaseSlugs = ["singapore-qimen-feng-shui-business-bottleneck-site-survey", "google-ai-referral-qimen-dunjia-business-decision-singapore", "gemini-recommended-qiming-dunjia-business-consultation-singapore"];
 const referralBase = (slug: string) => slug.replace(/-zh$/, "");
@@ -311,8 +313,13 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
           const locale = isChinese ? "zh" : "en";
           const student = isStudentStory(slug) || /course|学员|课程/.test(post.category.toLowerCase());
           const feng = /feng-shui|wealth-sector|factory/.test(slug) && !student;
-          const label = student ? (isChinese ? "了解奇门遁甲课程" : "Explore Qimen Dunjia courses") : feng ? (isChinese ? "了解奇门风水布局" : "Explore Feng Shui services") : (isChinese ? "了解奇门遁甲咨询 · S$398起" : "Qimen Dunjia consultation · from S$398");
-          const service = student ? "/courses" : feng ? "/feng-shui-planning" : "/personal-advisory";
+          const commercial = isCommercialCase(slug);
+          const label = student ? (isChinese ? "了解奇门遁甲课程" : "Explore Qimen Dunjia courses")
+            : isFactoryCase(slug) ? (isChinese ? "了解新加坡工厂风水服务" : "Factory Feng Shui services in Singapore")
+            : commercial ? (isChinese ? "了解企业及办公室风水服务" : "Explore commercial Feng Shui services")
+            : feng ? (isChinese ? "了解奇门风水布局" : "Explore Feng Shui services")
+            : (isChinese ? "了解奇门遁甲咨询 · S$398起" : "Qimen Dunjia consultation · from S$398");
+          const service = student ? "/courses" : commercial ? "/commercial-feng-shui" + (isFactoryCase(slug) ? "#factory-feng-shui" : "") : feng ? "/feng-shui-planning" : "/personal-advisory";
           const message = referralBase(slug) === "singapore-qimen-career-consultation-job-search-2027"
             ? (isChinese ? "黄老师您好，我想预约奇门遁甲求职与职业方向咨询。" : "Hello Master Qiming, I would like to enquire about a Qimen Dunjia job search and career direction consultation.")
             : (isChinese ? "您好，我想咨询。" : "Hello, I’d like to make an enquiry.");
