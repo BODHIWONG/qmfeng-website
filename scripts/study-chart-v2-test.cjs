@@ -27,6 +27,9 @@ async function open(page,date,time,boundary="zi_start",extra=""){
    const page=await browser.newPage({viewport:{width,height}});const errors=[];page.on("pageerror",e=>errors.push(String(e)));
    try{
     await open(page,"2026-12-07","19:52");
+    const logo=page.locator(".chart-brand img");
+    assert.equal(await logo.getAttribute("src"),"/qiming-chart-logo-20261228.webp");
+    await page.waitForFunction(()=>{const img=document.querySelector(".chart-brand img");return img?.complete&&img.naturalWidth===1254&&img.naturalHeight===1254});
     for(const n of order)assert.deepEqual((await readCell(page,n)).slice(0,5),reference[n],"reference palace "+n);
     assert.equal((await readCell(page,9))[5],"庚");
     assert.equal((await readCell(page,2))[6],"庚");
