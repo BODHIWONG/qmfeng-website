@@ -354,6 +354,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brand-gold);outline
 @media (max-width: 767px) {
   html { scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
   body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  /* Pages with their own consultation chooser use it as the only mobile floating action. */
+  body:has([data-mobile-floating-actions]) [data-sticky-whatsapp] { display: none; }
+  [data-mobile-floating-actions] [data-floating-consult] { background: #571C24 !important; }
+  [data-mobile-floating-actions] [data-floating-consult][aria-expanded="true"] { background: #4D252A !important; }
+  body:has([data-sticky-whatsapp][data-enquiry-visible="true"]) [data-mobile-floating-actions],
+  body:has(#mobile-navigation) [data-mobile-floating-actions],
+  body:has(input:focus, textarea:focus, select:focus) [data-mobile-floating-actions],
   [data-sticky-whatsapp][data-enquiry-visible="true"],
   body:has(#mobile-navigation) [data-sticky-whatsapp],
   body:has(input:focus, textarea:focus, select:focus) [data-sticky-whatsapp] { visibility: hidden; pointer-events: none; }

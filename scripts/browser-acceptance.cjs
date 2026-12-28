@@ -218,7 +218,26 @@ async function check(name,fn){
         assert.equal(await section.locator('a[href="https://www.facebook.com/reel/1165794526426000/"]').count(),1);
         const enquiry=new URL(await section.locator('a[href^="https://wa.me/"]').getAttribute("href"));
         assert.equal(enquiry.pathname,"/6589418791");
-        assert.ok(enquiry.searchParams.get("text").includes("Commercial Feng Shui"));
+        assert.ok(enquiry.searchParams.get("text").includes(lang==="zh"?"企业风水初步评估":"initial Commercial Feng Shui assessment"));
+        assert.equal(await section.locator("[data-commercial-video-enquiry]").getAttribute("data-conversion"),"commercial_feng_shui_enquiry");
+        assert.ok((await section.locator("[data-commercial-video-enquiry]").innerText()).includes(lang==="zh"?"预约企业风水初评":"Request an initial Feng Shui assessment"));
+        const cover=await button.boundingBox();
+        const icon=await section.locator("[data-commercial-play-icon]").boundingBox();
+        assert.ok(icon.width<=48 && icon.height<=48 && icon.x-cover.x<=17 && icon.y-cover.y<=17,JSON.stringify({icon,cover}));
+        if(width<768){
+          assert.ok(cover.width>=Math.min(width-66,380),JSON.stringify(cover));
+          assert.ok(Math.abs(cover.width/cover.height-0.75)<0.02,JSON.stringify(cover));
+          assert.equal(await videoPage.locator("[data-sticky-whatsapp]").isVisible(),false);
+          const action=videoPage.locator("[data-floating-consult]");
+          await action.waitFor({state:"visible"});
+          assert.equal(await videoPage.getByRole("button",{name:lang==="zh"?"返回顶部":"Back to top",exact:true}).isVisible(),false);
+          const actionBox=await action.boundingBox();
+          assert.ok(actionBox.width<=130 && actionBox.height>=44 && actionBox.x+actionBox.width<=width,JSON.stringify(actionBox));
+          await action.click();
+          assert.equal(await action.getAttribute("aria-expanded"),"true");
+          await action.click();
+          assert.equal(await action.getAttribute("aria-expanded"),"false");
+        }
         const dims=await section.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
         assert.ok(dims.scroll<=dims.client+2,JSON.stringify(dims));
         if(lang==="en")assert.ok(!/[\u3400-\u9fff]/.test(await section.innerText()));
