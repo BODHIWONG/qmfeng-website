@@ -14,6 +14,7 @@ import CasesSection from "@/components/cases-section";
 import FounderIntro from "@/components/founder-intro";
 import FeaturedVideo from "@/components/featured-video";
 import { CommercialVideoTeaser } from "@/components/commercial-video";
+import { ClientTestimonialTeaser } from "@/components/client-testimonials";
 import LeadCaptureForm from "@/components/lead-capture-form";
 import Footer from "@/components/footer";
 import Link from "next/link";
@@ -114,6 +115,7 @@ export default function Home() {
           <ProfessionalValues />
           <ExploreMethods />
           <CasesSection />
+          <ClientTestimonialTeaser />
           <FounderIntro />
           <FeaturedVideo />
           <CommercialVideoTeaser />
