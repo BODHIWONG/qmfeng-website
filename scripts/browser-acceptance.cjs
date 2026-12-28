@@ -209,6 +209,28 @@ async function check(name,fn){
         });
         const response=await videoPage.goto(base+"/"+lang+"/commercial-feng-shui#commercial-video",{waitUntil:"domcontentloaded"});
         assert.equal(response.status(),200);
+        const cards=videoPage.locator("#service-types article");
+        assert.equal(await cards.count(),3);
+        const serviceLinks=videoPage.locator("[data-commercial-service-cta]");
+        assert.deepEqual((await serviceLinks.allTextContents()).map(s=>s.trim()),lang==="zh"?["评估办公室","评估工厂与仓储","评估总部大楼"]:["Assess Your Office","Assess Factory & Warehouse","Assess Headquarters"]);
+        const serviceMessages=await serviceLinks.evaluateAll(links=>links.map(a=>{const u=new URL(a.href);return [u.hostname,u.pathname,u.searchParams.get("text")]}));
+        for(const [i,service] of ["Office Feng Shui","Factory & Industrial Feng Shui","Corporate Building & Headquarters Feng Shui"].entries()){
+          assert.equal(serviceMessages[i][0],"wa.me");
+          assert.equal(serviceMessages[i][1],"/6589418791");
+          assert.ok(serviceMessages[i][2].includes(service));
+        }
+        const factory=videoPage.locator("#factory-feng-shui img");
+        assert.match(await factory.getAttribute("src"),/photo-1586528116311-ad8dd3c8310d/);
+        assert.match(await factory.getAttribute("alt"),lang==="zh"?/仓储物流实景示意/:/Warehouse logistics reference photograph/);
+        if(lang==="zh"){
+          const tail=videoPage.locator("[data-commercial-hero-copy] span");
+          assert.equal(await tail.textContent(),"提出针对性布局建议。");
+          assert.equal(await tail.evaluate(el=>getComputedStyle(el).whiteSpace),"nowrap");
+        }
+        if(width>=1024){
+          const bottoms=await serviceLinks.evaluateAll(els=>els.map(el=>el.getBoundingClientRect().bottom));
+          assert.ok(Math.max(...bottoms)-Math.min(...bottoms)<=2,JSON.stringify(bottoms));
+        }
         const section=videoPage.locator("#commercial-video");
         await section.waitFor();
         const button=section.getByRole("button",{name:lang==="zh"?/加载 Facebook 视频/:/Load Facebook video/});
