@@ -8,7 +8,7 @@ import { useLanguage } from "@/contexts/language-context";
 const VIDEO_ID = "yYqZ3CXVTI4";
 const VIDEO_URL = "https://www.youtube.com/watch?v=" + VIDEO_ID;
 const PLAYER_URL = "https://www.youtube-nocookie.com/embed/" + VIDEO_ID + "?autoplay=1&playsinline=1&rel=0";
-const POSTER = "https://i.ytimg.com/vi/" + VIDEO_ID + "/hqdefault.jpg";
+const POSTER = "/images/office-client-testimonial-cover.webp";
 
 export function ClientTestimonialTeaser() {
   const { lang, t } = useLanguage();
@@ -60,9 +60,9 @@ export default function ClientTestimonials({ placement = "cases" }: { placement?
               <button type="button" onClick={openPlayer} aria-label={t("播放客户见证视频：", "Play client testimonial: ") + title}
                 className="group relative flex aspect-video w-full flex-col items-center justify-center overflow-hidden bg-[#211D1B] text-[#FFF4E5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#571C24]">
                 {!posterFailed && <Image src={POSTER} alt="" fill sizes="(max-width: 767px) 95vw, 480px" className="object-cover" onError={() => setPosterFailed(true)} />}
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
-                <span className="relative flex h-12 w-12 items-center justify-center rounded-full border border-[#C5A36A] bg-[#571C24] shadow-md group-hover:bg-[#211D1B]"><Play size={20} fill="currentColor" aria-hidden="true" /></span>
-                <span className="absolute inset-x-0 bottom-0 px-3 pb-3 pt-5 text-center text-xs font-semibold text-white">{t("点击播放 · YouTube", "Play video · YouTube")}</span>
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+                <span className="absolute left-[76%] top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full sm:h-12 sm:w-12 border border-[#C5A36A] bg-[#571C24] shadow-md group-hover:bg-[#211D1B]"><Play size={20} fill="currentColor" aria-hidden="true" /></span>
+                <span className="absolute bottom-2 right-2 rounded bg-black/70 px-2 py-1 text-[10px] font-semibold text-white sm:text-xs">{t("点击播放 · YouTube", "Play video · YouTube")}</span>
               </button>
             )}
             {!opened && <p className="mt-2 text-xs leading-5 text-[#6B5A40]">{t("播放器仅在点击后连接 YouTube。", "The YouTube player connects only when you choose to play.")}</p>}
