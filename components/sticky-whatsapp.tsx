@@ -9,6 +9,7 @@ export default function StickyWhatsApp() {
   const pathname = usePathname();
   const english = /^\/en(?:\/|$)/.test(pathname || "");
   const [enquiryVisible, setEnquiryVisible] = useState(false);
+  const [explorerVisible, setExplorerVisible] = useState(false);
 
   useEffect(() => {
     const enquiry = document.getElementById("enquiry");
@@ -25,6 +26,16 @@ export default function StickyWhatsApp() {
     observer.observe(enquiry);
     return () => observer.disconnect();
   }, [pathname]);
+  useEffect(() => {
+    const explorer = document.getElementById("space-explorer");
+    if (!explorer || typeof IntersectionObserver === "undefined") {
+      setExplorerVisible(false);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setExplorerVisible(entry.isIntersecting), { threshold: 0 });
+    observer.observe(explorer);
+    return () => observer.disconnect();
+  }, [pathname]);
   const label = english ? "Book a consultation on WhatsApp" : "WhatsApp 预约咨询";
   return (
     <a
@@ -36,7 +47,7 @@ export default function StickyWhatsApp() {
       title={label}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#C5A36A] bg-[#571C24] p-0 text-[#F4EFE5] shadow-md transition-colors hover:bg-[#211D1B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A36A] md:hidden"
+      className={(explorerVisible ? "hidden " : "inline-flex ") + "fixed z-40 h-12 w-12 items-center justify-center rounded-full border border-[#C5A36A] bg-[#571C24] p-0 text-[#F4EFE5] shadow-md transition-colors hover:bg-[#211D1B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A36A] md:hidden"}
       style={{ right: "max(1rem, env(safe-area-inset-right))", bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
     >
       <MessageCircle size={21} aria-hidden="true" className="shrink-0" />

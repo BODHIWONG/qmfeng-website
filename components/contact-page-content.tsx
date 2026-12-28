@@ -24,7 +24,7 @@ export default function ContactPageContent() {
             {t("WhatsApp 咨询", "Enquire on WhatsApp")}
           </a>
           <p className="mt-5 text-sm text-white/55">
-            {t("WhatsApp：+65 8941 8791", "WhatsApp: +65 8941 8791")}
+            {t("WhatsApp：", "WhatsApp: ")}<span className="whitespace-nowrap">+65 8941 8791</span>
           </p>
         </section>
       </main>

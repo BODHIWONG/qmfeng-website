@@ -58,7 +58,7 @@ export default function BrandWorldviewSection() {
           <p className="mx-auto mt-8 max-w-4xl text-base leading-8 text-[oklch(0.38_0.02_70)] md:text-lg">
             {t(
               "启明遁甲决策智库由此形成：以奇门遁甲看时势，以战略风水调环境，以能量调频稳状态，帮助客户在关键行动前重新看清局势与布局。",
-              "From this understanding, Qimen Strategy was formed: using Qi Men Dun Jia to read timing, strategic Feng Shui to align space, and energy alignment to support state before important action."
+              "From this understanding, Qimen Strategy was formed: using Qimen Dunjia to read timing, strategic Feng Shui to align space, and energy alignment to support state before important action."
             )}
           </p>
         </div>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   keywords: [
     "Decision consultation Singapore",
     "Strategic decision advisory Singapore",
-    "Qi Men Dun Jia decision consultation Singapore",
+    "Qimen Dunjia decision consultation Singapore",
     "Qimen consultation Singapore",
     "Business decision consultation Singapore",
     "Career decision consultation Singapore",

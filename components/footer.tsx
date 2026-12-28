@@ -118,7 +118,7 @@ export default function Footer() {
           <div className="text-sm leading-6 text-[#D3C9B7]">
             <p className="font-semibold text-[#D1B47D]">QIMING FENG SHUI WISDOM PTE. LTD.</p>
             <p className="mt-2">Blk 210 New Upper Changi Road #01-729, Singapore 460210</p>
-            <p>Singapore · In Person · Online · WhatsApp +65 8941 8791</p>
+            <p>Singapore · In Person · Online · WhatsApp <span className="whitespace-nowrap">+65 8941 8791</span></p>
           </div>
           <div className="flex flex-col gap-3 md:items-end">
             <a href={CONSULTATION_WHATSAPP} data-conversion="footer_consultation_whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex justify-center bg-[#D1B47D] px-6 py-3 text-sm font-bold uppercase tracking-[0.1em] text-[#172D24] hover:bg-[#E5E1D8]">
