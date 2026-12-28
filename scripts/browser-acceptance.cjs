@@ -116,6 +116,7 @@ async function check(name,fn){
           assert.equal(await contactCentre.locator('iframe[loading="lazy"]').count(),1);
           assert.ok(await page.locator("#method-summary-heading").evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector("#cases"))&Node.DOCUMENT_POSITION_FOLLOWING)));
           assert.equal(await page.locator("#founder").count(),1);
+          assert.equal(await page.locator('a[href="/'+lang+'/commercial-feng-shui#commercial-video"]').count(),1);
           const featureVideo=page.locator("#featured-video");
           assert.equal(await featureVideo.count(),1);
           assert.ok(await featureVideo.evaluate(el=>Boolean(document.querySelector("#founder").compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)));
@@ -196,6 +197,47 @@ async function check(name,fn){
         }
         await page.close();
       }
+    }
+    // Commercial video: check the new section independently of Facebook availability.
+    for(const lang of ["zh","en"])for(const width of [320,390,768,1024,1440]){
+      const videoPage=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+      await check(lang+" commercial video "+width+"px",async()=>{
+        let playerRequests=0;
+        await videoPage.route("https://www.facebook.com/plugins/video.php**",route=>{
+          playerRequests++;
+          return route.fulfill({status:200,contentType:"text/html",body:"<!doctype html><html><body>Mock Facebook player</body></html>"});
+        });
+        const response=await videoPage.goto(base+"/"+lang+"/commercial-feng-shui#commercial-video",{waitUntil:"domcontentloaded"});
+        assert.equal(response.status(),200);
+        const section=videoPage.locator("#commercial-video");
+        await section.waitFor();
+        const button=section.getByRole("button",{name:lang==="zh"?/加载 Facebook 视频/:/Load Facebook video/});
+        await button.waitFor();
+        assert.equal(await section.locator("iframe").count(),0);
+        assert.equal(playerRequests,0);
+        assert.equal(await section.locator('a[href="https://www.facebook.com/reel/1165794526426000/"]').count(),1);
+        const enquiry=new URL(await section.locator('a[href^="https://wa.me/"]').getAttribute("href"));
+        assert.equal(enquiry.pathname,"/6589418791");
+        assert.ok(enquiry.searchParams.get("text").includes("Commercial Feng Shui"));
+        const dims=await section.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
+        assert.ok(dims.scroll<=dims.client+2,JSON.stringify(dims));
+        if(lang==="en")assert.ok(!/[\u3400-\u9fff]/.test(await section.innerText()));
+        if(width===390||width===1024)await section.screenshot({path:out+"/"+lang+"-"+width+"-commercial-video-cover.png",animations:"disabled"});
+        await button.click();
+        const player=section.locator("iframe");
+        await player.waitFor();
+        const src=new URL(await player.getAttribute("src"));
+        assert.equal(src.hostname,"www.facebook.com");
+        assert.equal(src.pathname,"/plugins/video.php");
+        assert.equal(src.searchParams.get("href"),"https://www.facebook.com/reel/1165794526426000/");
+        assert.equal(src.searchParams.get("show_text"),"0");
+        await player.contentFrame().locator("body").waitFor();
+        assert.equal(playerRequests,1);
+        const box=await player.boundingBox();
+        assert.ok(box.width>=220 && box.width<=267 && box.height>=390 && box.x>=0 && box.x+box.width<=width+1,JSON.stringify(box));
+        if(width===390||width===1024)await section.screenshot({path:out+"/"+lang+"-"+width+"-commercial-video-open.png",animations:"disabled"});
+      });
+      await videoPage.close();
     }
     const animationPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
     animationPage.setDefaultTimeout(20000);
@@ -694,6 +736,9 @@ async function check(name,fn){
       assert.ok(xml.includes("https://www.qmfeng.com/zh/bazi-consultation"));assert.ok(xml.includes("https://www.qmfeng.com/en/bazi-consultation"));
     });
     await check("WASM automatic chart actual browser 390px",async()=>{const p=await browser.newPage({viewport:{width:390,height:900}});try{await p.goto(base+"/study.html");await p.locator("[data-auto-entry]").click();await p.waitForURL("**/study-auto.html");await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("#auto-ref").count(),0);await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok((await p.locator("#qiming-auto").innerText()).includes("阴遁7局"));assert.ok((await p.locator('[data-auto-palace="9"]').innerText()).includes("禽芮"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();assert.ok((await p.locator("#qiming-auto [role=status]").innerText()).includes("排盘成功"));await p.locator("#auto-date").fill("2026-12-07T21:40");await p.locator("#auto-calc").click();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok(!(await p.locator("body").innerText()).includes("排盘引擎：qimen-rs"));assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-next").click();assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="5"]').getAttribute("aria-pressed"),"false");assert.ok((await p.locator('[data-auto-palace="9"] .chart-marks').innerText()).includes("○"));assert.ok((await p.locator('[data-auto-palace="4"] .chart-marks').innerText()).includes("马"));await p.locator("#auto-mask").click();assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="earth"]').innerText(),"丁");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="5"] [data-plate="heaven"]').innerText(),"");await p.locator('[data-auto-palace="1"]').click();assert.ok((await p.locator("#auto-detail").innerText()).includes("坎一"));}finally{await p.close()}});
+    await check("Qimen V2 professional chart regression (reference, mappings, responsive layout and practice)",async()=>{
+      require("node:child_process").execFileSync(process.execPath,["scripts/study-chart-v2-test.cjs"],{stdio:"inherit",env:{...process.env,QIMING_CHART_BASE:base},timeout:180000});
+    });
   } finally {await browser.close();fs.writeFileSync(out+"/results.json",JSON.stringify(results,null,2));}
   const failed=results.filter(x=>!x.pass);console.log("RESULT",results.length-failed.length+"/"+results.length);
   if(failed.length)process.exitCode=1;

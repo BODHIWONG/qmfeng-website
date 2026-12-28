@@ -13,6 +13,7 @@ import DecisionModelsSection from "@/components/decision-models-section";
 import CasesSection from "@/components/cases-section";
 import FounderIntro from "@/components/founder-intro";
 import FeaturedVideo from "@/components/featured-video";
+import { CommercialVideoTeaser } from "@/components/commercial-video";
 import LeadCaptureForm from "@/components/lead-capture-form";
 import Footer from "@/components/footer";
 import Link from "next/link";
@@ -115,6 +116,7 @@ export default function Home() {
           <CasesSection />
           <FounderIntro />
           <FeaturedVideo />
+          <CommercialVideoTeaser />
           <AnnualBaziBanner />
           <FoundationOverview />
           <LeadCaptureForm />

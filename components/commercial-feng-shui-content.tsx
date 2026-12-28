@@ -15,6 +15,7 @@ import {
   Warehouse,
 } from "lucide-react";
 import Navbar from "@/components/navbar";
+import CommercialVideo from "@/components/commercial-video";
 import Footer from "@/components/footer";
 import FloatingActions from "@/components/floating-actions";
 import { useLanguage } from "@/contexts/language-context";
@@ -358,6 +359,8 @@ export default function CommercialFengShuiContent() {
             </div>
           </div>
         </section>
+
+        <CommercialVideo enquiryHref={whatsappLink(GENERAL_WHATSAPP_MESSAGE)} />
 
         <section id="office-importance" className="bg-[#f6f0e6] px-4 py-20 text-[#241b14] md:py-28">
           <div className="container mx-auto max-w-6xl">
