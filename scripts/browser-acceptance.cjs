@@ -778,6 +778,22 @@ async function check(name,fn){
         }
       }finally{await p.close()}
     });
+    await check("Commercial assessment fee is distinct from full layout in both languages",async()=>{
+      const p=await browser.newPage({viewport:{width:390,height:900}});
+      try{
+        for(const lang of ["zh","en"]){
+          const zh=lang==="zh";
+          for(const path of ["/"+lang,"/"+lang+"/commercial-feng-shui","/"+lang+"/feng-shui-planning"]){
+            assert.equal((await p.goto(base+path,{waitUntil:"domcontentloaded"})).status(),200);
+            const body=await p.locator("body").innerText();
+            assert.ok(body.includes("S$888"),path);
+            assert.ok(zh?body.includes("初评")||body.includes("初步评估"):/assessment/i.test(body),path);
+            assert.ok(!(zh?/888\s*起/:/(?:from\s+S\$888|S\$888\s*\+)/i).test(body),path);
+            assert.ok(zh?body.includes("完整布局另行报价")||body.includes("另行报价"):/full layout.+quoted separately|full layout separately quoted/i.test(body),path);
+          }
+        }
+      }finally{await p.close()}
+    });
     await check("Campaign shortlinks preserve attribution and do not auto-convert",async()=>{
       for(const lang of ["zh","en"])for(const [short,service] of [["qiye","commercial-feng-shui"],["jujia","feng-shui-planning"],["qimen","personal-advisory"]]){
         const r=await fetch(base+"/"+short+"?lang="+lang+"&src=fb&utm_campaign=qa&gclid=test",{redirect:"manual"});

@@ -40,7 +40,7 @@ export default function HeroSimple(){
         <p className="mt-5 max-w-xl text-sm leading-7 text-[#E7E1D5] sm:text-base sm:leading-8">{t("18年奇门遁甲与风水实战经验。面对事业选择、商业困局或家居与企业风水布局，黄启明老师亲自分析局势、勘察空间，提出针对性的调整与行动方向。","With 18 years of practical Qimen Dunjia and Feng Shui experience, Huang Qiming works personally with individuals and businesses in Singapore to explore difficult decisions, assess spaces and recommend tailored next steps.")}</p>
         <nav aria-label={t("三项专业服务","Services and courses")} className="mt-7 grid grid-cols-3 gap-2 sm:gap-3">
           {[
-            {path:"/commercial-feng-shui",label:t("企业风水 S$888起","Commercial Feng Shui · S$888+"),Icon:House},
+            {path:"/commercial-feng-shui",label:t("企业风水初评 S$888","Commercial Assessment · S$888"),Icon:House},
             {path:"/feng-shui-planning",label:t("居家风水 S$698起","Residential Feng Shui · S$698+"),Icon:Compass},
             {path:"/personal-advisory",label:t("奇门遁甲咨询","Qimen Dunjia Consultation"),Icon:BookOpen},
           ].map(({path,label,Icon})=>(

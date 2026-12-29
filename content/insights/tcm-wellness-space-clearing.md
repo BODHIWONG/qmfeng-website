@@ -28,4 +28,4 @@ tags:
 
 ——黄启明老师，启明遁甲 Qimen Strategy Feng Shui
 
-商业空间风水咨询 S$888起。WhatsApp +65 8941 8791，或经 www.qmfeng.com/liunian 预约（请改预填文字说明需求）。
+商业空间风水独立初评 S$888，完整布局与空间净化按项目另行报价。WhatsApp +65 8941 8791，或经 www.qmfeng.com/qiye 预约。
