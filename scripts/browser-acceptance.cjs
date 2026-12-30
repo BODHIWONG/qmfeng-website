@@ -842,6 +842,8 @@ async function check(name,fn){
             const body=await p.locator("main").innerText();
             assert.ok(!/S\$\s*(?:888|398|1,698)(?!\d)|(?:from\s*S\$\s*698|S\$\s*698\s*(?:起|\+))/i.test(body),path);
             assert.ok(lang==="zh"?/报价/.test(body):/quot(?:e|ed|ation)/i.test(body),path);
+            const meta=await p.evaluate(()=>Array.from(document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"],script[type="application/ld+json"]')).map(x=>x.getAttribute("content")||x.textContent).join("\n"));
+            assert.ok(!/S\$\s*(?:888|398|1,698)(?!\d)|(?:from\s*S\$\s*698|S\$\s*698\s*(?:起|\+))/i.test(meta),path+" metadata");
             assert.equal(await p.locator('footer a[href*="family-business-succession"]').count(),0,path);
             if(route==="/feng-shui-planning")assert.ok(lang==="zh"?body.includes("分别报价"):/quoted separately/i.test(body),path);
           }
