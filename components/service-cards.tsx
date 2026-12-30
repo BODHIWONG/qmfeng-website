@@ -72,7 +72,7 @@ export default function ServiceCards(){
     {
       key:"feng-shui", path:"/commercial-feng-shui", category:t("01 / 核心服务","01 / CORE PRACTICE"),
       title:t("企业风水","Commercial Feng Shui"),
-      description:t("核心业务：办公室、工厂、店铺与企业空间实地勘察，运用启明遁甲决策风水实战方法，结合奇门遁甲、现场勘察与八字。企业风水独立初评 S$888，完整布局另行报价。","Our core practice: on-site assessment for offices, factories, shops and corporate spaces, using the Qimen Strategy Feng Shui approach, integrating Qimen Dunjia, on-site assessment and BaZi. Standalone commercial assessment S$888; full layout quoted separately."),
+      description:t("核心业务：办公室、工厂、店铺与企业空间实地勘察，运用启明遁甲决策风水实战方法，结合奇门遁甲、现场勘察与八字。按物业与项目范围评估报价。","Our core practice: on-site assessment for offices, factories, shops and corporate spaces, using the Qimen Strategy Feng Shui approach, integrating Qimen Dunjia, on-site assessment and BaZi. Scope-based quotation."),
       topics:t("企业 · 办公室 · 工厂 · 店铺","Corporate · Offices · Factories · Shops"),
       action:t("了解企业风水","Explore commercial Feng Shui"),
       image:"/enterprise-4619.webp",
@@ -82,7 +82,7 @@ export default function ServiceCards(){
     {
       key:"residential", path:"/feng-shui-planning", category:t("02 / 居住空间","02 / RESIDENTIAL"),
       title:t("居家风水","Residential Feng Shui"),
-      description:t("住宅选址、空间格局与居住环境，结合实地勘察和家人的实际需要，提供针对性的风水布局建议。居家风水 S$698 起。","On-site assessment and tailored Feng Shui recommendations for home selection, spatial layout and the needs of the household. From S$698."),
+      description:t("住宅选址、空间格局与居住环境，结合实地勘察和家人的实际需要，提供针对性的风水布局建议。按户型与服务范围确认报价。","On-site assessment and tailored Feng Shui recommendations for home selection, spatial layout and the needs of the household. Quoted according to property type and scope."),
       topics:t("公寓 · 组屋 · 有地住宅","Condos · HDB flats · Landed homes"),
       action:t("了解居家风水","Explore residential Feng Shui"),
       image:"/images/villa-exterior.jpg",
