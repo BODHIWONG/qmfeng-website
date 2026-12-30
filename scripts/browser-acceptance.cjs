@@ -832,7 +832,7 @@ async function check(name,fn){
         }
       }finally{await p.close()}
     });
-    await check("Commercial assessment fee is distinct from full layout in both languages",async()=>{
+    await check("Commercial Qimen chart analysis fee is accurately labelled in both languages",async()=>{
       const p=await browser.newPage({viewport:{width:390,height:900}});
       try{
         for(const lang of ["zh","en"]){
@@ -841,9 +841,9 @@ async function check(name,fn){
             assert.equal((await p.goto(base+path,{waitUntil:"domcontentloaded"})).status(),200);
             const body=await p.locator("body").innerText();
             assert.ok(body.includes("S$888"),path);
-            assert.ok(zh?body.includes("初评")||body.includes("初步评估"):/assessment/i.test(body),path);
+            assert.ok(zh?body.includes("奇门盘分析"):/Qimen chart analysis/i.test(body),path);
             assert.ok(!(zh?/888\s*起/:/(?:from\s+S\$888|S\$888\s*\+)/i).test(body),path);
-            assert.ok(zh?body.includes("完整布局另行报价")||body.includes("另行报价"):/full layout.+quoted separately|full layout separately quoted/i.test(body),path);
+            assert.ok(!(zh?/独立初评\s*S\$888|S\$888\s*·\s*独立初评/i:/(?:initial assessment\s*[·:]?\s*S\$888|S\$888\s*·\s*initial assessment)/i).test(body),path);
           }
         }
       }finally{await p.close()}
