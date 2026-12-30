@@ -34,7 +34,7 @@ function TrustSummary() {
         </div>
         <div className="border-t border-[#B9A37A]/45 pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
           <h2 className="font-serif text-xl font-semibold leading-snug text-[#571C24] sm:text-2xl">{t("您身边的奇门遁甲决策与风水专家","Your trusted specialist in Qimen decision-making and Feng Shui")}</h2>
-          <p className="mt-2 text-sm leading-relaxed">{t("不制造焦虑，不夸大事实，不以购买法物作为咨询前提。","No fear-based selling, exaggerated claims or requirement to buy ritual objects.")}</p>
+          <p className="mt-2 text-sm leading-relaxed">{t("不贩卖焦虑，不夸大事实，不以购买法物作为咨询前提。","No fear-based selling, exaggerated claims or requirement to buy ritual objects.")}</p>
           <p className="mt-1 text-xs font-semibold text-[#6B5A40]">{t("正心正念 · 智慧破局 · 真诚利他","Integrity in purpose · Wisdom in action · Service to others")}</p>
         </div>
       </div>
