@@ -288,9 +288,9 @@ export default function CommercialFengShuiContent() {
                 <span className="border border-[#d6ad63]/35 px-4 py-2">{t("办公室", "Office")}</span>
                 <span className="border border-[#d6ad63]/35 px-4 py-2">{t("工厂与工业空间", "Factory & Industrial")}</span>
                 <span className="border border-[#d6ad63]/35 px-4 py-2">{t("企业办公大楼与总部", "Corporate Building & HQ")}</span>
-                <span className="border border-[#d6ad63]/35 px-4 py-2">{t("企业风水独立初评 S$888", "Independent initial assessment · S$888")}</span>
+                <span className="border border-[#d6ad63]/35 px-4 py-2">{t("按物业与项目范围评估报价", "Scope-based quotation")}</span>
               </div>
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-white/80">{t("S$888 为独立初步评估费用，不包含完整风水布局；完整布局按物业面积与服务范围另行报价。","S$888 is the fee for a standalone initial assessment, not a full Feng Shui layout. Full layout services are quoted separately based on property size and scope.")}</p>
+              <p className="mt-4 max-w-3xl text-sm leading-7 text-white/80">{t("按物业与项目范围评估报价，预约前确认服务内容。","Scope-based quotation. Service scope is confirmed before booking.")}</p>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
                 <a
                   href={whatsappLink(GENERAL_WHATSAPP_MESSAGE)}
@@ -314,6 +314,14 @@ export default function CommercialFengShuiContent() {
           </div>
         </section>
 
+        <section id="light-touch-optimization" className="bg-[#f6f0e6] px-5 py-16 text-[#241b14]">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="font-serif text-3xl font-semibold text-[#571C24]">{t("企业风水轻量化调整", "Light-touch commercial Feng Shui optimization")}</h2>
+            <p className="mt-4 leading-8">{t("优先采用不动硬装的方案，不强制购买摆件。先排查商业逻辑、工位及办公动线，再确定调整优先级。", "No renovation where feasible, no mandatory items. We first review business operations, workstation arrangements and office circulation before prioritizing adjustments.")}</p>
+            <p className="mt-4 leading-8">{t("交付《一页纸空间调整优先级清单》，并提供调整后30天回访复盘。按物业与项目范围评估报价。", "Receive a one-page spatial adjustment priority checklist and a 30-day follow-up review after adjustments. Scope-based quotation.")}</p>
+            <a className="mt-6 inline-flex min-h-12 items-center rounded bg-[#571C24] px-5 py-3 font-semibold text-white" href={WHATSAPP_BASE + "?text=" + encodeURIComponent(t("您好，我想咨询企业风水轻量化调整，并提供办公室或工厂平面图。", "Hello, I would like to enquire about light-touch commercial Feng Shui and share my office or factory floor plan."))}>{t("WhatsApp 发送办公室／工厂平面图", "WhatsApp your office or factory floor plan")} · +65 8941 8791</a>
+          </div>
+        </section>
         <section id="service-types" className="px-4 py-20 md:py-28">
           <div className="container mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#d6ad63]">
