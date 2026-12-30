@@ -330,8 +330,12 @@ async function check(name,fn){
       await p.close();
     }
     // V2 Qimen native player: the exact supplied asset and poster are used only in cases.
+    // Bundled Chromium lacks H.264/AAC decoding on this runner.
+    // Exercise native playback in installed Google Chrome, not a mocked player.
+    const mediaBrowser=await chromium.launch({channel:"chrome",headless:true});
+    try {
     for(const lang of ["zh","en"])for(const width of [320,390,1024]){
-      const p=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+      const p=await mediaBrowser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
       p.setDefaultTimeout(20000);
       await check(lang+" Qimen V2 native testimonial "+width+"px",async()=>{
         const mediaPath="/videos/qimen-testimonial-website-1080p-v2.mp4";
@@ -360,6 +364,7 @@ async function check(name,fn){
         if(width===390||width===1024)await card.screenshot({path:out+"/"+lang+"-"+width+"-qimen-testimonial-v2.png",animations:"disabled"});
         const media=await p.request.get(base+mediaPath,{headers:{Range:"bytes=0-1023"}});
         assert.equal(media.status(),206);assert.match(media.headers()["content-type"],/video\/mp4/);assert.equal((await media.body()).length,1024);
+        assert.ok(await video.evaluate(v=>v.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"')), "Chrome must provide H.264/AAC native decoding");
         await video.scrollIntoViewIfNeeded();
         // Do not await an unbounded HTMLMediaElement.play() promise. A stalled decoder or network must fail this check, not hang the entire CI job.
         await video.evaluate(el=>{el.muted=true;void el.play().catch(error=>{el.dataset.playbackError=String(error);});});
@@ -377,6 +382,7 @@ async function check(name,fn){
       });
       await p.close();
     }
+    } finally {await mediaBrowser.close();}
     const animationPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
     animationPage.setDefaultTimeout(20000);
     await check("animated target auto-advances and stops at precision",async()=>{
