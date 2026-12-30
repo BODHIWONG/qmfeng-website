@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
@@ -23,6 +23,67 @@ export function ClientTestimonialTeaser() {
         <ArrowRight size={20} aria-hidden="true" className="shrink-0" />
       </a>
     </div>
+  );
+}
+
+const QIMEN_VIDEO = "/videos/qimen-testimonial-website-1080p-v2.mp4";
+const QIMEN_POSTER = "/images/qimen-testimonial-v2-poster.jpg";
+
+export function QimenTestimonialTeaser() {
+  const { lang, t } = useLanguage();
+  return (
+    <a data-qimen-testimonial-teaser="" href={`/${lang}/case-studies#qimen-client-testimonial`} className="mt-6 flex min-h-16 items-center gap-4 border border-[#B9A37A]/60 bg-[#F9F6F0] p-4 text-[#571C24] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#571C24] sm:p-5">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#571C24] text-[#FFF4E5]"><Play size={18} fill="currentColor" aria-hidden="true" /></span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-xs font-semibold">{t("奇门咨询 · 客户见证 · 63秒", "Qimen consultation · Client testimonial · 63 seconds")}</span>
+        <span className="mt-1 block text-base font-semibold leading-snug text-[#211D1B]">{t("为什么这次咨询让她意外？", "What surprised her about this consultation?")}</span>
+      </span>
+      <ArrowRight size={20} aria-hidden="true" className="shrink-0" />
+    </a>
+  );
+}
+
+function QimenClientTestimonial() {
+  const { t, lang } = useLanguage();
+  const tracked = useRef(false);
+  const title = t("为什么这次咨询让她意外？", "What surprised her about this consultation?");
+  const enquiry = "https://wa.me/6589418791?text=" + encodeURIComponent(t(
+    "您好，启明遁甲，我看了奇门咨询客户见证，想了解奇门遁甲决策咨询。",
+    "Hello Qimen Strategy Feng Shui, I watched your Qimen client testimonial and would like to enquire about Qimen decision consultation."
+  ));
+  function trackPlay() {
+    if (tracked.current) return;
+    tracked.current = true;
+    window.gtag?.("event", "video_embed_open", {
+      send_to: "G-D2Y8103TK2",
+      video_id: "qimen-testimonial-website-1080p-v2",
+      video_provider: "self_hosted",
+      page_path: window.location.pathname,
+    });
+  }
+
+  return (
+    <article id="qimen-client-testimonial" data-qimen-testimonial="" className="mt-6 scroll-mt-28 grid items-center gap-5 border border-[#C9C3B8] bg-[#F9F6F0] p-3 sm:p-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-8">
+      <div className="min-w-0">
+        <video data-qimen-testimonial-video="" aria-label={title} controls playsInline preload="none" poster={QIMEN_POSTER} onPlay={trackPlay}
+          className="mx-auto block aspect-[9/16] w-full max-w-[304px] bg-[#211D1B] object-contain">
+          <source src={QIMEN_VIDEO} type="video/mp4" />
+          {t("您的浏览器暂不支持视频播放。", "Your browser does not support video playback.")}
+        </video>
+      </div>
+      <div className="min-w-0 px-1 pb-2 md:px-0 md:pb-0">
+        <p className="text-xs font-semibold text-[#6B5A40]">{t("奇门遁甲决策咨询 · 63秒 · 中英文字幕", "Qimen decision consultation · 63 seconds · Chinese and English captions")}</p>
+        <h3 className="mt-3 text-xl font-semibold leading-snug text-[#211D1B] sm:text-2xl">{title}</h3>
+        <p className="mt-3 text-sm leading-7 text-[#45483F] sm:text-base">{t("客户分享了她对这次咨询的感受：相比以往泛泛的运势分析，这次交流让她对时机与身边的人有了更具体的参考视角。", "A client shares her impressions of the consultation: compared with broad fortune readings she had received before, the discussion offered a more specific perspective on timing and the people around her.")}</p>
+        <p className="mt-2 text-xs leading-6 text-[#6B5A40]">{t("以上为客户个人体验，不代表未来结果承诺。", "This is an individual client experience, not a guarantee of future outcomes.")}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <a href={enquiry} target="_blank" rel="noopener noreferrer" data-qimen-testimonial-enquiry="" data-conversion="qimen_decision_enquiry" className="inline-flex min-h-11 items-center gap-2 border border-[#571C24] px-4 py-2.5 text-sm font-semibold text-[#571C24] hover:bg-[#571C24] hover:text-[#FFF4E5]">
+            {t("预约奇门决策咨询", "Request a Qimen decision consultation")}<ArrowRight size={16} aria-hidden="true" className="shrink-0" />
+          </a>
+          <a href={`/${lang}/personal-advisory`} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#571C24] underline underline-offset-4">{t("了解奇门咨询服务", "Explore Qimen consultations")}<ArrowRight size={15} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -81,6 +142,7 @@ export default function ClientTestimonials({ placement = "cases" }: { placement?
             </div>
           </div>
         </article>
+        {placement === "cases" && <QimenClientTestimonial />}
       </div>
     </section>
   );
