@@ -2,6 +2,8 @@
 
 import { enquiryMessage } from "@/lib/whatsapp-enquiry";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { captureCampaignAttribution } from "@/lib/consultation/attribution";
 
 const WHATSAPP_CONVERSION_SEND_TO = "AW-17926881970/wGZiCKyN1sscELKFmuRC";
 
@@ -12,11 +14,13 @@ function isWhatsAppLink(href: string) {
       return ["annual", "detailed", "combined"].includes(url.searchParams.get("service") || "");
     }
   } catch { /* Leave malformed links to the existing checks. */ }
-  return (
-    href.includes("wa.me/6589418791") ||
-    href.includes("api.whatsapp.com/send") ||
-    href.startsWith("whatsapp://")
-  );
+  try {
+    const url = new URL(href, window.location.href);
+    const phone = url.hostname === "wa.me" ? url.pathname.slice(1) : url.searchParams.get("phone");
+    return ((url.protocol === "https:" && ["wa.me", "api.whatsapp.com", "web.whatsapp.com"].includes(url.hostname)) ||
+      (url.protocol === "whatsapp:" && url.hostname === "send")) &&
+      phone?.replace(/\D/g, "") === "6589418791";
+  } catch { return false; }
 }
 
 function inferServiceType(link: HTMLAnchorElement) {
@@ -26,6 +30,8 @@ function inferServiceType(link: HTMLAnchorElement) {
   let href = link.href.toLowerCase();
   try { href = decodeURIComponent(href); } catch { /* Keep the encoded form for malformed URLs. */ }
 
+  if (path.includes("commercial-feng-shui")) return "commercial_feng_shui_enquiry";
+  if (path.includes("feng-shui-planning")) return "residential_feng_shui_enquiry";
   if (path.includes("enterprise-strategic-advisory") || href.includes("founder business advisory")) {
     return "founder_business_advisory";
   }
@@ -58,6 +64,8 @@ declare global {
 }
 
 export default function WhatsAppConversionTracker() {
+  const pathname = usePathname();
+  useEffect(() => { captureCampaignAttribution(); }, [pathname]);
   useEffect(() => {
     const originals = new WeakMap<HTMLAnchorElement, string>();
     function sync(link: HTMLAnchorElement) {
@@ -90,6 +98,7 @@ export default function WhatsAppConversionTracker() {
     });
     observer.observe(document.documentElement, { subtree: true, childList: true, attributeFilter: ["href", "lang"] });
     const handleWhatsAppClick = (event: MouseEvent) => {
+      captureCampaignAttribution();
       const target = event.target as HTMLElement | null;
       const link = target?.closest?.("a[href]") as HTMLAnchorElement | null;
 

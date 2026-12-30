@@ -377,8 +377,8 @@ async function check(name,fn){
         await video.evaluate(el=>el.pause());
         assert.ok(mediaRequests>0);
         await p.goto(base+"/"+lang+"/personal-advisory",{waitUntil:"domcontentloaded"});
-        assert.equal(await p.locator("[data-qimen-testimonial-teaser]").getAttribute("href"),"/"+lang+"/case-studies#qimen-client-testimonial");
-        assert.equal(await p.locator("[data-qimen-testimonial-video]").count(),0);
+        assert.equal(await p.locator("[data-qimen-testimonial-video]").count(),1);
+        assert.equal(await p.locator("[data-qimen-testimonial-video]").getAttribute("preload"),"none");
       });
       await p.close();
     }
@@ -850,14 +850,16 @@ async function check(name,fn){
     });
     await check("Campaign shortlinks preserve attribution and do not auto-convert",async()=>{
       for(const lang of ["zh","en"])for(const [short,service] of [["qiye","commercial-feng-shui"],["jujia","feng-shui-planning"],["qimen","personal-advisory"]]){
-        const r=await fetch(base+"/"+short+"?lang="+lang+"&src=fb&utm_campaign=qa&gclid=test",{redirect:"manual"});
+        const r=await fetch(base+"/"+short+"?lang="+lang+"&src=fb&utm_campaign=qa&gclid=test%2B1&custom=one&custom=two&gad_source=1",{redirect:"manual"});
         assert.equal(r.status,307);
         const dest=new URL(r.headers.get("location"),base);
         assert.equal(dest.pathname,"/"+lang+"/"+service);
         assert.equal(dest.searchParams.get("src"),"fb");
         assert.equal(dest.searchParams.get("utm_source"),"fb");
         assert.equal(dest.searchParams.get("utm_campaign"),"qa");
-        assert.equal(dest.searchParams.get("gclid"),"test");
+        assert.equal(dest.searchParams.get("gclid"),"test+1");
+        assert.deepEqual(dest.searchParams.getAll("custom"),["one","two"]);
+        assert.equal(dest.searchParams.get("gad_source"),"1");
         assert.equal((await fetch(dest)).status,200);
       }
       const typo=await fetch(base+"/liunian"+encodeURIComponent("。")+"?lang=en&src=fb&utm_campaign=qa",{redirect:"manual"});

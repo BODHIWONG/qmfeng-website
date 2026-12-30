@@ -47,6 +47,28 @@ export function deriveLeadSource(attribution: ConsultationAttribution): LeadSour
   return "Website";
 }
 
+const CAMPAIGN_KEY = "qimen-campaign-attribution-v1";
+const CAMPAIGN_TTL = 30 * 60 * 1000;
+const CAMPAIGN_FIELDS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid"] as const;
+
+export function captureCampaignAttribution(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  const params = new URLSearchParams(window.location.search);
+  const incoming = Object.fromEntries(CAMPAIGN_FIELDS.map(key => [key, params.get(key) || ""]).filter(([, value]) => value));
+  try {
+    if (Object.keys(incoming).length) {
+      sessionStorage.setItem(CAMPAIGN_KEY, JSON.stringify({ fields: incoming, at: Date.now() }));
+      return incoming;
+    }
+    const saved = JSON.parse(sessionStorage.getItem(CAMPAIGN_KEY) || "null");
+    if (saved?.at && Date.now() - saved.at <= CAMPAIGN_TTL && saved.fields) {
+      return Object.fromEntries(CAMPAIGN_FIELDS.filter(key => typeof saved.fields[key] === "string" && saved.fields[key]).map(key => [key, saved.fields[key]]));
+    }
+    sessionStorage.removeItem(CAMPAIGN_KEY);
+  } catch { /* Storage may be blocked. */ }
+  return incoming;
+}
+
 export function collectBrowserAttribution(): ConsultationAttribution {
   if (typeof window === "undefined") {
     return {
@@ -66,18 +88,19 @@ export function collectBrowserAttribution(): ConsultationAttribution {
   }
 
   const params = new URLSearchParams(window.location.search);
+  const campaign = captureCampaignAttribution();
   return {
     pageUrl: window.location.href,
     pagePath: window.location.pathname,
     referrer: document.referrer,
-    utmSource: params.get("utm_source") || "",
-    utmMedium: params.get("utm_medium") || "",
-    utmCampaign: params.get("utm_campaign") || "",
-    utmTerm: params.get("utm_term") || "",
-    utmContent: params.get("utm_content") || "",
-    gclid: params.get("gclid") || "",
-    gbraid: params.get("gbraid") || "",
-    wbraid: params.get("wbraid") || "",
+    utmSource: campaign.utm_source || "",
+    utmMedium: campaign.utm_medium || "",
+    utmCampaign: campaign.utm_campaign || "",
+    utmTerm: campaign.utm_term || "",
+    utmContent: campaign.utm_content || "",
+    gclid: campaign.gclid || "",
+    gbraid: campaign.gbraid || "",
+    wbraid: campaign.wbraid || "",
     sourceOverride: params.get("lead_source") || "",
   };
 }

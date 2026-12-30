@@ -290,7 +290,7 @@ export default function CommercialFengShuiContent() {
                 <span className="border border-[#d6ad63]/35 px-4 py-2">{t("企业办公大楼与总部", "Corporate Building & HQ")}</span>
                 <span className="border border-[#d6ad63]/35 px-4 py-2">{t("企业风水独立初评 S$888", "Independent initial assessment · S$888")}</span>
               </div>
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-white/80">{t("S$888 为独立初步评估费用，不包含完整风水布局；完整布局按物业面积与服务范围另行报价。","S$888 is the fee for a standalone initial assessment, not a full Feng Shui layout. Full layout services are quoted separately based on property size and scope.")}</p>
+              <p className="mt-4 max-w-3xl text-sm leading-7 text-white/80">{t("微企／单间办公室：独立初评 S$888，不含完整风水布局。成长型总部、多门店、工厂及仓储：根据面积、场地与经营需求定制评估及报价。","Micro-businesses / single-room offices: S$888 standalone initial assessment, excluding a full layout. Growing headquarters, multi-site businesses, factories and warehouses: tailored assessment and quotation based on size, site and operating needs.")}</p>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
                 <a
                   href={whatsappLink(GENERAL_WHATSAPP_MESSAGE)}
