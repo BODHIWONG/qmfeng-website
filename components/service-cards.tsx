@@ -73,6 +73,7 @@ export default function ServiceCards(){
       key:"feng-shui", path:"/commercial-feng-shui", category:t("01 / 核心服务","01 / CORE PRACTICE"),
       title:t("企业风水","Commercial Feng Shui"),
       description:t("核心业务：办公室、工厂、店铺与企业空间实地勘察，运用启明遁甲决策风水实战方法，结合奇门遁甲、现场勘察与八字。按物业与项目范围评估报价。","Our core practice: on-site assessment for offices, factories, shops and corporate spaces, using the Qimen Strategy Feng Shui approach, integrating Qimen Dunjia, on-site assessment and BaZi. Scope-based quotation."),
+      prices:[t("S$888 起","From S$888")],
       topics:t("企业 · 办公室 · 工厂 · 店铺","Corporate · Offices · Factories · Shops"),
       action:t("了解企业风水","Explore commercial Feng Shui"),
       image:"/enterprise-4619.webp",

@@ -832,7 +832,7 @@ async function check(name,fn){
         }
       }finally{await p.close()}
     });
-    await check("High-value service prices use scoped quotations; standard BaZi fees remain",async()=>{
+    await check("Commercial Feng Shui from S$888; other advisory fees scoped and BaZi fees remain",async()=>{
       const p=await browser.newPage({viewport:{width:390,height:900}});
       try{
         for(const lang of ["zh","en"]){
@@ -840,10 +840,12 @@ async function check(name,fn){
             const path="/"+lang+route;
             assert.equal((await p.goto(base+path,{waitUntil:"domcontentloaded"})).status(),200);
             const body=await p.locator("main").innerText();
-            assert.ok(!/S\$\s*(?:888|398|1,698)(?!\d)|(?:from\s*S\$\s*698|S\$\s*698\s*(?:起|\+))/i.test(body),path);
+            assert.ok(!/S\$\s*(?:398|1,698)(?!\d)|(?:from\s*S\$\s*698|S\$\s*698\s*(?:起|\+))/i.test(body),path);
             assert.ok(lang==="zh"?/报价/.test(body):/quot(?:e|ed|ation)/i.test(body),path);
+            if(route!=="/personal-advisory")assert.ok(lang==="zh"?/S\$888\s*起/.test(body):/from\s+S\$888/i.test(body),path+" commercial starting fee");
             const meta=await p.evaluate(()=>Array.from(document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"],script[type="application/ld+json"]')).map(x=>x.getAttribute("content")||x.textContent).join("\n"));
-            assert.ok(!/S\$\s*(?:888|398|1,698)(?!\d)|(?:from\s*S\$\s*698|S\$\s*698\s*(?:起|\+))/i.test(meta),path+" metadata");
+            assert.ok(!/S\$\s*(?:398|1,698)(?!\d)|(?:from\s*S\$\s*698|S\$\s*698\s*(?:起|\+))/i.test(meta),path+" metadata");
+            if(route!=="/personal-advisory")assert.ok(lang==="zh"?/S\$888\s*起/.test(meta):/from\s+S\$888/i.test(meta),path+" commercial fee in metadata");
             assert.equal(await p.locator('footer a[href*="family-business-succession"]').count(),0,path);
             if(route==="/feng-shui-planning")assert.ok(lang==="zh"?body.includes("分别报价"):/quoted separately/i.test(body),path);
           }

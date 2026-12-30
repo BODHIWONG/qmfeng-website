@@ -288,9 +288,9 @@ export default function CommercialFengShuiContent() {
                 <span className="border border-[#C5A36A]/35 px-4 py-2">{t("办公室", "Office")}</span>
                 <span className="border border-[#C5A36A]/35 px-4 py-2">{t("工厂与工业空间", "Factory & Industrial")}</span>
                 <span className="border border-[#C5A36A]/35 px-4 py-2">{t("企业办公大楼与总部", "Corporate Building & HQ")}</span>
-                <span className="border border-[#C5A36A]/35 px-4 py-2">{t("按物业与项目范围评估报价", "Scope-based quotation")}</span>
+                <span className="border border-[#C5A36A]/35 px-4 py-2">{t("企业风水 S$888 起", "Commercial Feng Shui from S$888")}</span>
               </div>
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-white/80">{t("按物业与项目范围评估报价，预约前确认服务内容。","Scope-based quotation. Service scope is confirmed before booking.")}</p>
+              <p className="mt-4 max-w-3xl text-sm leading-7 text-white/80">{t("按物业面积、项目范围与服务内容评估报价，初评与完整布局分别确认费用。","Fees depend on property size, project scope and service requirements. Initial assessment and full layout are quoted separately.")}</p>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
                 <a
                   href={whatsappLink(GENERAL_WHATSAPP_MESSAGE)}
