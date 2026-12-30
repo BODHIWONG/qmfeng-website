@@ -288,7 +288,7 @@ export default function CommercialFengShuiContent() {
                 <span className="border border-[#d6ad63]/35 px-4 py-2">{t("办公室", "Office")}</span>
                 <span className="border border-[#d6ad63]/35 px-4 py-2">{t("工厂与工业空间", "Factory & Industrial")}</span>
                 <span className="border border-[#d6ad63]/35 px-4 py-2">{t("企业办公大楼与总部", "Corporate Building & HQ")}</span>
-                <span className="border border-[#d6ad63]/35 px-4 py-2">{t("企业风水到店奇门盘分析 S$888", "In-centre Qimen Chart Analysis · S$888")}</span>
+                <span className="border border-[#d6ad63]/35 px-4 py-2">{t("企业风水奇门盘分析 S$888", "Qimen Chart Analysis · S$888")}</span>
               </div>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
                 <a
