@@ -7,6 +7,7 @@ import { LanguageProvider } from "@/contexts/language-context";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import FloatingActions from "@/components/floating-actions";
+import ContactSuccessTracker from "@/components/contact-success-tracker";
 
 function AppointmentThankYouContent() {
   const [whatsAppUrl, setWhatsAppUrl] = useState("https://wa.me/6589418791");
@@ -56,6 +57,7 @@ function AppointmentThankYouContent() {
 
   return (
     <div className="min-h-screen bg-[oklch(0.97_0.012_75)]">
+      <ContactSuccessTracker appointment />
       <Navbar />
       <main className="pt-28 md:pt-36">
         <section className="py-16 md:py-24">

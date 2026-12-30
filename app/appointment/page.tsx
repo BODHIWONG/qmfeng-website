@@ -6,6 +6,7 @@ import { LanguageProvider } from "@/contexts/language-context";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import FloatingActions from "@/components/floating-actions";
+import { captureCampaignAttribution } from "@/lib/consultation/attribution";
 
 const WHATSAPP_NUMBER = "6589418791";
 
@@ -63,16 +64,7 @@ function buildMessage(form: AppointmentFormState, leadId?: string) {
 }
 
 function collectUtm() {
-  if (typeof window === "undefined") return {};
-
-  const params = new URLSearchParams(window.location.search);
-  const utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid"];
-
-  return Object.fromEntries(
-    utmKeys
-      .map((key) => [key, params.get(key) || ""] as const)
-      .filter(([, value]) => value),
-  );
+  return captureCampaignAttribution();
 }
 
 function buildWhatsAppUrl(message: string) {
@@ -117,7 +109,9 @@ function AppointmentPageContent() {
       const message = buildMessage(form, result.leadId);
       const finalWaUrl = buildWhatsAppUrl(message);
 
-      window.sessionStorage.setItem("qimenAppointmentLeadId", result.leadId || "");
+      if (!result.leadId) throw new Error("Appointment reference missing.");
+      window.sessionStorage.setItem("qimen-contact-success", JSON.stringify({ reference: result.leadId, consultationType: form.consultationType, recordedAt: Date.now() }));
+      window.sessionStorage.setItem("qimenAppointmentLeadId", result.leadId);
       window.sessionStorage.setItem("qimenAppointmentMessage", message);
       window.sessionStorage.setItem("qimenAppointmentWhatsAppUrl", finalWaUrl);
       window.location.href = "/appointment/thank-you";

@@ -41,6 +41,9 @@ jobs:
       - name: Verify Google tag production domain allowlist
         run: node scripts/google-tag-domain-test.cjs
 
+      - name: Verify marketing attribution
+        run: node scripts/marketing-attribution-test.cjs
+
       - name: Build Next.js application
         run: pnpm build
 

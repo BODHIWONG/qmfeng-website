@@ -43,7 +43,7 @@ export function QimenTestimonialTeaser() {
   );
 }
 
-function QimenClientTestimonial() {
+export function QimenClientTestimonial({ onConsultationPage = false }: { onConsultationPage?: boolean } = {}) {
   const { t, lang } = useLanguage();
   const tracked = useRef(false);
   const title = t("为什么这次咨询让她意外？", "What surprised her about this consultation?");
@@ -75,12 +75,12 @@ function QimenClientTestimonial() {
         <p className="text-xs font-semibold text-[#6B5A40]">{t("奇门遁甲决策咨询 · 63秒 · 中英文字幕", "Qimen decision consultation · 63 seconds · Chinese and English captions")}</p>
         <h3 className="mt-3 text-xl font-semibold leading-snug text-[#211D1B] sm:text-2xl">{title}</h3>
         <p className="mt-3 text-sm leading-7 text-[#45483F] sm:text-base">{t("客户分享了她对这次咨询的感受：相比以往泛泛的运势分析，这次交流让她对时机与身边的人有了更具体的参考视角。", "A client shares her impressions of the consultation: compared with broad fortune readings she had received before, the discussion offered a more specific perspective on timing and the people around her.")}</p>
-        <p className="mt-2 text-xs leading-6 text-[#6B5A40]">{t("以上为客户个人体验，不代表未来结果承诺。", "This is an individual client experience, not a guarantee of future outcomes.")}</p>
+        <p className="mt-2 text-xs leading-6 text-[#6B5A40]">{t("以上为客户个人体验，效果因人而异，不保证特定结果。", "This is an individual client experience. Results vary; no specific outcome is guaranteed.")}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
           <a href={enquiry} target="_blank" rel="noopener noreferrer" data-qimen-testimonial-enquiry="" data-conversion="qimen_decision_enquiry" className="inline-flex min-h-11 items-center gap-2 border border-[#571C24] px-4 py-2.5 text-sm font-semibold text-[#571C24] hover:bg-[#571C24] hover:text-[#FFF4E5]">
             {t("预约奇门决策咨询", "Request a Qimen decision consultation")}<ArrowRight size={16} aria-hidden="true" className="shrink-0" />
           </a>
-          <a href={`/${lang}/personal-advisory`} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#571C24] underline underline-offset-4">{t("了解奇门咨询服务", "Explore Qimen consultations")}<ArrowRight size={15} aria-hidden="true" /></a>
+          {!onConsultationPage && <a href={`/${lang}/personal-advisory`} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#571C24] underline underline-offset-4">{t("了解奇门咨询服务", "Explore Qimen consultations")}<ArrowRight size={15} aria-hidden="true" /></a>}
         </div>
       </div>
     </article>
