@@ -360,8 +360,15 @@ async function check(name,fn){
         if(width===390||width===1024)await card.screenshot({path:out+"/"+lang+"-"+width+"-qimen-testimonial-v2.png",animations:"disabled"});
         const media=await p.request.get(base+mediaPath,{headers:{Range:"bytes=0-1023"}});
         assert.equal(media.status(),206);assert.match(media.headers()["content-type"],/video\/mp4/);assert.equal((await media.body()).length,1024);
-        await video.evaluate(async el=>{el.muted=true;await el.play();});
-        await p.waitForFunction(()=>{const v=document.querySelector("[data-qimen-testimonial-video]");return v.currentTime>0.1 && v.videoWidth===1080 && v.videoHeight===1920 && Math.abs(v.duration-62.9)<0.5;});
+        await video.scrollIntoViewIfNeeded();
+        // Do not await an unbounded HTMLMediaElement.play() promise. A stalled decoder or network must fail this check, not hang the entire CI job.
+        await video.evaluate(el=>{el.muted=true;void el.play().catch(error=>{el.dataset.playbackError=String(error);});});
+        try {
+          await p.waitForFunction(()=>{const v=document.querySelector("[data-qimen-testimonial-video]");return v.currentTime>0.1 && v.videoWidth===1080 && v.videoHeight===1920 && Math.abs(v.duration-62.9)<0.5;},null,{timeout:15000});
+        } catch (error) {
+          const state=await video.evaluate(v=>({codec:v.canPlayType(\'video/mp4; codecs="avc1.640028, mp4a.40.2"\'),error:v.error?.message,playbackError:v.dataset.playbackError,readyState:v.readyState,networkState:v.networkState,currentSrc:v.currentSrc,currentTime:v.currentTime,duration:v.duration,videoWidth:v.videoWidth,videoHeight:v.videoHeight}));
+          throw new Error("Native playback did not advance: "+JSON.stringify(state)+"; "+String(error));
+        }
         await video.evaluate(el=>el.pause());
         assert.ok(mediaRequests>0);
         await p.goto(base+"/"+lang+"/personal-advisory",{waitUntil:"domcontentloaded"});
