@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import SpatialExplorer from "@/components/spatial-explorer";
-import { ArrowRight, Compass, MessageCircle } from "lucide-react";
+import { ArrowRight, Building2, Compass, Home, MessageCircle, Store } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import FloatingActions from "@/components/floating-actions";
@@ -46,9 +46,19 @@ export default function FengShuiPlanningContent() {
                 {t("查看企业风水案例", "Explore Corporate Feng Shui Projects")}<ArrowRight size={16} />
               </Link>
             </div>
-            <div className="mt-10 grid gap-px border border-[#C5A36A]/25 bg-[#C5A36A]/20 sm:grid-cols-3">
-              {[t("住宅与家庭空间", "Homes & Living Spaces"), t("办公室与店铺", "Offices & Retail"), t("企业经营场所", "Business Premises")].map((item) => <div key={item} className="bg-[#34483F] px-4 py-4 text-center text-xs font-bold tracking-[0.08em] text-[#DAD6CE]">{item}</div>)}
-            </div>
+            <nav id="feng-shui-service-navigation" aria-label={t("选择您的空间类型", "Choose your space type")} className="mt-8 grid gap-2 sm:grid-cols-3">
+              {[
+                {key:"residential", href:"#residential-feng-shui-service", title:t("住宅与家庭空间","Homes & Living Spaces"), detail:t("HDB、公寓、有地住宅","HDB, condos and landed homes"), Icon:Home},
+                {key:"office-retail", href:localizeHref("/commercial-feng-shui#office-feng-shui"), title:t("办公室与店铺","Offices & Retail"), detail:t("办公、商铺与客户动线","Offices, shops and customer flow"), Icon:Store},
+                {key:"business", href:localizeHref("/commercial-feng-shui#service-types"), title:t("企业经营场所","Business Premises"), detail:t("工厂、仓储、企业总部","Factories, warehouses and HQs"), Icon:Building2},
+              ].map(({key,href,title,detail,Icon}) => (
+                <a key={key} href={href} data-feng-shui-space-link={key} className="group flex min-h-16 min-w-0 items-center gap-3 border border-[#C5A36A]/55 bg-[#211D1B] px-4 py-3 text-left text-[#F4EFE5] transition-colors hover:border-[#C5A36A] hover:bg-[#34483F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A36A]">
+                  <Icon size={22} aria-hidden="true" className="shrink-0 text-[#C5A36A]" />
+                  <span className="min-w-0 flex-1"><span className="block text-sm font-semibold leading-snug sm:text-base">{title}</span><span className="mt-1 block text-xs leading-5 text-[#DAD6CE]">{detail}</span></span>
+                  <ArrowRight size={18} aria-hidden="true" className="shrink-0 text-[#C5A36A]" />
+                </a>
+              ))}
+            </nav>
           </div>
         </section>
 
@@ -64,7 +74,7 @@ export default function FengShuiPlanningContent() {
               ].map(([title,body])=><article key={title} className="border-t border-[#C5A36A] pt-5"><h3 className="font-serif text-2xl">{title}</h3><p className="mt-3 text-sm leading-7 text-[#55534F]">{body}</p></article>)}
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
-              <article className="border border-[#C5A36A] bg-[#FFFDF8] p-6"><p className="text-sm font-semibold text-[#571C24]">{t("住宅风水布局","Residential Feng Shui")}</p><p className="mt-3 font-serif text-2xl">{t("按户型与服务范围报价","Scope-based quotation")}</p><p className="mt-3 leading-7 text-[#55534F]">{t("适合新居装修、搬迁、HDB、公寓及有地住宅；预约前根据物业、实际需求与服务范围确认报价。","For renovations, home moves, HDB flats, condos and landed homes. Final quotation depends on the property and agreed scope.")}</p><a href={enquiry} target="_blank" rel="noopener noreferrer" data-conversion="enquiry_whatsapp" className="mt-5 inline-flex min-h-11 items-center bg-[#34483F] px-5 text-sm font-semibold text-white">{t("咨询家居风水方案","Enquire about your home")}</a></article>
+              <article id="residential-feng-shui-service" className="scroll-mt-28 border border-[#C5A36A] bg-[#FFFDF8] p-6 md:scroll-mt-32"><p className="text-sm font-semibold text-[#571C24]">{t("住宅风水布局","Residential Feng Shui")}</p><p className="mt-3 font-serif text-2xl">{t("按户型与服务范围报价","Scope-based quotation")}</p><p className="mt-3 leading-7 text-[#55534F]">{t("适合新居装修、搬迁、HDB、公寓及有地住宅；预约前根据物业、实际需求与服务范围确认报价。","For renovations, home moves, HDB flats, condos and landed homes. Final quotation depends on the property and agreed scope.")}</p><a href={enquiry} target="_blank" rel="noopener noreferrer" data-conversion="enquiry_whatsapp" className="mt-5 inline-flex min-h-11 items-center bg-[#34483F] px-5 text-sm font-semibold text-white">{t("咨询家居风水方案","Enquire about your home")}</a></article>
               <article className="border border-[#C5A36A] bg-[#FFFDF8] p-6"><p className="text-sm font-semibold text-[#571C24]">{t("企业与商业风水","Commercial Feng Shui")}</p><p className="mt-3 font-serif text-2xl">{t("S$888 起","From S$888")}</p><p className="mt-3 leading-7 text-[#55534F]">{t("办公室、店铺、工厂与企业总部；从经营目标、空间格局、人员动线到现场调整，按项目需求定制，初评及完整布局分别报价。","For offices, shops, factories and corporate headquarters. Initial assessment and full layout are quoted separately based on business needs, property size and on-site requirements.")}</p><Link href={localizeHref("/commercial-feng-shui")} className="mt-5 inline-flex min-h-11 items-center bg-[#34483F] px-5 text-sm font-semibold text-white">{t("了解企业风水服务","Explore commercial Feng Shui")}</Link></article>
             </div>
             <figure className="mx-auto mt-8 max-w-3xl overflow-hidden rounded-xl border"><img src="/images/balcony-qilin.jpg" alt={t("新加坡住宅阳台风水布局实景", "Residential balcony Feng Shui layout in Singapore")} loading="lazy" className="brand-photo w-full object-cover"/><figcaption className="p-3 text-sm">{t("居家风水实景 · 阳台布局", "Residential Feng Shui · Balcony layout")}</figcaption></figure>

@@ -467,6 +467,38 @@ async function check(name,fn){
       });
       await interactive.close();
     }
+    for(const lang of ["zh","en"])for(const width of [320,390,768,1440]){
+      await check(lang+" Feng Shui service navigation "+width+"px",async()=>{
+        const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+        try{
+          const source=base+"/"+lang+"/feng-shui-planning";
+          const destinations=[
+            ["residential",source+"#residential-feng-shui-service"],
+            ["office-retail",base+"/"+lang+"/commercial-feng-shui#office-feng-shui"],
+            ["business",base+"/"+lang+"/commercial-feng-shui#service-types"]
+          ];
+          for(const [key,destination] of destinations){
+            assert.equal((await page.goto(source,{waitUntil:"domcontentloaded"})).status(),200);
+            const nav=page.locator("#feng-shui-service-navigation");
+            assert.equal(await nav.locator("a").count(),3);
+            await nav.scrollIntoViewIfNeeded();
+            const link=nav.locator('[data-feng-shui-space-link="'+key+'"]');
+            await link.scrollIntoViewIfNeeded();
+            const href=await link.getAttribute("href");
+            assert.equal(new URL(href,source).href,destination);
+            const size=await link.boundingBox();
+            assert.ok(size.height>=44&&size.x>=0&&size.x+size.width<=width+1,JSON.stringify(size));
+            if(width<768)await page.waitForFunction(()=>document.querySelector("[data-sticky-whatsapp]")?.getAttribute("data-space-navigation-visible")==="true"&&getComputedStyle(document.querySelector("[data-sticky-whatsapp]")).display==="none");
+            await link.click();
+            await page.waitForURL(destination);
+            const id=new URL(destination).hash.slice(1);
+            await page.waitForFunction(id=>{const el=document.getElementById(id);if(!el)return false;const r=el.getBoundingClientRect();const header=document.querySelector("header")?.getBoundingClientRect();return r.top>=(header?.bottom||0)-2&&r.top<window.innerHeight-44;},id);
+            if(key==="residential"&&width<768)await page.waitForFunction(()=>!document.querySelector("[data-sticky-whatsapp]")?.hasAttribute("data-space-navigation-visible"));
+            if(key==="residential"&&width===390)await page.screenshot({path:out+"/"+lang+"-390-residential-service.png",animations:"disabled"});
+          }
+        }finally{await page.close();}
+      });
+    }
     for(const lang of ["zh","en"])for(const width of [390,1440]){
       const p=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
       await check(lang+" interactive spatial explorer "+width+"px",async()=>{

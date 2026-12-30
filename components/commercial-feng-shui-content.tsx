@@ -38,8 +38,8 @@ const serviceTypes = [
     titleEn: "Office Feng Shui",
     ctaZh: "评估办公室",
     ctaEn: "Assess Your Office",
-    suitableZh: "适合办公室、诊所、教育机构、工作室及一般商业单位。",
-    suitableEn: "For offices, clinics, education centres, studios and general commercial units.",
+    suitableZh: "适合办公室、店铺、诊所、教育机构、工作室及一般商业单位。",
+    suitableEn: "For offices, shops, clinics, education centres, studios and general commercial units.",
     bodyZh:
       "重点评估入口与接待区、老板及管理层位置、员工工位、部门关系、会议区、客户动线、光线、噪音与空间使用效率。",
     bodyEn:
@@ -322,7 +322,7 @@ export default function CommercialFengShuiContent() {
             <a className="mt-6 inline-flex min-h-12 items-center rounded bg-[#571C24] px-5 py-3 font-semibold text-white" href={WHATSAPP_BASE + "?text=" + encodeURIComponent(t("您好，我想咨询企业风水轻量化调整，并提供办公室或工厂平面图。", "Hello, I would like to enquire about light-touch commercial Feng Shui and share my office or factory floor plan."))}>{t("WhatsApp 发送办公室／工厂平面图", "WhatsApp your office or factory floor plan")} · +65 8941 8791</a>
           </div>
         </section>
-        <section id="service-types" className="px-4 py-20 md:py-28">
+        <section id="service-types" className="scroll-mt-28 px-4 py-20 md:py-28">
           <div className="container mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#C5A36A]">
               {t("商业风水服务范围", "Commercial Feng Shui Services")}
@@ -341,7 +341,7 @@ export default function CommercialFengShuiContent() {
                 const Icon = service.icon;
                 const bullets = lang === "zh" ? service.bulletsZh : service.bulletsEn;
                 return (
-                  <article key={service.titleEn} id={service.icon === Factory ? "factory-feng-shui" : undefined} className="flex h-full scroll-mt-28 flex-col overflow-hidden border border-[#C5A36A]/25 bg-white/[0.035]">
+                  <article key={service.titleEn} id={service.icon === Factory ? "factory-feng-shui" : service.icon === Building2 ? "office-feng-shui" : "corporate-headquarters-feng-shui"} className="flex h-full scroll-mt-28 flex-col overflow-hidden border border-[#C5A36A]/25 bg-white/[0.035]">
                     <div className="relative h-48 overflow-hidden">
                       <img src={service.image} alt={service.icon === Factory ? t("仓储物流实景示意：货架、库存与工业空间", "Warehouse logistics reference photograph: storage racks, inventory and industrial space") : t(service.titleZh, service.titleEn)} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#211D1B]/75 via-transparent to-transparent" />
