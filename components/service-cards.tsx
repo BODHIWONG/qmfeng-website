@@ -78,7 +78,7 @@ export default function ServiceCards(){
       action:t("了解企业风水","Explore commercial Feng Shui"),
       image:"/enterprise-4619.webp",
       alt:t("理士电池企业空间规划项目现场实景","Actual interior of the Leoch corporate spatial planning project"),
-      caption:t("项目实景 · 理士电池","Project photograph · Leoch"),
+      caption:t("项目实景","Project photograph"),
     },
     {
       key:"residential", path:"/feng-shui-planning", category:t("02 / 居住空间","02 / RESIDENTIAL"),

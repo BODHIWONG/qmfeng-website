@@ -48,6 +48,7 @@ async function check(name,fn){
             assert.ok(await page.evaluate(()=>parseFloat(getComputedStyle(document.body).paddingBottom)>=64));
           }
           const services=page.locator("#services");
+          assert.equal(await services.locator('[data-service-card="feng-shui"]').getByText(lang==="zh"?"项目实景":"Project photograph",{exact:true}).count(),1);
           const decision=services.locator('[data-service-card="decision"]');
           const model=decision.locator("[data-decision-stage]");
           const stages=model.locator("[data-decision-phase]");
