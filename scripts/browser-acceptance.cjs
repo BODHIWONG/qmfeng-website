@@ -366,7 +366,7 @@ async function check(name,fn){
         try {
           await p.waitForFunction(()=>{const v=document.querySelector("[data-qimen-testimonial-video]");return v.currentTime>0.1 && v.videoWidth===1080 && v.videoHeight===1920 && Math.abs(v.duration-62.9)<0.5;},null,{timeout:15000});
         } catch (error) {
-          const state=await video.evaluate(v=>({codec:v.canPlayType(\'video/mp4; codecs="avc1.640028, mp4a.40.2"\'),error:v.error?.message,playbackError:v.dataset.playbackError,readyState:v.readyState,networkState:v.networkState,currentSrc:v.currentSrc,currentTime:v.currentTime,duration:v.duration,videoWidth:v.videoWidth,videoHeight:v.videoHeight}));
+          const state=await video.evaluate(v=>({codec:v.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"'),error:v.error?.message,playbackError:v.dataset.playbackError,readyState:v.readyState,networkState:v.networkState,currentSrc:v.currentSrc,currentTime:v.currentTime,duration:v.duration,videoWidth:v.videoWidth,videoHeight:v.videoHeight}));
           throw new Error("Native playback did not advance: "+JSON.stringify(state)+"; "+String(error));
         }
         await video.evaluate(el=>el.pause());
