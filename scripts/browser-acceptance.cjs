@@ -329,6 +329,60 @@ async function check(name,fn){
       });
       await p.close();
     }
+    // V2 Qimen native player: the exact supplied asset and poster are used only in cases.
+    // Bundled Chromium lacks H.264/AAC decoding on this runner.
+    // Exercise native playback in installed Google Chrome, not a mocked player.
+    const mediaBrowser=await chromium.launch({channel:"chrome",headless:true});
+    try {
+    for(const lang of ["zh","en"])for(const width of [320,390,1024]){
+      const p=await mediaBrowser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+      p.setDefaultTimeout(20000);
+      await check(lang+" Qimen V2 native testimonial "+width+"px",async()=>{
+        const mediaPath="/videos/qimen-testimonial-website-1080p-v2.mp4";
+        const posterPath="/images/qimen-testimonial-v2-poster.jpg";
+        let mediaRequests=0;
+        p.on("request",r=>{if(r.url().endsWith(mediaPath))mediaRequests++;});
+        const response=await p.goto(base+"/"+lang+"/case-studies#qimen-client-testimonial",{waitUntil:"domcontentloaded"});
+        assert.equal(response.status(),200);
+        const card=p.locator("[data-qimen-testimonial]"),video=card.locator("video");
+        await video.waitFor({state:"visible"});
+        assert.equal(await video.getAttribute("poster"),posterPath);
+        assert.equal(await video.getAttribute("preload"),"none");
+        assert.equal(await video.getAttribute("autoplay"),null);
+        assert.notEqual(await video.getAttribute("controls"),null);
+        assert.notEqual(await video.getAttribute("playsinline"),null);
+        assert.equal(await video.locator("source").getAttribute("src"),mediaPath);
+        assert.equal(mediaRequests,0);
+        const poster=await p.request.get(base+posterPath);
+        assert.equal(poster.status(),200);assert.match(poster.headers()["content-type"],/image\/jpeg/);
+        const box=await video.boundingBox();
+        assert.ok(Math.abs(box.width/box.height-9/16)<0.02 && box.x>=0 && box.x+box.width<=width+1,JSON.stringify(box));
+        const url=new URL(await card.locator("[data-qimen-testimonial-enquiry]").getAttribute("href"));
+        assert.equal(url.hostname,"wa.me");assert.equal(url.pathname,"/6589418791");
+        assert.ok(url.searchParams.get("text").includes(lang==="zh"?"奇门":"Qimen"));
+        if(lang==="en")assert.ok(!/[\u3400-\u9fff]/.test(await card.innerText()));
+        if(width===390||width===1024)await card.screenshot({path:out+"/"+lang+"-"+width+"-qimen-testimonial-v2.png",animations:"disabled"});
+        const media=await p.request.get(base+mediaPath,{headers:{Range:"bytes=0-1023"}});
+        assert.equal(media.status(),206);assert.match(media.headers()["content-type"],/video\/mp4/);assert.equal((await media.body()).length,1024);
+        assert.ok(await video.evaluate(v=>v.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"')), "Chrome must provide H.264/AAC native decoding");
+        await video.scrollIntoViewIfNeeded();
+        // Do not await an unbounded HTMLMediaElement.play() promise. A stalled decoder or network must fail this check, not hang the entire CI job.
+        await video.evaluate(el=>{el.muted=true;void el.play().catch(error=>{el.dataset.playbackError=String(error);});});
+        try {
+          await p.waitForFunction(()=>{const v=document.querySelector("[data-qimen-testimonial-video]");return v.currentTime>0.1 && v.videoWidth===1080 && v.videoHeight===1920 && Math.abs(v.duration-62.9)<0.5;},null,{timeout:15000});
+        } catch (error) {
+          const state=await video.evaluate(v=>({codec:v.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"'),error:v.error?.message,playbackError:v.dataset.playbackError,readyState:v.readyState,networkState:v.networkState,currentSrc:v.currentSrc,currentTime:v.currentTime,duration:v.duration,videoWidth:v.videoWidth,videoHeight:v.videoHeight}));
+          throw new Error("Native playback did not advance: "+JSON.stringify(state)+"; "+String(error));
+        }
+        await video.evaluate(el=>el.pause());
+        assert.ok(mediaRequests>0);
+        await p.goto(base+"/"+lang+"/personal-advisory",{waitUntil:"domcontentloaded"});
+        assert.equal(await p.locator("[data-qimen-testimonial-teaser]").getAttribute("href"),"/"+lang+"/case-studies#qimen-client-testimonial");
+        assert.equal(await p.locator("[data-qimen-testimonial-video]").count(),0);
+      });
+      await p.close();
+    }
+    } finally {await mediaBrowser.close();}
     const animationPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
     animationPage.setDefaultTimeout(20000);
     await check("animated target auto-advances and stops at precision",async()=>{
