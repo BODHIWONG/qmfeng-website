@@ -72,7 +72,7 @@ async function check(name,fn){
             assert.equal(await model.getAttribute("data-decision-stage"),"0");
           }
           const prices=decision.locator("[data-service-prices] > span");
-          assert.deepEqual(await prices.allTextContents(),lang==="zh"?["个人 S$398 起","商业 S$698 起"]:["Personal from S$398","Business from S$698"]);
+          assert.deepEqual(await prices.allTextContents(),lang==="zh"?["按咨询范围报价"]:["Scope-based quotation"]);
           assert.ok(await prices.evaluateAll(els=>els.every(el=>getComputedStyle(el).whiteSpace==="nowrap")));
           for(const card of await services.locator("article").all()) assert.equal(await card.locator("svg.lucide-arrow-up-right").count(),1);
           assert.equal(await services.locator("article").count(),3);
@@ -758,12 +758,12 @@ async function check(name,fn){
           assert.equal(await p.evaluate(()=>window.__baziLeadQa.filter(e=>e[1]==="generate_lead").length),1);
         }finally{await p.close()}
       });
-      await check(lang+" personal advisory canonical default and confirmed fee",async()=>{
+      await check(lang+" personal advisory canonical default and scope quotation",async()=>{
         const p=await browser.newPage();
         try{
           const r=await p.goto(base+"/"+lang+"/personal-advisory",{waitUntil:"domcontentloaded"});assert.equal(r.status(),200);
           assert.equal(await p.locator('link[hreflang="x-default"]').getAttribute("href"),"https://www.qmfeng.com/zh/personal-advisory");
-          assert.ok((await p.locator("main").innerText()).includes("S$1,698"));
+          const body=await p.locator("main").innerText(); assert.ok(body.includes(lang==="zh"?"按咨询范围报价":"Scope-based quotation")); assert.ok(!/S\$\s*(?:398|698|1,698)(?!\d)/.test(body),body);
         }finally{await p.close()}
       });
     }
@@ -832,19 +832,39 @@ async function check(name,fn){
         }
       }finally{await p.close()}
     });
-    await check("Commercial assessment fee is distinct from full layout in both languages",async()=>{
+    await check("High-value service prices use scoped quotations; standard BaZi fees remain",async()=>{
       const p=await browser.newPage({viewport:{width:390,height:900}});
       try{
         for(const lang of ["zh","en"]){
-          const zh=lang==="zh";
-          for(const path of ["/"+lang,"/"+lang+"/commercial-feng-shui","/"+lang+"/feng-shui-planning"]){
+          for(const route of ["","/commercial-feng-shui","/feng-shui-planning","/personal-advisory"]){
+            const path="/"+lang+route;
             assert.equal((await p.goto(base+path,{waitUntil:"domcontentloaded"})).status(),200);
-            const body=await p.locator("body").innerText();
-            assert.ok(body.includes("S$888"),path);
-            assert.ok(zh?body.includes("初评")||body.includes("初步评估"):/assessment/i.test(body),path);
-            assert.ok(!(zh?/888\s*起/:/(?:from\s+S\$888|S\$888\s*\+)/i).test(body),path);
-            assert.ok(zh?body.includes("完整布局另行报价")||body.includes("另行报价"):/full layout.+quoted separately|full layout separately quoted/i.test(body),path);
+            const body=await p.locator("main").innerText();
+            assert.ok(!/S\$\s*(?:888|398|1,698)(?!\d)|(?:from\s*S\$\s*698|S\$\s*698\s*(?:起|\+))/i.test(body),path);
+            assert.ok(lang==="zh"?/报价/.test(body):/quot(?:e|ed|ation)/i.test(body),path);
+            assert.equal(await p.locator('footer a[href*="family-business-succession"]').count(),0,path);
+            if(route==="/feng-shui-planning")assert.ok(lang==="zh"?body.includes("分别报价"):/quoted separately/i.test(body),path);
           }
+        }
+      }finally{await p.close()}
+    });
+    for(const lang of ["zh","en"])for(const route of ["commercial-feng-shui","case-studies","founder"])await check(lang+" "+route+" single branded floating consultation across breakpoints",async()=>{
+      const p=await browser.newPage({viewport:{width:390,height:900},reducedMotion:"reduce"});
+      try{
+        assert.equal((await p.goto(base+"/"+lang+"/"+route,{waitUntil:"domcontentloaded"})).status(),200);
+        for(const width of [320,375,390,430,767,768,1024,1440]){
+          await p.setViewportSize({width,height:900});
+          await p.mouse.move(0,0);
+          await p.locator("[data-floating-consult]").waitFor({state:"visible"});
+          assert.equal(await p.locator("[data-sticky-whatsapp]").isVisible(),false,width+"px duplicate");
+          const action=p.locator("[data-floating-consult]");
+          const style=await action.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {bg:s.backgroundColor,fg:s.color,border:s.borderTopColor,w:r.width,h:r.height,x:r.x,y:r.y};});
+          assert.equal(style.bg,"rgb(87, 28, 36)");
+          assert.equal(style.fg,"rgb(244, 239, 229)");
+          assert.equal(style.border,"rgb(197, 163, 106)");
+          assert.ok(style.w>=44&&style.h>=44&&style.x>=0&&style.x+style.w<=width&&style.y+style.h<=900,JSON.stringify(style));
+          if(width<768)assert.ok(Math.abs(style.w-style.h)<1,JSON.stringify(style));
+          if(width===390||width===1024)await p.screenshot({path:out+"/"+lang+"-"+route+"-"+width+"-floating.png",animations:"disabled"});
         }
       }finally{await p.close()}
     });

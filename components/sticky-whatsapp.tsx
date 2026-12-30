@@ -41,13 +41,14 @@ export default function StickyWhatsApp() {
     <a
       data-sticky-whatsapp=""
       data-enquiry-visible={enquiryVisible ? "true" : undefined}
+      data-explorer-visible={explorerVisible ? "true" : undefined}
       data-conversion="general_whatsapp_enquiry"
       href={"https://wa.me/6589418791?text=" + encodeURIComponent(enquiryMessage(english))}
       aria-label={label}
       title={label}
       target="_blank"
       rel="noopener noreferrer"
-      className={(explorerVisible ? "hidden " : "inline-flex ") + "fixed z-40 h-12 w-12 items-center justify-center rounded-full border border-[#C5A36A] bg-[#571C24] p-0 text-[#F4EFE5] shadow-md transition-colors hover:bg-[#211D1B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A36A] md:hidden"}
+      className={(explorerVisible ? "hidden " : "inline-flex ") + "fixed z-40 h-12 w-12 items-center justify-center rounded-full brand-floating-trigger p-0 shadow-md md:hidden"}
       style={{ right: "max(1rem, env(safe-area-inset-right))", bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
     >
       <MessageCircle size={21} aria-hidden="true" className="shrink-0" />

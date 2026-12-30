@@ -93,18 +93,18 @@ export default function ServiceCards(){
       key:"decision", path:"/personal-advisory", category:t("03 / 决策咨询","03 / DECISION ADVISORY"),
       title:t("奇门遁甲咨询","Qimen Dunjia Consultation"),
       description:t("事业转折、商业合作、人生选择。黄启明老师结合奇门遁甲与现实条件，分析局势、时机及行动方向。","Discuss career changes, business partnerships and important life choices with Huang Qiming, combining Qimen Dunjia with real-world context."),
-      prices:[t("个人 S$398 起","Personal from S$398"),t("商业 S$698 起","Business from S$698")],
+      prices:[t("按咨询范围报价","Scope-based quotation")],
       topics:t("个人决策 · 商业决策 · 合作洽谈","Personal decisions · Business · Partnerships"),
       action:t("了解奇门遁甲咨询","Explore Qimen consultation"),
     },
 
   ];
   return (
-    <section id="services" aria-labelledby="services-heading" className="scroll-mt-24 bg-[#F5F2EC] px-5 py-12 text-[#202124] sm:px-8 md:py-16">
+    <section id="services" aria-labelledby="services-heading" className="scroll-mt-24 bg-[#F4EFE5] px-5 py-12 text-[#211D1B] sm:px-8 md:py-16">
       <div className="mx-auto max-w-6xl">
         <header className="mb-8 grid gap-3 border-b border-[#C9C3B8] pb-6 md:mb-9 md:grid-cols-[1.3fr_.7fr] md:items-end md:gap-8">
           <div>
-            <p className="text-xs font-semibold tracking-[.18em] text-[#6B5A40]">OUR EXPERTISE</p>
+            <p className="text-xs font-semibold tracking-[.18em] text-[#571C24]">OUR EXPERTISE</p>
             <h2 id="services-heading" className="mt-3 max-w-3xl font-serif text-3xl leading-tight tracking-[-.02em] sm:text-4xl xl:text-5xl">{t("企业风水 · 居家风水 · 奇门决策","Commercial Feng Shui · Residential Feng Shui · Qimen Advisory")}</h2>
           </div>
           <p className="max-w-md text-sm leading-7 text-[#55534F]">{t("从经营空间、居住环境到重要决策，选择适合您的专业服务。","Explore the service that suits your business premises, home or important decision.")}</p>
@@ -113,18 +113,18 @@ export default function ServiceCards(){
           {services.map(service=>(
             <article key={service.key} data-service-card={service.key} className="group relative flex h-full min-w-0 flex-col border border-[#C9C3B8] bg-[#F9F6F0] hover:border-[#A4854F] motion-safe:transition-colors">
               {service.image ? (
-                <div className="relative isolate aspect-[16/10] overflow-hidden bg-[#202124]">
+                <div className="relative isolate aspect-[16/10] overflow-hidden bg-[#211D1B]">
                   <Image src={service.image} alt={service.alt || ""} fill sizes="(max-width: 1023px) 100vw, 33vw" className="brand-photo object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035]"/>
-                  <span className="absolute bottom-0 left-0 max-w-[calc(100%-3rem)] bg-[#F5F2EC] px-3 py-2 text-xs font-medium text-[#202124]">{service.caption}</span>
+                  <span className="absolute bottom-0 left-0 max-w-[calc(100%-3rem)] bg-[#F4EFE5] px-3 py-2 text-xs font-medium text-[#211D1B]">{service.caption}</span>
                 </div>
               ) : <DecisionGraphic/>}
               <Link href={localizeHref(service.path)} className={`flex flex-1 min-w-0 flex-col p-5 sm:p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A4854F] ${service.image?"after:absolute after:inset-0 after:content-['']":""}`}>
-                  <p className="text-[11px] font-semibold tracking-[.13em] text-[#6B5A40]">{service.category}</p>
+                  <p className="text-[11px] font-semibold tracking-[.13em] text-[#571C24]">{service.category}</p>
                   <h3 className="mt-2 font-serif text-2xl leading-tight xl:text-3xl">{service.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-7 text-[#55534F]">{service.description}</p>
                   {service.prices && <div data-service-prices="" className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-[#571C24]">{service.prices.map(price=><span key={price} className="whitespace-nowrap">{price}</span>)}</div>}
-                  <p className="mt-4 border-t border-[#DAD6CE] pt-3 text-xs leading-6 text-[#6B5A40]">{service.topics}</p>
-                  <span className="mt-3 flex min-h-11 items-center justify-between gap-3 border-b border-[#A4854F] pb-1 text-sm font-semibold text-[#571C24] group-hover:text-[#6B5A40]">{service.action}<ArrowUpRight size={17} aria-hidden="true" className="shrink-0"/></span>
+                  <p className="mt-4 border-t border-[#DAD6CE] pt-3 text-xs leading-6 text-[#571C24]">{service.topics}</p>
+                  <span className="mt-3 flex min-h-11 items-center justify-between gap-3 border-b border-[#A4854F] pb-1 text-sm font-semibold text-[#571C24] group-hover:text-[#571C24]">{service.action}<ArrowUpRight size={17} aria-hidden="true" className="shrink-0"/></span>
               </Link>
             </article>
           ))}
