@@ -468,6 +468,53 @@ async function check(name,fn){
       });
       await interactive.close();
     }
+    for(const lang of ["zh","en"])for(const width of [320,390,767,768,1440]){
+      await check(lang+" Commercial hero navigation "+width+"px",async()=>{
+        const p=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+        try{
+          const source=base+"/"+lang+"/commercial-feng-shui";
+          const ids=["office-feng-shui","factory-feng-shui","corporate-headquarters-feng-shui"];
+          assert.equal((await p.goto(source,{waitUntil:"domcontentloaded"})).status(),200);
+          const nav=p.locator("#commercial-service-navigation");
+          assert.equal(await nav.locator("a").count(),4);
+          for(const id of ids){
+            const link=nav.locator(`a[data-commercial-space-link="${id}"]`);
+            assert.equal(await link.getAttribute("href"),"#"+id);
+            assert.equal(await p.locator("#"+id).count(),1);
+            await link.scrollIntoViewIfNeeded();
+            const rect=await link.boundingBox();
+            assert.ok(rect&&rect.height>=44&&rect.x>=0&&rect.x+rect.width<=width+1,JSON.stringify(rect));
+            await link.click();
+            await p.waitForURL(source+"#"+id);
+            await p.waitForFunction(id=>{
+              const target=document.getElementById(id);
+              const header=document.querySelector("header");
+              if(!target||!header)return false;
+              const r=target.getBoundingClientRect();
+              return r.top>=header.getBoundingClientRect().bottom-2&&r.top<innerHeight-44;
+            },id,{timeout:10000});
+          }
+          const enquiry=nav.locator("a[data-commercial-initial-enquiry]");
+          await enquiry.scrollIntoViewIfNeeded();
+          const rect=await enquiry.boundingBox();
+          assert.ok(rect&&rect.height>=44&&rect.x>=0&&rect.x+rect.width<=width+1,JSON.stringify(rect));
+          const url=new URL(await enquiry.getAttribute("href"));
+          assert.equal(url.origin,"https://wa.me");
+          assert.equal(url.pathname,"/6589418791");
+          assert.ok(url.searchParams.get("text").includes("S$888"));
+          assert.ok(url.searchParams.get("text").includes(lang==="zh"?"企业风水":"commercial Feng Shui"));
+          assert.equal(await enquiry.getAttribute("data-conversion"),"commercial_feng_shui_enquiry");
+          // Verify actual activation without sending a WhatsApp message.
+          await p.context().route("https://wa.me/**",route=>route.fulfill({status:200,contentType:"text/plain",body:"QA"}));
+          const popupPromise=p.waitForEvent("popup");
+          await enquiry.click();
+          const popup=await popupPromise;
+          await popup.waitForURL(url.href);
+          await popup.close();
+          if(width===390)await nav.screenshot({path:out+"/"+lang+"-390-commercial-hero-navigation.png",animations:"disabled"});
+        }finally{await p.close();}
+      });
+    }
     for(const lang of ["zh","en"])for(const width of [320,390,768,1440]){
       await check(lang+" Feng Shui service navigation "+width+"px",async()=>{
         const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
@@ -493,7 +540,7 @@ async function check(name,fn){
             await link.click();
             await page.waitForURL(destination);
             const id=new URL(destination).hash.slice(1);
-            await page.waitForFunction(id=>{const el=document.getElementById(id);if(!el)return false;const r=el.getBoundingClientRect();const header=document.querySelector("header")?.getBoundingClientRect();return r.top>=(header?.bottom||0)-2&&r.top<window.innerHeight-44;},id);
+            await page.waitForFunction(id=>{const el=document.getElementById(id);if(!el)return false;const r=el.getBoundingClientRect();const header=document.querySelector("header")?.getBoundingClientRect();return r.top>=(header?.bottom||0)-2&&r.top<window.innerHeight-44;},id).catch(async error=>{const geometry=await page.evaluate(id=>({url:location.href,scrollY,headerBottom:document.querySelector("header")?.getBoundingClientRect().bottom,targetTop:document.getElementById(id)?.getBoundingClientRect().top}),id);throw new Error("Navigation "+key+" failed: "+JSON.stringify(geometry)+"; "+error);});
             if(key==="residential"&&width<768)await page.waitForFunction(()=>!document.querySelector("[data-sticky-whatsapp]")?.hasAttribute("data-space-navigation-visible"));
             if(key==="residential"&&width===390)await page.screenshot({path:out+"/"+lang+"-390-residential-service.png",animations:"disabled"});
           }

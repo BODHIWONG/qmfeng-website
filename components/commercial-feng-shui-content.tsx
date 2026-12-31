@@ -34,6 +34,9 @@ const serviceTypes = [
   {
     image: "/images/commercial/office-circulation-and-seating.webp",
     icon: Building2,
+    id: "office-feng-shui",
+    navZh: "办公室",
+    navEn: "Office",
     titleZh: "办公室风水",
     titleEn: "Office Feng Shui",
     ctaZh: "评估办公室",
@@ -53,6 +56,9 @@ const serviceTypes = [
     // Unsplash warehouse scene, not a Qiming client case.
     image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85",
     icon: Factory,
+    id: "factory-feng-shui",
+    navZh: "工厂与工业空间",
+    navEn: "Factory & Industrial",
     titleZh: "工厂与工业空间风水",
     titleEn: "Factory & Industrial Feng Shui",
     ctaZh: "评估工厂与仓储",
@@ -71,6 +77,9 @@ const serviceTypes = [
   {
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85",
     icon: Landmark,
+    id: "corporate-headquarters-feng-shui",
+    navZh: "企业办公大楼与总部",
+    navEn: "Corporate Building & HQ",
     titleZh: "企业总部与办公大楼风水",
     titleEn: "Corporate & Headquarters Feng Shui",
     ctaZh: "评估总部大楼",
@@ -284,12 +293,18 @@ export default function CommercialFengShuiContent() {
                   启明遁甲的商业风水服务覆盖办公室、工厂与工业空间，以及企业办公大楼与总部。以奇门遁甲时空分析为核心，运用启明遁甲决策风水实战方法，结合风水形势与理气，评估朝向、空间格局及团队与客户动线。根据企业实际经营需求，<span className="whitespace-nowrap">提出针对性布局建议。</span>
                 </> : "Qimen Strategy Feng Shui provides Commercial Feng Shui for offices, factories and industrial facilities, as well as corporate buildings and headquarters. The Qimen Strategy Feng Shui approach combines Qimen time-space analysis, Feng Shui form and Li Qi with an assessment of orientation, layout, staff and visitor circulation, tailored to actual business needs."}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-[0.11em] text-[#e2bd6b]">
-                <span className="border border-[#C5A36A]/35 px-4 py-2">{t("办公室", "Office")}</span>
-                <span className="border border-[#C5A36A]/35 px-4 py-2">{t("工厂与工业空间", "Factory & Industrial")}</span>
-                <span className="border border-[#C5A36A]/35 px-4 py-2">{t("企业办公大楼与总部", "Corporate Building & HQ")}</span>
-                <span className="border border-[#C5A36A]/35 px-4 py-2">{t("企业风水 S$888 起", "Commercial Feng Shui from S$888")}</span>
-              </div>
+              <nav id="commercial-service-navigation" aria-label={t("选择企业风水服务", "Choose commercial Feng Shui services")} className="mt-8 flex flex-wrap gap-3 text-sm font-semibold text-[#F4EFE5] max-md:pr-14">
+                {serviceTypes.map((service) => (
+                  <a key={service.id} href={`#${service.id}`} data-commercial-space-link={service.id} className="inline-flex min-h-11 max-w-full items-center gap-2 border border-[#C5A36A]/65 px-4 py-2.5 text-left leading-snug transition-colors hover:border-[#C5A36A] hover:bg-[#C5A36A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A36A]">
+                    <span>{t(service.navZh, service.navEn)}</span>
+                    <ArrowRight size={16} className="shrink-0 text-[#C5A36A]" aria-hidden="true" />
+                  </a>
+                ))}
+                <a href={whatsappLink(t("您好，启明遁甲，我想咨询企业风水 S$888 起的服务及初步评估。场所：____；面积：____；希望改善的问题：____。", "Hello Qimen Strategy Feng Shui, I would like to enquire about commercial Feng Shui from S$888 and an initial assessment. Property: ____. Size: ____. Main concern: ____."))} target="_blank" rel="noopener noreferrer" data-commercial-initial-enquiry="" data-conversion="commercial_feng_shui_enquiry" className="inline-flex min-h-11 max-w-full items-center gap-2 border border-[#C5A36A] bg-[#571C24] px-4 py-2.5 text-left leading-snug text-[#F4EFE5] transition-colors hover:bg-[#40141b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A36A]">
+                  <span>{t("企业风水 S$888 起", "Commercial Feng Shui from S$888")}</span>
+                  <MessageCircle size={16} className="shrink-0" aria-hidden="true" />
+                </a>
+              </nav>
               <p className="mt-4 max-w-3xl text-sm leading-7 text-white/80">{t("按物业面积、项目范围与服务内容评估报价，初评与完整布局分别确认费用。","Fees depend on property size, project scope and service requirements. Initial assessment and full layout are quoted separately.")}</p>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
                 <a
@@ -341,7 +356,7 @@ export default function CommercialFengShuiContent() {
                 const Icon = service.icon;
                 const bullets = lang === "zh" ? service.bulletsZh : service.bulletsEn;
                 return (
-                  <article key={service.titleEn} id={service.icon === Factory ? "factory-feng-shui" : service.icon === Building2 ? "office-feng-shui" : "corporate-headquarters-feng-shui"} className="flex h-full scroll-mt-28 flex-col overflow-hidden border border-[#C5A36A]/25 bg-white/[0.035]">
+                  <article key={service.titleEn} id={service.id} className="flex h-full scroll-mt-28 md:scroll-mt-32 flex-col overflow-hidden border border-[#C5A36A]/25 bg-white/[0.035]">
                     <div className="relative h-48 overflow-hidden">
                       <img src={service.image} alt={service.icon === Factory ? t("仓储物流实景示意：货架、库存与工业空间", "Warehouse logistics reference photograph: storage racks, inventory and industrial space") : t(service.titleZh, service.titleEn)} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#211D1B]/75 via-transparent to-transparent" />
