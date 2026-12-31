@@ -16,7 +16,7 @@ const nextConfig = {
     // Unprefixed pages historically render Chinese on first load.
     const localized = ["", "/enterprise-strategic-advisory", "/chairman-founder-advisory",
       "/family-business-succession", "/personal-advisory", "/feng-shui-planning",
-      "/case-studies", "/insights", "/founder", "/courses"];
+      "/case-studies", "/insights", "/founder", "/courses", "/academy", "/feng-shui-lab"];
     const canonical = path => localized.includes(path) ? "/zh" + path : path;
     const legacyRouteRedirects = [
       ["/decision", "/personal-advisory"],
