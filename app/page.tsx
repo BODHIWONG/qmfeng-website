@@ -24,7 +24,7 @@ import { useLocalizedHref } from "@/hooks/use-localized-href";
 function TrustSummary() {
   const { t } = useLanguage();
   return (
-    <section id="trust-summary" aria-label={t("品牌信任与服务理念","Reviews and our service values")} className="border-y border-[#B9A37A]/45 bg-[#F9F6F0] px-5 py-6 text-[#202124] sm:px-8 sm:py-7">
+    <section id="trust-summary" aria-label={t("品牌信任与服务理念","Reviews and our service values")} className="border-y border-[#C5A36A]/45 bg-[#F9F6F0] px-5 py-6 text-[#211D1B] sm:px-8 sm:py-7">
       <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-[0.8fr_1.6fr] md:items-center">
         <div className="min-w-0">
           <a href="https://www.google.com/maps/search/?api=1&query=Qimen+Strategy+Feng+Shui+210+New+Upper+Changi+Road+Singapore" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 font-semibold text-[#571C24] underline-offset-4 hover:underline">
@@ -32,10 +32,10 @@ function TrustSummary() {
           </a>
           <p className="mt-1 text-xs leading-5 text-[#55534F]">{t("最新评分以 Google 为准。","See Google for the latest rating.")}</p>
         </div>
-        <div className="border-t border-[#B9A37A]/45 pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+        <div className="border-t border-[#C5A36A]/45 pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
           <h2 className="font-serif text-xl font-semibold leading-snug text-[#571C24] sm:text-2xl">{t("您身边的奇门遁甲决策与风水专家","Your trusted specialist in Qimen decision-making and Feng Shui")}</h2>
           <p className="mt-2 text-sm leading-relaxed">{t("不贩卖焦虑，不夸大事实，不以销售吉祥物为核心。","No fear-based selling. No exaggerated claims. Not focused on selling auspicious objects.")}</p>
-          <p className="mt-1 text-xs font-semibold text-[#6B5A40]">{t("正心正念 · 智慧破局 · 真诚利他","Integrity in purpose · Wisdom in action · Service to others")}</p>
+          <p className="mt-1 text-xs font-semibold text-[#571C24]">{t("正心正念 · 智慧破局 · 真诚利他","Integrity in purpose · Wisdom in action · Service to others")}</p>
         </div>
       </div>
     </section>
@@ -46,7 +46,7 @@ function ProfessionalValues() {
   const { t } = useLanguage();
   const href = useLocalizedHref();
   return (
-    <section id="professional-values" className="scroll-mt-24 bg-[#4D252A] px-5 py-12 text-[#FFF4E5] sm:px-8 md:py-16">
+    <section id="professional-values" className="scroll-mt-24 bg-[#211D1B] px-5 py-12 text-[#F4EFE5] sm:px-8 md:py-16">
       <div className="mx-auto max-w-4xl text-center">
         <h2 className="font-serif text-3xl leading-tight text-[#E5D1A4] sm:text-4xl">{t("奇门识局，风水调局，智慧破局", "Qimen for insight. Feng Shui for alignment. Wisdom for action.")}</h2>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-8">{t("以奇门遁甲分析时机与局势，结合实地风水勘察与八字命理，因人、因地、因时制定调整建议。这是启明遁甲决策风水实战方法。", "Our Qimen Strategy Feng Shui approach combines Qimen Dunjia analysis, on-site Feng Shui assessment and BaZi to develop recommendations suited to the person, place and time.")}</p>
@@ -79,7 +79,7 @@ function ExploreMethods() {
     document.addEventListener("click", openLinked, true);
     return () => { window.removeEventListener("hashchange", reveal); document.removeEventListener("click", openLinked, true); };
   }, []);
-  return <section aria-labelledby="method-summary-heading" className="border-y border-[#B9A37A]/45 bg-[#F3E8D4]">
+  return <section aria-labelledby="method-summary-heading" className="border-y border-[#C5A36A]/45 bg-[#F3E8D4]">
     <div className="mx-auto max-w-6xl px-6 pt-10 pb-6 sm:px-8">
       <h2 id="method-summary-heading" className="font-serif text-2xl font-semibold text-[#244536] sm:text-3xl">{t("启明遁甲决策方法：识局、察势、破局", "Our decision method: understand, explore, act")}</h2>
       <div className="mt-5 grid gap-5 text-sm leading-7 text-[#45483F] sm:grid-cols-3">
@@ -92,7 +92,7 @@ function ExploreMethods() {
         <a href="#decision-models" className="inline-flex min-h-11 items-center underline underline-offset-4">{t("体验靶心与陀螺仪模型", "Explore the target and gyroscope models")} →</a>
       </div>
     </div>
-    <details id="interactive-methods" ref={ref} className="group border-t border-[#B9A37A]/45">
+    <details id="interactive-methods" ref={ref} className="group border-t border-[#C5A36A]/45">
     <summary className="mx-auto flex min-h-16 max-w-6xl cursor-pointer items-center justify-between gap-5 px-6 py-5 font-serif text-xl font-semibold text-[#244536] sm:text-2xl">
       {t("互动体验决策模型", "Interactive decision models")}
       <span aria-hidden="true" className="text-2xl group-open:rotate-45">+</span>
@@ -106,7 +106,7 @@ function ExploreMethods() {
 export default function Home() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-[#F5F2EC]">
+      <div className="min-h-screen bg-[#F4EFE5]">
         <Navbar />
         <main id="main-content">
           <HeroSimple />

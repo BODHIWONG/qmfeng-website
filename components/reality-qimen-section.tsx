@@ -673,11 +673,11 @@ export default function RealityQimenSection() {
   const consultationHref = "https://wa.me/6589418791?text=" + encodeURIComponent(message);
 
   return (
-    <section id="approach" aria-labelledby="approach-heading" className="scroll-mt-24 overflow-hidden border-y border-[#D7CDB9] bg-[var(--brand-paper)] px-5 py-12 text-[#202124] sm:px-8 md:py-20">
+    <section id="approach" aria-labelledby="approach-heading" className="scroll-mt-24 overflow-hidden border-y border-[#D7CDB9] bg-[var(--brand-paper)] px-5 py-12 text-[#211D1B] sm:px-8 md:py-20">
       <div className="mx-auto max-w-6xl">
-        <header className="grid gap-5 border-b border-[#B9A37A] pb-7 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-12">
+        <header className="grid gap-5 border-b border-[#C5A36A] pb-7 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-12">
           <div>
-            <p className="font-semibold text-[#80643D]">{t("识局 · 察势 · 破局", "Understand · Explore · Act")}</p>
+            <p className="font-semibold text-[#571C24]">{t("识局 · 察势 · 破局", "Understand · Explore · Act")}</p>
             <h2 id="approach-heading" className="mt-3 max-w-3xl font-serif text-3xl font-medium leading-[1.25] tracking-tight sm:text-4xl lg:text-5xl">
               {lang === "zh" ? <><span className="inline-block">看清盘面，</span><span className="inline-block">再决定要不要落子。</span></> : <span className="block text-balance">Read the board before you move.</span>}
             </h2>
@@ -697,19 +697,19 @@ export default function RealityQimenSection() {
           ))}
         </div>
 
-        <div className="mt-5 grid overflow-hidden border border-[#B9A37A] bg-[#FFFDF8] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.7fr)]">
+        <div className="mt-5 grid overflow-hidden border border-[#C5A36A] bg-[#FFFDF8] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.7fr)]">
           <aside className="flex min-w-0 flex-col justify-start gap-7 bg-[#172D24] p-5 text-[#FFF9EF] sm:p-8 lg:p-10">
             <div>
               <p className="text-sm font-semibold text-[#D8BD87]">{t(...scenario.label)}</p>
               <h3 className="mt-4 break-words text-balance font-serif text-2xl font-medium leading-snug text-[#FFF9EF] sm:text-3xl lg:text-[2rem]">{t(...scenario.headline)}</h3>
-              <p className="mt-5 border-l border-[#B9A37A] pl-4 text-sm leading-7 text-[#E5DCCB]">{t(...scenario.question)}</p>
-              {scenario.casePath && <a className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-[#EAD2A1] underline decoration-[#B9A37A] underline-offset-4 focus-visible:outline focus-visible:outline-2" href={t(...scenario.casePath)}>{t("阅读相关真实案例", "Read a related real case")} <span aria-hidden="true" className="ml-2">↗</span></a>}
+              <p className="mt-5 border-l border-[#C5A36A] pl-4 text-sm leading-7 text-[#E5DCCB]">{t(...scenario.question)}</p>
+              {scenario.casePath && <a className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-[#EAD2A1] underline decoration-[#C5A36A] underline-offset-4 focus-visible:outline focus-visible:outline-2" href={t(...scenario.casePath)}>{t("阅读相关真实案例", "Read a related real case")} <span aria-hidden="true" className="ml-2">↗</span></a>}
             </div>
-            <div className="border-t border-[#B9A37A]/50 pt-5">
+            <div className="border-t border-[#C5A36A]/50 pt-5">
               <a href={consultationHref} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-between gap-2 border border-[#D8BD87] bg-[#D8BD87] px-4 py-3 text-sm font-semibold text-[#172D24] transition-colors hover:bg-[#E8D3AA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF9EF]">
                 {isFengShui ? t("预约一对一风水咨询", "Enquire about Feng Shui") : t("预约一对一奇门咨询", "Book a private Qimen consultation")} <span aria-hidden="true">↗</span>
               </a>
-              <p className="mt-3 text-xs leading-6 text-[#E0D6C3]">{isFengShui ? t("根据空间类型与实际需求确认服务方案及费用。", "Service scope and fees depend on the space and your needs.") : t("个人决策咨询 S$398 起；具体费用根据实际问题及复杂程度确认。", "Personal decision consultations from S$398; fees depend on your needs and complexity.")}</p>
+              <p className="mt-3 text-xs leading-6 text-[#E0D6C3]">{isFengShui ? t("根据空间类型与实际需求确认服务方案及费用。", "Service scope and fees depend on the space and your needs.") : t("决策咨询按具体问题、服务范围及复杂程度评估报价。", "Decision consultation fees are quoted according to your question, scope and complexity.")}</p>
             </div>
           </aside>
 
@@ -738,7 +738,7 @@ export default function RealityQimenSection() {
                     <div key={en} className="min-w-0 bg-[#F5F1E8] p-4 sm:p-5">
                       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                         <span className="font-serif text-xl font-semibold leading-tight text-[#172D24]">{t(key, meaning)}</span>
-                        <span className="text-xs font-semibold text-[#80643D]">{t(zh, en)}</span>
+                        <span className="text-xs font-semibold text-[#571C24]">{t(zh, en)}</span>
                       </div>
                       <p className="mt-2 text-sm font-medium leading-6 text-[#263B31]">{t(...details.qimen[i])}</p>
                       <p className="mt-2 border-t border-[#D8CDB9] pt-2 text-xs leading-6 text-[#595C52]">{t(desc, detail)}</p>
@@ -761,14 +761,14 @@ export default function RealityQimenSection() {
             ) : (
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#C7BAA3] pt-4">
                 <a href={"/" + locale + "/courses"} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#172D24] underline underline-offset-4 focus-visible:outline focus-visible:outline-2">{t("探索奇门遁甲课程", "Explore Qimen Dunjia courses")} <span aria-hidden="true" className="ml-2">→</span></a>
-                <button type="button" onClick={() => setActive(0)} className="min-h-11 text-sm font-semibold text-[#80643D] hover:underline focus-visible:outline focus-visible:outline-2">{t("重新识局", "Start again")}</button>
+                <button type="button" onClick={() => setActive(0)} className="min-h-11 text-sm font-semibold text-[#571C24] hover:underline focus-visible:outline focus-visible:outline-2">{t("重新识局", "Start again")}</button>
               </div>
             )}
           </div>
         </div>
 
         <p className="mt-4 text-xs leading-6 text-[#55534F]">{t("以上为传统奇门应用思路示例，并非实时起盘、个案预测或结果保证。相关真实案例另行标注。奇门不替代法律、财务、投资、医疗等专业意见。", "These scenarios illustrate traditional Qimen approaches, not live readings, individual predictions or guaranteed outcomes. Related real cases are separately identified. Qimen does not replace legal, financial, investment or medical advice.")}</p>
-        <p className="mt-7 border-t border-[#B9A37A] pt-5 font-serif text-base leading-8 text-[#263B31] sm:text-lg">{t("以命理认识自己，以奇门审时度势，以心理学强大内心，以智慧指导行动。", "Understand yourself through Chinese metaphysics. Read changing circumstances through Qimen wisdom. Build inner strength through psychology. Turn wisdom into thoughtful action.")}</p>
+        <p className="mt-7 border-t border-[#C5A36A] pt-5 font-serif text-base leading-8 text-[#263B31] sm:text-lg">{t("以命理认识自己，以奇门审时度势，以心理学强大内心，以智慧指导行动。", "Understand yourself through Chinese metaphysics. Read changing circumstances through Qimen wisdom. Build inner strength through psychology. Turn wisdom into thoughtful action.")}</p>
       </div>
     </section>
   );

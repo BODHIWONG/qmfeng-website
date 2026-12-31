@@ -297,13 +297,11 @@ export default async function InsightDetail({ params }: InsightDetailProps) {
         </div>
         <h1 className="mb-4 text-3xl font-bold leading-tight md:text-4xl">{post.title}</h1>
         <div className="mb-8 text-sm text-[#55534F]">{post.date} · {post.readTime}{hasAuthoredBilingualPair(slug) ? ` · ${isChinese ? "黄启明" : "Huang Qiming"}` : ""}</div>
-        <div className="mb-10 flex flex-wrap gap-2">
+        <ul aria-label={isChinese ? "文章主题" : "Article topics"} className="mb-10 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#55534F]">
           {post.keywords.map((keyword) => (
-            <span key={keyword} className="border border-[#DAD6CE] px-2 py-1 text-xs uppercase tracking-[0.08em] text-[#55534F]">
-              {keyword}
-            </span>
+            <li key={keyword} className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#8E6F3E]" />{keyword}</li>
           ))}
-        </div>
+        </ul>
         <p className="mb-8 border-l-2 border-[#A4854F] pl-4 text-lg leading-8 text-[#55534F]">{post.excerpt}</p>
         <div className="space-y-6 text-base leading-8 text-[#202124] md:text-lg">
           {post.paragraphs.map((paragraph, index) => renderParagraph(paragraph, index, post.category))}

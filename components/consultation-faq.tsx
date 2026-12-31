@@ -22,11 +22,11 @@ const rows = [
   {
     "zh": [
       "启明遁甲怎么收费？会强制购买风水物品吗？",
-      "个人专题咨询S$398起，商业专题咨询S$698起，综合决策咨询S$1,698起。住宅风水布局 S$698 起，企业风水独立初评 S$888，完整布局按物业面积和项目范围另行报价。初步沟通服务范围和费用不收费；正式咨询按预约前确认的服务、时长及报价收费。我们坚持正心正念，不制造焦虑、不强迫消费、不强制购买风水物品。"
+      "个人、商业及综合决策咨询按问题复杂度、服务范围与时长评估报价。住宅风水按物业与服务范围报价；企业风水 S$888 起，初评与完整布局按项目范围分别确认费用。初步沟通服务范围和费用不收费；正式咨询按预约前确认的服务、时长及报价收费。我们坚持正心正念，不制造焦虑、不强迫消费、不强制购买风水物品。"
     ],
     "en": [
       "How much does a consultation cost? Must I purchase Feng Shui products?",
-      "Personal consultations start at S$398, business consultations at S$698, and complex decision consultations at S$1,698. Residential Feng Shui planning starts from S$698; a standalone commercial Feng Shui initial assessment is S$888, with full layout quoted separately according to property size and scope. There is no charge for an initial conversation about scope and fees; formal consultations are charged according to the scope, session length and fee confirmed before booking. We do not use fear-based selling, pressure clients or require product purchases."
+      "Personal, business and complex decision consultations are quoted according to complexity, scope and duration. Residential Feng Shui is quoted according to the property and scope. Commercial Feng Shui starts from S$888; initial assessment and full layout are quoted separately. There is no charge for an initial conversation about scope and fees; formal consultations are charged according to the scope, session length and fee confirmed before booking. We do not use fear-based selling, pressure clients or require product purchases."
     ]
   },
   {
@@ -61,5 +61,5 @@ function keepTogether(value: string) {
 export default function ConsultationFaq({isChinese}: {isChinese: boolean}) {
  const items=rows.map(row=>isChinese?row.zh:row.en);
  const schema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:items.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
- return <section aria-label={isChinese?"常见问题":"Frequently asked questions"} className="mt-12 border-t border-[#C9C3B8] pt-8 text-[#202124]"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/><h2 className="font-serif text-3xl font-semibold">{isChinese?"常见问题":"Frequently asked questions"}</h2><div className="mt-5 divide-y divide-[#DAD6CE]">{items.map(([q,a])=><div key={q} className="py-5"><h3 className="text-lg font-semibold text-pretty">{keepTogether(q)}</h3><p className="mt-2 text-base leading-7 text-[#55534F]">{keepTogether(a)}</p></div>)}</div><a href="https://wa.me/6589418791" className="mt-5 inline-flex border border-[#6B5A40] bg-[#E9E5DD] px-5 py-3 font-semibold text-[#202124]" target="_blank" rel="noopener noreferrer">{isChinese?"WhatsApp 预约咨询":"Book a consultation via WhatsApp"}</a></section>;
+ return <section aria-label={isChinese?"常见问题":"Frequently asked questions"} className="mt-12 border-t border-[#C9C3B8] pt-8 text-[#211D1B]"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/><h2 className="font-serif text-3xl font-semibold">{isChinese?"常见问题":"Frequently asked questions"}</h2><div className="mt-5 divide-y divide-[#DAD6CE]">{items.map(([q,a])=><div key={q} className="py-5"><h3 className="text-lg font-semibold text-pretty">{keepTogether(q)}</h3><p className="mt-2 text-base leading-7 text-[#55534F]">{keepTogether(a)}</p></div>)}</div><a href="https://wa.me/6589418791" className="mt-5 inline-flex border border-[#6B5A40] bg-[#E9E5DD] px-5 py-3 font-semibold text-[#211D1B]" target="_blank" rel="noopener noreferrer">{isChinese?"WhatsApp 预约咨询":"Book a consultation via WhatsApp"}</a></section>;
 }

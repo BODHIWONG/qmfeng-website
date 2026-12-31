@@ -1,12 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import MethodologySignature from "@/components/methodology-signature";
 import { useLanguage } from "@/contexts/language-context";
-import { useLocalizedHref } from "@/hooks/use-localized-href";
 
 const decisions = [
   ["企业方向与扩张", "Business Direction & Expansion"],
@@ -27,7 +25,7 @@ const steps = [
 
 export default function EnterpriseAdvisoryContent() {
   const { t } = useLanguage();
-  const localizeHref = useLocalizedHref();
+  const enquiryHref = "https://wa.me/6589418791?text=" + encodeURIComponent(t("您好，启明遁甲，我想预约企业战略与经营顾问咨询，探讨目前的决策卡点。","Hello Qimen Strategy Feng Shui, I would like to enquire about business strategy advisory and discuss my current decision bottleneck."));
 
   return (
     <div className="min-h-screen bg-[#202124] text-white">
@@ -45,9 +43,9 @@ export default function EnterpriseAdvisoryContent() {
             <div className="mt-8 max-w-3xl border-l-2 border-[#B9A37A] bg-white/[0.025] px-5 py-4 text-sm leading-7 text-[#DAD6CE]">
               {t("我们的目标不是替管理层多做一个分析，而是先找到真正的决策靶心，再判断组织是否围绕同一战略轴心稳定推进。", "The aim is not to add one more layer of analysis. It is to identify the true decision bullseye, then assess whether the organisation can move around one coherent strategic axis.")}
             </div>
-            <Link href={localizeHref("/contact")} className="mt-9 inline-flex items-center gap-3 bg-[#B9A37A] px-7 py-4 text-sm font-bold uppercase tracking-[0.1em] text-[#202124]">
+            <a href={enquiryHref} target="_blank" rel="noopener noreferrer" data-conversion="enquiry_whatsapp" className="mt-9 inline-flex items-center gap-3 brand-booking-cta px-7 py-4 text-sm font-bold uppercase tracking-[0.1em] ">
               {t("预约私密沟通", "Request a Private Conversation")}<ArrowRight size={17} />
-            </Link>
+            </a>
           </div>
         </section>
 
@@ -100,13 +98,13 @@ export default function EnterpriseAdvisoryContent() {
           </div>
         </section>
 
-        <section className="px-4 py-20 md:py-24">
+        <section id="enquiry" style={{ scrollMarginTop: "6rem" }} className="px-4 py-20 md:py-24">
           <div className="container mx-auto max-w-5xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#B9A37A]">Annual Strategic Advisory</p>
             <h2 className="mt-4 text-3xl font-semibold text-[#F5F2EC] md:text-4xl">{t("重大决策，不只发生一次。", "Major Decisions Rarely Happen Only Once.")}</h2>
             <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-[#DAD6CE]">{t("对持续面对战略、投资、合作、关键人员与组织变化的企业主，我们提供长期战略决策顾问关系。长期顾问的价值，不在于重复分析同一个问题，而是在企业不断变化的过程中，持续识别新的决策靶心，并围绕战略轴心校准人、资源、时机与执行。", "For business owners facing recurring decisions across strategy, investment, partnerships, key people and organisational change, we provide ongoing strategic decision advisory. The value is not repeatedly analysing the same question, but continually identifying the next decision bullseye and calibrating people, resources, timing and execution around the strategic axis as the business evolves.")}</p>
             <p className="mx-auto mt-5 max-w-3xl text-sm font-semibold leading-7 text-[#DAD6CE]">{t("因为环境会变，变量会变，但企业需要保持方向。合作范围根据决策复杂度、频率与实际需要私密制定。", "Conditions change and variables change, but the enterprise still needs direction. Engagement scope is structured privately according to the complexity, frequency and nature of the decisions involved.")}</p>
-            <Link href={localizeHref("/contact")} className="mt-8 inline-flex items-center gap-3 bg-[#B9A37A] px-7 py-4 text-sm font-bold text-[#202124]">{t("预约私密沟通", "Request a Private Conversation")}<ArrowRight size={17} /></Link>
+            <a href={enquiryHref} target="_blank" rel="noopener noreferrer" data-conversion="enquiry_whatsapp" className="mt-8 inline-flex items-center gap-3 brand-booking-cta px-7 py-4 text-sm font-bold ">{t("预约私密沟通", "Request a Private Conversation")}<ArrowRight size={17} /></a>
             <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#DAD6CE]">We advise. You decide.</p>
           </div>
         </section>

@@ -32,6 +32,7 @@ const localizedRoutes = [
   "/personal-advisory",
   "/bazi-consultation",
   "/feng-shui-planning",
+  "/hdb-mop-home-selection-2027",
   "/feng-shui-lab",
   "/case-studies","/case-studies/stay-or-change-jobs",
   "/insights",

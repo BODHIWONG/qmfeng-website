@@ -146,8 +146,8 @@ function AppointmentPageContent() {
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 {["Timing", "Direction", "People", "Risk", "Private Advisory"].map((item) => (
-                  <span key={item} className="border border-[oklch(0.88_0.018_70)] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[oklch(0.35_0.02_60)]">
-                    {item}
+                  <span key={item} className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#571C24]">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#8E6F3E]" />{item}
                   </span>
                 ))}
               </div>

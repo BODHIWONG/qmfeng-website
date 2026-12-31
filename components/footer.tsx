@@ -16,7 +16,6 @@ const advisoryLinks = [
 const insightLinks = [
   { href: "/insights", zh: "决策与战略洞察", en: "Decision & Strategy Insights" },
   { href: "/#approach", zh: "Reality × Qimen", en: "Reality × Qimen" },
-  { href: "/family-business-succession", zh: "家族企业与接班", en: "Family Business & Succession" },
   { href: "/#decision-models", zh: "决策模型", en: "Decision Frameworks" },
 ];
 
@@ -47,18 +46,18 @@ export default function Footer() {
   const localizeHref = useLocalizedHref();
 
   return (
-    <footer className="border-t border-[#D1B47D]/20 bg-[#14271F]">
+    <footer className="border-t border-[#C5A36A]/20 bg-[#211D1B]">
       <div className="container py-10 md:py-14">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_0.85fr_0.85fr] lg:gap-10">
           <div>
             <div className="mb-5 flex items-center gap-4">
-              <BrandSignature className="h-12 w-12 shrink-0 text-[#D1B47D]"/>
+              <BrandSignature className="h-12 w-12 shrink-0 text-[#C5A36A]"/>
               <div>
-                <p className="text-lg font-bold uppercase tracking-[0.12em] text-[#F5F2EC]">Qimen Strategy Feng Shui</p>
-                <p className="mt-1 text-xs tracking-[0.12em] text-[#D1B47D]">{t("奇门决策 · 风水布局 · 课程传承", "Decision Advisory · Feng Shui · Education")}</p>
+                <p className="text-lg font-bold uppercase tracking-[0.12em] text-[#F4EFE5]">Qimen Strategy Feng Shui</p>
+                <p className="mt-1 text-xs tracking-[0.12em] text-[#C5A36A]">{t("奇门决策 · 风水布局 · 课程传承", "Decision Advisory · Feng Shui · Education")}</p>
               </div>
             </div>
-            <p className="mb-4 text-base font-semibold leading-relaxed text-[#F5F2EC]">
+            <p className="mb-4 text-base font-semibold leading-relaxed text-[#F4EFE5]">
               {t("您身边的奇门遁甲决策与风水专家。", "Your Trusted Specialist in Qimen Decision-Making & Feng Shui")}
             </p>
             <p className="max-w-md text-sm leading-7 text-[#E5E1D8]">
@@ -67,13 +66,13 @@ export default function Footer() {
                 "Qimen Strategy Feng Shui specialises in Qimen decision advisory and residential and commercial Feng Shui in Singapore, with structured courses for continued learning."
               )}
             </p>
-            <p className="mt-5 text-sm font-semibold text-[#D1B47D]">
+            <p className="mt-5 text-sm font-semibold text-[#C5A36A]">
               {t("正心正念 · 智慧破局 · 真诚利他", "Integrity in purpose · Wisdom in action · Service to others")}
             </p>
             <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#D3C9B7]">Reality × Qimen · Target Theory · Gyroscope Theory</p>
             <nav aria-label={t("官方社交平台", "Official social profiles")} className="mt-6 flex flex-wrap gap-2.5">
               {socialLinks.map((social) => (
-                <a key={social.name} href={social.href} target="_blank" rel="me noopener noreferrer" aria-label={`${social.name} · Qimen Strategy Feng Shui`} title={social.name} className="inline-flex h-10 w-10 items-center justify-center border border-[#D1B47D]/30 text-[#E5E1D8] transition hover:border-[#D1B47D] hover:text-[#D1B47D]">
+                <a key={social.name} href={social.href} target="_blank" rel="me noopener noreferrer" aria-label={`${social.name} · Qimen Strategy Feng Shui`} title={social.name} className="inline-flex h-10 w-10 items-center justify-center border border-[#C5A36A]/30 text-[#E5E1D8] transition hover:border-[#C5A36A] hover:text-[#C5A36A]">
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5"><path d={social.path} /></svg>
                 </a>
               ))}
@@ -81,10 +80,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#D1B47D]">{t("顾问服务", "Advisory")}</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#C5A36A]">{t("顾问服务", "Advisory")}</p>
             <div className="space-y-2.5">
               {advisoryLinks.map((link) => (
-                <Link key={link.href} href={localizeHref(link.href)} className="block text-sm leading-6 text-[#E5E1D8] transition hover:text-[#D1B47D]">
+                <Link key={link.href} href={localizeHref(link.href)} className="block text-sm leading-6 text-[#E5E1D8] transition hover:text-[#C5A36A]">
                   {t(link.zh, link.en)}
                 </Link>
               ))}
@@ -92,10 +91,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#D1B47D]">{t("洞察", "Insights")}</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#C5A36A]">{t("洞察", "Insights")}</p>
             <div className="space-y-2.5">
               {insightLinks.map((link) => (
-                <Link key={`${link.href}-${link.en}`} href={localizeHref(link.href)} className="block text-sm leading-6 text-[#E5E1D8] transition hover:text-[#D1B47D]">
+                <Link key={`${link.href}-${link.en}`} href={localizeHref(link.href)} className="block text-sm leading-6 text-[#E5E1D8] transition hover:text-[#C5A36A]">
                   {t(link.zh, link.en)}
                 </Link>
               ))}
@@ -103,10 +102,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#D1B47D]">{t("课程与品牌", "Courses & About")}</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#C5A36A]">{t("课程与品牌", "Courses & About")}</p>
             <div className="space-y-2.5">
               {companyLinks.map((link) => (
-                <Link key={`${link.href}-${link.en}`} href={localizeHref(link.href)} className="block text-sm leading-6 text-[#E5E1D8] transition hover:text-[#D1B47D]">
+                <Link key={`${link.href}-${link.en}`} href={localizeHref(link.href)} className="block text-sm leading-6 text-[#E5E1D8] transition hover:text-[#C5A36A]">
                   {t(link.zh, link.en)}
                 </Link>
               ))}
@@ -114,14 +113,14 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-6 border-y border-[#D1B47D]/20 py-6 md:grid-cols-2 md:items-center">
+        <div className="mt-8 grid gap-6 border-y border-[#C5A36A]/20 py-6 md:grid-cols-2 md:items-center">
           <div className="text-sm leading-6 text-[#D3C9B7]">
-            <p className="font-semibold text-[#D1B47D]">QIMING FENG SHUI WISDOM PTE. LTD.</p>
+            <p className="font-semibold text-[#C5A36A]">QIMING FENG SHUI WISDOM PTE. LTD.</p>
             <p className="mt-2">Blk 210 New Upper Changi Road #01-729, Singapore 460210</p>
             <p>Singapore · In Person · Online · WhatsApp <span className="whitespace-nowrap">+65 8941 8791</span></p>
           </div>
           <div className="flex flex-col gap-3 md:items-end">
-            <a href={CONSULTATION_WHATSAPP} data-conversion="footer_consultation_whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex justify-center bg-[#D1B47D] px-6 py-3 text-sm font-bold uppercase tracking-[0.1em] text-[#172D24] hover:bg-[#E5E1D8]">
+            <a href={CONSULTATION_WHATSAPP} data-conversion="footer_consultation_whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex justify-center brand-booking-cta px-6 py-3 text-sm font-bold uppercase tracking-[0.1em]">
               {t("预约私密沟通", "Request a Private Conversation")}
             </a>
           </div>
