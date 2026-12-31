@@ -999,6 +999,85 @@ async function check(name,fn){
       const xml=await (await fetch(base+"/sitemap.xml")).text();
       assert.ok(xml.includes("https://www.qmfeng.com/zh/bazi-consultation"));assert.ok(xml.includes("https://www.qmfeng.com/en/bazi-consultation"));
     });
+    for(const lang of ["zh","en"])await check(lang+" enterprise advisory booking and HDB navigation",async()=>{
+      const p=await browser.newPage({viewport:{width:390,height:900},reducedMotion:"reduce"});
+      try{
+        const url=base+"/"+lang+"/enterprise-strategic-advisory";
+        assert.equal((await p.goto(url,{waitUntil:"domcontentloaded"})).status(),200);
+        const cta=p.locator('#decision-models a[href="#enquiry"]');
+        assert.equal(await cta.count(),1);
+        await cta.click();
+        await p.waitForURL(url+"#enquiry");
+        const booking=p.locator("#enquiry a[href^='https://wa.me/']");
+        assert.equal(await booking.count(),1);
+        const bookingURL=new URL(await booking.getAttribute("href"));
+        assert.equal(bookingURL.pathname,"/6589418791");
+        assert.ok(bookingURL.searchParams.get("text").includes(lang==="zh"?"企业战略":"business strategy"));
+        assert.equal(await booking.getAttribute("target"),"_blank");
+        await p.goto(base+"/"+lang+"/feng-shui-planning",{waitUntil:"domcontentloaded"});
+        const hdb=p.locator("[data-hdb-screening-link]");
+        assert.equal(await hdb.getAttribute("href"),"/"+lang+"/hdb-mop-home-selection-2027");
+        await hdb.click();
+        await p.waitForURL(base+"/"+lang+"/hdb-mop-home-selection-2027");
+        assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"),"https://www.qmfeng.com/"+lang+"/hdb-mop-home-selection-2027");
+        assert.equal(await p.locator('link[hreflang="'+(lang==="zh"?"en-SG":"zh-SG")+'"]').getAttribute("href"),"https://www.qmfeng.com/"+(lang==="zh"?"en":"zh")+"/hdb-mop-home-selection-2027");
+        await p.getByRole("button",{name:lang==="zh"?"Switch to English":"Switch to Chinese",exact:true}).click();
+        await p.waitForURL(base+"/"+(lang==="zh"?"en":"zh")+"/hdb-mop-home-selection-2027");
+        const sitemap=await (await fetch(base+"/sitemap.xml")).text();
+        assert.ok(sitemap.includes("https://www.qmfeng.com/"+lang+"/hdb-mop-home-selection-2027"));
+      }finally{await p.close();}
+    });
+    await check("Sitemap-wide internal links and fragment targets",async()=>{
+      const xml=await (await fetch(base+"/sitemap.xml")).text();
+      const paths=[...new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname))];
+      assert.ok(paths.length>=100,"Expected complete bilingual routes and blog sitemap");
+      const scanned=new Map(), problems=[], hrefs=new Set();
+      let cursor=0;
+      await Promise.all(Array.from({length:4},async()=>{
+        const p=await browser.newPage({viewport:{width:390,height:900},reducedMotion:"reduce"});
+        try{
+          await p.route("**/*",route=>{const u=new URL(route.request().url());if(u.origin!==base||["image","media","font"].includes(route.request().resourceType()))return route.abort();return route.continue()});
+          while(cursor<paths.length){
+            const path=paths[cursor++];
+            try{
+              const res=await p.goto(base+path,{waitUntil:"domcontentloaded",timeout:20000});
+              if(!res||res.status()!==200){problems.push(path+" status "+res?.status());continue;}
+              const state=await p.evaluate(()=>({path:location.pathname,ids:[...document.querySelectorAll("[id]")].map(e=>e.id),links:[...document.querySelectorAll("a[href]")].map(a=>a.getAttribute("href"))}));
+              scanned.set(path,state);
+              if(state.path!==path)problems.push(path+" canonical route redirected to "+state.path);
+              for(const raw of state.links){
+                if(!raw||raw==="#"||/^javascript:/i.test(raw)){problems.push(path+" placeholder href "+raw);continue;}
+                const url=new URL(raw,base+path);
+                if(![base,"https://www.qmfeng.com","https://qmfeng.com"].includes(url.origin))continue;
+                const dest=url.pathname+url.search;
+                hrefs.add(dest);
+                if(url.hash&&url.pathname===path&&!state.ids.includes(decodeURIComponent(url.hash.slice(1))))problems.push(path+" missing target "+url.hash);
+              }
+            }catch(e){problems.push(path+" "+String(e));}
+          }
+        }finally{await p.close()}
+      }));
+      for(const [path,state] of scanned)for(const raw of state.links){
+        if(!raw)continue;
+        const url=new URL(raw,base+path);
+        if(![base,"https://www.qmfeng.com","https://qmfeng.com"].includes(url.origin)||!url.hash||url.pathname===path)continue;
+        const other=scanned.get(url.pathname);
+        if(other&&!other.ids.includes(decodeURIComponent(url.hash.slice(1))))problems.push(path+" -> "+url.pathname+url.hash+" missing target");
+      }
+      const remaining=[...hrefs].filter(path=>!scanned.has(path.split("?")[0]));
+      let n=0;
+      await Promise.all(Array.from({length:6},async()=>{
+        while(n<remaining.length){const dest=remaining[n++];try{
+          const response=await fetch(base+dest,{redirect:"manual",signal:AbortSignal.timeout(15000)});
+          if(response.status>=400)problems.push(dest+" status "+response.status);
+          if(response.status>=300&&response.status<400&&!response.headers.get("location"))problems.push(dest+" redirect without destination");
+        }catch(e){problems.push(dest+" "+String(e));}}
+      }));
+      const report={sitemapPages:paths.length,renderedPages:scanned.size,internalDestinations:hrefs.size,problems:[...new Set(problems)]};
+      fs.writeFileSync(out+"/sitewide-link-audit.json",JSON.stringify(report,null,2));
+      console.log("SITEWIDE LINK AUDIT",JSON.stringify(report));
+      assert.equal(report.problems.length,0,JSON.stringify(report.problems));
+    });
     await check("WASM automatic chart actual browser 390px",async()=>{const p=await browser.newPage({viewport:{width:390,height:900}});try{await p.goto(base+"/study.html");await p.locator("[data-auto-entry]").click();await p.waitForURL("**/study-auto.html");await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("#auto-ref").count(),0);await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok((await p.locator("#qiming-auto").innerText()).includes("阴遁7局"));assert.ok((await p.locator('[data-auto-palace="9"]').innerText()).includes("禽芮"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();assert.ok((await p.locator("#qiming-auto [role=status]").innerText()).includes("排盘成功"));await p.locator("#auto-date").fill("2026-12-07T21:40");await p.locator("#auto-calc").click();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok(!(await p.locator("body").innerText()).includes("排盘引擎：qimen-rs"));assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-next").click();assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="5"]').getAttribute("aria-pressed"),"false");assert.ok((await p.locator('[data-auto-palace="9"] .chart-marks').innerText()).includes("○"));assert.ok((await p.locator('[data-auto-palace="4"] .chart-marks').innerText()).includes("马"));await p.locator("#auto-mask").click();assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="earth"]').innerText(),"丁");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="5"] [data-plate="heaven"]').innerText(),"");await p.locator('[data-auto-palace="1"]').click();assert.ok((await p.locator("#auto-detail").innerText()).includes("坎一"));}finally{await p.close()}});
     await check("Qimen V2 professional chart regression (reference, mappings, responsive layout and practice)",async()=>{
       require("node:child_process").execFileSync(process.execPath,["scripts/study-chart-v2-test.cjs"],{stdio:"inherit",env:{...process.env,QIMING_CHART_BASE:base},timeout:180000});

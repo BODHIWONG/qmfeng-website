@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -257,6 +258,38 @@ const process = [
 export default function CommercialFengShuiContent() {
   const { lang, t } = useLanguage();
 
+  // Native fragment navigation may align the card flush with the viewport.
+  // Keep the real target below the fixed header on direct links, same-page
+  // navigation and browser history without changing the URL or disabling links.
+  useEffect(() => {
+    let frame = 0;
+    let secondFrame = 0;
+    const alignTarget = () => {
+      const id = window.location.hash.slice(1);
+      if (id !== "service-types" && !serviceTypes.some(service => service.id === id)) return;
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(secondFrame);
+      frame = requestAnimationFrame(() => {
+        secondFrame = requestAnimationFrame(() => {
+          const target = document.getElementById(id);
+          if (!target) return;
+          const header = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+          const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - header - 16);
+          window.scrollTo({ top, behavior: "instant" });
+        });
+      });
+    };
+    alignTarget();
+    window.addEventListener("hashchange", alignTarget);
+    window.addEventListener("popstate", alignTarget);
+    return () => {
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(secondFrame);
+      window.removeEventListener("hashchange", alignTarget);
+      window.removeEventListener("popstate", alignTarget);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#211D1B] text-white">
       <Navbar />
@@ -334,10 +367,10 @@ export default function CommercialFengShuiContent() {
             <h2 className="font-serif text-3xl font-semibold text-[#571C24]">{t("企业风水轻量化调整", "Light-touch commercial Feng Shui optimization")}</h2>
             <p className="mt-4 leading-8">{t("优先采用不动硬装的方案，不强制购买摆件。先排查商业逻辑、工位及办公动线，再确定调整优先级。", "No renovation where feasible, no mandatory items. We first review business operations, workstation arrangements and office circulation before prioritizing adjustments.")}</p>
             <p className="mt-4 leading-8">{t("交付《一页纸空间调整优先级清单》，并提供调整后30天回访复盘。按物业与项目范围评估报价。", "Receive a one-page spatial adjustment priority checklist and a 30-day follow-up review after adjustments. Scope-based quotation.")}</p>
-            <a className="mt-6 inline-flex min-h-12 items-center rounded bg-[#571C24] px-5 py-3 font-semibold text-white" href={WHATSAPP_BASE + "?text=" + encodeURIComponent(t("您好，我想咨询企业风水轻量化调整，并提供办公室或工厂平面图。", "Hello, I would like to enquire about light-touch commercial Feng Shui and share my office or factory floor plan."))}>{t("WhatsApp 发送办公室／工厂平面图", "WhatsApp your office or factory floor plan")} · +65 8941 8791</a>
+            <a className="mt-6 inline-flex min-h-12 items-center rounded border border-[#C5A36A] bg-[#571C24] px-5 py-3 font-semibold text-[#F4EFE5]" data-conversion="commercial_feng_shui_enquiry" target="_blank" rel="noopener noreferrer" href={WHATSAPP_BASE + "?text=" + encodeURIComponent(t("您好，我想咨询企业风水轻量化调整，并提供办公室或工厂平面图。", "Hello, I would like to enquire about light-touch commercial Feng Shui and share my office or factory floor plan."))}>{t("WhatsApp 发送办公室／工厂平面图", "WhatsApp your office or factory floor plan")} · +65 8941 8791</a>
           </div>
         </section>
-        <section id="service-types" className="scroll-mt-28 px-4 py-20 md:py-28">
+        <section id="service-types" style={{ scrollMarginTop: "6rem" }} className="scroll-mt-28 px-4 py-20 md:py-28">
           <div className="container mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#C5A36A]">
               {t("商业风水服务范围", "Commercial Feng Shui Services")}
@@ -356,7 +389,7 @@ export default function CommercialFengShuiContent() {
                 const Icon = service.icon;
                 const bullets = lang === "zh" ? service.bulletsZh : service.bulletsEn;
                 return (
-                  <article key={service.titleEn} id={service.id} className="flex h-full scroll-mt-28 md:scroll-mt-32 flex-col overflow-hidden border border-[#C5A36A]/25 bg-white/[0.035]">
+                  <article key={service.titleEn} id={service.id} style={{ scrollMarginTop: "6rem" }} className="flex h-full scroll-mt-28 md:scroll-mt-32 flex-col overflow-hidden border border-[#C5A36A]/25 bg-white/[0.035]">
                     <div className="relative h-48 overflow-hidden">
                       <img src={service.image} alt={service.icon === Factory ? t("仓储物流实景示意：货架、库存与工业空间", "Warehouse logistics reference photograph: storage racks, inventory and industrial space") : t(service.titleZh, service.titleEn)} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#211D1B]/75 via-transparent to-transparent" />

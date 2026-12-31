@@ -127,13 +127,13 @@ export default function ServiceDetailTemplate({ content }: Props) {
                 ).map((item, index) => (
                   <span
                     key={index}
-                    className="border border-[oklch(0.88_0.018_70)] bg-white px-4 py-2 text-xs uppercase tracking-[0.12em]"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide"
                     style={{
                       fontFamily: "var(--font-lato), sans-serif",
                       color: "oklch(0.35 0.02 60)",
                     }}
                   >
-                    {item}
+                    <CheckCircle2 size={15} aria-hidden="true" className="shrink-0 text-[#571C24]" />{item}
                   </span>
                 ))}
               </div>

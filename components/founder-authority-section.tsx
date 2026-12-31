@@ -116,7 +116,7 @@ export default function FounderAuthoritySection() {
 
             <div className="mt-8 flex flex-wrap gap-2">
               {specialties.map((item) => (
-                <span key={item.zh} className="border border-[oklch(0.72_0.12_70/0.30)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[oklch(0.78_0.10_70)]">
+                <span key={item.zh} className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#C5A36A]"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#C5A36A]" />
                   {t(item.zh, item.en)}
                 </span>
               ))}

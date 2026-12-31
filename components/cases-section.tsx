@@ -28,7 +28,7 @@ export default function CasesSection(){
             <div>
               <p data-leoch-summary="" className="text-[15px] text-[#55534F] sm:text-base" style={{lineHeight:1.7}}>{t("黄启明老师实地勘察，从建筑外局到办公动线，提出风水与空间布局建议。","Huang Qiming assessed the site, from its surrounding environment to workplace circulation, and provided Feng Shui layout recommendations.")}</p>
               <ul data-leoch-tags="" aria-label={t("项目重点","Project focus")} className="mt-3 flex flex-wrap gap-x-2 gap-y-2 text-xs text-[#6B5A40]">
-                {[t("外局环境","Built environment"),t("办公动线","Office circulation"),t("现场实勘","Site assessment")].map(tag=><li key={tag} className="whitespace-nowrap border border-[#B9A37A]/55 px-2 py-1">{tag}</li>)}
+                {[t("外局环境","Built environment"),t("办公动线","Office circulation"),t("现场实勘","Site assessment")].map(tag=><li key={tag} className="inline-flex items-center gap-1.5 whitespace-nowrap"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#8E6F3E]" />{tag}</li>)}
               </ul>
               <Link href={localizeHref("/case-studies#leoch")} className="mt-4 inline-flex min-h-11 items-center gap-3 border-b border-[#B9A37A] pb-2 text-sm font-semibold text-[#571C24]">{t("阅读项目详情","Read the project")}<ArrowRight size={16} aria-hidden="true"/></Link>
             </div>
