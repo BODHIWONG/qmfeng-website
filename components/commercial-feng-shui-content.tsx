@@ -563,6 +563,22 @@ export default function CommercialFengShuiContent() {
           </div>
         </section>
 
+        <section id="phased-engagement" aria-labelledby="phased-engagement-heading" className="px-4 py-12 md:py-16">
+          <div className="container mx-auto max-w-6xl border border-[#C5A36A] bg-[#F4EFE5] p-6 text-[#211D1B] sm:p-10">
+            <h2 id="phased-engagement-heading" className="text-2xl font-semibold leading-tight text-[#571C24] md:text-4xl">
+              {t("分段合作机制｜以结果为导向的企业破局专项", "Phased Engagement Model | Outcome-Focused Business Breakthrough Advisory")}
+            </h2>
+            <p className="mt-5 max-w-4xl leading-8">{t("启明遁甲深知，许多企业主在找到我们之前，或许已经尝试过不同方法、甚至调整过环境，却仍未真正解开眼前的经营卡点。", "Many business owners come to us after trying multiple approaches—or even previous consultations—without resolving the core bottlenecks holding their company back.")}</p>
+            <p className="mt-4 max-w-4xl leading-8">{t("针对符合条件的企业经营破局专项，我们提供「分段式合作机制」——先完成现实问题拆解、奇门局势分析与空间规划落地，后续结合实际推进与阶段性反馈进行评估结算。", "For qualifying Business Breakthrough & Commercial Advisory engagements, we offer a phased engagement structure. We begin with practical business diagnostics, Qimen strategic analysis, and actionable spatial planning, with subsequent milestones aligned to real-world execution and review.")}</p>
+            <p className="mt-4 max-w-4xl leading-8">{t("先看清问题，再谈合作；重实际落地，不空谈承诺。具体适用资格与合作细则，将于 1 对 1 初步诊断后为您单独说明。", "Clarity before commitment; substance over hype. Eligibility and specific engagement terms are discussed privately following your initial 1-on-1 diagnostic consultation.")}</p>
+            <a href={whatsappLink(t("您好，启明遁甲，我想预约1对1企业破局初步诊断。", "Hello Qimen Strategy Feng Shui, I would like to book a 1-on-1 Business Breakthrough diagnostic consultation."))} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 max-w-full flex-wrap items-center justify-center gap-2 border border-[#C5A36A] bg-[#571C24] px-5 py-3 text-sm font-semibold text-[#F4EFE5] hover:bg-[#40141b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#571C24]">
+              <MessageCircle size={18} aria-hidden="true" />
+              {t("预约 1 对 1 企业破局初步诊断", "Book a 1-on-1 Diagnostic Consultation")}
+            </a>
+            <p className="mt-3 text-sm">WhatsApp: +65 8941 8791</p>
+          </div>
+        </section>
+
         <section className="px-4 py-20 text-center md:py-24">
           <div className="container mx-auto max-w-4xl">
             <MapPin className="mx-auto text-[#C5A36A]" size={28} />
