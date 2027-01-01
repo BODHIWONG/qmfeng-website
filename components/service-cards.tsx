@@ -105,7 +105,7 @@ export default function ServiceCards(){
       <div className="mx-auto max-w-6xl">
         <header className="mb-8 grid gap-3 border-b border-[#C9C3B8] pb-6 md:mb-9 md:grid-cols-[1.3fr_.7fr] md:items-end md:gap-8">
           <div>
-            <p className="text-xs font-semibold tracking-[.18em] text-[#571C24]">OUR EXPERTISE</p>
+            <p className="text-xs font-semibold tracking-[.18em] text-[#571C24]">{t("专业服务", "OUR EXPERTISE")}</p>
             <h2 id="services-heading" className="mt-3 max-w-3xl font-serif text-3xl leading-tight tracking-[-.02em] sm:text-4xl xl:text-5xl">{t("企业风水 · 居家风水 · 奇门决策","Commercial Feng Shui · Residential Feng Shui · Qimen Advisory")}</h2>
           </div>
           <p className="max-w-md text-sm leading-7 text-[#55534F]">{t("从经营空间、居住环境到重要决策，选择适合您的专业服务。","Explore the service that suits your business premises, home or important decision.")}</p>

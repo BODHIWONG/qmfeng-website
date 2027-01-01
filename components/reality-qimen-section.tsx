@@ -671,6 +671,8 @@ export default function RealityQimenSection() {
   const isFengShui = scenario.id.endsWith("fengshui");
   const message = t("您好黄老师，我想咨询" + scenario.label[0] + "，希望进一步了解我的实际情况。", "Hello Master Qiming, I would like to discuss my situation regarding " + scenario.label[1] + ".");
   const consultationHref = "https://wa.me/6589418791?text=" + encodeURIComponent(message);
+  const consultationLabel = isFengShui ? t("预约一对一风水咨询", "Enquire about Feng Shui") : t("预约一对一奇门咨询", "Book a private Qimen consultation");
+  const consultationAccessibleName = lang === "zh" ? `${consultationLabel}：${scenario.label[0]}（WhatsApp）` : `${consultationLabel}: ${scenario.label[1]} (WhatsApp)`;
 
   return (
     <section id="approach" aria-labelledby="approach-heading" className="scroll-mt-24 overflow-hidden border-y border-[#D7CDB9] bg-[var(--brand-paper)] px-5 py-12 text-[#211D1B] sm:px-8 md:py-20">
@@ -706,8 +708,8 @@ export default function RealityQimenSection() {
               {scenario.casePath && <a className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-[#EAD2A1] underline decoration-[#C5A36A] underline-offset-4 focus-visible:outline focus-visible:outline-2" href={t(...scenario.casePath)}>{t("阅读相关真实案例", "Read a related real case")} <span aria-hidden="true" className="ml-2">↗</span></a>}
             </div>
             <div className="border-t border-[#C5A36A]/50 pt-5">
-              <a href={consultationHref} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-between gap-2 border border-[#D8BD87] bg-[#D8BD87] px-4 py-3 text-sm font-semibold text-[#172D24] transition-colors hover:bg-[#E8D3AA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF9EF]">
-                {isFengShui ? t("预约一对一风水咨询", "Enquire about Feng Shui") : t("预约一对一奇门咨询", "Book a private Qimen consultation")} <span aria-hidden="true">↗</span>
+              <a href={consultationHref} data-reality-qimen-enquiry="" aria-label={consultationAccessibleName} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-between gap-2 border border-[#D8BD87] bg-[#D8BD87] px-4 py-3 text-sm font-semibold text-[#172D24] transition-colors hover:bg-[#E8D3AA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF9EF]">
+                {consultationLabel} <span aria-hidden="true">↗</span>
               </a>
               <p className="mt-3 text-xs leading-6 text-[#E0D6C3]">{isFengShui ? t("根据空间类型与实际需求确认服务方案及费用。", "Service scope and fees depend on the space and your needs.") : t("决策咨询按具体问题、服务范围及复杂程度评估报价。", "Decision consultation fees are quoted according to your question, scope and complexity.")}</p>
             </div>

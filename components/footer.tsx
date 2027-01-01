@@ -69,7 +69,7 @@ export default function Footer() {
             <p className="mt-5 text-sm font-semibold text-[#C5A36A]">
               {t("正心正念 · 智慧破局 · 真诚利他", "Integrity in purpose · Wisdom in action · Service to others")}
             </p>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#D3C9B7]">Reality × Qimen · Target Theory · Gyroscope Theory</p>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#D3C9B7]">{t("现实 × 奇门 · 靶心理论 · 陀螺仪理论", "Reality × Qimen · Target Theory · Gyroscope Theory")}</p>
             <nav aria-label={t("官方社交平台", "Official social profiles")} className="mt-6 flex flex-wrap gap-2.5">
               {socialLinks.map((social) => (
                 <a key={social.name} href={social.href} target="_blank" rel="me noopener noreferrer" aria-label={`${social.name} · Qimen Strategy Feng Shui`} title={social.name} className="inline-flex h-10 w-10 items-center justify-center border border-[#C5A36A]/30 text-[#E5E1D8] transition hover:border-[#C5A36A] hover:text-[#C5A36A]">
@@ -117,7 +117,8 @@ export default function Footer() {
           <div className="text-sm leading-6 text-[#D3C9B7]">
             <p className="font-semibold text-[#C5A36A]">QIMING FENG SHUI WISDOM PTE. LTD.</p>
             <p className="mt-2">Blk 210 New Upper Changi Road #01-729, Singapore 460210</p>
-            <p>Singapore · In Person · Online · WhatsApp <span className="whitespace-nowrap">+65 8941 8791</span></p>
+            <p>{t("新加坡 · 线下咨询 · 在线咨询 · WhatsApp", "Singapore · In Person · Online · WhatsApp")} <span className="whitespace-nowrap">+65 8941 8791</span></p>
+            <p className="mt-1">{t("官方邮箱：", "Email: ")}<a href="mailto:info@qmfeng.com" className="inline-block font-medium text-[#F4EFE5] underline decoration-[#C5A36A]/70 underline-offset-4 transition hover:text-[#C5A36A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A36A]">info@qmfeng.com</a></p>
           </div>
           <div className="flex flex-col gap-3 md:items-end">
             <a href={CONSULTATION_WHATSAPP} data-conversion="footer_consultation_whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex justify-center brand-booking-cta px-6 py-3 text-sm font-bold uppercase tracking-[0.1em]">

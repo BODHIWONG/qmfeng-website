@@ -36,7 +36,7 @@ export default function CasesSection(){
         </article>
         <article className="border-b border-[#DAD6CE] pb-12">
           <header className="mb-6 md:mb-8">
-            <p className="text-xs tracking-[0.2em] text-[#6B5A40]">02 / COMMERCIAL SPACE · SINGAPORE SME</p>
+            <p className="text-xs tracking-[0.2em] text-[#6B5A40]">{t("新加坡中小企业 · 商业空间", "COMMERCIAL SPACE · SINGAPORE SME")}</p>
             <h3 className="mt-3 text-[24px] leading-snug text-balance sm:text-3xl md:text-4xl">{t("商业空间与经营环境","Commercial space & business environment")}</h3>
           </header>
           <div className="grid items-start gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
