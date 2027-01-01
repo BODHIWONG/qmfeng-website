@@ -1027,6 +1027,49 @@ async function check(name,fn){
         assert.ok(sitemap.includes("https://www.qmfeng.com/"+lang+"/hdb-mop-home-selection-2027"));
       }finally{await p.close();}
     });
+
+    for(const lang of ["zh","en"])await check(lang+" shared footer email and scenario-specific accessible WhatsApp",async()=>{
+      const p=await browser.newPage({viewport:{width:320,height:900},reducedMotion:"reduce"});
+      try{
+        const zh=lang==="zh", email='footer a[href="mailto:info@qmfeng.com"]';
+        for(const path of ["","/commercial-feng-shui","/feng-shui-planning","/personal-advisory","/bazi-consultation","/courses","/courses/foundation","/insights","/zodiac-2027"]){
+          const response=await p.goto(base+"/"+lang+path,{waitUntil:"domcontentloaded"});
+          assert.equal(response.status(),200,path);
+          const link=p.locator(email);
+          assert.equal(await link.count(),1,path);
+          assert.equal(await link.innerText(),"info@qmfeng.com",path);
+          assert.ok(await link.isVisible(),path);
+          assert.equal(await link.getAttribute("href"),"mailto:info@qmfeng.com",path);
+          const dims=await p.locator("footer").evaluate(el=>({scroll:el.scrollWidth,width:el.clientWidth}));
+          assert.ok(dims.scroll<=dims.width+2,JSON.stringify({path,...dims}));
+        }
+        await p.goto(base+"/"+lang,{waitUntil:"domcontentloaded"});
+        const footer=p.locator("footer");
+        assert.ok((await footer.innerText()).includes(zh?"新加坡 · 线下咨询 · 在线咨询 · WhatsApp":"Singapore · In Person · Online · WhatsApp"));
+        assert.ok((await footer.textContent()).includes(zh?"现实 × 奇门 · 靶心理论 · 陀螺仪理论":"Reality × Qimen · Target Theory · Gyroscope Theory"));
+        assert.equal(await p.locator("#services").getByText(zh?"专业服务":"OUR EXPERTISE",{exact:true}).count(),1);
+        assert.equal(await p.locator("#cases").getByText(zh?"新加坡中小企业 · 商业空间":"COMMERCIAL SPACE · SINGAPORE SME",{exact:true}).count(),1);
+        const methods=p.locator("#interactive-methods");
+        assert.equal(await methods.evaluate(el=>el.open),false);
+        await methods.locator("summary").click();
+        assert.equal(await methods.evaluate(el=>el.open),true);
+        const link=p.locator("[data-reality-qimen-enquiry]");
+        assert.ok(await link.isVisible());
+        for(const [scenario,isFengShui] of [[zh?"店铺签约":"Retail lease",false],[zh?"商业经营":"Business strategy",false],[zh?"家居风水":"Home Feng Shui",true],[zh?"企业风水":"Commercial Feng Shui",true],[zh?"店铺签约":"Retail lease",false]]){
+          await p.locator("#approach").getByRole("button",{name:scenario,exact:true}).click();
+          const expectedVisible=isFengShui?(zh?"预约一对一风水咨询":"Enquire about Feng Shui"):(zh?"预约一对一奇门咨询":"Book a private Qimen consultation");
+          const expected=zh?expectedVisible+"："+scenario+"（WhatsApp）":expectedVisible+": "+scenario+" (WhatsApp)";
+          assert.equal(await link.getAttribute("aria-label"),expected);
+          assert.equal(await p.locator("#approach").getByRole("link",{name:expected,exact:true}).count(),1);
+          assert.ok((await link.innerText()).includes(expectedVisible));
+          const url=new URL(await link.getAttribute("href"));
+          assert.equal(url.origin,"https://wa.me");assert.equal(url.pathname,"/6589418791");
+          assert.equal(url.searchParams.get("text"),zh?"您好黄老师，我想咨询"+scenario+"，希望进一步了解我的实际情况。":"Hello Master Qiming, I would like to discuss my situation regarding "+scenario+".");
+        }
+        await footer.scrollIntoViewIfNeeded();
+        await footer.screenshot({path:out+"/"+lang+"-320-footer-email.png",animations:"disabled"});
+      }finally{await p.close();}
+    });
     await check("Sitemap-wide internal links and fragment targets",async()=>{
       const xml=await (await fetch(base+"/sitemap.xml")).text();
       const paths=[...new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname))];
