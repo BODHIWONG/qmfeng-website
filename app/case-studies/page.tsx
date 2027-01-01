@@ -186,6 +186,23 @@ function CaseStudiesContent() {
           <Link href={t("/insights/singapore-office-feng-shui-eight-orders-case-zh","/insights/singapore-office-feng-shui-eight-orders-case")} className="mt-5 inline-flex border-b border-[#6B5A40] pb-1 font-semibold text-[#6B5A40]">{t("阅读完整案例","Read the full case study")} →</Link>
         </article>
         <article className="grid gap-6 border-t border-[#B9A37A] py-12 md:grid-cols-2"><figure><Image src="/sme-layout-plants.webp" alt={t("新加坡企业风水现场植物布局","Singapore commercial Feng Shui project plant arrangement")} width={1280} height={720} className="h-auto w-full" /></figure><div><p className="text-xs tracking-widest text-[#6B5A40]">COMMERCIAL FENG SHUI · SINGAPORE</p><h2 className="mt-4 text-3xl font-bold">{t("工厂风水实战：生意好转与回款反馈","Factory Feng Shui: Client Feedback After One Month")}</h2><p className="mt-4 leading-7">{t("2026年9月，结合奇门遁甲与现场风水调整，客户约一个月后反馈经营好转、账款陆续收回。经营与回款取决于多种因素，不作业绩承诺。","Following a September 2026 Qimen Dunjia and Feng Shui consultation, the owner reported improved business and incoming payments about a month later. Business and payment outcomes depend on many factors and are not guaranteed.")}</p><Link href={t("/insights/singapore-factory-commercial-feng-shui-case-study-zh","/insights/singapore-factory-commercial-feng-shui-case-study")} className="mt-5 inline-flex border-b border-[#6B5A40] pb-1 font-semibold">{t("阅读完整案例","Read the full case study")} →</Link></div></article>
+        <article id="vehicle-purchase-decision" className="scroll-mt-28 grid items-start gap-8 border-t border-[#B9A37A] py-12 md:grid-cols-[1fr_1.15fr] md:gap-12 md:py-16">
+          <figure className="overflow-hidden">
+            <Image src="/images/qimen-vehicle-decision-case.webp" alt={t("奇门遁甲购车决策案例：黄启明老师与客户选定车辆的内饰实景","Qimen vehicle decision case: Master Huang Qiming in the interior of the selected vehicle")} width={1536} height={1152} sizes="(max-width: 767px) calc(100vw - 48px), 480px" className="block h-auto w-full" />
+            <figcaption className="mt-3 text-xs leading-5 text-[#6B5A40]">{t("真实案例照片 · 客户身份及车牌不公开","Original case photograph · Client identity and registration number withheld")}</figcaption>
+          </figure>
+          <div>
+            <p className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("奇门遁甲决策咨询 · 个人重大决策","QIMEN DECISION ADVISORY · PERSONAL DECISIONS")}</p>
+            <h2 className="mt-4 font-serif text-3xl leading-tight md:text-4xl">{t("从十余辆跑车中作出选择","Choosing among more than ten sports cars")}</h2>
+            <div className="mt-6 grid gap-5">
+              <div><h3 className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("客户背景","CLIENT CONTEXT")}</h3><p className="mt-2 leading-7 text-[#454440]">{t("一位新加坡客户计划购置心仪的跑车，前后比较了十余辆车，希望在不同选项中找到适合自己的方案。","A client in Singapore was considering a sports car purchase and compared more than ten vehicles, seeking clarity on which option suited them best.")}</p></div>
+              <div><h3 className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("决策分析","DECISION ADVISORY")}</h3><p className="mt-2 leading-7 text-[#454440]">{t("黄启明老师运用奇门遁甲对不同购车选项进行比较分析，为客户提供另一个决策参考角度，最终建议选择其中一辆。","Master Huang Qiming applied Qimen Dunjia to compare the options and offer an additional decision-making perspective, ultimately recommending one of the vehicles.")}</p></div>
+              <div><h3 className="text-xs font-semibold tracking-widest text-[#6B5A40]">{t("客户反馈","CLIENT FEEDBACK")}</h3><p className="mt-2 leading-7 text-[#454440]">{t("基于对黄老师的信任，客户最终自行决定购买这辆跑车。尽管价格超出原定预算，客户反馈对最终选择非常满意。","Trusting Master Huang's advice, the client ultimately made their own decision to purchase the sports car. Although the price exceeded the original budget, the client reported being very satisfied with the choice.")}</p></div>
+            </div>
+            <p className="mt-5 text-sm leading-6 text-[#55534F]">{t("奇门遁甲可为重要选择提供辅助参考；购车仍需综合考虑个人预算、车况及实际需求。","Qimen Dunjia offers an additional perspective for important choices; vehicle purchases should also take account of affordability, vehicle condition and practical needs.")}</p>
+            <Link href={localizeHref("/personal-advisory")} className="mt-5 inline-flex min-h-11 items-center border-b border-[#6B5A40] pb-1 text-sm font-semibold text-[#571C24]">{t("了解奇门遁甲决策咨询","Explore Qimen decision advisory")} →</Link>
+          </div>
+        </article>
         {studies.map((study,index)=>(
           <article id={index===0?"singapore-sme":undefined} key={study.title} className="scroll-mt-28 grid gap-8 border-t border-[#B9A37A] py-12 md:grid-cols-[1fr_1.5fr] md:gap-16 md:py-20">
             <header>
