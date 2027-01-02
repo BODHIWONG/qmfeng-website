@@ -9,6 +9,7 @@ export default function StickyWhatsApp() {
   const pathname = usePathname();
   const english = /^\/en(?:\/|$)/.test(pathname || "");
   const [enquiryVisible, setEnquiryVisible] = useState(false);
+  const [servicesVisible, setServicesVisible] = useState(false);
   const [explorerVisible, setExplorerVisible] = useState(false);
   const [spaceNavigationVisible, setSpaceNavigationVisible] = useState(false);
 
@@ -50,11 +51,26 @@ export default function StickyWhatsApp() {
     observer.observe(navigation);
     return () => observer.disconnect();
   }, [pathname]);
+  // The homepage cards already offer navigation to each service, and the
+  // persistent header retains its WhatsApp CTA. Do not cover card descriptions.
+  useEffect(() => {
+    const services = document.getElementById("services");
+    if (!services || typeof IntersectionObserver === "undefined") {
+      setServicesVisible(false);
+      return;
+    }
+    const rect = services.getBoundingClientRect();
+    setServicesVisible(rect.top < window.innerHeight && rect.bottom > 0);
+    const observer = new IntersectionObserver(([entry]) => setServicesVisible(entry.isIntersecting), { threshold: 0 });
+    observer.observe(services);
+    return () => observer.disconnect();
+  }, [pathname]);
   const label = english ? "Book a consultation on WhatsApp" : "WhatsApp 预约咨询";
   return (
     <a
       data-sticky-whatsapp=""
       data-enquiry-visible={enquiryVisible ? "true" : undefined}
+      data-services-visible={servicesVisible ? "true" : undefined}
       data-explorer-visible={explorerVisible ? "true" : undefined}
       data-space-navigation-visible={spaceNavigationVisible ? "true" : undefined}
       data-conversion="general_whatsapp_enquiry"

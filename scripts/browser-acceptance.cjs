@@ -48,6 +48,28 @@ async function check(name,fn){
             assert.ok(await page.evaluate(()=>parseFloat(getComputedStyle(document.body).paddingBottom)>=64));
           }
           const services=page.locator("#services");
+          const serviceHeading=services.locator("#services-heading");
+          if(lang==="zh"){
+            const phrases=serviceHeading.locator("[data-service-heading-phrase]");
+            assert.deepEqual(await phrases.allTextContents(),["企业风水 ·","居家风水 ·","奇门决策"]);
+            assert.ok(await phrases.evaluateAll(els=>els.every(el=>getComputedStyle(el).whiteSpace==="nowrap"&&el.getBoundingClientRect().width<=el.parentElement.clientWidth+1)));
+          }
+          if(width<640){
+            const textSizes=await serviceHeading.evaluate(el=>({title:parseFloat(getComputedStyle(el).fontSize),scroll:el.scrollWidth,width:el.clientWidth}));
+            assert.ok(textSizes.title>=20&&textSizes.title<=26&&textSizes.scroll<=textSizes.width+1,JSON.stringify(textSizes));
+            assert.ok(await services.locator('[data-service-card="feng-shui"] h3').evaluate(el=>(parseFloat(getComputedStyle(el).fontSize)>=20&&parseFloat(getComputedStyle(el).fontSize)<=23)));
+          }
+          if(width<768){
+            await services.locator('[data-service-card="feng-shui"] h3').evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+            await page.waitForFunction(()=>document.querySelector("[data-sticky-whatsapp]")?.hasAttribute("data-services-visible"));
+            await sticky.waitFor({state:"hidden"});
+            assert.ok(await header.locator("[data-nav-contact]").isVisible(),"Header retains the WhatsApp entry while reading service cards");
+            if(width===390) await page.screenshot({path:out+"/"+lang+"-390-services-reading.png",animations:"disabled"});
+            if([320,390].includes(width)) await serviceHeading.screenshot({path:out+"/"+lang+"-"+width+"-services-heading.png",animations:"disabled"});
+            await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+            await page.waitForFunction(()=>!document.querySelector("[data-sticky-whatsapp]")?.hasAttribute("data-services-visible"));
+            await sticky.waitFor({state:"visible"});
+          }
           assert.equal(await services.locator('[data-service-card="feng-shui"]').getByText(lang==="zh"?"项目实景":"Project photograph",{exact:true}).count(),1);
           const decision=services.locator('[data-service-card="decision"]');
           const model=decision.locator("[data-decision-stage]");
@@ -847,6 +869,59 @@ async function check(name,fn){
         }finally{await p.close()}
       });
     }
+    // Check rendered heading geometry, not just overall document overflow.
+    // Report all potential single-Han-character last lines for manual review.
+    for(const width of [320,375,390,430])await check("Bilingual editorial typography "+width+"px",async()=>{
+      const p=await browser.newPage({viewport:{width,height:844},reducedMotion:"reduce"});
+      const results=[];
+      try{
+        for(const lang of ["zh","en"])for(const suffix of ["","/commercial-feng-shui","/feng-shui-planning","/personal-advisory","/courses","/founder","/case-studies","/insights"]){
+          const route="/"+lang+suffix;
+          const r=await p.goto(base+route,{waitUntil:"domcontentloaded"});assert.equal(r.status(),200,route);
+          await p.waitForFunction(l=>document.documentElement.lang===l+"-SG",lang);
+          await p.evaluate(()=>document.fonts.ready);
+          const audit=await p.evaluate(()=>{
+            const warnings=[],overflows=[];
+            for(const el of document.querySelectorAll("main h1, main h2, main h3")){
+              const box=el.getBoundingClientRect();
+              if(!box.width||!box.height||getComputedStyle(el).visibility==="hidden")continue;
+              if(el.scrollWidth>el.clientWidth+2)overflows.push(el.innerText);
+              if(!document.documentElement.lang.startsWith("zh"))continue;
+              const lines=new Map(), walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+              const range=document.createRange();
+              while(walker.nextNode()){
+                const node=walker.currentNode;
+                for(let i=0;i<node.length;i++){
+                  const char=node.textContent[i];if(!char.trim())continue;
+                  range.setStart(node,i);range.setEnd(node,i+1);
+                  const rect=range.getBoundingClientRect();if(!rect.width||!rect.height)continue;
+                  const top=Math.round(rect.top);
+                  lines.set(top,(lines.get(top)||"")+char);
+                }
+              }
+              const visualLines=[...lines.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+              const last=visualLines.at(-1)||"";
+              if(visualLines.length>1&&/^[\u3400-\u9fff][\s。！？；，、：·]*$/.test(last))warnings.push({heading:el.innerText,last});
+            }
+            return {overflows,warnings,scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth};
+          });
+          results.push({route,...audit});
+          assert.ok(audit.scroll<=audit.viewport+2,route+" horizontal scrolling "+JSON.stringify(audit));
+          assert.equal(audit.overflows.length,0,route+" overflowing heading "+JSON.stringify(audit.overflows));
+          const titleSizes=await p.locator("main h1").evaluateAll(els=>els.filter(el=>el.getBoundingClientRect().width>0).map(el=>parseFloat(getComputedStyle(el).fontSize)));
+          assert.ok(titleSizes.every(size=>size>=28&&size<=32),route+" mobile page title sizes "+JSON.stringify(titleSizes));
+          if(!suffix && lang==="zh"){
+            const h=p.locator("#services-heading");
+            assert.equal(await h.locator("[data-service-heading-phrase]").count(),3);
+            assert.ok(!audit.warnings.some(x=>x.heading.includes("企业风水 · 居家风水 · 奇门决策")),"Service heading has an orphan");
+          }
+        }
+      }finally{
+        fs.writeFileSync(out+"/editorial-typography-"+width+".json",JSON.stringify(results,null,2));
+        console.log("EDITORIAL TYPOGRAPHY "+width+" "+JSON.stringify({pages:results.length,warnings:results.flatMap(x=>x.warnings.map(w=>({route:x.route,...w})))}));
+        await p.close();
+      }
+    });
     for(const lang of ["zh","en"])for(const width of [320,390])await check(lang+" advisory video, footer entity and typography "+width+"px",async()=>{
       const p=await browser.newPage({viewport:{width,height:900}});
       try{

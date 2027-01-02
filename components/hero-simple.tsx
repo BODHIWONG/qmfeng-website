@@ -47,7 +47,7 @@ export default function HeroSimple(){
             <Link key={path} href={localizeHref(path)} className="group relative flex min-w-0 flex-col items-center justify-center gap-3 border border-[#C5A36A]/65 bg-[#15251D] px-1 py-5 text-center text-sm font-semibold leading-tight text-[#F4EFE5] transition-colors hover:bg-[#294032] focus-visible:outline-2 focus-visible:outline-[#E2C48A] sm:text-base">
               <ArrowUpRight aria-hidden size={14} className="absolute right-2 top-2 text-[#D9B574]"/>
               <Icon aria-hidden size={26} strokeWidth={1.4} className="text-[#E2C48A]"/>
-              <span className="flex min-h-10 max-w-full items-center [overflow-wrap:anywhere]">{label}</span>
+              <span className="block min-h-10 max-w-full content-center text-balance [overflow-wrap:anywhere]">{label}</span>
             </Link>
           ))}
         </nav>

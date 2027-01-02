@@ -147,6 +147,12 @@
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
   }
+  /* Mobile editorial rhythm: balanced headings without changing approved copy,
+     typefaces or desktop visual hierarchy. Respect explicit utility overrides. */
+  @media (max-width: 767px) {
+    :where(main h1, main h2, main h3, main h4) { text-wrap: balance; }
+    :where(main h1, main h2, main h3, main h4):lang(zh) { line-break: strict; }
+  }
 }
 
 @layer components {
@@ -177,6 +183,23 @@
   .gold-line {
     height: 1px;
     background: linear-gradient(90deg, transparent, oklch(0.60 0.08 65), transparent);
+  }
+}
+
+/* Narrow-screen typography scale: retain the established serif/sans families.
+   Only large heading levels are reduced; desktop and smaller labels are untouched. */
+@media (max-width: 639px) {
+  main h1 {
+    font-size: clamp(1.75rem, 8vw, 2rem);
+    line-height: 1.25;
+  }
+  main h2:is(.text-3xl, .text-4xl, .text-5xl, .text-6xl, [class~="text-[28px]"]) {
+    font-size: clamp(1.4rem, 6.3vw, 1.625rem);
+    line-height: 1.32;
+  }
+  main h3:is(.text-2xl, .text-3xl, .text-4xl, .text-5xl, [class~="text-[24px]"]) {
+    font-size: clamp(1.375rem, 5.65vw, 1.4375rem);
+    line-height: 1.35;
   }
 }
 
@@ -360,6 +383,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brand-gold);outline
   body:has([data-sticky-whatsapp][data-explorer-visible="true"]) [data-mobile-floating-actions],
   body:has(#mobile-navigation) [data-mobile-floating-actions],
   body:has(input:focus, textarea:focus, select:focus) [data-mobile-floating-actions],
+  [data-sticky-whatsapp][data-services-visible="true"],
   [data-sticky-whatsapp][data-enquiry-visible="true"],
   body:has(#mobile-navigation) [data-sticky-whatsapp],
   body:has(input:focus, textarea:focus, select:focus) [data-sticky-whatsapp] { visibility: hidden; pointer-events: none; }

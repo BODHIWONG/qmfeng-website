@@ -31,7 +31,7 @@ export default function FengShuiPlanningContent() {
           <div className="pointer-events-none absolute right-0 top-20 h-80 w-80 rounded-full bg-[#C5A36A]/[0.06] blur-3xl" />
           <div className="container relative mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#C5A36A]">{t("启明遁甲 · 核心业务", "QIMEN STRATEGY FENG SHUI · CORE SERVICE")}</p>
-            <h1 className="mt-6 max-w-5xl text-4xl font-semibold leading-tight text-[#F4EFE5] md:text-6xl" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
+            <h1 className="mt-6 max-w-5xl text-[clamp(1.875rem,8.5vw,2.25rem)] font-semibold leading-[1.25] text-balance text-[#F4EFE5] md:text-6xl md:leading-tight" style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}>
               {t("风水布局，不止看空间，更要理解人在其中如何生活与经营。", "Feng Shui Begins with Understanding How People Live and Work in a Space.")}
             </h1>
             <p className="mt-7 max-w-3xl text-base leading-8 text-[#DAD6CE] md:text-lg">
