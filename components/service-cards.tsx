@@ -72,6 +72,7 @@ export default function ServiceCards(){
     {
       key:"feng-shui", path:"/commercial-feng-shui", category:t("01 / 核心服务","01 / CORE PRACTICE"),
       title:t("企业风水","Commercial Feng Shui"),
+      descriptionEnd:"评估报价。",
       description:t("核心业务：办公室、工厂、店铺与企业空间实地勘察，运用启明遁甲决策风水实战方法，结合奇门遁甲、现场勘察与八字。按物业与项目范围评估报价。","Our core practice: on-site assessment for offices, factories, shops and corporate spaces, using the Qimen Strategy Feng Shui approach, integrating Qimen Dunjia, on-site assessment and BaZi. Scope-based quotation."),
       prices:[t("S$888 起","From S$888")],
       topics:t("企业 · 办公室 · 工厂 · 店铺","Corporate · Offices · Factories · Shops"),
@@ -83,6 +84,7 @@ export default function ServiceCards(){
     {
       key:"residential", path:"/feng-shui-planning", category:t("02 / 居住空间","02 / RESIDENTIAL"),
       title:t("居家风水","Residential Feng Shui"),
+      descriptionEnd:"确认报价。",
       description:t("住宅选址、空间格局与居住环境，结合实地勘察和家人的实际需要，提供针对性的风水布局建议。按户型与服务范围确认报价。","On-site assessment and tailored Feng Shui recommendations for home selection, spatial layout and the needs of the household. Quoted according to property type and scope."),
       topics:t("公寓 · 组屋 · 有地住宅","Condos · HDB flats · Landed homes"),
       action:t("了解居家风水","Explore residential Feng Shui"),
@@ -93,6 +95,7 @@ export default function ServiceCards(){
     {
       key:"decision", path:"/personal-advisory", category:t("03 / 决策咨询","03 / DECISION ADVISORY"),
       title:t("奇门遁甲咨询","Qimen Dunjia Consultation"),
+      descriptionEnd:"行动方向。",
       description:t("事业转折、商业合作、人生选择。黄启明老师结合奇门遁甲与现实条件，分析局势、时机及行动方向。","Discuss career changes, business partnerships and important life choices with Huang Qiming, combining Qimen Dunjia with real-world context."),
       prices:[t("按咨询范围报价","Scope-based quotation")],
       topics:t("个人决策 · 商业决策 · 合作洽谈","Personal decisions · Business · Partnerships"),
@@ -106,13 +109,13 @@ export default function ServiceCards(){
         <header className="mb-6 grid gap-3 border-b border-[#C9C3B8] pb-5 sm:mb-8 sm:pb-6 md:mb-9 md:grid-cols-[1.3fr_.7fr] md:items-end md:gap-8">
           <div>
             <p className="text-xs font-semibold tracking-[.18em] text-[#571C24]">{t("专业服务", "OUR EXPERTISE")}</p>
-            <h2 id="services-heading" className="mt-3 max-w-3xl font-serif text-[clamp(1.3rem,6.1vw,1.625rem)] font-medium leading-[1.32] text-balance tracking-[-.015em] sm:text-4xl xl:text-5xl">{lang === "zh" ? <><span data-service-heading-phrase="" className="inline-block whitespace-nowrap">企业风水 ·</span>{" "}<span data-service-heading-phrase="" className="inline-block whitespace-nowrap">居家风水 ·</span>{" "}<span data-service-heading-phrase="" className="inline-block whitespace-nowrap">奇门决策</span></> : "Commercial Feng Shui · Residential Feng Shui · Qimen Advisory"}</h2>
+            <h2 id="services-heading" className="mt-3 max-w-3xl font-serif text-[clamp(1.3rem,6.1vw,1.625rem)] font-normal leading-[1.32] text-balance tracking-[-.015em] sm:text-4xl xl:text-5xl">{lang === "zh" ? <><span data-service-heading-phrase="" className="inline-block whitespace-nowrap">企业风水 ·</span>{" "}<span data-service-heading-phrase="" className="inline-block whitespace-nowrap">居家风水 ·</span>{" "}<span data-service-heading-phrase="" className="inline-block whitespace-nowrap">奇门决策</span></> : "Commercial Feng Shui · Residential Feng Shui · Qimen Advisory"}</h2>
           </div>
           <p className="max-w-md text-[15px] leading-7 text-[#55534F] sm:text-sm">{t("从经营空间、居住环境到重要决策，选择适合您的专业服务。","Explore the service that suits your business premises, home or important decision.")}</p>
         </header>
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr_1fr] lg:gap-6 xl:gap-8">
           {services.map(service=>(
-            <article key={service.key} data-service-card={service.key} className="group relative flex h-full min-w-0 flex-col border border-[#C9C3B8] bg-[#F9F6F0] hover:border-[#A4854F] motion-safe:transition-colors">
+            <article id={"homepage-service-"+service.key} key={service.key} data-service-card={service.key} className="group relative flex h-full min-w-0 flex-col border border-[#C9C3B8] bg-[#F9F6F0] hover:border-[#A4854F] motion-safe:transition-colors">
               {service.image ? (
                 <div className="relative isolate aspect-[16/10] overflow-hidden bg-[#211D1B]">
                   <Image src={service.image} alt={service.alt || ""} fill sizes="(max-width: 1023px) 100vw, 33vw" className="brand-photo object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035]"/>
@@ -121,8 +124,8 @@ export default function ServiceCards(){
               ) : <DecisionGraphic/>}
               <Link href={localizeHref(service.path)} className={`flex flex-1 min-w-0 flex-col p-5 sm:p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A4854F] ${service.image?"after:absolute after:inset-0 after:content-['']":""}`}>
                   <p className="text-xs font-semibold tracking-[.1em] text-[#571C24]">{service.category}</p>
-                  <h3 className="mt-2 font-serif text-2xl font-medium leading-snug text-balance xl:text-3xl">{service.title}</h3>
-                  <p className="mt-3 flex-1 text-[15px] leading-7 text-[#55534F] sm:text-sm">{service.description}</p>
+                  <h3 className="mt-2 font-serif text-2xl font-normal leading-snug text-balance xl:text-3xl">{service.title}</h3>
+                  <p data-service-description="" className="mt-3 flex-1 text-[15px] leading-7 text-[#55534F] sm:text-sm">{lang === "zh" && service.description.endsWith(service.descriptionEnd) ? <>{service.description.slice(0,-service.descriptionEnd.length)}<span data-service-description-tail="" className="whitespace-nowrap">{service.descriptionEnd}</span></> : service.description}</p>
                   {service.prices && <div data-service-prices="" className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-[#571C24]">{service.prices.map(price=><span key={price} className="whitespace-nowrap">{price}</span>)}</div>}
                   <p className="mt-4 border-t border-[#DAD6CE] pt-3 text-[13px] leading-6 text-[#571C24] sm:text-xs">{service.topics}</p>
                   <span className="mt-3 flex min-h-11 items-center justify-between gap-3 border-b border-[#A4854F] pb-1 text-sm font-semibold text-[#571C24] group-hover:text-[#571C24]">{service.action}<ArrowUpRight size={17} aria-hidden="true" className="shrink-0"/></span>
