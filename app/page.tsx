@@ -33,7 +33,7 @@ function TrustSummary() {
           <p className="mt-1 text-xs leading-5 text-[#55534F]">{t("最新评分以 Google 为准。","See Google for the latest rating.")}</p>
         </div>
         <div className="border-t border-[#C5A36A]/45 pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
-          <h2 className="font-serif text-xl font-semibold leading-snug text-[#571C24] sm:text-2xl">{t("您身边的奇门遁甲决策与风水专家","Your trusted specialist in Qimen decision-making and Feng Shui")}</h2>
+          <h2 className="font-serif text-xl font-normal leading-snug text-[#571C24] sm:text-2xl">{t("您身边的奇门遁甲决策与风水专家","Your trusted specialist in Qimen decision-making and Feng Shui")}</h2>
           <p className="mt-2 text-sm leading-relaxed">{t("不贩卖焦虑，不夸大事实，不以销售吉祥物为核心。","No fear-based selling. No exaggerated claims. Not focused on selling auspicious objects.")}</p>
           <p className="mt-1 text-xs font-semibold text-[#571C24]">{t("正心正念 · 智慧破局 · 真诚利他","Integrity in purpose · Wisdom in action · Service to others")}</p>
         </div>
@@ -81,7 +81,7 @@ function ExploreMethods() {
   }, []);
   return <section aria-labelledby="method-summary-heading" className="border-y border-[#C5A36A]/45 bg-[#F3E8D4]">
     <div className="mx-auto max-w-6xl px-6 pt-10 pb-6 sm:px-8">
-      <h2 id="method-summary-heading" className="font-serif text-2xl font-semibold text-[#244536] sm:text-3xl">{t("启明遁甲决策方法：识局、察势、破局", "Our decision method: understand, explore, act")}</h2>
+      <h2 id="method-summary-heading" className="font-serif text-2xl font-normal text-[#244536] sm:text-3xl">{t("启明遁甲决策方法：识局、察势、破局", "Our decision method: understand, explore, act")}</h2>
       <div className="mt-5 grid gap-5 text-sm leading-7 text-[#45483F] sm:grid-cols-3">
         <article><h3 className="font-semibold text-[#244536]">{t("识局 · 察势 · 破局", "Understand · Explore · Act")}</h3><p>{t("梳理现实条件，结合天时、地利、人和、神助四个传统视角，看清问题、阻力与下一步行动。", "Review real-world conditions through four traditional lenses—timing, setting, people and subtle influences—to clarify the issue, constraints and next steps.")}</p></article>
         <article><h3 className="font-semibold text-[#244536]">{t("靶心理论", "Target theory")}</h3><p>{t("筛选复杂信息，找出决定全局的关键问题，", "Filter complex information to identify the pivotal issue and set priorities.")}<span className="whitespace-nowrap">{t("明确优先级。", "")}</span></p></article>

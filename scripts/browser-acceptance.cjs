@@ -875,19 +875,18 @@ async function check(name,fn){
       const p=await browser.newPage({viewport:{width,height:844},reducedMotion:"reduce"});
       const results=[];
       try{
-        for(const lang of ["zh","en"])for(const suffix of ["","/commercial-feng-shui","/feng-shui-planning","/personal-advisory","/courses","/founder","/case-studies","/insights"]){
+        for(const lang of ["zh","en"])for(const suffix of ["","/commercial-feng-shui","/feng-shui-planning","/personal-advisory","/bazi-consultation","/courses","/courses/foundation","/founder","/case-studies","/insights","/zodiac-2027","/feng-shui-lab"]){
           const route="/"+lang+suffix;
           const r=await p.goto(base+route,{waitUntil:"domcontentloaded"});assert.equal(r.status(),200,route);
           await p.waitForFunction(l=>document.documentElement.lang===l+"-SG",lang);
           await p.evaluate(()=>document.fonts.ready);
           const audit=await p.evaluate(()=>{
-            const warnings=[],overflows=[];
-            for(const el of document.querySelectorAll("main h1, main h2, main h3")){
-              const box=el.getBoundingClientRect();
-              if(!box.width||!box.height||getComputedStyle(el).visibility==="hidden")continue;
-              if(el.scrollWidth>el.clientWidth+2)overflows.push(el.innerText);
-              if(!document.documentElement.lang.startsWith("zh"))continue;
-              const lines=new Map(), walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+            const warnings=[],proseWarnings=[],overflows=[],weightMismatches=[];
+            const zh=document.documentElement.lang.startsWith("zh");
+            const editorialSelector='main h2, main h3:is(.text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, [class~="text-[24px]"])';
+            const isVisible=el=>{const box=el.getBoundingClientRect();return box.width>0&&box.height>0&&getComputedStyle(el).visibility!=="hidden"};
+            const lastLine=el=>{
+              const lines=[],walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
               const range=document.createRange();
               while(walker.nextNode()){
                 const node=walker.currentNode;
@@ -895,30 +894,57 @@ async function check(name,fn){
                   const char=node.textContent[i];if(!char.trim())continue;
                   range.setStart(node,i);range.setEnd(node,i+1);
                   const rect=range.getBoundingClientRect();if(!rect.width||!rect.height)continue;
-                  const top=Math.round(rect.top);
-                  lines.set(top,(lines.get(top)||"")+char);
+                  let line=lines.find(l=>Math.abs(l.top-rect.top)<3);
+                  if(!line){line={top:rect.top,text:""};lines.push(line);}
+                  line.text+=char;
                 }
               }
-              const visualLines=[...lines.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+              const visualLines=lines.sort((a,b)=>a.top-b.top).map(l=>l.text);
               const last=visualLines.at(-1)||"";
-              if(visualLines.length>1&&/^[\u3400-\u9fff][\s。！？；，、：·]*$/.test(last))warnings.push({heading:el.innerText,last});
+              return visualLines.length>1&&/^[\u3400-\u9fff][\s。！？；，、：·]*$/.test(last)?last:null;
+            };
+            for(const el of document.querySelectorAll("main h1, main h2, main h3")){
+              if(!isVisible(el))continue;
+              if(el.scrollWidth>el.clientWidth+2)overflows.push(el.innerText);
+              if(el.matches(editorialSelector)&&getComputedStyle(el).fontWeight!=="400")weightMismatches.push({heading:el.innerText,weight:getComputedStyle(el).fontWeight});
+              if(zh){const last=lastLine(el);if(last)warnings.push({heading:el.innerText,last});}
             }
-            return {overflows,warnings,scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth};
+            if(zh)for(const el of document.querySelectorAll("main p")){
+              if(!isVisible(el)||el.innerText.replace(/[^\u3400-\u9fff]/g,"").length<30)continue;
+              const last=lastLine(el);
+              if(last)proseWarnings.push({text:el.innerText.slice(0,110),last,serviceCard:el.hasAttribute("data-service-description")});
+            }
+            return {overflows,warnings,proseWarnings,weightMismatches,scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth};
           });
           results.push({route,...audit});
           assert.ok(audit.scroll<=audit.viewport+2,route+" horizontal scrolling "+JSON.stringify(audit));
           assert.equal(audit.overflows.length,0,route+" overflowing heading "+JSON.stringify(audit.overflows));
+          assert.equal(audit.weightMismatches.length,0,route+" mismatched editorial weight "+JSON.stringify(audit.weightMismatches));
+          assert.ok(!audit.proseWarnings.some(w=>w.serviceCard),route+" isolated final character in service description "+JSON.stringify(audit.proseWarnings));
+          if(!suffix){
+            const weights=await p.locator("#professional-values h2, #services h3, #method-summary-heading").evaluateAll(els=>els.map(el=>getComputedStyle(el).fontWeight));
+            assert.ok(weights.length===5&&weights.every(w=>w==="400"),route+" inconsistent home typography "+JSON.stringify(weights));
+          }
           const titleSizes=await p.locator("main h1").evaluateAll(els=>els.filter(el=>el.getBoundingClientRect().width>0).map(el=>parseFloat(getComputedStyle(el).fontSize)));
           assert.ok(titleSizes.every(size=>size>=28&&size<=32),route+" mobile page title sizes "+JSON.stringify(titleSizes));
           if(!suffix && lang==="zh"){
             const h=p.locator("#services-heading");
             assert.equal(await h.locator("[data-service-heading-phrase]").count(),3);
+            const tails=p.locator("[data-service-description-tail]");
+            assert.deepEqual(await tails.allTextContents(),["评估报价。","确认报价。","行动方向。"]);
+            assert.ok(await tails.evaluateAll(els=>els.every(el=>getComputedStyle(el).whiteSpace==="nowrap"&&el.getBoundingClientRect().width<=el.parentElement.clientWidth)));
+            if(width===390){
+              const card=p.locator("#homepage-service-decision");
+              await card.screenshot({path:out+"/zh-390-decision-reading-refinement.png",animations:"disabled"});
+              await p.locator("#professional-values").screenshot({path:out+"/zh-390-brand-statement-reference.png",animations:"disabled"});
+            }
             assert.ok(!audit.warnings.some(x=>x.heading.includes("企业风水 · 居家风水 · 奇门决策")),"Service heading has an orphan");
           }
         }
       }finally{
         fs.writeFileSync(out+"/editorial-typography-"+width+".json",JSON.stringify(results,null,2));
-        console.log("EDITORIAL TYPOGRAPHY "+width+" "+JSON.stringify({pages:results.length,warnings:results.flatMap(x=>x.warnings.map(w=>({route:x.route,...w})))}));
+        const prose=results.flatMap(x=>x.proseWarnings.map(w=>({route:x.route,...w})));
+        console.log("EDITORIAL TYPOGRAPHY "+width+" "+JSON.stringify({pages:results.length,warnings:results.flatMap(x=>x.warnings.map(w=>({route:x.route,...w}))),weightMismatches:results.flatMap(x=>x.weightMismatches.map(w=>({route:x.route,...w}))),proseWarningCount:prose.length,proseWarnings:prose.slice(0,20)}));
         await p.close();
       }
     });
@@ -1160,7 +1186,10 @@ async function check(name,fn){
             try{
               const res=await p.goto(base+path,{waitUntil:"domcontentloaded",timeout:20000});
               if(!res||res.status()!==200){problems.push(path+" status "+res?.status());continue;}
-              const state=await p.evaluate(()=>({path:location.pathname,ids:[...document.querySelectorAll("[id]")].map(e=>e.id),links:[...document.querySelectorAll("a[href]")].map(a=>a.getAttribute("href"))}));
+              const state=await p.evaluate(()=>{
+                const editorial=[...document.querySelectorAll('main h2, main h3:is(.text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, [class~="text-[24px]"])')].filter(el=>el.getBoundingClientRect().width>0&&el.getBoundingClientRect().height>0&&getComputedStyle(el).visibility!=="hidden");
+                return {path:location.pathname,ids:[...document.querySelectorAll("[id]")].map(e=>e.id),links:[...document.querySelectorAll("a[href]")].map(a=>a.getAttribute("href")),editorialHeadings:editorial.length,weightMismatches:editorial.filter(el=>getComputedStyle(el).fontWeight!=="400").map(el=>({heading:el.innerText.slice(0,120),weight:getComputedStyle(el).fontWeight}))};
+              });
               scanned.set(path,state);
               if(state.path!==path)problems.push(path+" canonical route redirected to "+state.path);
               for(const raw of state.links){
@@ -1194,6 +1223,9 @@ async function check(name,fn){
       const report={sitemapPages:paths.length,renderedPages:scanned.size,internalDestinations:hrefs.size,problems:[...new Set(problems)]};
       fs.writeFileSync(out+"/sitewide-link-audit.json",JSON.stringify(report,null,2));
       console.log("SITEWIDE LINK AUDIT",JSON.stringify(report));
+      const headingAudit={pages:scanned.size,headings:[...scanned.values()].reduce((sum,s)=>sum+s.editorialHeadings,0),mismatches:[...scanned.entries()].flatMap(([path,s])=>s.weightMismatches.map(w=>({path,...w})))};
+      fs.writeFileSync(out+"/sitewide-editorial-weight-audit.json",JSON.stringify(headingAudit,null,2));
+      console.log("SITEWIDE EDITORIAL WEIGHT AUDIT",JSON.stringify({...headingAudit,mismatches:headingAudit.mismatches.slice(0,25),mismatchCount:headingAudit.mismatches.length}));
       assert.equal(report.problems.length,0,JSON.stringify(report.problems));
     });
     await check("WASM automatic chart actual browser 390px",async()=>{const p=await browser.newPage({viewport:{width:390,height:900}});try{await p.goto(base+"/study.html");await p.locator("[data-auto-entry]").click();await p.waitForURL("**/study-auto.html");await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("#auto-ref").count(),0);await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();await p.locator("[data-auto-palace]").first().waitFor();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok((await p.locator("#qiming-auto").innerText()).includes("阴遁7局"));assert.ok((await p.locator('[data-auto-palace="9"]').innerText()).includes("禽芮"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-calc").click();assert.ok((await p.locator("#qiming-auto [role=status]").innerText()).includes("排盘成功"));await p.locator("#auto-date").fill("2026-12-07T21:40");await p.locator("#auto-calc").click();assert.equal(await p.locator("[data-auto-palace]").count(),9);assert.ok(!(await p.locator("body").innerText()).includes("排盘引擎：qimen-rs"));assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));await p.locator("#auto-date").fill("2026-12-07T19:52");await p.locator("#auto-next").click();assert.ok((await p.locator("#qiming-auto").innerText()).includes("丁亥"));assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="5"]').getAttribute("aria-pressed"),"false");assert.ok((await p.locator('[data-auto-palace="9"] .chart-marks').innerText()).includes("○"));assert.ok((await p.locator('[data-auto-palace="4"] .chart-marks').innerText()).includes("马"));await p.locator("#auto-mask").click();assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="earth"]').innerText(),"丁");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth"]').innerText(),"癸");assert.equal(await p.locator('[data-auto-palace="2"] [data-plate="earth-host"]').innerText(),"庚");assert.equal(await p.locator('[data-auto-palace="1"] [data-plate="heaven-host"]').innerText(),"？");assert.equal(await p.locator('[data-auto-palace="5"] [data-plate="heaven"]').innerText(),"");await p.locator('[data-auto-palace="1"]').click();assert.ok((await p.locator("#auto-detail").innerText()).includes("坎一"));}finally{await p.close()}});

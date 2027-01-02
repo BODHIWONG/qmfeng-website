@@ -152,6 +152,8 @@
   @media (max-width: 767px) {
     :where(main h1, main h2, main h3, main h4) { text-wrap: balance; }
     :where(main h1, main h2, main h3, main h4):lang(zh) { line-break: strict; }
+    :where(main p) { text-wrap: pretty; }
+    :where(main p):lang(zh) { line-break: strict; }
   }
 }
 
@@ -184,6 +186,20 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, oklch(0.60 0.08 65), transparent);
   }
+}
+
+/* Editorial display weights: use the existing gold brand-statement heading
+   as the visual reference. Preserve hierarchy and leave functional labels,
+   prices, buttons, navigation and other emphasis untouched. */
+main h1:is(.font-semibold, .font-bold, .font-extrabold) {
+  font-weight: 500;
+}
+main h2,
+main h3:is(.text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, [class~="text-[24px]"]) {
+  font-weight: 400;
+}
+@media (max-width: 767px) {
+  #services [data-service-description] { line-height: 1.75; }
 }
 
 /* Narrow-screen typography scale: retain the established serif/sans families.
