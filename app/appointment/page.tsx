@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
+import { normalizePhone } from "@/lib/consultation/phone";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { LanguageProvider } from "@/contexts/language-context";
 import Navbar from "@/components/navbar";
@@ -96,11 +97,14 @@ function AppointmentPageContent() {
     setSubmitError("");
 
     try {
+      const normalizedPhone = normalizePhone(form.phone);
+      if (!normalizedPhone) throw new Error("Enter a valid Singapore number or international number with country code.");
       const response = await fetch("/api/appointment", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           ...form,
+          phone: normalizedPhone,
           pageUrl: window.location.href,
           referrer: document.referrer,
           userAgent: window.navigator.userAgent,
@@ -114,7 +118,7 @@ function AppointmentPageContent() {
         throw new Error(result.error || "Unable to save this appointment request.");
       }
 
-      const message = buildMessage(form, result.leadId);
+      const message = buildMessage({ ...form, phone: normalizedPhone }, result.leadId);
       const finalWaUrl = buildWhatsAppUrl(message);
 
       window.sessionStorage.setItem("qimenAppointmentLeadId", result.leadId || "");
