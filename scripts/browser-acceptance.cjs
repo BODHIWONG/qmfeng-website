@@ -56,8 +56,8 @@ async function check(name,fn){
           }
           if(width<640){
             const textSizes=await serviceHeading.evaluate(el=>({title:parseFloat(getComputedStyle(el).fontSize),scroll:el.scrollWidth,width:el.clientWidth}));
-            assert.ok(textSizes.title>=20&&textSizes.title<=29&&textSizes.scroll<=textSizes.width+1,JSON.stringify(textSizes));
-            assert.ok(await services.locator('[data-service-card="feng-shui"] h3').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=24));
+            assert.ok(textSizes.title>=20&&textSizes.title<=26&&textSizes.scroll<=textSizes.width+1,JSON.stringify(textSizes));
+            assert.ok(await services.locator('[data-service-card="feng-shui"] h3').evaluate(el=>(parseFloat(getComputedStyle(el).fontSize)>=20&&parseFloat(getComputedStyle(el).fontSize)<=23)));
           }
           if(width<768){
             await services.locator('[data-service-card="feng-shui"] h3').evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
@@ -908,6 +908,8 @@ async function check(name,fn){
           results.push({route,...audit});
           assert.ok(audit.scroll<=audit.viewport+2,route+" horizontal scrolling "+JSON.stringify(audit));
           assert.equal(audit.overflows.length,0,route+" overflowing heading "+JSON.stringify(audit.overflows));
+          const titleSizes=await p.locator("main h1").evaluateAll(els=>els.filter(el=>el.getBoundingClientRect().width>0).map(el=>parseFloat(getComputedStyle(el).fontSize)));
+          assert.ok(titleSizes.every(size=>size>=28&&size<=32),route+" mobile page title sizes "+JSON.stringify(titleSizes));
           if(!suffix && lang==="zh"){
             const h=p.locator("#services-heading");
             assert.equal(await h.locator("[data-service-heading-phrase]").count(),3);

@@ -106,7 +106,7 @@ export default function ServiceCards(){
         <header className="mb-6 grid gap-3 border-b border-[#C9C3B8] pb-5 sm:mb-8 sm:pb-6 md:mb-9 md:grid-cols-[1.3fr_.7fr] md:items-end md:gap-8">
           <div>
             <p className="text-xs font-semibold tracking-[.18em] text-[#571C24]">{t("专业服务", "OUR EXPERTISE")}</p>
-            <h2 id="services-heading" className="mt-3 max-w-3xl font-serif text-[clamp(1.35rem,6.5vw,1.75rem)] font-medium leading-[1.32] text-balance tracking-[-.015em] sm:text-4xl xl:text-5xl">{lang === "zh" ? <><span data-service-heading-phrase="" className="inline-block whitespace-nowrap">企业风水 ·</span>{" "}<span data-service-heading-phrase="" className="inline-block whitespace-nowrap">居家风水 ·</span>{" "}<span data-service-heading-phrase="" className="inline-block whitespace-nowrap">奇门决策</span></> : "Commercial Feng Shui · Residential Feng Shui · Qimen Advisory"}</h2>
+            <h2 id="services-heading" className="mt-3 max-w-3xl font-serif text-[clamp(1.3rem,6.1vw,1.625rem)] font-medium leading-[1.32] text-balance tracking-[-.015em] sm:text-4xl xl:text-5xl">{lang === "zh" ? <><span data-service-heading-phrase="" className="inline-block whitespace-nowrap">企业风水 ·</span>{" "}<span data-service-heading-phrase="" className="inline-block whitespace-nowrap">居家风水 ·</span>{" "}<span data-service-heading-phrase="" className="inline-block whitespace-nowrap">奇门决策</span></> : "Commercial Feng Shui · Residential Feng Shui · Qimen Advisory"}</h2>
           </div>
           <p className="max-w-md text-[15px] leading-7 text-[#55534F] sm:text-sm">{t("从经营空间、居住环境到重要决策，选择适合您的专业服务。","Explore the service that suits your business premises, home or important decision.")}</p>
         </header>
