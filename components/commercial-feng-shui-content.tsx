@@ -313,7 +313,7 @@ export default function CommercialFengShuiContent() {
                 )}
               </p>
               <h1
-                className="mt-6 text-4xl font-semibold leading-[1.04] text-[#f4dfb0] md:text-7xl"
+                className="mt-6 text-[clamp(1.875rem,8.5vw,2.25rem)] font-semibold leading-[1.23] text-balance text-[#f4dfb0] md:text-7xl md:leading-[1.04]"
                 style={{ fontFamily: "var(--font-cormorant), var(--font-noto-serif), serif" }}
               >
                 {t(

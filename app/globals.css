@@ -147,6 +147,12 @@
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
   }
+  /* Mobile editorial rhythm: balanced headings without changing approved copy,
+     typefaces or desktop visual hierarchy. Respect explicit utility overrides. */
+  @media (max-width: 767px) {
+    :where(main h1, main h2, main h3, main h4) { text-wrap: balance; }
+    :where(main h1, main h2, main h3, main h4):lang(zh) { line-break: strict; }
+  }
 }
 
 @layer components {
@@ -360,6 +366,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brand-gold);outline
   body:has([data-sticky-whatsapp][data-explorer-visible="true"]) [data-mobile-floating-actions],
   body:has(#mobile-navigation) [data-mobile-floating-actions],
   body:has(input:focus, textarea:focus, select:focus) [data-mobile-floating-actions],
+  [data-sticky-whatsapp][data-services-visible="true"],
   [data-sticky-whatsapp][data-enquiry-visible="true"],
   body:has(#mobile-navigation) [data-sticky-whatsapp],
   body:has(input:focus, textarea:focus, select:focus) [data-sticky-whatsapp] { visibility: hidden; pointer-events: none; }

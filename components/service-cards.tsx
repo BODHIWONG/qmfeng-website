@@ -66,7 +66,7 @@ function DecisionGraphic(){
   </figure>;
 }
 export default function ServiceCards(){
-  const {t}=useLanguage();
+  const {t,lang}=useLanguage();
   const localizeHref=useLocalizedHref();
   const services = [
     {
@@ -101,14 +101,14 @@ export default function ServiceCards(){
 
   ];
   return (
-    <section id="services" aria-labelledby="services-heading" className="scroll-mt-24 bg-[#F4EFE5] px-5 py-12 text-[#211D1B] sm:px-8 md:py-16">
+    <section id="services" aria-labelledby="services-heading" className="scroll-mt-24 bg-[#F4EFE5] px-5 py-10 text-[#211D1B] sm:px-8 sm:py-12 md:py-16">
       <div className="mx-auto max-w-6xl">
-        <header className="mb-8 grid gap-3 border-b border-[#C9C3B8] pb-6 md:mb-9 md:grid-cols-[1.3fr_.7fr] md:items-end md:gap-8">
+        <header className="mb-6 grid gap-3 border-b border-[#C9C3B8] pb-5 sm:mb-8 sm:pb-6 md:mb-9 md:grid-cols-[1.3fr_.7fr] md:items-end md:gap-8">
           <div>
             <p className="text-xs font-semibold tracking-[.18em] text-[#571C24]">{t("专业服务", "OUR EXPERTISE")}</p>
-            <h2 id="services-heading" className="mt-3 max-w-3xl font-serif text-3xl leading-tight tracking-[-.02em] sm:text-4xl xl:text-5xl">{t("企业风水 · 居家风水 · 奇门决策","Commercial Feng Shui · Residential Feng Shui · Qimen Advisory")}</h2>
+            <h2 id="services-heading" className="mt-3 max-w-3xl font-serif text-[clamp(1.35rem,6.5vw,1.75rem)] font-medium leading-[1.32] text-balance tracking-[-.015em] sm:text-4xl xl:text-5xl">{lang === "zh" ? <><span data-service-heading-phrase="" className="inline-block whitespace-nowrap">企业风水 ·</span>{" "}<span data-service-heading-phrase="" className="inline-block whitespace-nowrap">居家风水 ·</span>{" "}<span data-service-heading-phrase="" className="inline-block whitespace-nowrap">奇门决策</span></> : "Commercial Feng Shui · Residential Feng Shui · Qimen Advisory"}</h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-[#55534F]">{t("从经营空间、居住环境到重要决策，选择适合您的专业服务。","Explore the service that suits your business premises, home or important decision.")}</p>
+          <p className="max-w-md text-[15px] leading-7 text-[#55534F] sm:text-sm">{t("从经营空间、居住环境到重要决策，选择适合您的专业服务。","Explore the service that suits your business premises, home or important decision.")}</p>
         </header>
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr_1fr] lg:gap-6 xl:gap-8">
           {services.map(service=>(
@@ -120,11 +120,11 @@ export default function ServiceCards(){
                 </div>
               ) : <DecisionGraphic/>}
               <Link href={localizeHref(service.path)} className={`flex flex-1 min-w-0 flex-col p-5 sm:p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A4854F] ${service.image?"after:absolute after:inset-0 after:content-['']":""}`}>
-                  <p className="text-[11px] font-semibold tracking-[.13em] text-[#571C24]">{service.category}</p>
-                  <h3 className="mt-2 font-serif text-2xl leading-tight xl:text-3xl">{service.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-7 text-[#55534F]">{service.description}</p>
+                  <p className="text-xs font-semibold tracking-[.1em] text-[#571C24]">{service.category}</p>
+                  <h3 className="mt-2 font-serif text-2xl font-medium leading-snug text-balance xl:text-3xl">{service.title}</h3>
+                  <p className="mt-3 flex-1 text-[15px] leading-7 text-[#55534F] sm:text-sm">{service.description}</p>
                   {service.prices && <div data-service-prices="" className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-[#571C24]">{service.prices.map(price=><span key={price} className="whitespace-nowrap">{price}</span>)}</div>}
-                  <p className="mt-4 border-t border-[#DAD6CE] pt-3 text-xs leading-6 text-[#571C24]">{service.topics}</p>
+                  <p className="mt-4 border-t border-[#DAD6CE] pt-3 text-[13px] leading-6 text-[#571C24] sm:text-xs">{service.topics}</p>
                   <span className="mt-3 flex min-h-11 items-center justify-between gap-3 border-b border-[#A4854F] pb-1 text-sm font-semibold text-[#571C24] group-hover:text-[#571C24]">{service.action}<ArrowUpRight size={17} aria-hidden="true" className="shrink-0"/></span>
               </Link>
             </article>
